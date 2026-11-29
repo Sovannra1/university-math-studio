@@ -1608,6 +1608,95 @@ function gen7_1(rng, prefix) {
   ];
 }
 
+function gen7_2(rng, prefix) {
+  const k = randInt(rng, 2, 5);
+  const a = randInt(rng, 2, 6);
+  const m = randInt(rng, 2, 6);
+  // Q4: int_0^{pi/2} 3m cos^3 x dx = 3m * (2/3) = 2m
+  const ans4 = 2 * m;
+  // Q5: int_0^a sqrt(a^2 - x^2) dx = (a^2 / 4) * pi
+  const a5 = randInt(rng, 2, 5);
+  const num5 = a5 * a5;
+
+  return [
+    buildMcq(rng, {
+      id: `${prefix}-1`,
+      difficulty: "Easy",
+      question: `ដើម្បីគណនា $\\int \\sin^2(${k}x)\\,dx$ ដោយប្រើរូបមន្តបន្ថយស្វ័យគុណ តើត្រូវជំនួស $\\sin^2(${k}x)$ ដោយកន្សោមណា?`,
+      correctOption: `$\\frac{1 - \\cos(${2 * k}x)}{2}$`,
+      distractors: [
+        `$\\frac{1 + \\cos(${2 * k}x)}{2}$`,
+        `$\\frac{1 - \\sin(${2 * k}x)}{2}$`,
+        `$1 - \\cos^2(${k}x)$`,
+      ],
+      hint: `រូបមន្តបន្ថយស្វ័យគុណ៖ $\\sin^2 u = \\frac{1 - \\cos(2u)}{2}$។`,
+      explanation: `ជំនួស $u = ${k}x$ នាំឱ្យ $\\sin^2(${k}x) = \\frac{1 - \\cos(${2 * k}x)}{2}$។`,
+    }),
+    buildMcq(rng, {
+      id: `${prefix}-2`,
+      difficulty: "Easy",
+      question: `ដើម្បីគណនា $\\int \\frac{dx}{\\sqrt{${a * a} + x^2}}$ ដោយវិធីជំនួសត្រីកោណមាត្រ តើត្រូវតាងអ្វី?`,
+      correctOption: `$x = ${a}\\tan\\theta$`,
+      distractors: [
+        `$x = ${a}\\sin\\theta$`,
+        `$x = ${a}\\sec\\theta$`,
+        `$x = ${a * a}\\tan\\theta$`,
+      ],
+      hint: `កន្សោម $\\sqrt{a^2 + x^2}$ ប្រើ $1 + \\tan^2\\theta = \\sec^2\\theta$ ដូច្នេះ $x = a\\tan\\theta$។`,
+      explanation: `ដោយ $a = ${a}$ តាង $x = ${a}\\tan\\theta$ ធ្វើឱ្យ $\\sqrt{${a * a} + x^2} = ${a}\\sec\\theta$។`,
+    }),
+    buildMcq(rng, {
+      id: `${prefix}-3`,
+      difficulty: "Medium",
+      question: `គណនាអាំងតេក្រាលត្រីកោណមាត្រ $\\int \\tan^2 x \\sec^2 x\\,dx$៖`,
+      correctOption: `$\\frac{\\tan^3 x}{3} + C$`,
+      distractors: [
+        `$\\frac{\\sec^3 x}{3} + C$`,
+        `$\\tan^3 x + C$`,
+        `$\\frac{\\tan^2 x}{2} + C$`,
+      ],
+      hint: `ស្វ័យគុណ $\\sec$ ជាលេខគូ ($n = 2$) ដូច្នេះតាង $u = \\tan x \\implies du = \\sec^2 x\\,dx$។`,
+      explanation: `$\\int u^2\\,du = \\frac{u^3}{3} + C = \\frac{\\tan^3 x}{3} + C$។`,
+    }),
+    {
+      id: `${prefix}-4`,
+      difficulty: "Medium",
+      type: "short-answer",
+      question: `គណនាអាំងតេក្រាលកំណត់ $\\int_0^{\\pi/2} ${3 * m}\\cos^3 x\\,dx$ (បំពេញជាលេខ)។`,
+      placeholder: "បញ្ចូលចម្លើយជាលេខ...",
+      expectedAnswers: [`${ans4}`],
+      hint: `បំបែក $\\cos^3 x = (1 - \\sin^2 x)\\cos x$ រួចតាង $u = \\sin x$ លើ $[0, 1]$៖ $\\int_0^1 (1 - u^2)\\,du = \\frac{2}{3}$។`,
+      explanation: `$${3 * m}\\int_0^1 (1 - u^2)\\,du = ${3 * m}\\left[u - \\frac{u^3}{3}\\right]_0^1 = ${3 * m}\\cdot\\frac{2}{3} = ${ans4}$។`,
+    },
+    buildMcq(rng, {
+      id: `${prefix}-5`,
+      difficulty: "Hard",
+      question: `ប្រើជំនួសត្រីកោណមាត្រ $x = ${a5}\\sin\\theta$ គណនា $\\int_0^{${a5}} \\sqrt{${a5 * a5} - x^2}\\,dx$៖`,
+      correctOption: `$${fmtFrac(num5, 4)}\\pi$`,
+      distractors: [
+        `$${fmtFrac(num5, 2)}\\pi$`,
+        `$${num5}\\pi$`,
+        `$${fmtFrac(a5, 4)}\\pi$`,
+      ],
+      hint: `គោលថ្មី $\\theta \\in [0, \\frac{\\pi}{2}]$៖ $${num5}\\int_0^{\\pi/2} \\cos^2\\theta\\,d\\theta = ${num5}\\cdot\\frac{\\pi}{4}$។`,
+      explanation: `$${num5}\\int_0^{\\pi/2} \\frac{1 + \\cos(2\\theta)}{2}\\,d\\theta = ${fmtFrac(num5, 4)}\\pi$ (ផ្ទៃ $\\frac{1}{4}$ រង្វង់កាំ $${a5}$)។`,
+    }),
+    buildMcq(rng, {
+      id: `${prefix}-6`,
+      difficulty: "Hard",
+      question: `បន្ទាប់ពីតាង $x = ${a}\\sin\\theta$ ($\\theta \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$) តើ $\\tan\\theta$ ប្តូរត្រឡប់ជាអនុគមន៍នៃ $x$ ស្មើនឹងអ្វី?`,
+      correctOption: `$\\frac{x}{\\sqrt{${a * a} - x^2}}$`,
+      distractors: [
+        `$\\frac{\\sqrt{${a * a} - x^2}}{x}$`,
+        `$\\frac{x}{\\sqrt{${a * a} + x^2}}$`,
+        `$\\frac{${a}}{\\sqrt{${a * a} - x^2}}$`,
+      ],
+      hint: `សង់ត្រីកោណកែងដោយ $\\sin\\theta = \\frac{x}{${a}}$ (ជ្រុងឈម $= x$, អ៊ីប៉ូតេនុស $= ${a}$, ជ្រុងជាប់ $= \\sqrt{${a * a} - x^2}$)។`,
+      explanation: `ពីត្រីកោណកែង $\\tan\\theta = \\frac{\\text{ឈម}}{\\text{ជាប់}} = \\frac{x}{\\sqrt{${a * a} - x^2}}$។`,
+    }),
+  ];
+}
+
 /**
  * Fallback: shuffles curated exercises and MCQ options deterministically for any sub-topic
  */
@@ -1677,6 +1766,7 @@ export function getExercisesForRound(baseExercises = [], progressKey = "", round
   if (subId === "6.2") return gen6_2(rng, prefix);
   if (subId === "6.3") return gen6_3(rng, prefix);
   if (subId === "7.1") return gen7_1(rng, prefix);
+  if (subId === "7.2") return gen7_2(rng, prefix);
 
   return shuffleFallback(rng, baseExercises, prefix);
 }

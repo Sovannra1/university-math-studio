@@ -227,6 +227,16 @@ const PRESET_LEGENDS = {
     { color: "#db073d", label: "ផ្ទៃក្រហម៖ ∫ v du (ឆ្ពោះទៅអ័ក្ស Ou)" },
     { color: "#009b5e", label: "ផលបូក = [u·v]ₐᵇ = u(b)v(b) − u(a)v(a)" },
   ],
+  "trig-sub-triangles": [
+    { color: "#0085dd", label: "ត្រីកោណកែងប្តូរអថេរ θ ត្រឡប់ទៅ x" },
+    { color: "#db073d", label: "ជ្រុងមានឫស √(a² − x²), √(a² + x²), √(x² − a²)" },
+    { color: "#009b5e", label: "មុំ θ និងផលធៀបត្រីកោណមាត្រ sin, cos, tan, sec" },
+  ],
+  "partial-fractions-split": [
+    { color: "#db073d", label: "អនុគមន៍ដើម f(x) = f₁(x) + f₂(x)" },
+    { color: "#0085dd", label: "ប្រភាគងាយទី ១៖ f₁(x)" },
+    { color: "#009b5e", label: "ប្រភាគងាយទី ២៖ f₂(x)" },
+  ],
 };
 
 export default function SlideGraph({ visualGraph, height = 270 }) {
@@ -265,6 +275,10 @@ export default function SlideGraph({ visualGraph, height = 270 }) {
   const [arcN, setArcN] = useState(visualGraph?.n ?? 3);
   const [frustumX, setFrustumX] = useState(visualGraph?.x0 ?? 1.3);
   const [ibpB, setIbpB] = useState(visualGraph?.b ?? 1.7);
+  const [trigSubCase, setTrigSubCase] = useState(visualGraph?.caseType ?? "sin");
+  const [trigSubDeg, setTrigSubDeg] = useState(visualGraph?.deg ?? 38);
+  const [pfCase, setPfCase] = useState(visualGraph?.caseType ?? "distinct");
+  const [pfX, setPfX] = useState(visualGraph?.probeX ?? 0.5);
 
   if (!visualGraph) return null;
 
@@ -2952,6 +2966,516 @@ export default function SlideGraph({ visualGraph, height = 270 }) {
             </div>
           );
         })()}
+
+        {preset === "trig-sub-triangles" && (() => {
+          const deg = Math.max(24, Math.min(60, trigSubDeg));
+          const rad = (deg * Math.PI) / 180;
+          const hyp = 200;
+          const baseLen = hyp * Math.cos(rad);
+          const heightLen = hyp * Math.sin(rad);
+
+          const ax = 54;
+          const ay = 222;
+          const cx = ax + baseLen;
+          const cy = ay;
+          const bx = cx;
+          const by = ay - heightLen;
+
+          const configs = {
+            sin: {
+              title: "ករណីទី ១៖ √(a² − x²)",
+              subLine: "x = a·sin θ",
+              dxLine: "dx = a·cos θ dθ",
+              radLine: "√(a² − x²) = a·cos θ",
+              domain: "θ ∈ [−π/2, π/2]",
+              hypLabel: "a",
+              oppLabel: "x",
+              adjLabel: "√(a² − x²)",
+              radSide: "adj",
+              ratios: [
+                "sin θ = x / a",
+                "cos θ = √(a² − x²) / a",
+                "tan θ = x / √(a² − x²)",
+                "θ = arcsin(x / a)",
+              ],
+            },
+            tan: {
+              title: "ករណីទី ២៖ √(a² + x²)",
+              subLine: "x = a·tan θ",
+              dxLine: "dx = a·sec²θ dθ",
+              radLine: "√(a² + x²) = a·sec θ",
+              domain: "θ ∈ (−π/2, π/2)",
+              hypLabel: "√(a² + x²)",
+              oppLabel: "x",
+              adjLabel: "a",
+              radSide: "hyp",
+              ratios: [
+                "tan θ = x / a",
+                "sec θ = √(a² + x²) / a",
+                "sin θ = x / √(a² + x²)",
+                "cos θ = a / √(a² + x²)",
+              ],
+            },
+            sec: {
+              title: "ករណីទី ៣៖ √(x² − a²)",
+              subLine: "x = a·sec θ",
+              dxLine: "dx = a·sec θ·tan θ dθ",
+              radLine: "√(x² − a²) = a·tan θ",
+              domain: "θ ∈ [0, π/2) (x ≥ a)",
+              hypLabel: "x",
+              oppLabel: "√(x² − a²)",
+              adjLabel: "a",
+              radSide: "opp",
+              ratios: [
+                "sec θ = x / a",
+                "tan θ = √(x² − a²) / a",
+                "sin θ = √(x² − a²) / x",
+                "cos θ = a / x",
+              ],
+            },
+          };
+
+          const cfg = configs[trigSubCase] || configs.sin;
+          const arcR = 30;
+          const arcEndX = ax + arcR * Math.cos(rad);
+          const arcEndY = ay - arcR * Math.sin(rad);
+
+          // Hypotenuse label offset perpendicular outward
+          const midHx = (ax + bx) / 2 - 14 * Math.sin(rad) - 6;
+          const midHy = (ay + by) / 2 - 14 * Math.cos(rad);
+
+          return (
+            <div className="flex items-center justify-center bg-white p-2 sm:p-3">
+              <svg
+                viewBox="0 0 600 272"
+                className="w-full max-w-[600px] h-auto"
+                role="img"
+                aria-label="ត្រីកោណកែងសម្រាប់វិធីជំនួសត្រីកោណមាត្រទាំង ៣ ករណី"
+              >
+                {/* Divider */}
+                <line x1="348" y1="22" x2="348" y2="254" stroke="#f1d4d8" strokeWidth="1.2" strokeDasharray="4 4" />
+
+                {/* Left Header */}
+                <text x="174" y="26" textAnchor="middle" className="fill-[#160002] text-[12.5px] font-extrabold">
+                  ត្រីកោណកែងប្តូរត្រឡប់ ({cfg.title})
+                </text>
+
+                {/* Filled Right Triangle */}
+                <polygon
+                  points={`${ax},${ay} ${cx},${cy} ${bx},${by}`}
+                  fill="#0085dd"
+                  fillOpacity="0.09"
+                />
+
+                {/* Right-angle marker at C */}
+                <polyline
+                  points={`${cx - 12},${cy} ${cx - 12},${cy - 12} ${cx},${cy - 12}`}
+                  fill="none"
+                  stroke="#334155"
+                  strokeWidth="1.5"
+                />
+
+                {/* Angle θ arc at A */}
+                <path
+                  d={`M ${ax + arcR} ${ay} A ${arcR} ${arcR} 0 0 0 ${arcEndX.toFixed(1)} ${arcEndY.toFixed(1)}`}
+                  fill="#009b5e"
+                  fillOpacity="0.18"
+                  stroke="#009b5e"
+                  strokeWidth="1.8"
+                />
+                <text
+                  x={ax + 38}
+                  y={ay - 8}
+                  className="fill-[#006e42] text-[13px] font-extrabold italic"
+                >
+                  θ
+                </text>
+
+                {/* Triangle Sides (highlight radical side in crimson) */}
+                {/* Adjacent (bottom) */}
+                <line
+                  x1={ax}
+                  y1={ay}
+                  x2={cx}
+                  y2={cy}
+                  stroke={cfg.radSide === "adj" ? "#db073d" : "#0085dd"}
+                  strokeWidth={cfg.radSide === "adj" ? "3.2" : "2.4"}
+                />
+                {/* Opposite (right) */}
+                <line
+                  x1={cx}
+                  y1={cy}
+                  x2={bx}
+                  y2={by}
+                  stroke={cfg.radSide === "opp" ? "#db073d" : "#0085dd"}
+                  strokeWidth={cfg.radSide === "opp" ? "3.2" : "2.4"}
+                />
+                {/* Hypotenuse */}
+                <line
+                  x1={ax}
+                  y1={ay}
+                  x2={bx}
+                  y2={by}
+                  stroke={cfg.radSide === "hyp" ? "#db073d" : "#0085dd"}
+                  strokeWidth={cfg.radSide === "hyp" ? "3.2" : "2.4"}
+                />
+
+                {/* Vertices */}
+                <circle cx={ax} cy={ay} r="3.5" fill="#160002" />
+                <circle cx={cx} cy={cy} r="3.2" fill="#334155" />
+                <circle cx={bx} cy={by} r="3.5" fill="#160002" />
+
+                {/* Side Labels */}
+                <text
+                  x={(ax + cx) / 2}
+                  y={ay + 20}
+                  textAnchor="middle"
+                  className={`text-[12.5px] font-extrabold ${
+                    cfg.radSide === "adj" ? "fill-[#db073d]" : "fill-[#005c9e]"
+                  }`}
+                >
+                  {cfg.adjLabel}
+                </text>
+                <text
+                  x={cx + 10}
+                  y={(cy + by) / 2 + 4}
+                  textAnchor="start"
+                  className={`text-[12.5px] font-extrabold ${
+                    cfg.radSide === "opp" ? "fill-[#db073d]" : "fill-[#005c9e]"
+                  }`}
+                >
+                  {cfg.oppLabel}
+                </text>
+                <text
+                  x={midHx}
+                  y={midHy}
+                  textAnchor="end"
+                  className={`text-[12.5px] font-extrabold ${
+                    cfg.radSide === "hyp" ? "fill-[#db073d]" : "fill-[#005c9e]"
+                  }`}
+                >
+                  {cfg.hypLabel}
+                </text>
+
+                {/* Domain pill bottom-left */}
+                <text x="174" y="256" textAnchor="middle" className="fill-[#64748b] text-[10.5px] font-bold">
+                  ដែនមុំកំណត់៖ {cfg.domain} (ធានាគ្មានតម្លៃដាច់ខាត)
+                </text>
+
+                {/* Right Panel: Substitution & Back-Substitution Reference */}
+                <text x="474" y="26" textAnchor="middle" className="fill-[#9c0329] text-[12px] font-extrabold">
+                  រូបមន្តជំនួស និងប្តូរត្រឡប់
+                </text>
+
+                <rect x="366" y="38" width="216" height="84" rx="11" fill="#fff0f3" stroke="#db073d" strokeWidth="1.3" />
+                <text x="474" y="58" textAnchor="middle" className="fill-[#9c0329] text-[12.5px] font-extrabold">
+                  {cfg.subLine}
+                </text>
+                <text x="474" y="77" textAnchor="middle" className="fill-[#47010d] text-[11.5px] font-bold">
+                  {cfg.dxLine}
+                </text>
+                <text x="474" y="96" textAnchor="middle" className="fill-[#db073d] text-[12px] font-extrabold">
+                  {cfg.radLine}
+                </text>
+                <text x="474" y="113" textAnchor="middle" className="fill-[#64748b] text-[10px] font-bold">
+                  {cfg.domain}
+                </text>
+
+                {/* Back-sub ratios box */}
+                <rect x="366" y="134" width="216" height="122" rx="11" fill="#e7f7f0" stroke="#009b5e" strokeWidth="1.2" />
+                <text x="474" y="153" textAnchor="middle" className="fill-[#005936] text-[11px] font-extrabold">
+                  អានផលធៀបពីត្រីកោណកែង៖
+                </text>
+                {cfg.ratios.map((line, i) => (
+                  <text
+                    key={line}
+                    x="474"
+                    y={174 + i * 21}
+                    textAnchor="middle"
+                    className="fill-[#005936] text-[11.5px] font-bold"
+                  >
+                    {line}
+                  </text>
+                ))}
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "partial-fractions-split" && (() => {
+          const cases = {
+            distinct: {
+              title: "ករណី ១៖ កត្តាលីនេអ៊ែរផ្សេងគ្នា",
+              origLabel: "f(x) = (5x − 1) / [(x − 2)(x + 1)]",
+              f1Label: "f₁(x) = 3 / (x − 2)",
+              f2Label: "f₂(x) = 2 / (x + 1)",
+              intLabel: "∫ f(x)dx = 3·ln|x − 2| + 2·ln|x + 1| + C",
+              poles: [-1, 2],
+              f1: (x) => 3 / (x - 2),
+              f2: (x) => 2 / (x + 1),
+            },
+            repeated: {
+              title: "ករណី ២៖ កត្តាលីនេអ៊ែរស្ទួន",
+              origLabel: "f(x) = (3x + 2) / (x − 1)²",
+              f1Label: "f₁(x) = 3 / (x − 1)",
+              f2Label: "f₂(x) = 5 / (x − 1)²",
+              intLabel: "∫ f(x)dx = 3·ln|x − 1| − 5/(x − 1) + C",
+              poles: [1],
+              f1: (x) => 3 / (x - 1),
+              f2: (x) => 5 / ((x - 1) * (x - 1)),
+            },
+            quadratic: {
+              title: "ករណី ៣៖ កត្តាដឺក្រេទី ២ (Δ < 0)",
+              origLabel: "f(x) = (2x + 3) / (x² + 1)",
+              f1Label: "f₁(x) = 2x / (x² + 1)",
+              f2Label: "f₂(x) = 3 / (x² + 1)",
+              intLabel: "∫ f(x)dx = ln(x² + 1) + 3·arctan(x) + C",
+              poles: [],
+              f1: (x) => (2 * x) / (x * x + 1),
+              f2: (x) => 3 / (x * x + 1),
+            },
+          };
+
+          const cfg = cases[pfCase] || cases.distinct;
+          const xMin = -3.5;
+          const xMax = 4.0;
+          const yMin = -6.0;
+          const yMax = 6.0;
+
+          const pLeft = 34;
+          const pRight = 342;
+          const pTop = 34;
+          const pBottom = 248;
+          const toSx = (x) => pLeft + ((x - xMin) / (xMax - xMin)) * (pRight - pLeft);
+          const toSy = (y) => pBottom - ((y - yMin) / (yMax - yMin)) * (pBottom - pTop);
+
+          const buildSegments = (fn) => {
+            const segs = [];
+            let cur = [];
+            const step = 0.04;
+            for (let x = xMin; x <= xMax + 0.001; x += step) {
+              const nearPole = cfg.poles.some((p) => Math.abs(x - p) < 0.14);
+              if (nearPole) {
+                if (cur.length > 1) segs.push(cur.join(" "));
+                cur = [];
+                continue;
+              }
+              const y = fn(x);
+              if (!Number.isFinite(y) || y < yMin - 0.2 || y > yMax + 0.2) {
+                if (cur.length > 1) segs.push(cur.join(" "));
+                cur = [];
+                continue;
+              }
+              cur.push(`${cur.length === 0 ? "M" : "L"} ${toSx(x).toFixed(1)} ${toSy(y).toFixed(1)}`);
+            }
+            if (cur.length > 1) segs.push(cur.join(" "));
+            return segs;
+          };
+
+          const sumFn = (x) => cfg.f1(x) + cfg.f2(x);
+          const f1Segs = buildSegments(cfg.f1);
+          const f2Segs = buildSegments(cfg.f2);
+          const sumSegs = buildSegments(sumFn);
+
+          const nearProbePole = cfg.poles.some((p) => Math.abs(pfX - p) < 0.22);
+          const v1 = nearProbePole ? NaN : cfg.f1(pfX);
+          const v2 = nearProbePole ? NaN : cfg.f2(pfX);
+          const vSum = nearProbePole ? NaN : v1 + v2;
+          const clampSy = (v) => toSy(Math.max(yMin, Math.min(yMax, v)));
+
+          return (
+            <div className="flex items-center justify-center bg-white p-2 sm:p-3">
+              <svg
+                viewBox="0 0 600 276"
+                className="w-full max-w-[600px] h-auto"
+                role="img"
+                aria-label="ក្រាបអន្តរកម្មបំបែកប្រភាគងាយ Partial Fractions"
+              >
+                <defs>
+                  <clipPath id="pf-plot-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                </defs>
+
+                {/* Plot frame */}
+                <rect
+                  x={pLeft}
+                  y={pTop}
+                  width={pRight - pLeft}
+                  height={pBottom - pTop}
+                  rx="8"
+                  fill="#fffafa"
+                  stroke="#ffd3d2"
+                  strokeWidth="1.2"
+                />
+
+                {/* Grid & Axes */}
+                <g clipPath="url(#pf-plot-clip)">
+                  {[-3, -2, -1, 0, 1, 2, 3].map((gx) => (
+                    <line
+                      key={`gx-${gx}`}
+                      x1={toSx(gx)}
+                      y1={pTop}
+                      x2={toSx(gx)}
+                      y2={pBottom}
+                      stroke={gx === 0 ? "#64748b" : "#f1e4e6"}
+                      strokeWidth={gx === 0 ? "1.3" : "0.9"}
+                    />
+                  ))}
+                  {[-4, -2, 0, 2, 4].map((gy) => (
+                    <line
+                      key={`gy-${gy}`}
+                      x1={pLeft}
+                      y1={toSy(gy)}
+                      x2={pRight}
+                      y2={toSy(gy)}
+                      stroke={gy === 0 ? "#64748b" : "#f1e4e6"}
+                      strokeWidth={gy === 0 ? "1.3" : "0.9"}
+                    />
+                  ))}
+
+                  {/* Vertical asymptotes */}
+                  {cfg.poles.map((pole) => (
+                    <line
+                      key={`pole-${pole}`}
+                      x1={toSx(pole)}
+                      y1={pTop}
+                      x2={toSx(pole)}
+                      y2={pBottom}
+                      stroke="#94a3b8"
+                      strokeWidth="1.4"
+                      strokeDasharray="4 4"
+                    />
+                  ))}
+
+                  {/* Component curve f1 (blue dashed) */}
+                  {f1Segs.map((d, idx) => (
+                    <path
+                      key={`f1-${idx}`}
+                      d={d}
+                      fill="none"
+                      stroke="#0085dd"
+                      strokeWidth="1.8"
+                      strokeDasharray="5 3"
+                      opacity="0.85"
+                    />
+                  ))}
+
+                  {/* Component curve f2 (green dashed) */}
+                  {f2Segs.map((d, idx) => (
+                    <path
+                      key={`f2-${idx}`}
+                      d={d}
+                      fill="none"
+                      stroke="#009b5e"
+                      strokeWidth="1.8"
+                      strokeDasharray="5 3"
+                      opacity="0.85"
+                    />
+                  ))}
+
+                  {/* Original rational curve f(x) = f1 + f2 (crimson solid) */}
+                  {sumSegs.map((d, idx) => (
+                    <path
+                      key={`sum-${idx}`}
+                      d={d}
+                      fill="none"
+                      stroke="#db073d"
+                      strokeWidth="2.6"
+                    />
+                  ))}
+
+                  {/* Vertical probe at x = pfX */}
+                  <line
+                    x1={toSx(pfX)}
+                    y1={pTop}
+                    x2={toSx(pfX)}
+                    y2={pBottom}
+                    stroke="#db073d"
+                    strokeWidth="1.1"
+                    strokeDasharray="2 3"
+                    opacity="0.65"
+                  />
+                  {!nearProbePole && Number.isFinite(v1) && Math.abs(v1) <= yMax && (
+                    <circle cx={toSx(pfX)} cy={clampSy(v1)} r="3.6" fill="#0085dd" stroke="#fff" strokeWidth="1.2" />
+                  )}
+                  {!nearProbePole && Number.isFinite(v2) && Math.abs(v2) <= yMax && (
+                    <circle cx={toSx(pfX)} cy={clampSy(v2)} r="3.6" fill="#009b5e" stroke="#fff" strokeWidth="1.2" />
+                  )}
+                  {!nearProbePole && Number.isFinite(vSum) && Math.abs(vSum) <= yMax && (
+                    <circle cx={toSx(pfX)} cy={clampSy(vSum)} r="4.6" fill="#db073d" stroke="#fff" strokeWidth="1.4" />
+                  )}
+                </g>
+
+                {/* Plot title & axis tick numbers */}
+                <text x="188" y="22" textAnchor="middle" className="fill-[#160002] text-[12px] font-extrabold">
+                  {cfg.title}
+                </text>
+                {[-3, -2, -1, 0, 1, 2, 3].map((gx) => (
+                  <text
+                    key={`lbl-${gx}`}
+                    x={toSx(gx)}
+                    y={pBottom + 14}
+                    textAnchor="middle"
+                    className="fill-[#64748b] text-[10px] font-bold"
+                  >
+                    {gx}
+                  </text>
+                ))}
+
+                {/* Right panel: Decomposition & live numeric verification */}
+                <text x="474" y="22" textAnchor="middle" className="fill-[#9c0329] text-[12px] font-extrabold">
+                  ការបំបែកជាប្រភាគងាយ
+                </text>
+
+                <rect x="358" y="34" width="230" height="88" rx="10" fill="#fff0f3" stroke="#db073d" strokeWidth="1.2" />
+                <text x="473" y="53" textAnchor="middle" className="fill-[#9c0329] text-[11px] font-extrabold">
+                  {cfg.origLabel}
+                </text>
+                <text x="473" y="74" textAnchor="middle" className="fill-[#005c9e] text-[11px] font-bold">
+                  = {cfg.f1Label}
+                </text>
+                <text x="473" y="93" textAnchor="middle" className="fill-[#006e42] text-[11px] font-bold">
+                  + {cfg.f2Label}
+                </text>
+                <text x="473" y="112" textAnchor="middle" className="fill-[#64748b] text-[9.5px] font-bold">
+                  {cfg.poles.length > 0
+                    ? `អាស៊ីមតូតឈរ៖ x = ${cfg.poles.join(", ")}`
+                    : "ជាប់គ្រប់ចំណុចលើ ℝ (Δ < 0)"}
+                </text>
+
+                {/* Live value check at x = pfX */}
+                <rect x="358" y="132" width="230" height="68" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.1" />
+                <text x="473" y="149" textAnchor="middle" className="fill-[#1e293b] text-[10.5px] font-extrabold">
+                  ផ្ទៀងផ្ទាត់ត្រង់ x = {pfX.toFixed(2)}៖
+                </text>
+                {nearProbePole ? (
+                  <text x="473" y="176" textAnchor="middle" className="fill-[#db073d] text-[11px] font-bold">
+                    ជិតអាស៊ីមតូតឈរ (រត់ទៅ ±∞)
+                  </text>
+                ) : (
+                  <>
+                    <text x="473" y="169" textAnchor="middle" className="fill-[#334155] text-[10.5px] font-bold">
+                      f₁ = {v1.toFixed(2)} ,  f₂ = {v2.toFixed(2)}
+                    </text>
+                    <text x="473" y="188" textAnchor="middle" className="fill-[#db073d] text-[11px] font-extrabold">
+                      f₁ + f₂ = {(v1 + v2).toFixed(2)} = f({pfX.toFixed(2)}) ✓
+                    </text>
+                  </>
+                )}
+
+                {/* Antiderivative result box */}
+                <rect x="358" y="209" width="230" height="44" rx="10" fill="#e7f7f0" stroke="#009b5e" strokeWidth="1.2" />
+                <text x="473" y="226" textAnchor="middle" className="fill-[#005936] text-[9.5px] font-extrabold">
+                  អាំងតេក្រាលភ្លាមៗ៖
+                </text>
+                <text x="473" y="243" textAnchor="middle" className="fill-[#005936] text-[10px] font-bold">
+                  {cfg.intLabel}
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
       </div>
 
       {/* Interactive controls for Antiderivative Family */}
@@ -3447,6 +3971,86 @@ export default function SlideGraph({ visualGraph, height = 270 }) {
           </div>
         );
       })()}
+
+      {/* Interactive controls for Trigonometric Substitution Right-Triangle Explorer */}
+      {preset === "trig-sub-triangles" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { id: "sin", label: "√(a² − x²) → a sin θ" },
+              { id: "tan", label: "√(a² + x²) → a tan θ" },
+              { id: "sec", label: "√(x² − a²) → a sec θ" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setTrigSubCase(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition ${
+                  trigSubCase === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#006e42] shrink-0">
+              មុំ θ = {trigSubDeg}°
+            </span>
+            <input
+              type="range"
+              min={24}
+              max={60}
+              step={2}
+              value={trigSubDeg}
+              onChange={(e) => setTrigSubDeg(parseInt(e.target.value, 10))}
+              className="w-full accent-[#009b5e] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Partial Fractions Decomposition Visualizer */}
+      {preset === "partial-fractions-split" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { id: "distinct", label: "១. កត្តាលីនេអ៊ែរផ្សេងគ្នា" },
+              { id: "repeated", label: "២. កត្តាលីនេអ៊ែរស្ទួន" },
+              { id: "quadratic", label: "៣. ដឺក្រេទី ២ (Δ < 0)" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setPfCase(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  pfCase === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#9c0329] shrink-0 font-mono">
+              រំកិល x = {pfX.toFixed(2)}
+            </span>
+            <input
+              type="range"
+              min={-3.0}
+              max={3.5}
+              step={0.1}
+              value={pfX}
+              onChange={(e) => setPfX(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
 
       {/* Interactive slider for L'Hôpital's Rule */}
       {preset === "lhopital-ratio" && (() => {

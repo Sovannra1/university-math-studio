@@ -468,29 +468,1011 @@
       "id": "7.2",
       "titleKh": "៧.២ អាំងតេក្រាលត្រីកោណមាត្រ និងជំនួសត្រីកោណមាត្រ",
       "titleEn": "Trigonometric Integrals & Trigonometric Substitution",
-      "slides": [],
+      "slides": [
+        {
+          "slideNumber": 1,
+          "slideType": "title",
+          "heading": "៧.២ អាំងតេក្រាលត្រីកោណមាត្រ និងជំនួសត្រីកោណមាត្រ",
+          "subtitle": "Trigonometric Integrals & Trigonometric Substitution (លម្អិតគ្រប់ករណី)",
+          "bullets": [
+            "យុទ្ធសាស្ត្រពេញលេញសម្រាប់ $\\int \\sin^m x\\cos^n x\\,dx$ និងផលគុណមុំខុសគ្នា ($\\sin(mx)\\cos(nx)$)",
+            "អាំងតេក្រាល $\\int \\tan^m x\\sec^n x\\,dx$ និងរូបមន្តស្នូល $\\int \\sec x\\,dx$, $\\int \\sec^3 x\\,dx$",
+            "វិធីជំនួសត្រីកោណមាត្រទាំង ៣ ករណី ($\\sqrt{a^2-x^2}, \\sqrt{a^2+x^2}, \\sqrt{x^2-a^2}$) ត្រីកោណកែងប្តូរត្រឡប់ និងការបំពេញការ៉េ"
+          ],
+          "teacherNotes": "ចំណុចនេះភ្ជាប់អត្តសញ្ញាណត្រីកោណមាត្រជាមួយវិធីប្តូរអថេរ ដើម្បីដោះស្រាយអាំងតេក្រាលឫសការ៉េដឺក្រេទី ២ ទាំងអស់។"
+        },
+        {
+          "slideNumber": 2,
+          "slideType": "definition",
+          "heading": "អត្តសញ្ញាណត្រីកោណមាត្រគ្រឹះទាំង ៣ ក្រុមដែលត្រូវប្រើ",
+          "formulaBox": "$$\\sin^2 x + \\cos^2 x = 1 \\qquad | \\qquad 1 + \\tan^2 x = \\sec^2 x \\qquad | \\qquad \\sin^2 x = \\frac{1 - \\cos 2x}{2}, \\; \\cos^2 x = \\frac{1 + \\cos 2x}{2}$$",
+          "bullets": [
+            "**ក្រុមពីតាគ័រ**៖ $\\sin^2 x = 1 - \\cos^2 x$ និង $\\tan^2 x = \\sec^2 x - 1$ (ប្រើពេលមានស្វ័យគុណសេស ឬជំនួសត្រីកោណមាត្រ)",
+            "**ក្រុមបន្ថយស្វ័យគុណ (Half-Angle)**៖ $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$, $\\cos^2 x = \\frac{1 + \\cos 2x}{2}$, $\\sin x\\cos x = \\frac{1}{2}\\sin 2x$",
+            "**ក្រុមផលគុណទៅជាផលបូក**៖ $\\sin A\\cos B = \\frac{1}{2}[\\sin(A-B) + \\sin(A+B)]$, $\\cos A\\cos B = \\frac{1}{2}[\\cos(A-B) + \\cos(A+B)]$"
+          ],
+          "teacherNotes": "រំលឹកអត្តសញ្ញាណទាំង ៣ ក្រុមនេះឱ្យច្បាស់មុនចាប់ផ្តើម — វាជាឧបករណ៍ស្នូលសម្រាប់ស្លាយទាំង ២០ នេះ!"
+        },
+        {
+          "slideNumber": 3,
+          "slideType": "definition",
+          "heading": "យុទ្ធសាស្ត្រ $\\int \\sin^m x\\cos^n x\\,dx$ (ករណី $n$ ឬ $m$ ជាលេខសេស)",
+          "formulaBox": "$$\\text{បើ } n = 2k + 1 \\text{ សេស} \\implies \\text{ទុក } \\cos x\\,dx, \\; \\text{ប្តូរ } \\cos^{2k}x = (1 - \\sin^2 x)^k, \\; u = \\sin x$$",
+          "bullets": [
+            "**ករណី ១ (ស្វ័យគុណ $\\cos$ ជាលេខសេស)**៖ ផ្តាច់ $\\cos x\\,dx$ ទុកធ្វើ $du$, បំប្លែង $\\cos^{2k}x = (1 - \\sin^2 x)^k$ រួចតាង **$u = \\sin x$**",
+            "**ករណី ២ (ស្វ័យគុណ $\\sin$ ជាលេខសេស)**៖ ផ្តាច់ $\\sin x\\,dx$ ទុកធ្វើ $-du$, បំប្លែង $\\sin^{2k}x = (1 - \\cos^2 x)^k$ រួចតាង **$u = \\cos x$**",
+            "**គន្លឹះ**៖ បើទាំង $m$ និង $n$ សុទ្ធតែសេស ជ្រើសផ្តាច់ពីតួណាដែលមានស្វ័យគុណ **តូចជាង** ដើម្បីកុំឱ្យពន្លាតច្រើន!"
+          ],
+          "teacherNotes": "ឧទាហរណ៍៖ ក្នុង ∫ sin⁵x cos³x dx ផ្តាច់ពី cos³x ងាយជាងផ្តាច់ពី sin⁵x ព្រោះ (1 - u²)¹ ខ្លីជាង (1 - u²)² ។"
+        },
+        {
+          "slideNumber": 4,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ១៖ ស្វ័យគុណសេស $\\int \\sin^2 x \\cos^3 x\\,dx$",
+          "formulaBox": "$$\\int \\sin^2 x (1 - \\sin^2 x)\\cos x\\,dx = \\int (u^2 - u^4)\\,du = \\frac{\\sin^3 x}{3} - \\frac{\\sin^5 x}{5} + C$$",
+          "bullets": [
+            "ស្វ័យគុណ $\\cos$ គឺ $3$ (សេស)៖ ផ្តាច់ $\\cos x\\,dx$ និងសរសេរ $\\cos^2 x = 1 - \\sin^2 x$",
+            "តាង $u = \\sin x \\implies du = \\cos x\\,dx$៖ អាំងតេក្រាលក្លាយជាពហុធា $\\int u^2(1 - u^2)\\,du$",
+            "គណនា និងជំនួសត្រឡប់៖ $\\frac{u^3}{3} - \\frac{u^5}{5} + C = \\frac{1}{3}\\sin^3 x - \\frac{1}{5}\\sin^5 x + C$"
+          ],
+          "teacherNotes": "សង្កេតថា វិធីផ្តាច់ស្វ័យគុណសេសប្រែក្លាយអាំងតេក្រាលត្រីកោណមាត្រទៅជាអាំងតេក្រាលពហុធាធម្មតាភ្លាម!"
+        },
+        {
+          "slideNumber": 5,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ២៖ ករណី $m, n$ គូទាំងពីរ ($\\int \\sin^2 x\\,dx$ និង $\\int \\sin^4 x\\,dx$)",
+          "formulaBox": "$$\\int \\sin^2 x\\,dx = \\frac{x}{2} - \\frac{\\sin 2x}{4} + C \\qquad | \\qquad \\int \\cos^2 x\\,dx = \\frac{x}{2} + \\frac{\\sin 2x}{4} + C$$",
+          "bullets": [
+            "**ករណី ៣ (ទាំង $m, n$ សុទ្ធតែគូ)**៖ ប្រើរូបមន្តបន្ថយស្វ័យគុណម្តងហើយម្តងទៀត",
+            "ចំពោះ $\\int \\sin^4 x\\,dx = \\int \\left(\\frac{1 - \\cos 2x}{2}\\right)^2\\,dx = \\frac{1}{4}\\int (1 - 2\\cos 2x + \\cos^2 2x)\\,dx$",
+            "ជំនួស $\\cos^2 2x = \\frac{1 + \\cos 4x}{2}$ បានលទ្ធផល៖ $\\frac{3}{8}x - \\frac{1}{4}\\sin 2x + \\frac{1}{32}\\sin 4x + C$"
+          ],
+          "teacherNotes": "រូបមន្ត ∫ sin²x dx និង ∫ cos²x dx ទាំងពីរនេះប្រើញឹកញាប់ខ្លាំងក្នុង Trig Substitution — គួរចាំឱ្យច្បាស់!"
+        },
+        {
+          "slideNumber": 6,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៣៖ អាំងតេក្រាលផលគុណមុំខុសគ្នា ($\\sin(mx)\\cos(nx)$)",
+          "formulaBox": "$$\\int \\sin(4x)\\cos(2x)\\,dx = \\frac{1}{2}\\int \\bigl[\\sin(2x) + \\sin(6x)\\bigr]\\,dx = -\\frac{\\cos(2x)}{4} - \\frac{\\cos(6x)}{12} + C$$",
+          "bullets": [
+            "ប្រើអត្តសញ្ញាណផលគុណទៅផលបូក៖ $\\sin A\\cos B = \\frac{1}{2}[\\sin(A - B) + \\sin(A + B)]$",
+            "ដូចគ្នាដែរ៖ $\\sin A\\sin B = \\frac{1}{2}[\\cos(A - B) - \\cos(A + B)]$ និង $\\cos A\\cos B = \\frac{1}{2}[\\cos(A - B) + \\cos(A + B)]$",
+            "**សារៈសំខាន់**៖ រូបមន្តទាំងនេះជាគ្រឹះនៃភាពកែង (Orthogonality) ក្នុងស៊េរី Fourier!"
+          ],
+          "teacherNotes": "បង្ហាញថា ∫_{-π}^{π} sin(mx)cos(nx) dx = 0 ជានិច្ចដោយសារអត្តសញ្ញាណផលគុណទៅផលបូកនេះ!"
+        },
+        {
+          "slideNumber": 7,
+          "slideType": "definition",
+          "heading": "យុទ្ធសាស្ត្រ $\\int \\tan^m x\\sec^n x\\,dx$ (៣ ករណីសំខាន់)",
+          "formulaBox": "$$(\\tan x)' = \\sec^2 x \\qquad | \\qquad (\\sec x)' = \\sec x\\tan x \\qquad | \\qquad 1 + \\tan^2 x = \\sec^2 x$$",
+          "bullets": [
+            "**ករណី ១ (ស្វ័យគុណ $\\sec$ គូ $n = 2k \\ge 2$)**៖ ផ្តាច់ $\\sec^2 x\\,dx$, ប្តូរ $\\sec^{2k-2}x = (1 + \\tan^2 x)^{k-1}$, តាង **$u = \\tan x$**",
+            "**ករណី ២ (ស្វ័យគុណ $\\tan$ សេស $m = 2k+1, n \\ge 1$)**៖ ផ្តាច់ $\\sec x\\tan x\\,dx$, ប្តូរ $\\tan^{2k}x = (\\sec^2 x - 1)^k$, តាង **$u = \\sec x$**",
+            "**ករណី ៣ ($m$ គូ និង $n$ សេស)**៖ ប្តូរ $\\tan^2 x = \\sec^2 x - 1$ ទៅជាស្វ័យគុណ $\\sec x$ រួចប្រើ $\\int \\sec x\\,dx$ និង $\\int \\sec^3 x\\,dx$!"
+          ],
+          "teacherNotes": "ពិនិត្យដេរីវេទាំងពីរ (tan x)' = sec²x និង (sec x)' = sec x tan x ដើម្បីចងចាំករណី ១ និងករណី ២ ដោយធម្មជាតិ។"
+        },
+        {
+          "slideNumber": 8,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៤៖ រូបមន្តស្នូល $\\int \\sec x\\,dx$ និង $\\int \\sec^3 x\\,dx$",
+          "formulaBox": "$$\\int \\sec x\\,dx = \\ln\\big|\\sec x + \\tan x\\big| + C \\qquad | \\qquad \\int \\sec^3 x\\,dx = \\frac{1}{2}\\sec x\\tan x + \\frac{1}{2}\\ln\\big|\\sec x + \\tan x\\big| + C$$",
+          "bullets": [
+            "**សម្រាយ $\\int \\sec x\\,dx$**៖ គុណនឹង $\\frac{\\sec x + \\tan x}{\\sec x + \\tan x}$ រួចតាង $u = \\sec x + \\tan x \\implies du = (\\sec x\\tan x + \\sec^2 x)\\,dx$",
+            "**សម្រាយ $\\int \\sec^3 x\\,dx$**៖ អាំងតេក្រាលដោយផ្នែក ($u = \\sec x, dv = \\sec^2 x\\,dx$)៖ $I = \\sec x\\tan x - \\int \\sec x(\\sec^2 x - 1)\\,dx$",
+            "ដោះសមីការវិលជុំ៖ $2I = \\sec x\\tan x + \\int \\sec x\\,dx \\implies I = \\frac{1}{2}\\sec x\\tan x + \\frac{1}{2}\\ln|\\sec x + \\tan x| + C$"
+          ],
+          "teacherNotes": "រូបមន្ត ∫ sec x dx និង ∫ sec³x dx ទាំងពីរនេះនឹងលេចឡើងញឹកញាប់បំផុតក្នុងជំនួសត្រីកោណមាត្រ x = a tan θ និង x = a sec θ!"
+        },
+        {
+          "slideNumber": 9,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៥៖ អនុវត្តលើ $\\int \\tan^3 x\\sec^3 x\\,dx$ និង $\\int \\tan^2 x\\sec^4 x\\,dx$",
+          "formulaBox": "$$\\int \\tan^3 x\\sec^3 x\\,dx = \\int (\\sec^2 x - 1)\\sec^2 x(\\sec x\\tan x\\,dx) = \\frac{\\sec^5 x}{5} - \\frac{\\sec^3 x}{3} + C$$",
+          "bullets": [
+            "**ក)** $m = 3$ (សេស)៖ ផ្តាច់ $\\sec x\\tan x\\,dx$ តាង $u = \\sec x \\implies \\int (u^2 - 1)u^2\\,du = \\frac{\\sec^5 x}{5} - \\frac{\\sec^3 x}{3} + C$",
+            "**ខ)** $\\int \\tan^2 x\\sec^4 x\\,dx$ ($n = 4$ គូ)៖ ផ្តាច់ $\\sec^2 x\\,dx$ តាង $u = \\tan x$",
+            "នោះ $\\int u^2(1 + u^2)\\,du = \\frac{\\tan^3 x}{3} + \\frac{\\tan^5 x}{5} + C$"
+          ],
+          "teacherNotes": "ប្រៀបធៀបឧទាហរណ៍ (ក) និង (ខ) ទន្ទឹមគ្នាឱ្យនិស្សិតស្ទាត់ជំនាញក្នុងការជ្រើសរើស u = sec x vs u = tan x ។"
+        },
+        {
+          "slideNumber": 10,
+          "slideType": "intuition",
+          "heading": "ហេតុអ្វីត្រូវការវិធីជំនួសត្រីកោណមាត្រ (Trig Substitution)?",
+          "formulaBox": "$$\\sqrt{a^2 - x^2} \\xrightarrow{x = a\\sin\\theta} a\\cos\\theta \\qquad | \\qquad \\sqrt{a^2 + x^2} \\xrightarrow{x = a\\tan\\theta} a\\sec\\theta \\qquad | \\qquad \\sqrt{x^2 - a^2} \\xrightarrow{x = a\\sec\\theta} a\\tan\\theta$$",
+          "bullets": [
+            "អាំងតេក្រាលដូច $\\int \\sqrt{a^2 - x^2}\\,dx$ ឬ $\\int \\frac{dx}{(a^2 + x^2)^{3/2}}$ មិនអាចប្រើ $u = a^2 \\pm x^2$ បានទេ (ខ្វះកត្តា $x\\,dx$!)",
+            "**គំនិតឆ្លាតវៃ**៖ ជំនួស $x$ ដោយអនុគមន៍ត្រីកោណមាត្រដើម្បី **បំបាត់ឫសការ៉េ** តាមអត្តសញ្ញាណពីតាគ័រ!",
+            "បន្ទាប់ពីគណនាជាអថេរ $\\theta$ រួច ប្រើ **ត្រីកោណកែង (Right Triangle)** ដើម្បីប្តូរត្រឡប់ទៅអថេរ $x$ វិញ!"
+          ],
+          "teacherNotes": "បង្ហាញភាពខុសគ្នារវាង ∫ x√(a² - x²) dx (u-sub ធម្មតា) និង ∫ √(a² - x²) dx (ត្រូវការ Trig Sub!)។"
+        },
+        {
+          "slideNumber": 11,
+          "slideType": "definition",
+          "heading": "តារាងជំនួសត្រីកោណមាត្រទាំង ៣ ករណី និងដែនមុំ $\\theta$",
+          "formulaBox": "$$\\begin{cases} \\sqrt{a^2 - x^2} : & x = a\\sin\\theta, \\; \\theta \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}] \\implies \\sqrt{a^2 - x^2} = a\\cos\\theta \\\\ \\sqrt{a^2 + x^2} : & x = a\\tan\\theta, \\; \\theta \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2}) \\implies \\sqrt{a^2 + x^2} = a\\sec\\theta \\\\ \\sqrt{x^2 - a^2} : & x = a\\sec\\theta, \\; \\theta \\in [0, \\frac{\\pi}{2}) \\cup [\\pi, \\frac{3\\pi}{2}) \\implies \\sqrt{x^2 - a^2} = a\\tan\\theta \\end{cases}$$",
+          "bullets": [
+            "**ហេតុអ្វីត្រូវកំណត់ដែនមុំ $\\theta$?** ព្រោះ $\\sqrt{\\cos^2\\theta} = |\\cos\\theta|$ — ការកំណត់ $\\theta \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ ធានាថា $\\cos\\theta \\ge 0$ (គ្មានតម្លៃដាច់ខាត!)",
+            "ដូចគ្នាដែរ លើ $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$ មាន $\\sec\\theta > 0$ និងលើ $[0, \\frac{\\pi}{2}) \\cup [\\pi, \\frac{3\\pi}{2})$ មាន $\\tan\\theta \\ge 0$",
+            "**កុំភ្លេច $dx$**៖ តែងតែជំនួស $dx = a\\cos\\theta\\,d\\theta$ / $a\\sec^2\\theta\\,d\\theta$ / $a\\sec\\theta\\tan\\theta\\,d\\theta$!"
+          ],
+          "teacherNotes": "ការបញ្ជាក់ពីដែនមុំ θ បង្ហាញភាពម៉ត់ចត់គណិតវិទ្យា និងការពារកំហុសសញ្ញាពេលដកឫសការ៉េ!"
+        },
+        {
+          "slideNumber": 12,
+          "slideType": "intuition",
+          "heading": "ក្រាបអន្តរកម្ម៖ ត្រីកោណកែងប្តូរត្រឡប់ទាំង ៣ ករណី",
+          "formulaBox": "$$\\sin\\theta = \\frac{\\text{ឈម}}{\\text{អ៊ីប៉ូតេនុស}}, \\qquad \\cos\\theta = \\frac{\\text{ជាប់}}{\\text{អ៊ីប៉ូតេនុស}}, \\qquad \\tan\\theta = \\frac{\\text{ឈម}}{\\text{ជាប់}}$$",
+          "bullets": [
+            "ចុចប្តូរករណីទាំង ៣ ខាងក្រោម៖ **$\\sqrt{a^2 - x^2}$**, **$\\sqrt{a^2 + x^2}$**, និង **$\\sqrt{x^2 - a^2}$**",
+            "សង្កេតទីតាំងជ្រុងមានឫសពណ៌ក្រហម និងអានផលធៀប $\\sin\\theta, \\cos\\theta, \\tan\\theta, \\sec\\theta$ ផ្ទាល់ពីត្រីកោណកែង",
+            "រំកិល slider មុំ $\\theta$ ដើម្បីមើលរូបរាងត្រីកោណប្រែប្រួលដោយរក្សារូបមន្តពីតាគ័រជានិច្ច!"
+          ],
+          "visualGraph": {
+            "preset": "trig-sub-triangles",
+            "caseType": "sin",
+            "deg": 38,
+            "captionKh": "ចុចប្តូរករណីទាំង ៣ (a sin θ / a tan θ / a sec θ) ដើម្បីមើលរបៀបសង់ត្រីកោណកែងប្តូរ θ ត្រឡប់ទៅ x"
+          },
+          "teacherNotes": "ឧបករណ៍អន្តរកម្មនេះជួយឱ្យនិស្សិតស្ទាត់ជំនាញក្នុងការសង់ត្រីកោណកែងប្តូរត្រឡប់ដោយមិនបាច់ទន្ទេញ!"
+        },
+        {
+          "slideNumber": 13,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៦៖ ករណីទី ១ — $\\int \\sqrt{a^2 - x^2}\\,dx$ (រង្វង់)",
+          "formulaBox": "$$\\int \\sqrt{a^2 - x^2}\\,dx = \\frac{x}{2}\\sqrt{a^2 - x^2} + \\frac{a^2}{2}\\arcsin\\left(\\frac{x}{a}\\right) + C$$",
+          "bullets": [
+            "តាង $x = a\\sin\\theta$ ($dx = a\\cos\\theta\\,d\\theta$, $\\sqrt{a^2-x^2} = a\\cos\\theta$)៖ $a^2\\int \\cos^2\\theta\\,d\\theta = a^2\\left(\\frac{\\theta}{2} + \\frac{\\sin 2\\theta}{4}\\right) + C$",
+            "ប្តូរ $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ មុនប្រើត្រីកោណកែង៖ $\\frac{a^2}{2}\\theta + \\frac{a^2}{2}\\sin\\theta\\cos\\theta + C$",
+            "ពីត្រីកោណកែង៖ $\\theta = \\arcsin\\frac{x}{a}$, $\\sin\\theta = \\frac{x}{a}$, $\\cos\\theta = \\frac{\\sqrt{a^2-x^2}}{a} \\implies \\frac{x}{2}\\sqrt{a^2-x^2} + \\frac{a^2}{2}\\arcsin\\frac{x}{a} + C$"
+          ],
+          "teacherNotes": "គន្លឹះសំខាន់៖ ត្រូវបំបែក sin(2θ) = 2 sin θ cos θ ជានិច្ចមុនអានពីត្រីកោណកែង (ព្រោះត្រីកោណកែងមានមុំ θ មិនមែន 2θ ទេ)!"
+        },
+        {
+          "slideNumber": 14,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៧៖ ករណីទី ២ — $\\int \\frac{dx}{(a^2 + x^2)^{3/2}}$ និង $\\int \\frac{dx}{\\sqrt{a^2 + x^2}}$",
+          "formulaBox": "$$\\int \\frac{dx}{(a^2 + x^2)^{3/2}} = \\frac{x}{a^2\\sqrt{a^2 + x^2}} + C \\qquad | \\qquad \\int \\frac{dx}{\\sqrt{a^2 + x^2}} = \\ln\\left|x + \\sqrt{a^2 + x^2}\\right| + C$$",
+          "bullets": [
+            "តាង $x = a\\tan\\theta$ ($dx = a\\sec^2\\theta\\,d\\theta$, $\\sqrt{a^2+x^2} = a\\sec\\theta$)",
+            "**ក)** $\\int \\frac{a\\sec^2\\theta\\,d\\theta}{a^3\\sec^3\\theta} = \\frac{1}{a^2}\\int \\cos\\theta\\,d\\theta = \\frac{\\sin\\theta}{a^2} + C = \\frac{x}{a^2\\sqrt{a^2 + x^2}} + C$",
+            "**ខ)** $\\int \\frac{a\\sec^2\\theta\\,d\\theta}{a\\sec\\theta} = \\int \\sec\\theta\\,d\\theta = \\ln\\left|\\frac{\\sqrt{a^2+x^2}}{a} + \\frac{x}{a}\\right| + C_1 = \\ln\\left|x + \\sqrt{a^2 + x^2}\\right| + C$ (បូក $-\\ln a$ ចូល $C$!)"
+          ],
+          "teacherNotes": "រូបមន្ត (ក) លេចឡើងក្នុងច្បាប់ Coulomb/Biot-Savart នៃរូបវិទ្យាអគ្គិសនីម៉ាញេទិក!"
+        },
+        {
+          "slideNumber": 15,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៨៖ ករណីទី ៣ — $\\int \\frac{\\sqrt{x^2 - 9}}{x}\\,dx$ ($x > 3$)",
+          "formulaBox": "$$\\int \\frac{\\sqrt{x^2 - 9}}{x}\\,dx = \\sqrt{x^2 - 9} - 3\\operatorname{arcsec}\\left(\\frac{x}{3}\\right) + C$$",
+          "bullets": [
+            "តាង $x = 3\\sec\\theta$ ($dx = 3\\sec\\theta\\tan\\theta\\,d\\theta$, $\\sqrt{x^2 - 9} = 3\\tan\\theta$, $\\theta \\in (0, \\frac{\\pi}{2})$)",
+            "ជំនួសចូល៖ $\\int \\frac{3\\tan\\theta}{3\\sec\\theta}(3\\sec\\theta\\tan\\theta\\,d\\theta) = 3\\int \\tan^2\\theta\\,d\\theta = 3\\int (\\sec^2\\theta - 1)\\,d\\theta$",
+            "គណនា៖ $3\\tan\\theta - 3\\theta + C = \\sqrt{x^2 - 9} - 3\\operatorname{arcsec}\\left(\\frac{x}{3}\\right) + C$"
+          ],
+          "teacherNotes": "ចំណាំ៖ ដោយ x > 3 យើងក៏អាចសរសេរ θ = arccos(3/x) ផងដែរ!"
+        },
+        {
+          "slideNumber": 16,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៩៖ ការបំពេញការ៉េមុនជំនួសត្រីកោណមាត្រ",
+          "formulaBox": "$$\\int \\frac{dx}{\\sqrt{3 - 2x - x^2}} = \\int \\frac{dx}{\\sqrt{4 - (x + 1)^2}} = \\arcsin\\left(\\frac{x + 1}{2}\\right) + C$$",
+          "bullets": [
+            "បំពេញការ៉េក្នុងឫស៖ $3 - 2x - x^2 = 3 - (x^2 + 2x + 1) + 1 = 4 - (x + 1)^2$",
+            "តាង $u = x + 1$ ($du = dx$), រួចតាង $u = 2\\sin\\theta$ ($du = 2\\cos\\theta\\,d\\theta$, $\\sqrt{4 - u^2} = 2\\cos\\theta$)",
+            "អាំងតេក្រាលក្លាយជា $\\int \\frac{2\\cos\\theta\\,d\\theta}{2\\cos\\theta} = \\theta + C = \\arcsin\\left(\\frac{x + 1}{2}\\right) + C$ លើ $(-3, 1)$"
+          ],
+          "teacherNotes": "គ្រប់ឫសដឺក្រេទី ២ √(Ax² + Bx + C) សុទ្ធតែបំពេញការ៉េមករាង ១ ក្នុងចំណោម ៣ ករណីស្តង់ដារបានទាំងអស់!"
+        },
+        {
+          "slideNumber": 17,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ១០៖ អាំងតេក្រាលកំណត់ដោយប្តូរគោល $\\theta$ (មិនបាច់សង់ត្រីកោណ!)",
+          "formulaBox": "$$\\int_0^{2} \\frac{dx}{(4 + x^2)^{3/2}} = \\frac{1}{4}\\int_0^{\\pi/4} \\cos\\theta\\,d\\theta = \\frac{\\sqrt{2}}{8}$$",
+          "bullets": [
+            "តាង $x = 2\\tan\\theta$ ($dx = 2\\sec^2\\theta\\,d\\theta$, $4 + x^2 = 4\\sec^2\\theta$)",
+            "**ប្តូរគោលភ្លាម**៖ $x = 0 \\implies \\theta = 0$ ; $x = 2 \\implies \\tan\\theta = 1 \\implies \\theta = \\frac{\\pi}{4}$",
+            "គណនាផ្ទាល់លើ $\\theta$៖ $\\frac{1}{4}\\Big[\\sin\\theta\\Big]_0^{\\pi/4} = \\frac{1}{4}\\cdot\\frac{\\sqrt{2}}{2} = \\frac{\\sqrt{2}}{8}$ (ខ្លី និងគ្មានកំហុសប្តូរត្រឡប់!)"
+          ],
+          "teacherNotes": "ក្នុងអាំងតេក្រាលកំណត់ បើគោល θ ជាមុំពិសេស (0, π/6, π/4, π/3, π/2) គួរប្តូរគោល θ ជានិច្ច!"
+        },
+        {
+          "slideNumber": 18,
+          "slideType": "definition",
+          "heading": "កំហុសញឹកញាប់ក្នុងចំណុច ៧.២",
+          "bullets": [
+            "ភ្លេចជំនួស **$dx$** ជា $a\\cos\\theta\\,d\\theta$ (ឬ $a\\sec^2\\theta\\,d\\theta$) ហើយសរសេរ $d\\theta$ ទទេ!",
+            "ទុក $\\sin(2\\theta)$ ឬ $\\cos(2\\theta)$ ដោយ **មិនបំបែកជាមុំទោល $\\theta$** មុនប្រើត្រីកោណកែង",
+            "ប្រើជំនួសត្រីកោណមាត្រទាំងដែល **ប្តូរអថេរធម្មតា $u = a^2 \\pm x^2$** ធ្វើបានក្នុង ២ បន្ទាត់ (ឧ. $\\int \\frac{x}{\\sqrt{9 - x^2}}\\,dx$)"
+          ],
+          "teacherNotes": "ពិនិត្យជានិច្ចមុនប្រើ Trig Sub៖ តើមាន x dx នៅខាងក្រៅដែលអាចប្រើ u-sub ធម្មតាបានឬទេ?"
+        },
+        {
+          "slideNumber": 19,
+          "slideType": "practice",
+          "heading": "លំហាត់អនុវត្តរហ័សក្នុងថ្នាក់",
+          "bullets": [
+            "១) គណនា $\\int \\sin^3 x\\,dx$ លើ $\\mathbb{R}$",
+            "២) គណនា $\\int \\tan^3 x\\sec^2 x\\,dx$",
+            "៣) គណនា $\\int_0^3 \\sqrt{9 - x^2}\\,dx$ ដោយជំនួស $x = 3\\sin\\theta$"
+          ],
+          "teacherNotes": "ចម្លើយ៖ (1) -cos x + ⅓cos³x + C ; (2) ¼tan⁴x + C ; (3) 9π/4 ។"
+        },
+        {
+          "slideNumber": 20,
+          "slideType": "summary",
+          "heading": "សេចក្តីសង្ខេបខ្លឹមសារ ៧.២",
+          "formulaBox": "$$\\sqrt{a^2-x^2} \\to a\\sin\\theta \\qquad | \\qquad \\sqrt{a^2+x^2} \\to a\\tan\\theta \\qquad | \\qquad \\sqrt{x^2-a^2} \\to a\\sec\\theta$$",
+          "bullets": [
+            "អាំងតេក្រាល $\\sin^m x\\cos^n x$ និង $\\tan^m x\\sec^n x$ ដោះតាមភាពគូ/សេសនៃស្វ័យគុណ រូបមន្តបន្ថយស្វ័យគុណ និង $\\sec x, \\sec^3 x$",
+            "ជំនួសត្រីកោណមាត្របំបាត់ឫសដឺក្រេទី ២ រួចប្រើត្រីកោណកែងប្តូរត្រឡប់ (ឬប្តូរគោល $\\theta$ ក្នុងអាំងតេក្រាលកំណត់)",
+            "ជំហានបន្ទាប់ (**៧.៣**): **អាំងតេក្រាលនៃអនុគមន៍សនិទាន (Partial Fractions)**!"
+          ],
+          "teacherNotes": "បញ្ចប់ ៧.២ យ៉ាងលម្អិតគ្រប់ករណី ត្រៀមបន្តទៅ ៧.៣ ការបំបែកប្រភាគងាយ។"
+        }
+      ],
       "detailedReading": {
-        "introduction": "ខ្លឹមសារចំណុច **៧.២ អាំងតេក្រាលត្រីកោណមាត្រ និងជំនួសត្រីកោណមាត្រ** កំពុងត្រូវបានរៀបចំ។",
-        "sections": [],
-        "summary": ""
+        "introduction": "ចំណុច **៧.២ អាំងតេក្រាលត្រីកោណមាត្រ និងជំនួសត្រីកោណមាត្រ** ផ្តល់យុទ្ធសាស្ត្រជាប្រព័ន្ធសម្រាប់ដោះស្រាយអាំងតេក្រាលពីរគ្រួសារធំៗគឺ៖ (១) អាំងតេក្រាលផលគុណស្វ័យគុណត្រីកោណមាត្រ ($\\sin^m x\\cos^n x$, $\\tan^m x\\sec^n x$) និង (២) អាំងតេក្រាលដែលមានឫសការ៉េដឺក្រេទី ២ ($\\sqrt{a^2 - x^2}, \\sqrt{a^2 + x^2}, \\sqrt{x^2 - a^2}$) តាមរយៈវិធីជំនួសត្រីកោណមាត្រ និងត្រីកោណកែងប្តូរត្រឡប់។",
+        "sections": [
+          {
+            "subHeading": "៧.២.១ អាំងតេក្រាល $\\int \\sin^m x\\cos^n x\\,dx$ និងផលគុណមុំខុសគ្នា",
+            "content": "**១. យុទ្ធសាស្ត្រពេញលេញសម្រាប់ $\\int \\sin^m x\\cos^n x\\,dx$**\n\n• **ករណី ១ (ស្វ័យគុណ $n$ នៃ $\\cos x$ ជាលេខសេសវិជ្ជមាន $n = 2k + 1$)**៖ ផ្តាច់ $\\cos x\\,dx$ ទុកមួយកត្តា បំប្លែង $\\cos^{2k}x = (1 - \\sin^2 x)^k$ រួចតាង $u = \\sin x$ ($du = \\cos x\\,dx$)។\n• **ករណី ២ (ស្វ័យគុណ $m$ នៃ $\\sin x$ ជាលេខសេសវិជ្ជមាន $m = 2k + 1$)**៖ ផ្តាច់ $\\sin x\\,dx$ ទុកមួយកត្តា បំប្លែង $\\sin^{2k}x = (1 - \\cos^2 x)^k$ រួចតាង $u = \\cos x$ ($du = -\\sin x\\,dx$)។\n• **ករណី ៣ (ទាំង $m$ និង $n$ ជាលេខគូមិនអវិជ្ជមាន)**៖ ប្រើរូបមន្តបន្ថយស្វ័យគុណ៖\n$$\\sin^2 x = \\frac{1 - \\cos 2x}{2}, \\qquad \\cos^2 x = \\frac{1 + \\cos 2x}{2}, \\qquad \\sin x\\cos x = \\frac{1}{2}\\sin 2x$$\n\n**២. អាំងតេក្រាលផលគុណមុំខុសគ្នា (Product-to-Sum)**\n\nចំពោះ $\\int \\sin(mx)\\cos(nx)\\,dx$, $\\int \\sin(mx)\\sin(nx)\\,dx$ និង $\\int \\cos(mx)\\cos(nx)\\,dx$ ប្រើ៖\n• $\\sin A\\cos B = \\frac{1}{2}[\\sin(A - B) + \\sin(A + B)]$\n• $\\sin A\\sin B = \\frac{1}{2}[\\cos(A - B) - \\cos(A + B)]$\n• $\\cos A\\cos B = \\frac{1}{2}[\\cos(A - B) + \\cos(A + B)]$",
+            "examples": [
+              {
+                "id": "ex-7-2-1-1",
+                "difficulty": "Easy",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\sin^3 x\\cos^4 x\\,dx$ លើ $\\mathbb{R}$។",
+                "steps": [
+                  "**ជំហាន ១ (ផ្តាច់ $\\sin x\\,dx$ ព្រោះស្វ័យគុណ $\\sin$ សេស)**៖\n$$\\int (1 - \\cos^2 x)\\cos^4 x \\sin x\\,dx$$",
+                  "**ជំហាន ២ (តាង $u = \\cos x$, $du = -\\sin x\\,dx$)**៖\n$$-\\int (1 - u^2)u^4\\,du = \\int (u^6 - u^4)\\,du = \\frac{u^7}{7} - \\frac{u^5}{5} + C = \\frac{\\cos^7 x}{7} - \\frac{\\cos^5 x}{5} + C$$"
+                ],
+                "finalAnswer": "$\\frac{1}{7}\\cos^7 x - \\frac{1}{5}\\cos^5 x + C$"
+              },
+              {
+                "id": "ex-7-2-1-2",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\sin^2 x\\cos^2 x\\,dx$ និង $\\int \\sin(5x)\\sin(3x)\\,dx$។",
+                "steps": [
+                  "**ជំហាន ១ (ប្រើ $\\sin x\\cos x = \\frac{1}{2}\\sin 2x$)**៖\n$$\\int \\sin^2 x\\cos^2 x\\,dx = \\frac{1}{4}\\int \\sin^2(2x)\\,dx = \\frac{1}{4}\\int \\frac{1 - \\cos(4x)}{2}\\,dx = \\frac{x}{8} - \\frac{\\sin(4x)}{32} + C$$",
+                  "**ជំហាន ២ (ប្រើរូបមន្ត $\\sin A\\sin B$)**៖\n$$\\int \\sin(5x)\\sin(3x)\\,dx = \\frac{1}{2}\\int [\\cos(2x) - \\cos(8x)]\\,dx = \\frac{\\sin(2x)}{4} - \\frac{\\sin(8x)}{16} + C$$"
+                ],
+                "finalAnswer": "(ក) $\\frac{x}{8} - \\frac{\\sin 4x}{32} + C$ ; (ខ) $\\frac{\\sin 2x}{4} - \\frac{\\sin 8x}{16} + C$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៧.២.២ អាំងតេក្រាល $\\int \\tan^m x\\sec^n x\\,dx$ និងរូបមន្ត $\\sec x, \\sec^3 x$",
+            "content": "**១. យុទ្ធសាស្ត្រពេញលេញសម្រាប់ $\\int \\tan^m x\\sec^n x\\,dx$**\n\n• **ករណី ១ ($n$ គូ និង $n \\ge 2$)**៖ ផ្តាច់ $\\sec^2 x\\,dx$, បំប្លែង $\\sec^{2k-2}x = (1 + \\tan^2 x)^{k-1}$ រួចតាង $u = \\tan x$ ($du = \\sec^2 x\\,dx$)។\n• **ករណី ២ ($m$ សេស និង $n \\ge 1$)**៖ ផ្តាច់ $\\sec x\\tan x\\,dx$, បំប្លែង $\\tan^{2k}x = (\\sec^2 x - 1)^k$ រួចតាង $u = \\sec x$ ($du = \\sec x\\tan x\\,dx$)។\n• **ករណី ៣ ($m$ គូ និង $n$ សេស ឬ $n = 0$)**៖ បំប្លែង $\\tan^2 x = \\sec^2 x - 1$ ដើម្បីប្រើរូបមន្តគ្រឹះទាំងពីរខាងក្រោម។\n\n**២. រូបមន្តស្នូលពីរដែលត្រូវចងចាំ**\n\n$$\\int \\sec x\\,dx = \\ln\\big|\\sec x + \\tan x\\big| + C$$\n$$\\int \\sec^3 x\\,dx = \\frac{1}{2}\\sec x\\tan x + \\frac{1}{2}\\ln\\big|\\sec x + \\tan x\\big| + C$$\n**សម្គាល់**៖ ដូចគ្នាដែរ $\\int \\csc x\\,dx = -\\ln|\\csc x + \\cot x| + C$។",
+            "examples": [
+              {
+                "id": "ex-7-2-2-1",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\tan^4 x\\,dx$ លើ $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$។",
+                "steps": [
+                  "**ជំហាន ១ (បំបែក $\\tan^2 x = \\sec^2 x - 1$ ជាដំណាក់កាល)**៖\n$$\\int \\tan^2 x(\\sec^2 x - 1)\\,dx = \\int \\tan^2 x\\sec^2 x\\,dx - \\int (\\sec^2 x - 1)\\,dx$$",
+                  "**ជំហាន ២ (គណនាដោយ $u = \\tan x$ លើតួទី ១)**៖\n$$= \\frac{\\tan^3 x}{3} - \\tan x + x + C$$"
+                ],
+                "finalAnswer": "$\\frac{1}{3}\\tan^3 x - \\tan x + x + C$"
+              },
+              {
+                "id": "ex-7-2-2-2",
+                "difficulty": "Hard",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\tan^2 x\\sec x\\,dx$ លើ $\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$។",
+                "steps": [
+                  "**ជំហាន ១ (ករណី $m$ គូ $n$ សេស៖ ប្តូរ $\\tan^2 x = \\sec^2 x - 1$)**៖\n$$\\int (\\sec^2 x - 1)\\sec x\\,dx = \\int \\sec^3 x\\,dx - \\int \\sec x\\,dx$$",
+                  "**ជំហាន ២ (ជំនួសរូបមន្ត $\\int \\sec^3 x\\,dx$ និង $\\int \\sec x\\,dx$)**៖\n$$= \\left(\\frac{1}{2}\\sec x\\tan x + \\frac{1}{2}\\ln|\\sec x + \\tan x|\\right) - \\ln|\\sec x + \\tan x| + C$$\n$$= \\frac{1}{2}\\sec x\\tan x - \\frac{1}{2}\\ln|\\sec x + \\tan x| + C$$"
+                ],
+                "finalAnswer": "$\\frac{1}{2}\\sec x\\tan x - \\frac{1}{2}\\ln|\\sec x + \\tan x| + C$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៧.២.៣ វិធីជំនួសត្រីកោណមាត្រទាំង ៣ ករណី និងត្រីកោណកែងប្តូរត្រឡប់",
+            "content": "**១. ក្បួនជំនួសត្រីកោណមាត្រ ($a > 0$)**\n\n• **ករណី ១៖ មាន $\\sqrt{a^2 - x^2}$** $\\implies$ តាង $x = a\\sin\\theta$ ($\\theta \\in [-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$), $dx = a\\cos\\theta\\,d\\theta$, $\\sqrt{a^2 - x^2} = a\\cos\\theta$។\n• **ករណី ២៖ មាន $\\sqrt{a^2 + x^2}$** $\\implies$ តាង $x = a\\tan\\theta$ ($\\theta \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$), $dx = a\\sec^2\\theta\\,d\\theta$, $\\sqrt{a^2 + x^2} = a\\sec\\theta$។\n• **ករណី ៣៖ មាន $\\sqrt{x^2 - a^2}$** $\\implies$ តាង $x = a\\sec\\theta$ ($\\theta \\in [0, \\frac{\\pi}{2})$ សម្រាប់ $x \\ge a$, ឬ $[\\pi, \\frac{3\\pi}{2})$ សម្រាប់ $x \\le -a$), $dx = a\\sec\\theta\\tan\\theta\\,d\\theta$, $\\sqrt{x^2 - a^2} = a\\tan\\theta$។\n\n**២. ដំណើរការ ៤ ជំហាន**\n\n• **ជំហាន ១**៖ កំណត់ករណី ($a$ និងអនុគមន៍ត្រីកោណមាត្រ) ព្រមទាំងគណនា $dx$ និងឫសការ៉េ។\n• **ជំហាន ២**៖ ជំនួសចូលអាំងតេក្រាលហើយសម្រួលជាអាំងតេក្រាលត្រីកោណមាត្រតាម $\\theta$។\n• **ជំហាន ៣**៖ គណនាអាំងតេក្រាលតាម $\\theta$ (បំបែកមុំទ្វេដង $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta$ បើមាន)។\n• **ជំហាន ៤**៖ សង់ **ត្រីកោណកែង** ដើម្បីប្តូរត្រឡប់ទៅអថេរ $x$ (ឬប្តូរគោល $\\theta$ ប្រសិនបើជាអាំងតេក្រាលកំណត់)។",
+            "visualGraph": {
+              "preset": "trig-sub-triangles",
+              "caseType": "sin",
+              "deg": 38,
+              "captionKh": "ឧបករណ៍អន្តរកម្មត្រីកោណកែងទាំង ៣ ករណី៖ ចុចប្តូរ sin / tan / sec ដើម្បីអានផលធៀបប្តូរត្រឡប់ទៅ x"
+            },
+            "examples": [
+              {
+                "id": "ex-7-2-3-1",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\frac{\\sqrt{9 - x^2}}{x^2}\\,dx$ លើ $(0, 3)$។",
+                "steps": [
+                  "**ជំហាន ១ (តាង $x = 3\\sin\\theta$)**៖ $dx = 3\\cos\\theta\\,d\\theta$ និង $\\sqrt{9 - x^2} = 3\\cos\\theta$៖\n$$\\int \\frac{3\\cos\\theta}{9\\sin^2\\theta}(3\\cos\\theta\\,d\\theta) = \\int \\cot^2\\theta\\,d\\theta = \\int (\\csc^2\\theta - 1)\\,d\\theta = -\\cot\\theta - \\theta + C$$",
+                  "**ជំហាន ២ (ប្តូរត្រឡប់តាមត្រីកោណកែង)**៖ ពី $\\sin\\theta = \\frac{x}{3}$ បាន $\\cot\\theta = \\frac{\\sqrt{9 - x^2}}{x}$ និង $\\theta = \\arcsin\\left(\\frac{x}{3}\\right)$៖\n$$= -\\frac{\\sqrt{9 - x^2}}{x} - \\arcsin\\left(\\frac{x}{3}\\right) + C$$"
+                ],
+                "finalAnswer": "$-\\frac{\\sqrt{9 - x^2}}{x} - \\arcsin\\left(\\frac{x}{3}\\right) + C$"
+              },
+              {
+                "id": "ex-7-2-3-2",
+                "difficulty": "Hard",
+                "problem": "គណនាប្រវែងធ្នូពិតនៃប៉ារ៉ាបូល $y = x^2$ លើចន្លោះ $[0, \\frac{1}{2}]$ ដោយប្រើជំនួសត្រីកោណមាត្រ (ភ្ជាប់នឹង ៦.៣)។",
+                "steps": [
+                  "**ជំហាន ១ (សរសេរអាំងតេក្រាលប្រវែងធ្នូ)**៖ $y' = 2x \\implies L = \\int_0^{1/2} \\sqrt{1 + 4x^2}\\,dx$។",
+                  "**ជំហាន ២ (តាង $2x = \\tan\\theta$ និងប្តូរគោល)**៖ $dx = \\frac{1}{2}\\sec^2\\theta\\,d\\theta$, $\\sqrt{1 + 4x^2} = \\sec\\theta$, គោលថ្មី $x = 0 \\to \\theta = 0$ និង $x = \\frac{1}{2} \\to \\theta = \\frac{\\pi}{4}$៖\n$$L = \\frac{1}{2}\\int_0^{\\pi/4} \\sec^3\\theta\\,d\\theta = \\frac{1}{4}\\Big[\\sec\\theta\\tan\\theta + \\ln|\\sec\\theta + \\tan\\theta|\\Big]_0^{\\pi/4}$$\n$$= \\frac{\\sqrt{2} + \\ln(\\sqrt{2} + 1)}{4}$$"
+                ],
+                "finalAnswer": "$L = \\frac{\\sqrt{2} + \\ln(\\sqrt{2} + 1)}{4} \\approx 0.5739$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៧.២.៤ ការបំពេញការ៉េ អាំងតេក្រាលកំណត់ និងជំនួសអ៊ីពែរបូលីក",
+            "content": "**១. ការបំពេញការ៉េសម្រាប់ $\\sqrt{Ax^2 + Bx + C}$**\n\nនៅពេលមានកន្សោមដឺក្រេទី ២ ពេញលេញក្នុងឫស ត្រូវបំពេញការ៉េជាមុន៖\n$$Ax^2 + Bx + C = A\\left(x + \\frac{B}{2A}\\right)^2 + \\left(C - \\frac{B^2}{4A}\\right)$$\nរួចតាង $u = x + \\frac{B}{2A}$ ដើម្បីនាំមករាង $\\sqrt{a^2 - u^2}$, $\\sqrt{a^2 + u^2}$ ឬ $\\sqrt{u^2 - a^2}$។\n\n**២. ជម្រើសជំនួសអ៊ីពែរបូលីក (Hyperbolic Substitution)**\n\nដោយប្រើអត្តសញ្ញាណ $\\cosh^2 t - \\sinh^2 t = 1$ យើងក៏អាចជំនួស៖\n• ចំពោះ $\\sqrt{x^2 + a^2}$៖ តាង $x = a\\sinh t$ ($dx = a\\cosh t\\,dt$, $\\sqrt{x^2 + a^2} = a\\cosh t$) — ចៀសវាង $\\int \\sec^3\\theta\\,d\\theta$ បានយ៉ាងស្អាត!\n• ចំពោះ $\\sqrt{x^2 - a^2}$ ($x \\ge a$)៖ តាង $x = a\\cosh t$ ($t \\ge 0$, $dx = a\\sinh t\\,dt$, $\\sqrt{x^2 - a^2} = a\\sinh t$)។",
+            "examples": [
+              {
+                "id": "ex-7-2-4-1",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\frac{dx}{(x^2 + 4x + 8)^{3/2}}$ លើ $\\mathbb{R}$។",
+                "steps": [
+                  "**ជំហាន ១ (បំពេញការ៉េ)**៖ $x^2 + 4x + 8 = (x + 2)^2 + 2^2$។ តាង $u = x + 2$ ($du = dx$)។",
+                  "**ជំហាន ២ (តាង $u = 2\\tan\\theta$)**៖ $du = 2\\sec^2\\theta\\,d\\theta$, $(u^2 + 4)^{3/2} = 8\\sec^3\\theta$៖\n$$\\int \\frac{2\\sec^2\\theta\\,d\\theta}{8\\sec^3\\theta} = \\frac{1}{4}\\int \\cos\\theta\\,d\\theta = \\frac{\\sin\\theta}{4} + C = \\frac{x + 2}{4\\sqrt{x^2 + 4x + 8}} + C$$"
+                ],
+                "finalAnswer": "$\\frac{x + 2}{4\\sqrt{x^2 + 4x + 8}} + C$"
+              },
+              {
+                "id": "ex-7-2-4-2",
+                "difficulty": "Hard",
+                "problem": "ប្រើជំនួសអ៊ីពែរបូលីក $x = \\sinh t$ គណនា $\\int \\frac{dx}{\\sqrt{x^2 + 1}}$ លើ $\\mathbb{R}$។",
+                "steps": [
+                  "**ជំហាន ១ (ជំនួស $x = \\sinh t$)**៖ $dx = \\cosh t\\,dt$ និង $\\sqrt{\\sinh^2 t + 1} = \\cosh t > 0$៖\n$$\\int \\frac{\\cosh t\\,dt}{\\cosh t} = \\int 1\\,dt = t + C = \\operatorname{arsinh}(x) + C$$",
+                  "**ជំហាន ២ (បំប្លែងជាលោការីត)**៖ ដោយ $\\operatorname{arsinh}(x) = \\ln\\bigl(x + \\sqrt{x^2 + 1}\\bigr)$ យើងទទួលបានលទ្ធផលដូចជំនួស $x = \\tan\\theta$ ក្នុង ២ បន្ទាត់!"
+                ],
+                "finalAnswer": "$\\operatorname{arsinh}(x) + C = \\ln\\bigl(x + \\sqrt{x^2 + 1}\\bigr) + C$"
+              }
+            ]
+          }
+        ],
+        "summary": "អាំងតេក្រាលត្រីកោណមាត្រប្រើភាពគូ/សេសនៃស្វ័យគុណ រូបមន្តបន្ថយស្វ័យគុណ និងអាំងតេក្រាលគ្រឹះ $\\int \\sec x\\,dx$, $\\int \\sec^3 x\\,dx$។ ចំណែកវិធីជំនួសត្រីកោណមាត្រ ($a\\sin\\theta, a\\tan\\theta, a\\sec\\theta$) បំបាត់ឫសការ៉េដឺក្រេទី ២ ហើយប្តូរត្រឡប់ទៅ $x$ តាមត្រីកោណកែង (ឬប្តូរគោល $\\theta$ ក្នុងអាំងតេក្រាលកំណត់)។"
       },
-      "workedExamples": [],
-      "practiceExercises": [],
-      "videos": []
+      "workedExamples": [
+        {
+          "id": "we-7-2-1",
+          "difficulty": "Easy",
+          "problem": "គណនាអាំងតេក្រាលកំណត់ $\\int_0^{\\pi/2} \\sin^3 x \\cos^2 x\\,dx$។",
+          "steps": [
+            "**ជំហាន ១ (ផ្តាច់ $\\sin x\\,dx$ និងតាង $u = \\cos x$)**៖ $\\sin^3 x = (1 - \\cos^2 x)\\sin x$, $du = -\\sin x\\,dx$។\nគោលថ្មី៖ $x = 0 \\to u = 1$ និង $x = \\frac{\\pi}{2} \\to u = 0$។",
+            "**ជំហាន ២ (គណនាផ្ទាល់លើ $u$)**៖\n$$-\\int_1^0 (1 - u^2)u^2\\,du = \\int_0^1 (u^2 - u^4)\\,du = \\left[\\frac{u^3}{3} - \\frac{u^5}{5}\\right]_0^1 = \\frac{1}{3} - \\frac{1}{5} = \\frac{2}{15}$$"
+          ],
+          "finalAnswer": "$\\frac{2}{15}$"
+        },
+        {
+          "id": "we-7-2-2",
+          "difficulty": "Medium",
+          "problem": "គណនាអាំងតេក្រាលមិនកំណត់ $\\int \\frac{dx}{x^2\\sqrt{x^2 + 4}}$ លើ $(0, +\\infty)$។",
+          "steps": [
+            "**ជំហាន ១ (តាង $x = 2\\tan\\theta$)**៖ $dx = 2\\sec^2\\theta\\,d\\theta$, $\\sqrt{x^2 + 4} = 2\\sec\\theta$៖\n$$\\int \\frac{2\\sec^2\\theta\\,d\\theta}{4\\tan^2\\theta (2\\sec\\theta)} = \\frac{1}{4}\\int \\frac{\\sec\\theta}{\\tan^2\\theta}\\,d\\theta = \\frac{1}{4}\\int \\frac{\\cos\\theta}{\\sin^2\\theta}\\,d\\theta$$",
+            "**ជំហាន ២ (តាង $w = \\sin\\theta$ និងប្រើត្រីកោណកែង)**៖\n$$= -\\frac{1}{4\\sin\\theta} + C = -\\frac{\\sqrt{x^2 + 4}}{4x} + C$$"
+          ],
+          "finalAnswer": "$-\\frac{\\sqrt{x^2 + 4}}{4x} + C$"
+        },
+        {
+          "id": "we-7-2-3",
+          "difficulty": "Hard",
+          "problem": "គណនាអាំងតេក្រាលកំណត់ $\\int_{2}^{4} \\frac{\\sqrt{x^2 - 4}}{x}\\,dx$ ដោយជំនួសត្រីកោណមាត្រ និងប្តូរគោល $\\theta$។",
+          "steps": [
+            "**ជំហាន ១ (តាង $x = 2\\sec\\theta$ និងប្តូរគោល)**៖ $dx = 2\\sec\\theta\\tan\\theta\\,d\\theta$, $\\sqrt{x^2 - 4} = 2\\tan\\theta$។\nគោលថ្មី៖ $x = 2 \\to \\sec\\theta = 1 \\implies \\theta = 0$ ; $x = 4 \\to \\sec\\theta = 2 \\implies \\theta = \\frac{\\pi}{3}$។",
+            "**ជំហាន ២ (គណនាផ្ទាល់លើ $\\theta$)**៖\n$$\\int_0^{\\pi/3} \\frac{2\\tan\\theta}{2\\sec\\theta}(2\\sec\\theta\\tan\\theta\\,d\\theta) = 2\\int_0^{\\pi/3} (\\sec^2\\theta - 1)\\,d\\theta = 2\\Big[\\tan\\theta - \\theta\\Big]_0^{\\pi/3} = 2\\sqrt{3} - \\frac{2\\pi}{3}$$"
+          ],
+          "finalAnswer": "$2\\sqrt{3} - \\frac{2\\pi}{3}$"
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "pe-7-2-1",
+          "difficulty": "Easy",
+          "type": "mcq",
+          "question": "ដើម្បីគណនា $\\int \\cos^2(3x)\\,dx$ ដោយប្រើរូបមន្តបន្ថយស្វ័យគុណ តើត្រូវជំនួស $\\cos^2(3x)$ ដោយកន្សោមណា?",
+          "options": [
+            "$\\frac{1 + \\cos(6x)}{2}$",
+            "$\\frac{1 - \\cos(6x)}{2}$",
+            "$\\frac{1 + \\sin(6x)}{2}$",
+            "$1 - \\sin^2(3x)$"
+          ],
+          "correctIndex": 0,
+          "hint": "រូបមន្តបន្ថយស្វ័យគុណ៖ $\\cos^2 u = \\frac{1 + \\cos(2u)}{2}$។",
+          "explanation": "ជំនួស $u = 3x$ បាន $\\cos^2(3x) = \\frac{1 + \\cos(6x)}{2}$។"
+        },
+        {
+          "id": "pe-7-2-2",
+          "difficulty": "Easy",
+          "type": "mcq",
+          "question": "ដើម្បីគណនា $\\int \\frac{dx}{\\sqrt{x^2 - 16}}$ ($x > 4$) ដោយវិធីជំនួសត្រីកោណមាត្រ តើត្រូវតាងអ្វី?",
+          "options": [
+            "$x = 4\\sec\\theta$",
+            "$x = 4\\sin\\theta$",
+            "$x = 4\\tan\\theta$",
+            "$x = 16\\sec\\theta$"
+          ],
+          "correctIndex": 0,
+          "hint": "កន្សោម $\\sqrt{x^2 - a^2}$ ប្រើអត្តសញ្ញាណ $\\sec^2\\theta - 1 = \\tan^2\\theta$ ដោយ $a = 4$។",
+          "explanation": "តាង $x = 4\\sec\\theta$ ធ្វើឱ្យ $\\sqrt{x^2 - 16} = \\sqrt{16\\sec^2\\theta - 16} = 4\\tan\\theta$។"
+        },
+        {
+          "id": "pe-7-2-3",
+          "difficulty": "Medium",
+          "type": "short-answer",
+          "question": "គណនាអាំងតេក្រាលកំណត់ $\\int_0^{\\pi/2} 6\\sin^3 x\\,dx$ (បំពេញជាលេខ)។",
+          "placeholder": "បញ្ចូលចម្លើយជាលេខ...",
+          "expectedAnswers": [
+            "4"
+          ],
+          "hint": "បំបែក $\\sin^3 x = (1 - \\cos^2 x)\\sin x$ រួចតាង $u = \\cos x$ បាន $\\int_0^{\\pi/2} \\sin^3 x\\,dx = \\frac{2}{3}$។",
+          "explanation": "$6\\int_0^1 (1 - u^2)\\,du = 6\\left[u - \\frac{u^3}{3}\\right]_0^1 = 6\\cdot\\frac{2}{3} = 4$។"
+        },
+        {
+          "id": "pe-7-2-4",
+          "difficulty": "Medium",
+          "type": "mcq",
+          "question": "គណនាអាំងតេក្រាលត្រីកោណមាត្រ $\\int \\tan^3 x\\sec^2 x\\,dx$៖",
+          "options": [
+            "$\\frac{\\tan^4 x}{4} + C$",
+            "$\\frac{\\sec^4 x}{4} + C$",
+            "$\\frac{\\tan^3 x}{3} + C$",
+            "$3\\tan^2 x\\sec^2 x + C$"
+          ],
+          "correctIndex": 0,
+          "hint": "តាង $u = \\tan x \\implies du = \\sec^2 x\\,dx$។",
+          "explanation": "$\\int u^3\\,du = \\frac{u^4}{4} + C = \\frac{\\tan^4 x}{4} + C$។"
+        },
+        {
+          "id": "pe-7-2-5",
+          "difficulty": "Hard",
+          "type": "mcq",
+          "question": "ប្រើជំនួសត្រីកោណមាត្រ $x = 2\\sin\\theta$ គណនា $\\int_0^2 \\sqrt{4 - x^2}\\,dx$៖",
+          "options": [
+            "$\\pi$",
+            "$2\\pi$",
+            "$4\\pi$",
+            "$\\frac{\\pi}{2}$"
+          ],
+          "correctIndex": 0,
+          "hint": "គោលថ្មី $\\theta \\in [0, \\frac{\\pi}{2}]$៖ $4\\int_0^{\\pi/2} \\cos^2\\theta\\,d\\theta = 4\\cdot\\frac{\\pi}{4}$។",
+          "explanation": "$4\\int_0^{\\pi/2} \\frac{1 + \\cos 2\\theta}{2}\\,d\\theta = \\pi$ (ស្មើ $\\frac{1}{4}$ ផ្ទៃរង្វង់កាំ $2$)។"
+        },
+        {
+          "id": "pe-7-2-6",
+          "difficulty": "Hard",
+          "type": "mcq",
+          "question": "បន្ទាប់ពីតាង $x = 3\\tan\\theta$ ($\\theta \\in (-\\frac{\\pi}{2}, \\frac{\\pi}{2})$) តើ $\\sin\\theta$ ប្តូរត្រឡប់ជាអនុគមន៍នៃ $x$ ស្មើនឹងអ្វី?",
+          "options": [
+            "$\\frac{x}{\\sqrt{9 + x^2}}$",
+            "$\\frac{3}{\\sqrt{9 + x^2}}$",
+            "$\\frac{x}{\\sqrt{9 - x^2}}$",
+            "$\\frac{\\sqrt{9 + x^2}}{x}$"
+          ],
+          "correctIndex": 0,
+          "hint": "សង់ត្រីកោណកែងដោយ $\\tan\\theta = \\frac{x}{3}$ (ឈម $= x$, ជាប់ $= 3$, អ៊ីប៉ូតេនុស $= \\sqrt{9 + x^2}$)។",
+          "explanation": "ពីត្រីកោណកែង $\\sin\\theta = \\frac{\\text{ឈម}}{\\text{អ៊ីប៉ូតេនុស}} = \\frac{x}{\\sqrt{9 + x^2}}$។"
+        }
+      ],
+      "videos": [
+        {
+          "id": "vid-7-2-1",
+          "titleKh": "អាំងតេក្រាលត្រីកោណមាត្រ និងជំនួសត្រីកោណមាត្រ (Trig Integrals & Trig Sub)",
+          "youtubeId": "",
+          "duration": "25:00",
+          "descriptionKh": "ពន្យល់លម្អិតគ្រប់ករណីនៃ sinᵐx·cosⁿx, tanᵐx·secⁿx, ជំនួសត្រីកោណមាត្រទាំង ៣ ករណី និងត្រីកោណកែងប្តូរត្រឡប់",
+          "outline": [
+            "00:00 - យុទ្ធសាស្ត្រ sinᵐx·cosⁿx (គូ/សេស) និងផលគុណមុំខុសគ្នា",
+            "07:00 - យុទ្ធសាស្ត្រ tanᵐx·secⁿx និងសម្រាយ ∫ sec x dx, ∫ sec³x dx",
+            "13:30 - វិធីជំនួសត្រីកោណមាត្រទាំង ៣ ករណី និងត្រីកោណកែងប្តូរត្រឡប់",
+            "20:00 - ការបំពេញការ៉េ អាំងតេក្រាលកំណត់ និងជំនួសអ៊ីពែរបូលីក"
+          ]
+        }
+      ]
     },
     {
       "id": "7.3",
       "titleKh": "៧.៣ អាំងតេក្រាលនៃអនុគមន៍សនិទាន",
-      "titleEn": "Integration of Rational Functions (Partial Fractions)",
-      "slides": [],
+      "titleEn": "Integration of Rational Functions by Partial Fractions",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "slideType": "title",
+          "heading": "៧.៣ អាំងតេក្រាលនៃអនុគមន៍សនិទាន",
+          "subtitle": "ការបំបែកជាប្រភាគងាយ (Partial Fractions Decomposition)",
+          "bullets": [
+            "ជំហានទី ០៖ ប្រភាគសុទ្ធ ($\\deg P < \\deg Q$) និងវិធីចែកពហុធា (Polynomial Long Division)",
+            "ទម្រង់បំបែកទាំង ៤ ករណី (កត្តាលីនេអ៊ែរផ្សេងគ្នា, កត្តាលីនេអ៊ែរស្ទួន, កត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន និងស្ទួន)",
+            "ក្បួនបិទបាំង Heaviside (Cover-Up), ការបំពេញការ៉េ និងជំនួសបំប្លែងជាសនិទាន ($t = \\tan\\frac{x}{2}$)"
+          ],
+          "teacherNotes": "វិធីបំបែកជាប្រភាគងាយជាក្បួនស្តង់ដារដែលអាចគណនាអាំងតេក្រាលនៃអនុគមន៍សនិទាន P(x)/Q(x) គ្រប់ប្រភេទឱ្យទៅជា ពហុធា, ln និង arctan!"
+        },
+        {
+          "slideNumber": 2,
+          "slideType": "intuition",
+          "heading": "គំនិតស្នូល៖ បញ្ច្រាសវិធីតម្រូវភាគបែងរួម",
+          "formulaBox": "$$\\frac{3}{x - 2} + \\frac{2}{x + 1} = \\frac{5x - 1}{(x - 2)(x + 1)} \\quad \\Longleftrightarrow \\quad \\int \\frac{5x - 1}{x^2 - x - 2}\\,dx = 3\\ln|x - 2| + 2\\ln|x + 1| + C$$",
+          "bullets": [
+            "ក្នុងពិជគណិត យើងធ្លាប់ **តម្រូវភាគបែងរួម** ដើម្បីបូកប្រភាគងាយពីរចូលជាប្រភាគធំតែមួយ",
+            "ក្នុងអាំងតេក្រាល យើងធ្វើ **បញ្ច្រាសមកវិញ**៖ បំបែកប្រភាគស្មុគស្មាញ $\\frac{P(x)}{Q(x)}$ ឱ្យទៅជាផលបូកប្រភាគងាយៗ",
+            "ប្រភាគងាយនីមួយៗសុទ្ធតែមានអាំងតេក្រាលភ្លាមៗជា **$\\ln$**, **ស្វ័យគុណ**, ឬ **$\\arctan$**!"
+          ],
+          "teacherNotes": "ឱ្យនិស្សិតផ្ទៀងផ្ទាត់ 3(x+1) + 2(x-2) = 5x - 1 ដើម្បីឃើញច្បាស់ថា Partial Fractions គ្រាន់តែជាការបញ្ច្រាសការតម្រូវភាគបែងរួមប៉ុណ្ណោះ។"
+        },
+        {
+          "slideNumber": 3,
+          "slideType": "definition",
+          "heading": "ជំហានទី ០ (ចាំបាច់បំផុត!)៖ ប្រភាគសុទ្ធ និងវិធីចែកពហុធា",
+          "formulaBox": "$$\\text{បើ } \\deg P(x) \\ge \\deg Q(x) \\implies \\frac{P(x)}{Q(x)} = S(x) + \\frac{R(x)}{Q(x)}, \\qquad \\deg R(x) < \\deg Q(x)$$",
+          "bullets": [
+            "**ប្រភាគសុទ្ធ (Proper)**៖ $\\deg P < \\deg Q$ $\\implies$ អាចចូលបំបែកជាប្រភាគងាយភ្លាមបាន",
+            "**ប្រភាគមិនសុទ្ធ (Improper)**៖ $\\deg P \\ge \\deg Q$ $\\implies$ **ដាច់ខាតត្រូវចែកពហុធា (Long Division) ជាមុន!**",
+            "បន្ទាប់ពីចែករួច $S(x)$ ជាពហុធាដែលងាយធ្វើអាំងតេក្រាលផ្ទាល់ ហើយ $\\frac{R(x)}{Q(x)}$ ក្លាយជាប្រភាគសុទ្ធ"
+          ],
+          "teacherNotes": "កំហុសធំបំផុតរបស់និស្សិតគឺភ្លេចពិនិត្យដឺក្រេភាគយក និងភាគបែង ហើយព្យាយាមបំបែកប្រភាគមិនសុទ្ធដោយផ្ទាល់!"
+        },
+        {
+          "slideNumber": 4,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ១៖ វិធីចែកពហុធា $\\int \\frac{x^3 + x}{x - 1}\\,dx$",
+          "formulaBox": "$$\\frac{x^3 + x}{x - 1} = x^2 + x + 2 + \\frac{2}{x - 1} \\implies \\int \\frac{x^3 + x}{x - 1}\\,dx = \\frac{x^3}{3} + \\frac{x^2}{2} + 2x + 2\\ln|x - 1| + C$$",
+          "bullets": [
+            "ពិនិត្យដឺក្រេ៖ $\\deg(x^3 + x) = 3 \\ge \\deg(x - 1) = 1$ (ប្រភាគមិនសុទ្ធ $\\implies$ ត្រូវចែកពហុធា!)",
+            "ចែកពហុធា៖ $x^3 + x = (x - 1)(x^2 + x + 2) + 2$ (ផលចែក $S(x) = x^2 + x + 2$, សំណល់ $R = 2$)",
+            "គណនាអាំងតេក្រាលតាមតួ៖ $\\int (x^2 + x + 2)\\,dx + \\int \\frac{2}{x - 1}\\,dx = \\frac{x^3}{3} + \\frac{x^2}{2} + 2x + 2\\ln|x - 1| + C$"
+          ],
+          "teacherNotes": "បង្ហាញថាអាចផ្ទៀងផ្ទាត់សំណល់រហ័សតាមទ្រឹស្តីបទសំណល់៖ R = P(1) = 1³ + 1 = 2!"
+        },
+        {
+          "slideNumber": 5,
+          "slideType": "definition",
+          "heading": "តារាងទម្រង់បំបែកទាំង ៤ ករណីនៃភាគបែង $Q(x)$",
+          "formulaBox": "$$\\begin{cases} \\text{១. } (ax+b) \\; \\text{ផ្សេងគ្នា} &\\longrightarrow \\dfrac{A}{ax+b} \\\\ \\text{២. } (ax+b)^r \\; \\text{ស្ទួន} &\\longrightarrow \\dfrac{A_1}{ax+b} + \\dfrac{A_2}{(ax+b)^2} + \\dots + \\dfrac{A_r}{(ax+b)^r} \\\\ \\text{៣. } (ax^2+bx+c) \\; (\\Delta < 0) &\\longrightarrow \\dfrac{Ax+B}{ax^2+bx+c} \\\\ \\text{៤. } (ax^2+bx+c)^r \\; (\\Delta < 0) &\\longrightarrow \\dfrac{A_1x+B_1}{ax^2+bx+c} + \\dots + \\dfrac{A_rx+B_r}{(ax^2+bx+c)^r} \\end{cases}$$",
+          "bullets": [
+            "តាមទ្រឹស្តីបទគ្រឹះពិជគណិត គ្រប់ពហុធាពិត $Q(x)$ សុទ្ធតែអាចដាក់ជាផលគុណកត្តា **ដឺក្រេទី ១** និង **ដឺក្រេទី ២ មិនអាចបំបែកបាន ($\\Delta = b^2 - 4ac < 0$)**",
+            "ចំនួនមេគុណមិនស្គាល់ ($A, B, C, \\dots$) តែងតែស្មើនឹង **ដឺក្រេសរុបនៃភាគបែង $Q(x)$** ជានិច្ច!",
+            "ចំពោះកត្តាស្ទួនស្វ័យគុណ $r$ ត្រូវដាក់គ្រប់ស្វ័យគុណចាប់ពី $1, 2, \\dots$ រហូតដល់ $r$"
+          ],
+          "teacherNotes": "ចំណុចផ្ទៀងផ្ទាត់មាស៖ រាប់ចំនួនអក្សរមេគុណមិនស្គាល់ — បើមិនស្មើដឺក្រេភាគបែង Q(x) ទេ មានន័យថាដាក់ទម្រង់ខ្វះ ឬលើសហើយ!"
+        },
+        {
+          "slideNumber": 6,
+          "slideType": "intuition",
+          "heading": "ក្រាបអន្តរកម្ម៖ មើលការបំបែក $f(x) = f_1(x) + f_2(x)$ លើក្រាប",
+          "formulaBox": "$$f(x) = f_1(x) + f_2(x) \\implies \\int f(x)\\,dx = \\int f_1(x)\\,dx + \\int f_2(x)\\,dx$$",
+          "bullets": [
+            "ចុចប្តូរករណីទាំង ៣ ខាងក្រោម៖ **កត្តាលីនេអ៊ែរផ្សេងគ្នា**, **កត្តាលីនេអ៊ែរស្ទួន**, និង **កត្តាដឺក្រេទី ២ ($\\Delta < 0$)**",
+            "សង្កេតខ្សែកោងដើមពណ៌ក្រហម $f(x)$ កើតពីផលបូកកម្ពស់នៃប្រភាគងាយ $f_1(x)$ (ខៀវ) និង $f_2(x)$ (បៃតង)",
+            "រំកិល slider $x$ ដើម្បីផ្ទៀងផ្ទាត់តម្លៃលេខ $f_1(x) + f_2(x) = f(x)$ គ្រប់ចំណុច និងមើលអាំងតេក្រាលភ្លាមៗ!"
+          ],
+          "visualGraph": {
+            "preset": "partial-fractions-split",
+            "caseType": "distinct",
+            "probeX": 0.5,
+            "captionKh": "ចុចប្តូរទាំង ៣ ករណី និងរំកិល x ដើម្បីផ្ទៀងផ្ទាត់ការបំបែកជាប្រភាគងាយលើក្រាបផ្ទាល់"
+          },
+          "teacherNotes": "ឧបករណ៍អន្តរកម្មនេះបង្ហាញថា អាស៊ីមតូតឈរនីមួយៗនៃ f(x) ត្រូវបានញែកចេញទៅក្នុងប្រភាគងាយដាច់ដោយឡែកពីគ្នា!"
+        },
+        {
+          "slideNumber": 7,
+          "slideType": "definition",
+          "heading": "ករណីទី ១៖ កត្តាលីនេអ៊ែរផ្សេងគ្នា និងក្បួនបិទបាំង Heaviside",
+          "formulaBox": "$$\\frac{P(x)}{(x - r_1)(x - r_2)\\cdots(x - r_k)} = \\sum_{i=1}^{k} \\frac{A_i}{x - r_i}, \\qquad A_i = \\left.\\frac{P(x)}{\\prod_{j \\neq i}(x - r_j)}\\right|_{x = r_i}$$",
+          "bullets": [
+            "**ក្បួនបិទបាំង (Heaviside Cover-Up)**៖ ដើម្បីរក $A_i$ គ្រាន់តែ «បិទបាំង» កត្តា $(x - r_i)$ នៅភាគបែងដើម រួចជំនួស **$x = r_i$** ក្នុងកន្សោមដែលនៅសល់!",
+            "ឧទាហរណ៍ $\\frac{5x - 1}{(x - 2)(x + 1)} = \\frac{A}{x - 2} + \\frac{B}{x + 1}$៖ បិទ $(x-2)$ ជំនួស $x=2 \\implies A = \\frac{5(2)-1}{2+1} = 3$ ; បិទ $(x+1)$ ជំនួស $x=-1 \\implies B = \\frac{-6}{-3} = 2$",
+            "ចំណេញពេលជាងការដោះប្រព័ន្ធសមីការច្រើនដង និងកាត់បន្ថយកំហុសលេខ!"
+          ],
+          "teacherNotes": "បញ្ជាក់ថា ក្បួនបិទបាំងប្រើបានត្រង់ៗចំពោះកត្តាលីនេអ៊ែរមិនស្ទួនទាំងអស់ និងមេគុណស្វ័យគុណខ្ពស់បំផុត A_r នៃកត្តាលីនេអ៊ែរស្ទួន។"
+        },
+        {
+          "slideNumber": 8,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ២៖ កត្តាលីនេអ៊ែរផ្សេងគ្នា ៣ កត្តា",
+          "formulaBox": "$$\\int \\frac{x^2 + 2x - 1}{2x^3 + 3x^2 - 2x}\\,dx = \\frac{1}{2}\\ln|x| + \\frac{1}{10}\\ln|2x - 1| - \\frac{1}{10}\\ln|x + 2| + C$$",
+          "bullets": [
+            "ដាក់ភាគបែងជាផលគុណកត្តា៖ $2x^3 + 3x^2 - 2x = x(2x - 1)(x + 2) \\implies \\frac{A}{x} + \\frac{B}{2x - 1} + \\frac{C}{x + 2}$",
+            "ប្រើក្បួនបិទបាំង៖ $x=0 \\Rightarrow A = \\frac{-1}{(-1)(2)} = \\frac{1}{2}$ ; $x=\\frac{1}{2} \\Rightarrow B = \\frac{1/4}{(1/2)(5/2)} = \\frac{1}{5}$ ; $x=-2 \\Rightarrow C = \\frac{-1}{(-2)(-5)} = -\\frac{1}{10}$",
+            "ប្រយ័ត្នមេគុណ $2$ ក្នុង $\\int \\frac{1/5}{2x - 1}\\,dx = \\frac{1}{5}\\cdot\\frac{1}{2}\\ln|2x - 1| = \\frac{1}{10}\\ln|2x - 1|$!"
+          ],
+          "teacherNotes": "រំលឹករូបមន្ត ∫ dx/(ax + b) = (1/a) ln|ax + b| + C — និស្សិតតែងភ្លេចគុណ 1/2 ត្រង់ 2x - 1 ។"
+        },
+        {
+          "slideNumber": 9,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៣៖ រូបមន្តស្តង់ដារ $\\int \\frac{dx}{x^2 - a^2}$ និងសមីការឡូជីស្ទិក",
+          "formulaBox": "$$\\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{x - a}{x + a}\\right| + C \\qquad (a > 0)$$",
+          "bullets": [
+            "បំបែក $\\frac{1}{x^2 - a^2} = \\frac{1}{(x - a)(x + a)} = \\frac{1}{2a}\\left(\\frac{1}{x - a} - \\frac{1}{x + a}\\right)$ រួចធ្វើអាំងតេក្រាល និងផ្គុំលោការីត",
+            "**អនុវត្តន៍ក្នុងសមីការឌីផេរ៉ង់ស្យែលឡូជីស្ទិក** ($\\frac{dP}{dt} = rP(1 - \\frac{P}{K})$)៖",
+            "$\\int \\frac{dP}{P(1 - P/K)} = \\int \\left(\\frac{1}{P} + \\frac{1}{K - P}\\right)dP = \\ln\\left|\\frac{P}{K - P}\\right| + C$"
+          ],
+          "teacherNotes": "រូបមន្ត ∫ dx/(x² - a²) = (1/2a) ln|(x-a)/(x+a)| + C គួរចងចាំជាគូជាមួយ ∫ dx/(x² + a²) = (1/a) arctan(x/a) + C!"
+        },
+        {
+          "slideNumber": 10,
+          "slideType": "definition",
+          "heading": "ករណីទី ២៖ កត្តាលីនេអ៊ែរស្ទួន $(ax + b)^r$",
+          "formulaBox": "$$\\frac{A_1}{ax + b} + \\frac{A_2}{(ax + b)^2} + \\dots + \\frac{A_r}{(ax + b)^r} \\xrightarrow{\\int} \\frac{A_1}{a}\\ln|ax + b| - \\frac{A_2}{a(ax + b)} - \\dots$$",
+          "bullets": [
+            "បើភាគបែងមាន $(x - r)^3$ ត្រូវសរសេរគ្រប់ ៣ តួ៖ **$\\frac{A_1}{x - r} + \\frac{A_2}{(x - r)^2} + \\frac{A_3}{(x - r)^3}$** (មិនអាចដាក់តែ $\\frac{A}{(x-r)^3}$ ទេ!)",
+            "**វិធីរកមេគុណលឿន**៖ ជំនួសឫស $x = r$ ដើម្បីបាន $A_r$ ភ្លាម រួចផ្ទឹមមេគុណស្វ័យគុណខ្ពស់ (ឬជំនួសតម្លៃ $x$ ងាយៗដូច $x = 0$)",
+            "ចំណាំ៖ មានតែតួដឺក្រេទី ១ $\\frac{1}{x - r}$ ប៉ុណ្ណោះដែលចេញ **$\\ln$** ; តួស្វ័យគុណ $m \\ge 2$ ប្រើក្បួនស្វ័យគុណ $\\int u^{-m}\\,du = \\frac{u^{1-m}}{1-m}$!"
+          ],
+          "teacherNotes": "សង្កត់ធ្ងន់លើភាពខុសគ្នារវាង ∫ dx/(x-1) = ln|x-1| និង ∫ dx/(x-1)² = -1/(x-1) មិនមែន ln|(x-1)²| ទេ!"
+        },
+        {
+          "slideNumber": 11,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៤៖ កត្តាលីនេអ៊ែរស្ទួន $\\int \\frac{4x}{(x - 1)^2(x + 1)}\\,dx$",
+          "formulaBox": "$$\\frac{4x}{(x - 1)^2(x + 1)} = \\frac{1}{x - 1} + \\frac{2}{(x - 1)^2} - \\frac{1}{x + 1} \\implies \\ln\\left|\\frac{x - 1}{x + 1}\\right| - \\frac{2}{x - 1} + C$$",
+          "bullets": [
+            "សរសេរទម្រង់បំបែក៖ $\\frac{A}{x - 1} + \\frac{B}{(x - 1)^2} + \\frac{C}{x + 1} \\implies 4x = A(x - 1)(x + 1) + B(x + 1) + C(x - 1)^2$",
+            "ជំនួស $x = 1 \\Rightarrow 4 = 2B \\Rightarrow B = 2$ ; ជំនួស $x = -1 \\Rightarrow -4 = 4C \\Rightarrow C = -1$",
+            "ផ្ទឹមមេគុណ $x^2$៖ $0 = A + C \\Rightarrow A = 1$។ អាំងតេក្រាល $= \\ln|x - 1| - \\frac{2}{x - 1} - \\ln|x + 1| + C$"
+          ],
+          "teacherNotes": "បង្ហាញបច្ចេកទេសផ្សំ៖ ជំនួសឫស x = 1, -1 ដើម្បីរក B, C ភ្លាម រួចផ្ទឹមមេគុណ x² ដើម្បីរក A ក្នុង ១ វិនាទី!"
+        },
+        {
+          "slideNumber": 12,
+          "slideType": "definition",
+          "heading": "ករណីទី ៣៖ កត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន ($ax^2 + bx + c, \\; \\Delta < 0$)",
+          "formulaBox": "$$\\int \\frac{Ax + B}{x^2 + a^2}\\,dx = \\frac{A}{2}\\ln(x^2 + a^2) + \\frac{B}{a}\\arctan\\left(\\frac{x}{a}\\right) + C$$",
+          "bullets": [
+            "ភាគយកត្រូវតែជា **ពហុធាដឺក្រេទី ១** ($Ax + B$) មិនមែនថេរ $A$ តែឯងទេ!",
+            "**យុទ្ធសាស្ត្រអាំងតេក្រាល**៖ បំបែកភាគយកជា ២ ផ្នែក — ផ្នែកទី ១ ជាពហុគុណនៃ **ដេរីវេភាគបែង** ($\\to \\ln$), ផ្នែកទី ២ ជា **ចំនួនថេរ** ($\\to \\arctan$)",
+            "បើមានតួ $bx$ ($b \\neq 0$) ត្រូវ **បំពេញការ៉េ** ភាគបែងមករាង $(x + p)^2 + q^2$!"
+          ],
+          "teacherNotes": "ដោយ x² + a² > 0 ជានិច្ច យើងអាចសរសេរ ln(x² + a²) ដោយមិនបាច់ដាក់តម្លៃដាច់ខាតក៏បាន!"
+        },
+        {
+          "slideNumber": 13,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៥៖ ករណីទី ៣ — $\\int \\frac{2x^2 - x + 4}{x^3 + 4x}\\,dx$",
+          "formulaBox": "$$\\int \\left(\\frac{1}{x} + \\frac{x - 1}{x^2 + 4}\\right)dx = \\ln|x| + \\frac{1}{2}\\ln(x^2 + 4) - \\frac{1}{2}\\arctan\\left(\\frac{x}{2}\\right) + C$$",
+          "bullets": [
+            "ដាក់កត្តា៖ $x^3 + 4x = x(x^2 + 4) \\implies \\frac{2x^2 - x + 4}{x(x^2 + 4)} = \\frac{A}{x} + \\frac{Bx + C}{x^2 + 4}$",
+            "គុណបំបាត់ភាគបែង៖ $2x^2 - x + 4 = (A + B)x^2 + Cx + 4A \\implies A = 1, \\; C = -1, \\; B = 1$",
+            "បំបែក $\\frac{x - 1}{x^2 + 4} = \\frac{x}{x^2 + 4} - \\frac{1}{x^2 + 2^2}$ រួចអាំងតេក្រាលចេញ $\\frac{1}{2}\\ln(x^2 + 4) - \\frac{1}{2}\\arctan\\left(\\frac{x}{2}\\right)$"
+          ],
+          "teacherNotes": "ឧទាហរណ៍នេះបង្ហាញការរួមបញ្ចូលទាំង ៣ លទ្ធផល៖ ln|x|, ln(x²+4) និង arctan(x/2)!"
+        },
+        {
+          "slideNumber": 14,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៦៖ ការបំពេញការ៉េលើកត្តាដឺក្រេទី ២ ($\\Delta < 0$)",
+          "formulaBox": "$$\\int \\frac{2x + 5}{x^2 + 2x + 5}\\,dx = \\ln(x^2 + 2x + 5) + \\frac{3}{2}\\arctan\\left(\\frac{x + 1}{2}\\right) + C$$",
+          "bullets": [
+            "ពិនិត្យ $\\Delta = 2^2 - 4(1)(5) = -16 < 0$ (មិនអាចបំបែកកត្តាលើ $\\mathbb{R}$) $\\implies$ បំពេញការ៉េ៖ $x^2 + 2x + 5 = (x + 1)^2 + 2^2$",
+            "បង្កើតដេរីវេភាគបែង $(x^2 + 2x + 5)' = 2x + 2$ នៅភាគយក៖ $2x + 5 = (2x + 2) + 3$",
+            "អាំងតេក្រាល៖ $\\int \\frac{2x + 2}{x^2 + 2x + 5}\\,dx + 3\\int \\frac{dx}{(x + 1)^2 + 2^2} = \\ln(x^2 + 2x + 5) + \\frac{3}{2}\\arctan\\left(\\frac{x + 1}{2}\\right) + C$"
+          ],
+          "teacherNotes": "ក្បួន «បង្កើតដេរីវេភាគបែងនៅភាគយក» សង្គ្រោះជីវិតពេលជួប (Ax + B)/(ax² + bx + c) គ្រប់ប្រភេទ!"
+        },
+        {
+          "slideNumber": 15,
+          "slideType": "definition",
+          "heading": "ករណីទី ៤៖ កត្តាដឺក្រេទី ២ មិនអាចបំបែកបានស្ទួន $(ax^2 + bx + c)^r$",
+          "formulaBox": "$$\\frac{A_1x + B_1}{x^2 + a^2} + \\frac{A_2x + B_2}{(x^2 + a^2)^2} + \\dots + \\frac{A_rx + B_r}{(x^2 + a^2)^r}$$",
+          "bullets": [
+            "ដូចករណីទី ២ ដែរ ត្រូវដាក់គ្រប់ស្វ័យគុណពី $1$ ដល់ $r$ ដោយភាគយកនីមួយៗជាដឺក្រេទី ១ ($A_k x + B_k$)",
+            "**ផ្នែក $x$**៖ $\\int \\frac{x}{(x^2 + a^2)^2}\\,dx = -\\frac{1}{2(x^2 + a^2)} + C$ (ប្រើ $u = x^2 + a^2$ ងាយៗ!)",
+            "**ផ្នែកថេរ**៖ $\\int \\frac{dx}{(x^2 + a^2)^2}$ ប្រើ **ជំនួសត្រីកោណមាត្រ $x = a\\tan\\theta$** (ពីចំណុច ៧.២)!"
+          ],
+          "teacherNotes": "ភ្ជាប់ចំណេះដឹង ៧.២ និង ៧.៣៖ ប្រសិនបើមាន B₂ ≠ 0 លើ (x² + a²)² យើងហៅជំនួសត្រីកោណមាត្រ x = a tan θ មកជួយភ្លាម!"
+        },
+        {
+          "slideNumber": 16,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៧៖ ករណីទី ៤ — $\\int \\frac{1 - x + 2x^2 - x^3}{x(x^2 + 1)^2}\\,dx$",
+          "formulaBox": "$$\\int \\left(\\frac{1}{x} - \\frac{x + 1}{x^2 + 1} + \\frac{x}{(x^2 + 1)^2}\\right)dx = \\ln|x| - \\frac{1}{2}\\ln(x^2 + 1) - \\arctan x - \\frac{1}{2(x^2 + 1)} + C$$",
+          "bullets": [
+            "សរសេរទម្រង់៖ $\\frac{A}{x} + \\frac{Bx + C}{x^2 + 1} + \\frac{Dx + E}{(x^2 + 1)^2}$ (មាន $5$ អញ្ញាត ស្មើដឺក្រេភាគបែង $5$!)",
+            "ផ្ទឹមមេគុណ៖ $1 - x + 2x^2 - x^3 = (A+B)x^4 + Cx^3 + (2A+B+D)x^2 + (C+E)x + A$",
+            "ដោះបាន៖ $A = 1, \\; B = -1, \\; C = -1, \\; D = 1, \\; E = 0$ រួចអាំងតេក្រាលតាមតួនីមួយៗ!"
+          ],
+          "teacherNotes": "ឱ្យនិស្សិតផ្ទៀងផ្ទាត់តម្លៃ A=1, B=-1, C=-1, D=1, E=0 ដោយជំនួស x = 1 លើអង្គទាំងពីរ៖ ឆ្វេង = 1/4, ស្តាំ = 1 - 1 + 1/4 = 1/4!"
+        },
+        {
+          "slideNumber": 17,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៨៖ ជំនួសបំប្លែងជាសនិទាន និងជំនួស Weierstrass ($t = \\tan\\frac{x}{2}$)",
+          "formulaBox": "$$t = \\tan\\frac{x}{2} \\implies \\sin x = \\frac{2t}{1 + t^2}, \\quad \\cos x = \\frac{1 - t^2}{1 + t^2}, \\quad dx = \\frac{2\\,dt}{1 + t^2}$$",
+          "bullets": [
+            "**ជំនួសបំបាត់ឫស**៖ ចំពោះ $\\int \\frac{\\sqrt{x + 4}}{x}\\,dx$ តាង $u = \\sqrt{x + 4}$ ($x = u^2 - 4, dx = 2u\\,du$)",
+            "បាន $\\int \\frac{2u^2}{u^2 - 4}\\,du = 2\\int \\left(1 + \\frac{4}{u^2 - 4}\\right)du = 2\\sqrt{x + 4} + 2\\ln\\left|\\frac{\\sqrt{x + 4} - 2}{\\sqrt{x + 4} + 2}\\right| + C$",
+            "**ជំនួស Weierstrass ($t = \\tan\\frac{x}{2}$)**៖ បម្លែងអនុគមន៍សនិទាននៃ $\\sin x, \\cos x$ ណាមួយ (ឧ. $\\int \\frac{dx}{2 + \\cos x}$) ទៅជាប្រភាគងាយ!"
+          ],
+          "teacherNotes": "ជំនួស Weierstrass (t-formulae) ត្រូវបានដាក់ឈ្មោះថាជា «ជំនួសសកល» ព្រោះវាបំប្លែងអាំងតេក្រាលត្រីកោណមាត្រសនិទានទាំងអស់ទៅជា Partial Fractions!"
+        },
+        {
+          "slideNumber": 18,
+          "slideType": "definition",
+          "heading": "កំហុសញឹកញាប់ទាំង ៤ ក្នុងចំណុច ៧.៣",
+          "bullets": [
+            "**កំហុស ១**៖ ភ្លេចចែកពហុធា (Long Division) នៅពេល **$\\deg P \\ge \\deg Q$** — នាំឱ្យខ្វះផ្នែកពហុធា $S(x)$!",
+            "**កំហុស ២**៖ ដាក់តែ $\\frac{A}{(x - r)^2}$ ដោយភ្លេចតួ $\\frac{A_1}{x - r}$ សម្រាប់កត្តាលីនេអ៊ែរស្ទួន",
+            "**កំហុស ៣**៖ ដាក់តែថេរ $\\frac{A}{x^2 + 4}$ ជំនួសឱ្យ **$\\frac{Ax + B}{x^2 + 4}$** សម្រាប់កត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន",
+            "**កំហុស ៤**៖ ភ្លេចបំបែកកត្តាឱ្យអស់ (ឧ. ទុក $x^2 - 4$ មិនបំបែកជា $(x-2)(x+2)$) ឬភ្លេចមេគុណ $\\frac{1}{a}$ ក្នុង $\\int \\frac{dx}{ax+b}$"
+          ],
+          "teacherNotes": "ពិនិត្យបញ្ជីទាំង ៤ នេះមុនពេលចាប់ផ្តើមដោះរកមេគុណ A, B, C ជានិច្ច!"
+        },
+        {
+          "slideNumber": 19,
+          "slideType": "practice",
+          "heading": "លំហាត់អនុវត្តរហ័សក្នុងថ្នាក់",
+          "bullets": [
+            "១) ប្រើក្បួនបិទបាំង Heaviside គណនា $\\int \\frac{5x + 1}{(x - 1)(x + 2)}\\,dx$",
+            "២) សរសេរទម្រង់បំបែកប្រភាគងាយ (មិនបាច់រកមេគុណ) នៃ $\\frac{x^3 + 1}{x^2(x - 3)(x^2 + 4)^2}$",
+            "៣) គណនា $\\int \\frac{x^2}{x^2 + 1}\\,dx$ ដោយវិធីបន្ថែម-ដក (ឬចែកពហុធា)"
+          ],
+          "teacherNotes": "ចម្លើយ៖ (1) 2 ln|x - 1| + 3 ln|x + 2| + C ; (2) A/x + B/x² + C/(x-3) + (Dx+E)/(x²+4) + (Fx+G)/(x²+4)² ; (3) x - arctan(x) + C ។"
+        },
+        {
+          "slideNumber": 20,
+          "slideType": "summary",
+          "heading": "សេចក្តីសង្ខេបខ្លឹមសារ ៧.៣",
+          "formulaBox": "$$\\text{ចែកពហុធា (បើ } \\deg P \\ge \\deg Q\\text{)} \\longrightarrow \\text{ដាក់កត្តា } Q(x) \\longrightarrow \\text{បំបែក ៤ ករណី} \\longrightarrow \\text{អាំងតេក្រាល (}\\ln, \\text{ស្វ័យគុណ}, \\arctan\\text{)}$$",
+          "bullets": [
+            "ក្បួន ៤ ជំហានអាចដោះស្រាយអាំងតេក្រាលនៃអនុគមន៍សនិទាន $\\frac{P(x)}{Q(x)}$ ទាំងអស់លើ $\\mathbb{R}$",
+            "ប្រើក្បួនបិទបាំង Heaviside ផ្សំជាមួយការផ្ទឹមមេគុណ និងការបំពេញការ៉េ ដើម្បីគណនាបានរហ័ស និងច្បាស់លាស់",
+            "ជំហានបន្ទាប់ (**៧.៤**): **ការប៉ាន់ស្មានអាំងតេក្រាលតាមលេខ (Trapezoidal & Simpson's Rule)**!"
+          ],
+          "teacherNotes": "បញ្ចប់ ៧.៣ ពេញលេញគ្រប់ករណី ត្រៀមបន្តទៅ ៧.៤ វិធីប៉ាន់ស្មានអាំងតេក្រាលតាមលេខ។"
+        }
+      ],
       "detailedReading": {
-        "introduction": "ខ្លឹមសារចំណុច **៧.៣ អាំងតេក្រាលនៃអនុគមន៍សនិទាន (ការបំបែកជាប្រភាគងាយ)** កំពុងត្រូវបានរៀបចំ។",
-        "sections": [],
-        "summary": ""
+        "introduction": "ចំណុច **៧.៣ អាំងតេក្រាលនៃអនុគមន៍សនិទាន (Partial Fractions)** បង្ហាញវិធីសាស្ត្រពេញលេញក្នុងការបម្លែងប្រភាគសនិទាន $\\frac{P(x)}{Q(x)}$ ឱ្យទៅជាផលបូកនៃពហុធា និងប្រភាគងាយៗ។ ដោយសារគ្រប់ពហុធាពិត $Q(x)$ សុទ្ធតែអាចដាក់ជាផលគុណកត្តាលីនេអ៊ែរ និងកត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន ($\\Delta < 0$) វិធីនេះធានាថាគ្រប់អនុគមន៍សនិទានទាំងអស់សុទ្ធតែមានព្រីមីទីវជាអនុគមន៍គ្រឹះ (ពហុធា, $\\ln$, និង $\\arctan$)។",
+        "sections": [
+          {
+            "subHeading": "៧.៣.១ ប្រភាគសុទ្ធ និងវិធីចែកពហុធា (Polynomial Long Division)",
+            "content": "**១. លក្ខខណ្ឌដំបូងមុនបំបែកប្រភាគងាយ**\n\nពិនិត្យដឺក្រេនៃពហុធាភាគយក $P(x)$ និងភាគបែង $Q(x)$ ជានិច្ច៖\n• **ប្រភាគសុទ្ធ (Proper Rational Function)**៖ $\\deg P < \\deg Q$ $\\implies$ បន្តទៅដាក់ភាគបែងជាផលគុណកត្តា និងបំបែកប្រភាគងាយភ្លាម។\n• **ប្រភាគមិនសុទ្ធ (Improper Rational Function)**៖ $\\deg P \\ge \\deg Q$ $\\implies$ ត្រូវអនុវត្ត **វិធីចែកពហុធាអឺគ្លីត** ជាមុនដើម្បីសរសេរ៖\n$$\\frac{P(x)}{Q(x)} = S(x) + \\frac{R(x)}{Q(x)}, \\qquad \\text{ដោយ } \\deg R(x) < \\deg Q(x)$$\n\n**២. គន្លឹះបន្ថែម-ដកសម្រាប់ករណីសាមញ្ញ**\n\nពេលខ្លះមិនចាំបាច់សង់តារាងចែកវែងទេ ឧទាហរណ៍៖\n$$\\frac{x^2}{x^2 + 1} = \\frac{(x^2 + 1) - 1}{x^2 + 1} = 1 - \\frac{1}{x^2 + 1} \\implies \\int \\frac{x^2}{x^2 + 1}\\,dx = x - \\arctan x + C$$",
+            "examples": [
+              {
+                "id": "ex-7-3-1-1",
+                "difficulty": "Easy",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\frac{x^2 + 3x + 5}{x + 1}\\,dx$ លើ $(-1, +\\infty)$។",
+                "steps": [
+                  "**ជំហាន ១ (ចែកពហុធា ព្រោះ $\\deg P = 2 \\ge \\deg Q = 1$)**៖\n$$x^2 + 3x + 5 = (x + 1)(x + 2) + 3 \\implies \\frac{x^2 + 3x + 5}{x + 1} = x + 2 + \\frac{3}{x + 1}$$",
+                  "**ជំហាន ២ (គណនាអាំងតេក្រាលតាមតួ)**៖\n$$\\int \\left(x + 2 + \\frac{3}{x + 1}\\right)dx = \\frac{x^2}{2} + 2x + 3\\ln|x + 1| + C$$"
+                ],
+                "finalAnswer": "$\\frac{x^2}{2} + 2x + 3\\ln|x + 1| + C$"
+              },
+              {
+                "id": "ex-7-3-1-2",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\frac{x^4 - 2x^2 + 4x + 1}{x^3 - x^2 - x + 1}\\,dx$។",
+                "steps": [
+                  "**ជំហាន ១ (ចែកពហុធា ព្រោះ $\\deg P = 4 \\ge \\deg Q = 3$)**៖\n$$(x + 1)(x^3 - x^2 - x + 1) = x^4 - 2x^2 + 1 \\implies \\frac{x^4 - 2x^2 + 4x + 1}{x^3 - x^2 - x + 1} = x + 1 + \\frac{4x}{x^3 - x^2 - x + 1}$$",
+                  "**ជំហាន ២ (ដាក់ភាគបែងជាកត្តា និងបំបែកប្រភាគងាយ)**៖ $x^3 - x^2 - x + 1 = (x - 1)^2(x + 1)$ និង\n$$\\frac{4x}{(x - 1)^2(x + 1)} = \\frac{1}{x - 1} + \\frac{2}{(x - 1)^2} - \\frac{1}{x + 1}$$",
+                  "**ជំហាន ៣ (គណនាអាំងតេក្រាលសរុប)**៖\n$$\\int \\left(x + 1 + \\frac{1}{x - 1} + \\frac{2}{(x - 1)^2} - \\frac{1}{x + 1}\\right)dx = \\frac{x^2}{2} + x + \\ln\\left|\\frac{x - 1}{x + 1}\\right| - \\frac{2}{x - 1} + C$$"
+                ],
+                "finalAnswer": "$\\frac{x^2}{2} + x + \\ln\\left|\\frac{x - 1}{x + 1}\\right| - \\frac{2}{x - 1} + C$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៧.៣.២ កត្តាលីនេអ៊ែរផ្សេងគ្នា, កត្តាលីនេអ៊ែរស្ទួន និងក្បួនបិទបាំង Heaviside",
+            "content": "**១. ករណីទី ១៖ កត្តាលីនេអ៊ែរផ្សេងគ្នា ($Q(x) = (a_1x+b_1)\\cdots(a_kx+b_k)$)**\n\n$$\\frac{P(x)}{Q(x)} = \\frac{A_1}{a_1 x + b_1} + \\frac{A_2}{a_2 x + b_2} + \\dots + \\frac{A_k}{a_k x + b_k}$$\n• **ក្បួនបិទបាំង Heaviside (Cover-Up Method)**៖ ដើម្បីរក $A_i$ ត្រូវបិទបាំងកត្តា $(a_i x + b_i)$ ក្នុងភាគបែង រួចជំនួសឫស $x = -\\frac{b_i}{a_i}$ ទៅក្នុងកន្សោមដែលនៅសល់។\n\n**២. ករណីទី ២៖ កត្តាលីនេអ៊ែរស្ទួន $(ax + b)^r$ ($r \\ge 2$)**\n\nត្រូវដាក់គ្រប់ស្វ័យគុណទាំងអស់ពី $1$ ដល់ $r$៖\n$$\\frac{A_1}{ax + b} + \\frac{A_2}{(ax + b)^2} + \\dots + \\frac{A_r}{(ax + b)^r}$$\n• អាំងតេក្រាលតួទី ១៖ $\\int \\frac{dx}{ax + b} = \\frac{1}{a}\\ln|ax + b| + C$។\n• អាំងតេក្រាលតួទី $m \\ge 2$៖ $\\int \\frac{dx}{(ax + b)^m} = -\\frac{1}{a(m - 1)(ax + b)^{m - 1}} + C$។",
+            "visualGraph": {
+              "preset": "partial-fractions-split",
+              "caseType": "distinct",
+              "probeX": 0.5,
+              "captionKh": "ក្រាបអន្តរកម្មបង្ហាញការបំបែក f(x) = f₁(x) + f₂(x) សម្រាប់ទាំង ៣ ករណី និងផ្ទៀងផ្ទាត់តម្លៃលេខផ្ទាល់"
+            },
+            "examples": [
+              {
+                "id": "ex-7-3-2-1",
+                "difficulty": "Easy",
+                "problem": "ប្រើក្បួនបិទបាំង Heaviside គណនា $\\int \\frac{7x - 1}{x^2 - x - 6}\\,dx$។",
+                "steps": [
+                  "**ជំហាន ១ (ដាក់ភាគបែងជាកត្តា)**៖ $x^2 - x - 6 = (x - 3)(x + 2)$។ សរសេរ $\\frac{7x - 1}{(x - 3)(x + 2)} = \\frac{A}{x - 3} + \\frac{B}{x + 2}$។",
+                  "**ជំហាន ២ (រក $A, B$ តាមក្បួនបិទបាំង)**៖\n• បិទ $(x - 3)$ ជំនួស $x = 3$៖ $A = \\frac{7(3) - 1}{3 + 2} = \\frac{20}{5} = 4$\n• បិទ $(x + 2)$ ជំនួស $x = -2$៖ $B = \\frac{7(-2) - 1}{-2 - 3} = \\frac{-15}{-5} = 3$",
+                  "**ជំហាន ៣ (គណនាអាំងតេក្រាល)**៖\n$$\\int \\left(\\frac{4}{x - 3} + \\frac{3}{x + 2}\\right)dx = 4\\ln|x - 3| + 3\\ln|x + 2| + C$$"
+                ],
+                "finalAnswer": "$4\\ln|x - 3| + 3\\ln|x + 2| + C$"
+              },
+              {
+                "id": "ex-7-3-2-2",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាលកត្តាលីនេអ៊ែរស្ទួន $\\int \\frac{x^2 + 2x + 3}{(x - 1)(x + 1)^2}\\,dx$។",
+                "steps": [
+                  "**ជំហាន ១ (ទម្រង់បំបែក)**៖\n$$\\frac{x^2 + 2x + 3}{(x - 1)(x + 1)^2} = \\frac{A}{x - 1} + \\frac{B}{x + 1} + \\frac{C}{(x + 1)^2}$$\n$$x^2 + 2x + 3 = A(x + 1)^2 + B(x - 1)(x + 1) + C(x - 1)$$",
+                  "**ជំហាន ២ (រក $A, B, C$)**៖\n• ជំនួស $x = 1$៖ $6 = 4A \\implies A = \\frac{3}{2}$\n• ជំនួស $x = -1$៖ $2 = -2C \\implies C = -1$\n• ផ្ទឹមមេគុណ $x^2$៖ $1 = A + B \\implies B = 1 - \\frac{3}{2} = -\\frac{1}{2}$",
+                  "**ជំហាន ៣ (គណនាអាំងតេក្រាល)**៖\n$$\\int \\left(\\frac{3/2}{x - 1} - \\frac{1/2}{x + 1} - \\frac{1}{(x + 1)^2}\\right)dx = \\frac{3}{2}\\ln|x - 1| - \\frac{1}{2}\\ln|x + 1| + \\frac{1}{x + 1} + C$$"
+                ],
+                "finalAnswer": "$\\frac{3}{2}\\ln|x - 1| - \\frac{1}{2}\\ln|x + 1| + \\frac{1}{x + 1} + C$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៧.៣.៣ កត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន ($\\Delta < 0$), ការបំពេញការ៉េ និងកត្តាស្ទួន",
+            "content": "**១. ករណីទី ៣៖ កត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន ($ax^2 + bx + c$, $\\Delta = b^2 - 4ac < 0$)**\n\nត្រូវដាក់ភាគយកជាពហុធាដឺក្រេទី ១ គឺ $\\frac{Ax + B}{ax^2 + bx + c}$។ ដើម្បីគណនាអាំងតេក្រាល៖\n• **ជំហាន ១**៖ បំបែកភាគយកឱ្យចេញដេរីវេនៃភាគបែង $(ax^2 + bx + c)' = 2ax + b$ បូកចំនួនថេរ៖\n$$Ax + B = \\frac{A}{2a}(2ax + b) + \\left(B - \\frac{Ab}{2a}\\right)$$\n• **ជំហាន ២**៖ ផ្នែកទី ១ ចេញ **$\\frac{A}{2a}\\ln(ax^2 + bx + c)$** ភ្លាម ឯផ្នែកទី ២ បំពេញការ៉េភាគបែង $(x + p)^2 + q^2$ ដើម្បីចេញ **$\\arctan$**។\n\n**២. ករណីទី ៤៖ កត្តាដឺក្រេទី ២ ស្ទួន $(ax^2 + bx + c)^r$**\n\nសរសេរ $\\sum_{k=1}^r \\frac{A_k x + B_k}{(ax^2 + bx + c)^k}$ ដោយតួ $\\int \\frac{x}{(x^2 + a^2)^k}\\,dx$ ប្រើ $u = x^2 + a^2$ ឯតួ $\\int \\frac{dx}{(x^2 + a^2)^k}$ ប្រើជំនួសត្រីកោណមាត្រ $x = a\\tan\\theta$។",
+            "examples": [
+              {
+                "id": "ex-7-3-3-1",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\frac{3x^2 + x + 4}{x^3 + x}\\,dx$។",
+                "steps": [
+                  "**ជំហាន ១ (ដាក់កត្តា និងបំបែក)**៖ $x^3 + x = x(x^2 + 1)$ និង\n$$\\frac{3x^2 + x + 4}{x(x^2 + 1)} = \\frac{A}{x} + \\frac{Bx + C}{x^2 + 1} \\implies 3x^2 + x + 4 = (A + B)x^2 + Cx + A$$",
+                  "**ជំហាន ២ (ផ្ទឹមមេគុណ)**៖ $A = 4$, $C = 1$, $B = 3 - 4 = -1$។",
+                  "**ជំហាន ៣ (គណនាអាំងតេក្រាល)**៖\n$$\\int \\left(\\frac{4}{x} - \\frac{x}{x^2 + 1} + \\frac{1}{x^2 + 1}\\right)dx = 4\\ln|x| - \\frac{1}{2}\\ln(x^2 + 1) + \\arctan x + C$$"
+                ],
+                "finalAnswer": "$4\\ln|x| - \\frac{1}{2}\\ln(x^2 + 1) + \\arctan x + C$"
+              },
+              {
+                "id": "ex-7-3-3-2",
+                "difficulty": "Hard",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\frac{3x + 2}{x^2 + 4x + 13}\\,dx$ លើ $\\mathbb{R}$។",
+                "steps": [
+                  "**ជំហាន ១ (ពិនិត្យ $\\Delta$ និងបំពេញការ៉េ)**៖ $\\Delta = 16 - 52 = -36 < 0$, $x^2 + 4x + 13 = (x + 2)^2 + 3^2$។",
+                  "**ជំហាន ២ (បង្កើតដេរីវេភាគបែង $2x + 4$ នៅភាគយក)**៖\n$$3x + 2 = \\frac{3}{2}(2x + 4) - 4$$",
+                  "**ជំហាន ៣ (អាំងតេក្រាលទាំង ២ ផ្នែក)**៖\n$$\\frac{3}{2}\\int \\frac{2x + 4}{x^2 + 4x + 13}\\,dx - 4\\int \\frac{dx}{(x + 2)^2 + 3^2} = \\frac{3}{2}\\ln(x^2 + 4x + 13) - \\frac{4}{3}\\arctan\\left(\\frac{x + 2}{3}\\right) + C$$"
+                ],
+                "finalAnswer": "$\\frac{3}{2}\\ln(x^2 + 4x + 13) - \\frac{4}{3}\\arctan\\left(\\frac{x + 2}{3}\\right) + C$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៧.៣.៤ ជំនួសបំប្លែងជាសនិទាន (Rationalizing Substitution & Weierstrass $t = \\tan\\frac{x}{2}$)",
+            "content": "**១. ជំនួសបំបាត់ឫស (Rationalizing Substitutions)**\n\nអាំងតេក្រាលខ្លះមិនទាន់ជាអនុគមន៍សនិទានទេ ប៉ុន្តែអាចក្លាយជាសនិទានភ្លាមតាមការប្តូរអថេរ៖\n• បើមាន $\\sqrt[n]{ax + b}$៖ តាង $u = \\sqrt[n]{ax + b}$។\n• បើមានឫសច្រើនលំដាប់ដូច $\\sqrt{x}$ និង $\\sqrt[3]{x}$៖ តាង $u = x^{1/\\operatorname{lcm}(2,3)} = x^{1/6}$។\n• បើមានអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែលដូច $\\int \\frac{e^x}{e^{2x} - 1}\\,dx$៖ តាង $u = e^x$ ($du = e^x\\,dx$)។\n\n**២. ជំនួសសកល Weierstrass ($t = \\tan\\frac{x}{2}$)**\n\nចំពោះអនុគមន៍សនិទានណាមួយនៃ $\\sin x$ និង $\\cos x$ តាង $t = \\tan\\frac{x}{2}$ ($-\\pi < x < \\pi$)៖\n$$\\sin x = \\frac{2t}{1 + t^2}, \\qquad \\cos x = \\frac{1 - t^2}{1 + t^2}, \\qquad dx = \\frac{2\\,dt}{1 + t^2}$$\nជំនួសនេះបម្លែងអាំងតេក្រាលត្រីកោណមាត្រសនិទានគ្រប់ប្រភេទទៅជាអាំងតេក្រាលសនិទានតាម $t$!",
+            "examples": [
+              {
+                "id": "ex-7-3-4-1",
+                "difficulty": "Medium",
+                "problem": "គណនាអាំងតេក្រាល $\\int \\frac{dx}{\\sqrt{x} - \\sqrt[3]{x}}$ ($x > 0, x \\neq 1$)។",
+                "steps": [
+                  "**ជំហាន ១ (តាង $u = x^{1/6}$, ព្រោះ $\\operatorname{lcm}(2, 3) = 6$)**៖ $x = u^6$, $dx = 6u^5\\,du$, $\\sqrt{x} = u^3$, $\\sqrt[3]{x} = u^2$៖\n$$\\int \\frac{6u^5\\,du}{u^3 - u^2} = 6\\int \\frac{u^3}{u - 1}\\,du$$",
+                  "**ជំហាន ២ (ចែកពហុធា និងជំនួសត្រឡប់)**៖ $\\frac{u^3}{u - 1} = u^2 + u + 1 + \\frac{1}{u - 1}$៖\n$$= 6\\left(\\frac{u^3}{3} + \\frac{u^2}{2} + u + \\ln|u - 1|\\right) + C = 2\\sqrt{x} + 3\\sqrt[3]{x} + 6\\sqrt[6]{x} + 6\\ln\\left|\\sqrt[6]{x} - 1\\right| + C$$"
+                ],
+                "finalAnswer": "$2\\sqrt{x} + 3\\sqrt[3]{x} + 6\\sqrt[6]{x} + 6\\ln|\\sqrt[6]{x} - 1| + C$"
+              },
+              {
+                "id": "ex-7-3-4-2",
+                "difficulty": "Hard",
+                "problem": "ប្រើជំនួស Weierstrass $t = \\tan\\frac{x}{2}$ គណនា $\\int \\frac{dx}{2 + \\cos x}$ លើ $(-\\pi, \\pi)$។",
+                "steps": [
+                  "**ជំហាន ១ (ជំនួស $\\cos x = \\frac{1 - t^2}{1 + t^2}$ និង $dx = \\frac{2\\,dt}{1 + t^2}$)**៖\n$$2 + \\cos x = 2 + \\frac{1 - t^2}{1 + t^2} = \\frac{3 + t^2}{1 + t^2} \\implies \\int \\frac{2\\,dt / (1 + t^2)}{(3 + t^2)/(1 + t^2)} = \\int \\frac{2\\,dt}{t^2 + (\\sqrt{3})^2}$$",
+                  "**ជំហាន ២ (អាំងតេក្រាល និងជំនួសត្រឡប់)**៖\n$$= \\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{t}{\\sqrt{3}}\\right) + C = \\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{\\tan(x/2)}{\\sqrt{3}}\\right) + C$$"
+                ],
+                "finalAnswer": "$\\frac{2}{\\sqrt{3}}\\arctan\\left(\\frac{\\tan(x/2)}{\\sqrt{3}}\\right) + C$"
+              }
+            ]
+          }
+        ],
+        "summary": "ដើម្បីគណនា $\\int \\frac{P(x)}{Q(x)}\\,dx$៖ (១) ពិនិត្យដឺក្រេ ហើយចែកពហុធាបើ $\\deg P \\ge \\deg Q$, (២) ដាក់ $Q(x)$ ជាផលគុណកត្តាលីនេអ៊ែរ និងកត្តាដឺក្រេទី ២ ($\\Delta < 0$), (៣) បំបែកតាមករណីទាំង ៤ រួចរកមេគុណដោយក្បួនបិទបាំង Heaviside និងផ្ទឹមមេគុណ, និង (៤) គណនាអាំងតេក្រាលចេញ $\\ln$, ស្វ័យគុណ, ឬ $\\arctan$។"
       },
-      "workedExamples": [],
-      "practiceExercises": [],
-      "videos": []
+      "workedExamples": [
+        {
+          "id": "we-7-3-1",
+          "difficulty": "Easy",
+          "problem": "គណនាអាំងតេក្រាលកំណត់ $\\int_2^3 \\frac{2x + 1}{x^2 - 1}\\,dx$។",
+          "steps": [
+            "**ជំហាន ១ (បំបែកប្រភាគងាយដោយក្បួនបិទបាំង)**៖ $x^2 - 1 = (x - 1)(x + 1)$៖\n• $A = \\left.\\frac{2x + 1}{x + 1}\\right|_{x=1} = \\frac{3}{2}$, $\\quad B = \\left.\\frac{2x + 1}{x - 1}\\right|_{x=-1} = \\frac{-1}{-2} = \\frac{1}{2}$។",
+            "**ជំហាន ២ (គណនាអាំងតេក្រាលកំណត់)**៖\n$$\\left[\\frac{3}{2}\\ln|x - 1| + \\frac{1}{2}\\ln|x + 1|\\right]_2^3 = \\left(\\frac{3}{2}\\ln 2 + \\frac{1}{2}\\ln 4\\right) - \\left(0 + \\frac{1}{2}\\ln 3\\right)$$\n$$= \\frac{5}{2}\\ln 2 - \\frac{1}{2}\\ln 3 = \\frac{1}{2}\\ln\\left(\\frac{32}{3}\\right)$$"
+          ],
+          "finalAnswer": "$\\frac{1}{2}\\ln\\left(\\frac{32}{3}\\right)$"
+        },
+        {
+          "id": "we-7-3-2",
+          "difficulty": "Medium",
+          "problem": "គណនាអាំងតេក្រាលមិនកំណត់ $\\int \\frac{5x^2 + 3x - 2}{x^3 + 2x^2}\\,dx$។",
+          "steps": [
+            "**ជំហាន ១ (ដាក់កត្តា និងទម្រង់កត្តាលីនេអ៊ែរស្ទួន)**៖ $x^3 + 2x^2 = x^2(x + 2)$៖\n$$\\frac{5x^2 + 3x - 2}{x^2(x + 2)} = \\frac{A}{x} + \\frac{B}{x^2} + \\frac{C}{x + 2} \\implies 5x^2 + 3x - 2 = Ax(x + 2) + B(x + 2) + Cx^2$$",
+            "**ជំហាន ២ (រក $A, B, C$)**៖\n• ជំនួស $x = 0 \\implies 2B = -2 \\implies B = -1$\n• ជំនួស $x = -2 \\implies 4C = 12 \\implies C = 3$\n• ផ្ទឹមមេគុណ $x^2 \\implies A + C = 5 \\implies A = 2$",
+            "**ជំហាន ៣ (អាំងតេក្រាលតាមតួ)**៖\n$$\\int \\left(\\frac{2}{x} - \\frac{1}{x^2} + \\frac{3}{x + 2}\\right)dx = 2\\ln|x| + \\frac{1}{x} + 3\\ln|x + 2| + C$$"
+          ],
+          "finalAnswer": "$2\\ln|x| + \\frac{1}{x} + 3\\ln|x + 2| + C$"
+        },
+        {
+          "id": "we-7-3-3",
+          "difficulty": "Hard",
+          "problem": "ប្រើជំនួស Weierstrass $t = \\tan\\frac{x}{2}$ គណនា $\\int \\frac{dx}{1 + \\sin x + \\cos x}$ លើ $(-\\frac{\\pi}{2}, \\pi)$។",
+          "steps": [
+            "**ជំហាន ១ (ជំនួសរូបមន្ត $t = \\tan\\frac{x}{2}$)**៖\n$$1 + \\sin x + \\cos x = 1 + \\frac{2t}{1 + t^2} + \\frac{1 - t^2}{1 + t^2} = \\frac{(1 + t^2) + 2t + (1 - t^2)}{1 + t^2} = \\frac{2(1 + t)}{1 + t^2}$$",
+            "**ជំហាន ២ (សម្រួល និងអាំងតេក្រាល)**៖\n$$\\int \\frac{\\frac{2\\,dt}{1 + t^2}}{\\frac{2(1 + t)}{1 + t^2}} = \\int \\frac{dt}{1 + t} = \\ln|1 + t| + C = \\ln\\left|1 + \\tan\\frac{x}{2}\\right| + C$$"
+          ],
+          "finalAnswer": "$\\ln\\left|1 + \\tan\\frac{x}{2}\\right| + C$"
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "pe-7-3-1",
+          "difficulty": "Easy",
+          "type": "mcq",
+          "question": "ក្នុងចំណោមអាំងតេក្រាលខាងក្រោម តើមួយណា **ត្រូវតែចែកពហុធា (Long Division)** ជាមុន មុនបំបែកជាប្រភាគងាយ?",
+          "options": [
+            "$\\int \\frac{x^3 + 1}{x^2 - 4}\\,dx$",
+            "$\\int \\frac{2x + 5}{x^2 - 4}\\,dx$",
+            "$\\int \\frac{x^2 + 1}{x^3 - x}\\,dx$",
+            "$\\int \\frac{7}{(x - 1)(x + 3)}\\,dx$"
+          ],
+          "correctIndex": 0,
+          "hint": "ប្រភាគមិនសុទ្ធកើតឡើងនៅពេលដឺក្រេភាគយកធំជាង ឬស្មើដឺក្រេភាគបែង ($\\deg P \\ge \\deg Q$)។",
+          "explanation": "មានតែ $\\frac{x^3 + 1}{x^2 - 4}$ ដែលមាន $\\deg P = 3 \\ge \\deg Q = 2$ (ប្រភាគមិនសុទ្ធ) ដូច្នេះត្រូវចែកពហុធាមុន។"
+        },
+        {
+          "id": "pe-7-3-2",
+          "difficulty": "Easy",
+          "type": "mcq",
+          "question": "តើទម្រង់បំបែកជាប្រភាគងាយត្រឹមត្រូវនៃ $\\frac{3x + 5}{(x - 2)^2(x^2 + 4)}$ គឺជាមួយណា?",
+          "options": [
+            "$\\frac{A}{x - 2} + \\frac{B}{(x - 2)^2} + \\frac{Cx + D}{x^2 + 4}$",
+            "$\\frac{A}{(x - 2)^2} + \\frac{Bx + C}{x^2 + 4}$",
+            "$\\frac{A}{x - 2} + \\frac{B}{(x - 2)^2} + \\frac{C}{x^2 + 4}$",
+            "$\\frac{A}{x - 2} + \\frac{Bx + C}{(x - 2)^2} + \\frac{Dx + E}{x^2 + 4}$"
+          ],
+          "correctIndex": 0,
+          "hint": "កត្តាស្ទួន $(x - 2)^2$ ត្រូវមាន ២ តួ ហើយកត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន $x^2 + 4$ ត្រូវមានភាគយកដឺក្រេទី ១ ($Cx + D$)។",
+          "explanation": "ភាគបែងមានដឺក្រេ $4$ ដូច្នេះត្រូវមាន $4$ មេគុណមិនស្គាល់៖ $\\frac{A}{x - 2} + \\frac{B}{(x - 2)^2} + \\frac{Cx + D}{x^2 + 4}$។"
+        },
+        {
+          "id": "pe-7-3-3",
+          "difficulty": "Medium",
+          "type": "short-answer",
+          "question": "រកតម្លៃមេគុណ $A$ ក្នុងការបំបែក $\\frac{7x + 2}{(x - 1)(x + 2)} = \\frac{A}{x - 1} + \\frac{B}{x + 2}$ (បំពេញជាលេខ)។",
+          "placeholder": "បញ្ចូលតម្លៃ A...",
+          "expectedAnswers": [
+            "3"
+          ],
+          "hint": "ប្រើក្បួនបិទបាំង Heaviside៖ បិទ $(x - 1)$ ហើយជំនួស $x = 1$ ចូល $\\frac{7x + 2}{x + 2}$។",
+          "explanation": "$A = \\frac{7(1) + 2}{1 + 2} = \\frac{9}{3} = 3$ (និង $B = 4$ ដោយ $3(x+2) + 4(x-1) = 7x + 2$)។"
+        },
+        {
+          "id": "pe-7-3-4",
+          "difficulty": "Medium",
+          "type": "mcq",
+          "question": "គណនាអាំងតេក្រាល $\\int \\frac{dx}{x^2 - 9}$ ($|x| > 3$)៖",
+          "options": [
+            "$\\frac{1}{6}\\ln\\left|\\frac{x - 3}{x + 3}\\right| + C$",
+            "$\\frac{1}{3}\\ln\\left|\\frac{x - 3}{x + 3}\\right| + C$",
+            "$\\frac{1}{3}\\arctan\\left(\\frac{x}{3}\\right) + C$",
+            "$\\frac{1}{6}\\ln\\left|\\frac{x + 3}{x - 3}\\right| + C$"
+          ],
+          "correctIndex": 0,
+          "hint": "ប្រើរូបមន្ត $\\int \\frac{dx}{x^2 - a^2} = \\frac{1}{2a}\\ln\\left|\\frac{x - a}{x + a}\\right| + C$ ដោយ $a = 3$។",
+          "explanation": "$\\frac{1}{x^2 - 9} = \\frac{1}{6}\\left(\\frac{1}{x - 3} - \\frac{1}{x + 3}\\right) \\implies \\frac{1}{6}\\ln\\left|\\frac{x - 3}{x + 3}\\right| + C$។"
+        },
+        {
+          "id": "pe-7-3-5",
+          "difficulty": "Hard",
+          "type": "short-answer",
+          "question": "រកតម្លៃមេគុណ $B$ ក្នុងការបំបែក $\\frac{6x^2 + 3x + 2}{x(x^2 + 1)} = \\frac{A}{x} + \\frac{Bx + C}{x^2 + 1}$ (បំពេញជាលេខ)។",
+          "placeholder": "បញ្ចូលតម្លៃ B...",
+          "expectedAnswers": [
+            "4"
+          ],
+          "hint": "គុណនឹង $x(x^2 + 1)$ បាន $6x^2 + 3x + 2 = (A + B)x^2 + Cx + A$ រួចរក $A$ ពីតួថេរ មុនរក $B$។",
+          "explanation": "ផ្ទឹមមេគុណបាន $A = 2$, $C = 3$ និង $A + B = 6 \\implies B = 4$។"
+        },
+        {
+          "id": "pe-7-3-6",
+          "difficulty": "Hard",
+          "type": "mcq",
+          "question": "គណនាអាំងតេក្រាលកំណត់ $\\int_2^4 \\frac{2}{x^2 - 1}\\,dx$៖",
+          "options": [
+            "$\\ln\\left(\\frac{9}{5}\\right)$",
+            "$\\ln\\left(\\frac{5}{9}\\right)$",
+            "$\\frac{1}{2}\\ln\\left(\\frac{9}{5}\\right)$",
+            "$\\ln\\left(\\frac{3}{5}\\right)$"
+          ],
+          "correctIndex": 0,
+          "hint": "បំបែក $\\frac{2}{x^2 - 1} = \\frac{1}{x - 1} - \\frac{1}{x + 1}$ រួចជំនួសគោលពី $2$ ដល់ $4$។",
+          "explanation": "$\\left[\\ln\\left|\\frac{x - 1}{x + 1}\\right|\\right]_2^4 = \\ln\\left(\\frac{3}{5}\\right) - \\ln\\left(\\frac{1}{3}\\right) = \\ln\\left(\\frac{3}{5}\\cdot 3\\right) = \\ln\\left(\\frac{9}{5}\\right)$។"
+        }
+      ],
+      "videos": [
+        {
+          "id": "vid-7-3-1",
+          "titleKh": "អាំងតេក្រាលនៃអនុគមន៍សនិទាន — ការបំបែកជាប្រភាគងាយ (Partial Fractions)",
+          "youtubeId": "",
+          "duration": "24:00",
+          "descriptionKh": "ពន្យល់លម្អិតពីវិធីចែកពហុធា ទម្រង់បំបែកទាំង ៤ ករណី ក្បួនបិទបាំង Heaviside ការបំពេញការ៉េ និងជំនួស Weierstrass t = tan(x/2)",
+          "outline": [
+            "00:00 - ប្រភាគសុទ្ធ និងវិធីចែកពហុធា (Polynomial Long Division)",
+            "05:30 - ករណីទី ១-២៖ កត្តាលីនេអ៊ែរផ្សេងគ្នា, កត្តាស្ទួន និងក្បួនបិទបាំង Heaviside",
+            "12:30 - ករណីទី ៣-៤៖ កត្តាដឺក្រេទី ២ មិនអាចបំបែកបាន (Δ < 0) និងការបំពេញការ៉េ",
+            "19:00 - ជំនួសបំបាត់ឫស និងជំនួសសកល Weierstrass t = tan(x/2)"
+          ]
+        }
+      ]
     },
     {
       "id": "7.4",

@@ -1,12 +1,14 @@
 {
   "name": "math-web-app",
-  "version": "1.4.1",
+  "version": "1.4.5",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dict:export": "node scripts/dict-csv.mjs export",
+    "dict:import": "node scripts/dict-csv.mjs import"
   },
   "dependencies": {
     "firebase": "^13.3.0",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import {
   TrendingUp,
@@ -8,6 +8,7 @@ import {
   Grid3X3,
   Orbit,
   BookOpen,
+  BookA,
   GraduationCap,
   ArrowRight,
   Sparkles,
@@ -26,12 +27,18 @@ import {
   X,
   Clock,
   ShieldCheck,
+  Search,
+  Languages,
 } from "lucide-react";
 import { APP_VERSION } from "@/lib/appConfig";
 import AuthButton from "@/components/auth/AuthButton";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import { useAuth } from "@/components/auth/AuthContext";
 import Footer from "@/components/layout/Footer";
+import MathText from "@/components/common/MathText";
+import MathDictionaryModal from "@/components/common/MathDictionaryModal";
+import mathDictionaryData from "@/data/mathDictionary.json";
+import { searchDictionaryEntries } from "@/lib/mathDictionarySearch";
 
 const SUBJECT_THEMES = {
   "logic-proofs": {
@@ -203,6 +210,16 @@ function groupSubjectsByLevel(subjects) {
   return groups;
 }
 
+const QUICK_DICT_CHIPS = [
+  "ដេរីវេ",
+  "អាំងតេក្រាល",
+  "ម៉ាទ្រីស",
+  "Continuité",
+  "Eigenvalue",
+  "Limite",
+  "ចំណុចគ្រឹះ",
+];
+
 export default function SubjectHub({ subjects = [] }) {
   const { isAdmin, accessConfig } = useAuth();
   const visibleSubjects = isAdmin
@@ -213,6 +230,27 @@ export default function SubjectHub({ subjects = [] }) {
   const levelGroups = groupSubjectsByLevel(visibleSubjects);
   const [upcomingSubject, setUpcomingSubject] = useState(null);
   const [isTearing, setIsTearing] = useState(false);
+
+  // Trilingual Math Dictionary quick-search & modal state
+  const [quickDictQuery, setQuickDictQuery] = useState("");
+  const [isDictOpen, setIsDictOpen] = useState(false);
+  const [dictInitialQuery, setDictInitialQuery] = useState("");
+  const [dictSelectedId, setDictSelectedId] = useState(null);
+
+  const quickDictMatches = useMemo(() => {
+    const q = quickDictQuery.trim();
+    if (!q) return [];
+    return searchDictionaryEntries(mathDictionaryData.entries, { query: q }).slice(
+      0,
+      5
+    );
+  }, [quickDictQuery]);
+
+  const openDictionary = (queryStr = quickDictQuery, selectedId = null) => {
+    setDictInitialQuery(queryStr || "");
+    setDictSelectedId(selectedId);
+    setIsDictOpen(true);
+  };
 
   const handleClosePopup = () => {
     if (isTearing) return;
@@ -243,7 +281,16 @@ export default function SubjectHub({ subjects = [] }) {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#fdbcbc] bg-[#ffe9e8] px-3 py-1 text-xs font-bold text-[#9c0329]">
+            <button
+              type="button"
+              onClick={() => openDictionary("", null)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#fdbcbc] bg-[#ffe9e8] px-2.5 py-1.5 text-xs font-bold text-[#9c0329] hover:bg-[#ffd3d2] transition cursor-pointer"
+              title="បើកបទានុក្រមគណិតវិទ្យា (ខ្មែរ • អង់គ្លេស • បារាំង)"
+            >
+              <BookA className="h-3.5 w-3.5 text-[#db073d]" />
+              <span className="hidden sm:inline">បទានុក្រម</span>
+            </button>
+            <span className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#fdbcbc] bg-[#ffe9e8] px-3 py-1 text-xs font-bold text-[#9c0329]">
               <Sparkles className="h-3.5 w-3.5 text-[#db073d]" />
               បណ្ណាល័យសៀវភៅ ({subjects.length} មុខវិជ្ជា)
             </span>
@@ -268,6 +315,158 @@ export default function SubjectHub({ subjects = [] }) {
 
       {/* Main Bookshelf Hub */}
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-20 pb-8 sm:px-6 sm:pt-24 lg:px-8 lg:pb-10">
+        {/* Top Floating Trilingual Math Dictionary Quick-Search Card */}
+        <section
+          aria-label="បទានុក្រមគណិតវិទ្យាត្រីភាសា"
+          className="mb-8 rounded-3xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-gradient-to-br from-white via-[#fffafa] to-[#fff1f2] dark:from-[#211218] dark:via-[#1b0e13] dark:to-[#27111a] p-4 sm:p-5 lg:p-6 shadow-[0_18px_45px_-20px_rgba(219,7,61,0.22)] animate-obj-up"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+            <div className="flex items-start sm:items-center gap-3 min-w-0">
+              <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#db073d] to-[#9c0329] text-white shadow-md shadow-[#db073d]/25">
+                <BookA className="h-5 w-5 sm:h-6 sm:w-6" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-base sm:text-lg font-bold text-[#160002] dark:text-[#fbecee] leading-snug khmer-prose">
+                    បទានុក្រមគណិតវិទ្យា
+                  </h2>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#fdbcbc] dark:border-[#db073d]/40 bg-[#ffe9e8] dark:bg-[#db073d]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#9c0329] dark:text-[#ff9eb3]">
+                    <Languages className="h-3 w-3" />
+                    ខ្មែរ • English • Français
+                  </span>
+                  <span className="hidden sm:inline-flex items-center rounded-full border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#241319] px-2.5 py-0.5 text-[11px] font-bold text-[#7e021f] dark:text-[#e6bfc5]">
+                    {mathDictionaryData.meta.totalTerms} ពាក្យ (A–Z)
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs sm:text-sm text-[#47010d] dark:text-[#d8a7b1] khmer-prose">
+                  ស្វែងរកពាក្យបច្ចេកទេសគណិតវិទ្យា និយមន័យ និងរូបមន្តជាភាសាខ្មែរ អង់គ្លេស ឬបារាំងបានភ្លាមៗ។
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => openDictionary(quickDictQuery, null)}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#db073d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm shadow-[#db073d]/25 hover:bg-[#bb0533] active:scale-[0.98] transition cursor-pointer"
+            >
+              <span>បើកបទានុក្រមពេញ</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          {/* Instant Trilingual Search Bar */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              openDictionary(quickDictQuery, null);
+            }}
+            className="mt-4 relative"
+          >
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 sm:h-5 sm:w-5 -translate-y-1/2 text-[#db073d]" />
+            <input
+              type="text"
+              value={quickDictQuery}
+              onChange={(e) => setQuickDictQuery(e.target.value)}
+              placeholder="ស្វែងរកពាក្យគណិតវិទ្យា (ឧ. ដេរីវេ, integral, dérivée, ម៉ាទ្រីស, limite, eigenvalue)..."
+              className="w-full rounded-2xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-white dark:bg-[#130a0d] py-3 pl-11 pr-24 sm:pr-28 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#9c0329]/50 dark:placeholder:text-[#d8a7b1]/50 shadow-2xs focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
+            />
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+              {quickDictQuery && (
+                <button
+                  type="button"
+                  onClick={() => setQuickDictQuery("")}
+                  aria-label="លុបពាក្យស្វែងរក"
+                  className="rounded-lg p-1.5 text-[#7e021f] hover:bg-[#ffe9e8] transition cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+              <button
+                type="submit"
+                className="rounded-xl bg-[#ffe9e8] dark:bg-[#db073d]/25 px-3 py-1.5 text-xs font-bold text-[#9c0329] dark:text-[#ff9eb3] hover:bg-[#ffd3d2] transition cursor-pointer"
+              >
+                ស្វែងរក
+              </button>
+            </div>
+          </form>
+
+          {/* Instant Live Preview Dropdown Results OR Quick Suggestion Chips */}
+          {quickDictQuery.trim() ? (
+            <div className="mt-3 space-y-2">
+              {quickDictMatches.length === 0 ? (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-[#fdbcbc] dark:border-[#5b2c39] bg-white/80 dark:bg-[#1a0e13] px-4 py-3 text-xs sm:text-sm text-[#620116] dark:text-[#d8a7b1]">
+                  <span>
+                    រកមិនឃើញពាក្យ «{quickDictQuery}» ទេ — សាកល្បងពាក្យខ្លីជាងនេះជា ខ្មែរ / EN / FR។
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => openDictionary("", null)}
+                    className="font-bold text-[#db073d] hover:underline cursor-pointer"
+                  >
+                    មើលបញ្ជី A–Z ទាំងអស់
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    {quickDictMatches.map((entry) => (
+                      <button
+                        key={entry.id}
+                        type="button"
+                        onClick={() => openDictionary(quickDictQuery, entry.id)}
+                        className="group flex flex-col justify-between rounded-2xl border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#1e1015] p-3 text-left shadow-2xs hover:border-[#db073d] hover:shadow-md transition cursor-pointer"
+                      >
+                        <div>
+                          <div className="text-xs sm:text-sm font-bold text-[#160002] dark:text-[#fbecee] group-hover:text-[#db073d] transition khmer-prose leading-snug">
+                            <MathText text={entry.kh} />
+                          </div>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                            <span className="rounded-md bg-[#e8f4fd] dark:bg-[#0085dd]/20 px-1.5 py-0.5 text-[#005c9e] dark:text-[#9bd5ff]">
+                              EN: {entry.en}
+                            </span>
+                            <span className="rounded-md bg-[#e6f7f9] dark:bg-[#0097a8]/20 px-1.5 py-0.5 text-[#006b78] dark:text-[#8be8f2]">
+                              FR: {entry.fr}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 text-[11px] sm:text-xs text-[#47010d] dark:text-[#d8a7b1] line-clamp-2 khmer-prose">
+                            <MathText text={entry.defKh} />
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => openDictionary(quickDictQuery, null)}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#db073d] hover:underline cursor-pointer"
+                    >
+                      <span>មើលលទ្ធផលទាំងអស់ក្នុងផ្ទាំងបទានុក្រម</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold text-[#7e021f] dark:text-[#d8a7b1] mr-1">
+                ពាក្យពេញនិយម៖
+              </span>
+              {QUICK_DICT_CHIPS.map((word) => (
+                <button
+                  key={word}
+                  type="button"
+                  onClick={() => openDictionary(word, null)}
+                  className="rounded-full border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#221217] px-2.5 py-0.5 text-[11px] font-bold text-[#620116] dark:text-[#e6bfc5] hover:border-[#db073d] hover:bg-[#ffe9e8] hover:text-[#9c0329] transition cursor-pointer"
+                >
+                  {word}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+
         <div className="mb-8 max-w-3xl animate-obj-up">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#160002] leading-snug khmer-prose">
             ធ្នើរសៀវភៅគណិតវិទ្យាតាមលំដាប់ចំណេះដឹង
@@ -536,6 +735,14 @@ export default function SubjectHub({ subjects = [] }) {
           )}
         </div>
       )}
+
+      {/* Floating Trilingual Math Dictionary Modal */}
+      <MathDictionaryModal
+        isOpen={isDictOpen}
+        onClose={() => setIsDictOpen(false)}
+        initialQuery={dictInitialQuery}
+        initialSelectedId={dictSelectedId}
+      />
 
       {/* Clean Footer */}
       <Footer maxWidthClass="max-w-7xl" />
