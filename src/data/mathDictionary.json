@@ -2383,7 +2383,7 @@
       ],
       "category": "analysis",
       "formula": "$0 \\le a_n \\le b_n \\;\\&\\; \\sum b_n < \\infty \\implies \\sum a_n < \\infty$",
-      "defKh": "វិធីសាស្ត្រកំណត់ភាពរួម ឬរីកនៃស៊េរី ឬអាំងតេក្រាលមិនសមរម្យ ដោយប្រៀបធៀបជាមួយស៊េរីដែលគេស្គាល់ភាពរួមរួចស្រេច។",
+      "defKh": "វិធីសាស្ត្រកំណត់ភាពរួម ឬរីកនៃស៊េរី ឬអាំងតេក្រាលមិនស្អាត ដោយប្រៀបធៀបជាមួយស៊េរីដែលគេស្គាល់ភាពរួមរួចស្រេច។",
       "defEn": "A convergence test comparing terms (or their ratio limit) of a positive series/integral against a known benchmark."
     },
     {
@@ -2964,7 +2964,7 @@
       ],
       "category": "analysis",
       "formula": "$\\lim_{n \\to \\infty} a_n = L \\in \\mathbb{R}$",
-      "defKh": "លក្ខណៈនៃស្វ៊ីត ស៊េរី ឬអាំងតេក្រាលមិនសមរម្យដែលខិតទៅរកតម្លៃលីមីតកំណត់ជាក់លាក់មួយ $L$។",
+      "defKh": "លក្ខណៈនៃស្វ៊ីត ស៊េរី ឬអាំងតេក្រាលមិនស្អាតដែលខិតទៅរកតម្លៃលីមីតកំណត់ជាក់លាក់មួយ $L$។",
       "defEn": "The property of a sequence, series, or improper integral approaching a finite limit."
     },
     {
@@ -5037,7 +5037,7 @@
       "aliases": [],
       "category": "analysis",
       "formula": "$\\Gamma(z) = \\int_0^{\\infty} t^{z-1}e^{-t}\\,dt, \\quad \\Gamma(n) = (n-1)!$",
-      "defKh": "ការពង្រីកអនុគមន៍ហ្វាក់តូរីយ៉ែលទៅចំនួនពិត និងកុំផ្លិចដោយប្រើអាំងតេក្រាលមិនសមរម្យ។",
+      "defKh": "ការពង្រីកអនុគមន៍ហ្វាក់តូរីយ៉ែលទៅចំនួនពិត និងកុំផ្លិចដោយប្រើអាំងតេក្រាលមិនស្អាត។",
       "defEn": "An analytic extension of the factorial function to real and complex numbers."
     },
     {
@@ -6012,7 +6012,7 @@
       "letter": "I",
       "en": "Improper integral",
       "fr": "Intégrale impropre (Intégrale généralisée)",
-      "kh": "អាំងតេក្រាលមិនសមរម្យ",
+      "kh": "អាំងតេក្រាលមិនស្អាត",
       "aliases": [
         "generalized integral"
       ],
@@ -8358,8 +8358,9 @@
       "letter": "M",
       "en": "Monotonic function / sequence",
       "fr": "Fonction / Suite monotone",
-      "kh": "អនុគមន៍ ឬ ស្វ៊ីតឯកតាន",
+      "kh": "អនុគមន៍ ឬ ស្វ៊ីតម៉ូណូតូន",
       "aliases": [
+        "ម៉ូណូតូន",
         "monotone",
         "increasing",
         "decreasing",
@@ -8367,7 +8368,7 @@
       ],
       "category": "analysis",
       "formula": "$x_1 < x_2 \\implies f(x_1) \\le f(x_2) \\;\\text{ឬ}\\; f(x_1) \\ge f(x_2)$",
-      "defKh": "អនុគមន៍ ឬស្វ៊ីតដែលកើនជាប់ជានិច្ច ឬចុះជាប់ជានិច្ចលើដែនកំណត់របស់វា។ ស្វ៊ីតឯកតាន និងទ័លតែងរួមជានិច្ច។",
+      "defKh": "អនុគមន៍ ឬស្វ៊ីតដែលកើនជាប់ជានិច្ច ឬចុះជាប់ជានិច្ចលើដែនកំណត់របស់វា។ ស្វ៊ីតម៉ូណូតូន និងទ័លតែងរួមជានិច្ច។",
       "defEn": "A function or sequence that is entirely non-decreasing or non-increasing; every bounded monotone sequence converges."
     },
     {
@@ -10479,7 +10480,7 @@
       ],
       "category": "probability",
       "formula": "$\\rho_s = 1 - \\frac{6\\sum d_i^2}{n(n^2 - 1)}$",
-      "defKh": "រង្វាស់សហសម្ព័ន្ធមិនអាស្រ័យប៉ារ៉ាម៉ែត្រដែលវាស់ទំនាក់ទំនងឯកតានៃអថេរពីរ ដោយប្រើលំដាប់ថ្នាក់ (rank) នៃទិន្នន័យ។",
+      "defKh": "រង្វាស់សហសម្ព័ន្ធមិនអាស្រ័យប៉ារ៉ាម៉ែត្រដែលវាស់ទំនាក់ទំនងម៉ូណូតូននៃអថេរពីរ ដោយប្រើលំដាប់ថ្នាក់ (rank) នៃទិន្នន័យ។",
       "defEn": "A nonparametric measure of monotonic correlation computed on the ranks of paired observations."
     },
     {
@@ -11402,6 +11403,23 @@
       "formula": "$f'(c)=0 \\;\\&\\; f''(c) > 0 \\implies \\text{អប្បបរមាធៀប}$",
       "defKh": "វិធីប្រើសញ្ញានៃ $f''(c)$ ត្រង់ចំណុចគ្រឹះ $f'(c)=0$ ដើម្បីសន្និដ្ឋានថាជាអប្បបរមា ($f''>0$) ឬអតិបរមា ($f''<0$)។",
       "defEn": "A criterion classifying a critical point $f'(c)=0$ as a local minimum ($f''(c)>0$) or local maximum ($f''(c)<0$)."
+    },
+    {
+      "id": "sector-circular-sector",
+      "letter": "S",
+      "en": "Sector (Circular sector)",
+      "fr": "Secteur circulaire",
+      "kh": "ចម្រៀករង្វង់",
+      "aliases": [
+        "circular sector",
+        "pie slice",
+        "បំណែករង្វង់",
+        "ចម្រៀកថាស"
+      ],
+      "category": "geometry",
+      "formula": " = \\frac{1}{2}r^2\\theta, \\quad s = r\\theta$",
+      "defKh": "ផ្នែកមួយនៃថាសរង្វង់ដែលខណ្ឌដោយកាំពីរប្រវែង $ និងធ្នូរង្វង់ដែលមានមុំផ្ចិត $\\theta$ រ៉ាដ្យង់ (ក្រឡាផ្ទៃ  = \\frac{1}{2}r^2\\theta$)។ ត្រូវញែកដាច់ពី «កំណាត់រង្វង់» (Circular segment)។",
+      "defEn": "A region of a disk bounded by two radii of length $ and an intercepted arc of central angle $\\theta$ radians, with area  = \\frac{1}{2}r^2\\theta$."
     },
     {
       "id": "segment-line-segment-circular-segment",

@@ -262,7 +262,7 @@ export default function SubjectHub({ subjects = [] }) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#fffafa]">
+    <div className="flex min-h-screen flex-col surface-canvas">
       {/* Top App Bar */}
       <header className="fixed top-2 sm:top-3 inset-x-2 sm:inset-x-5 lg:inset-x-6 z-40 rounded-2xl ios-glass transition-all">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
@@ -318,7 +318,7 @@ export default function SubjectHub({ subjects = [] }) {
         {/* Top Floating Trilingual Math Dictionary Quick-Search Card */}
         <section
           aria-label="បទានុក្រមគណិតវិទ្យាត្រីភាសា"
-          className="mb-8 rounded-3xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-gradient-to-br from-white via-[#fffafa] to-[#fff1f2] dark:from-[#211218] dark:via-[#1b0e13] dark:to-[#27111a] p-4 sm:p-5 lg:p-6 shadow-[0_18px_45px_-20px_rgba(219,7,61,0.22)] animate-obj-up"
+          className="surface-card-elevated mb-8 rounded-3xl p-4 sm:p-5 lg:p-6 animate-obj-up"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
             <div className="flex items-start sm:items-center gap-3 min-w-0">
@@ -335,7 +335,7 @@ export default function SubjectHub({ subjects = [] }) {
                     ខ្មែរ • English • Français
                   </span>
                   <span className="hidden sm:inline-flex items-center rounded-full border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#241319] px-2.5 py-0.5 text-[11px] font-bold text-[#7e021f] dark:text-[#e6bfc5]">
-                    {mathDictionaryData.meta.totalTerms} ពាក្យ (A–Z)
+                    {mathDictionaryData.entries.length} ពាក្យ (A–Z)
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs sm:text-sm text-[#47010d] dark:text-[#d8a7b1] khmer-prose">
@@ -368,7 +368,7 @@ export default function SubjectHub({ subjects = [] }) {
               value={quickDictQuery}
               onChange={(e) => setQuickDictQuery(e.target.value)}
               placeholder="ស្វែងរកពាក្យគណិតវិទ្យា (ឧ. ដេរីវេ, integral, dérivée, ម៉ាទ្រីស, limite, eigenvalue)..."
-              className="w-full rounded-2xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-white dark:bg-[#130a0d] py-3 pl-11 pr-24 sm:pr-28 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#9c0329]/50 dark:placeholder:text-[#d8a7b1]/50 shadow-2xs focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
+              className="w-full rounded-2xl border border-[#160002]/[0.1] dark:border-white/12 bg-[#f7f3f4]/70 focus:bg-white dark:bg-[#130a0d] py-3 pl-11 pr-24 sm:pr-28 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#7e021f]/55 dark:placeholder:text-[#d8a7b1]/55 focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
             />
             <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {quickDictQuery && (
@@ -414,7 +414,7 @@ export default function SubjectHub({ subjects = [] }) {
                         key={entry.id}
                         type="button"
                         onClick={() => openDictionary(quickDictQuery, entry.id)}
-                        className="group flex flex-col justify-between rounded-2xl border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#1e1015] p-3 text-left shadow-2xs hover:border-[#db073d] hover:shadow-md transition cursor-pointer"
+                        className="surface-card-interactive group flex flex-col justify-between rounded-2xl p-3 text-left cursor-pointer"
                       >
                         <div>
                           <div className="text-xs sm:text-sm font-bold text-[#160002] dark:text-[#fbecee] group-hover:text-[#db073d] transition khmer-prose leading-snug">
@@ -467,7 +467,7 @@ export default function SubjectHub({ subjects = [] }) {
           )}
         </section>
 
-        <div className="mb-8 max-w-3xl animate-obj-up">
+        <div className="mb-8 max-w-4xl animate-obj-up">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#160002] leading-snug khmer-prose">
             ធ្នើរសៀវភៅគណិតវិទ្យាតាមលំដាប់ចំណេះដឹង
           </h2>
@@ -475,6 +475,17 @@ export default function SubjectHub({ subjects = [] }) {
             រៀបចំតាមលំដាប់លំដោយពីឆ្នាំទី ១ ដល់ ឆ្នាំទី ៤ ដើម្បីឱ្យនិស្សិតសិក្សាពីគ្រឹះទៅកម្រិតខ្ពស់។
             ចុចលើក្របសៀវភៅណាមួយ ដើម្បីបើកអានមេរៀន។
           </p>
+          {/* Clear Visual Legend for Ready vs Upcoming Books */}
+          <div className="mt-3.5 flex flex-wrap items-center gap-2.5 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fdbcbc] bg-[#ffe9e8] px-3 py-1 text-[#7e021f]">
+              <Bookmark className="h-3.5 w-3.5 fill-current text-[#db073d]" />
+              <span>មានទង់ចំណាំ = មានមេរៀនរួចរាល់ អាចបើកសិក្សាបានភ្លាម</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cbd5e1] bg-[#f1f5f9] px-3 py-1 text-[#334155]">
+              <Clock className="h-3.5 w-3.5 text-[#475569]" />
+              <span>ពណ៌ស្រាល = កំពុងរៀបចំ (ចុចមើលគម្រោងមេរៀន)</span>
+            </span>
+          </div>
         </div>
 
         {/* Bookshelf Levels */}
@@ -482,7 +493,7 @@ export default function SubjectHub({ subjects = [] }) {
           {levelGroups.map((group, groupIdx) => (
             <section key={group.key} className="space-y-4">
               {group.levelKh && (
-                <div className="flex items-center gap-3 border-b border-[#ffd3d2] pb-2.5">
+                <div className="flex items-center gap-3 border-b border-[#160002]/[0.08] dark:border-white/10 pb-2.5">
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#db073d] text-xs font-bold text-white shadow-2xs">
                     {groupIdx + 1}
                   </span>
@@ -511,25 +522,42 @@ export default function SubjectHub({ subjects = [] }) {
                   const hasContent = availableCount > 0;
 
                   const hasLessons = lessons.length > 0;
+                  const isReadyBook = hasContent || hasLessons;
                   const cardInner = (
                     <>
                       {/* Layered Paper Page Edges */}
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 translate-x-2 translate-y-2 rounded-r-2xl rounded-l-md border border-[#e6d5d5] bg-[#f7efef] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5"
+                        className={`absolute inset-0 translate-x-2 translate-y-2 rounded-r-2xl rounded-l-md border transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          isReadyBook
+                            ? "border-[#160002]/[0.07] bg-[#ebe5e7] dark:border-white/[0.06] dark:bg-[#1a1014] group-hover:translate-x-2.5 group-hover:translate-y-2.5"
+                            : "border-[#160002]/[0.05] bg-[#ebe8ea]/60 dark:border-white/[0.04] dark:bg-[#160d11]/60 opacity-70"
+                        }`}
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 translate-x-1 translate-y-1 rounded-r-2xl rounded-l-md border border-[#efe2e2] dark:border-[#3d2129] bg-white dark:bg-[#2a171d] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5 group-hover:translate-y-1.5"
+                        className={`absolute inset-0 translate-x-1 translate-y-1 rounded-r-2xl rounded-l-md border transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          isReadyBook
+                            ? "border-[#160002]/[0.06] bg-[#f7f4f5] dark:border-white/[0.08] dark:bg-[#23141a] group-hover:translate-x-1.5 group-hover:translate-y-1.5"
+                            : "border-[#160002]/[0.05] bg-[#f2eef0]/80 dark:border-white/[0.05] dark:bg-[#1a1014]/75 opacity-75"
+                        }`}
                       />
 
                       {/* Hardcover Book Surface */}
                       <div
-                        className={`relative flex min-h-[240px] sm:min-h-[305px] w-full overflow-hidden rounded-r-2xl rounded-l-md border ${theme.accentBorder} dark:border-[#4b2731] bg-gradient-to-br ${theme.coverTint} dark:bg-none dark:bg-[#1e1015] shadow-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:shadow-xl group-active:scale-[0.98]`}
+                        className={`relative flex min-h-[250px] sm:min-h-[315px] w-full overflow-hidden rounded-r-2xl rounded-l-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-active:scale-[0.98] ${
+                          isReadyBook
+                            ? "surface-card-interactive group-hover:-translate-y-1.5"
+                            : "surface-card-muted opacity-85 hover:opacity-100 hover:-translate-y-1"
+                        }`}
                       >
                         {/* Hardcover Left Spine */}
                         <div
-                          className={`relative flex w-5 shrink-0 flex-col items-center justify-between bg-gradient-to-b ${theme.spineBg} py-4 shadow-inner`}
+                          className={`relative flex w-5 shrink-0 flex-col items-center justify-between bg-gradient-to-b py-4 shadow-inner ${
+                            isReadyBook
+                              ? theme.spineBg
+                              : "from-[#94a3b8] via-[#64748b] to-[#475569]"
+                          }`}
                         >
                           <span className="h-0.5 w-full bg-white/30" />
                           <span className="h-0.5 w-full bg-black/15" />
@@ -544,10 +572,14 @@ export default function SubjectHub({ subjects = [] }) {
                         {/* Book Cover Front */}
                         <div className="relative flex flex-1 flex-col justify-between p-4 sm:p-5 text-left">
                           {hasContent && (
-                            <div className="absolute right-3.5 -top-0.5">
+                            <div
+                              className="absolute right-3 top-2.5 inline-flex items-center gap-1 rounded-full border border-[#fdbcbc] bg-[#ffe9e8] px-2.5 py-0.5 text-[11px] font-bold text-[#7e021f] shadow-2xs"
+                              title="សៀវភៅនេះមានមេរៀនរួចរាល់ អាចចូលសិក្សាបានភ្លាមៗ"
+                            >
                               <Bookmark
-                                className={`h-6 w-6 fill-current ${theme.ribbonColor} drop-shadow-xs`}
+                                className={`h-3.5 w-3.5 fill-current ${theme.ribbonColor}`}
                               />
+                              <span>អាចសិក្សាបាន</span>
                             </div>
                           )}
 
@@ -559,48 +591,91 @@ export default function SubjectHub({ subjects = [] }) {
                           </span>
 
                           <div>
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-[#620116]">
+                            <div
+                              className={`text-xs font-bold uppercase tracking-wider ${
+                                isReadyBook ? "text-[#47010d]" : "text-[#475569]"
+                              }`}
+                            >
                               សៀវភៅទី {subject.bookNumber}
                             </div>
 
                             <div className="mt-3 flex items-center gap-2.5">
                               <div
-                                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs transition-transform duration-250 group-hover:scale-110 group-hover:-rotate-3 ${theme.iconBg}`}
+                                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl shadow-xs transition-transform duration-250 group-hover:scale-105 ${
+                                  isReadyBook
+                                    ? theme.iconBg
+                                    : "bg-[#64748b] text-white"
+                                }`}
                               >
                                 <Icon className="h-5 w-5" />
                               </div>
                               <span
-                                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${theme.badgeBg} dark:!bg-white/10 dark:!text-[#fbecee] dark:!border-white/20`}
+                                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold ${
+                                  isReadyBook
+                                    ? `${theme.badgeBg} dark:!bg-white/10 dark:!text-[#fbecee] dark:!border-white/20`
+                                    : "border-[#cbd5e1] bg-[#f1f5f9] text-[#334155] dark:border-white/15 dark:bg-white/10 dark:text-[#cbd5e1]"
+                                }`}
                               >
+                                {!isReadyBook && <Clock className="h-3 w-3" />}
                                 {lessons.length > 0
-                                  ? `${lessons.length} មេរៀន`
+                                  ? `${availableCount > 0 ? `${availableCount}/` : ""}${lessons.length} មេរៀន`
                                   : "កំពុងរៀបចំ"}
                               </span>
                             </div>
 
                             {/* Book Title Plate */}
-                            <div className="mt-4 border-t border-b border-[#160002]/10 dark:border-white/10 py-3">
-                              <h4 className="text-base font-bold text-[#160002] leading-snug group-hover:text-[#9c0329] transition-colors">
+                            <div className="mt-3.5 border-t border-b border-[#160002]/10 dark:border-white/10 py-3">
+                              <h4
+                                className={`text-base font-bold leading-snug transition-colors ${
+                                  isReadyBook
+                                    ? "text-[#160002] group-hover:text-[#7e021f]"
+                                    : "text-[#1e293b] dark:text-[#e2e8f0]"
+                                }`}
+                              >
                                 {subject.nameKh}
                               </h4>
-                              <div className="mt-0.5 text-[11px] font-bold tracking-wide text-[#7e021f]">
+                              <div
+                                className={`mt-1 text-xs font-semibold tracking-wide ${
+                                  isReadyBook
+                                    ? "text-[#7e021f]"
+                                    : "text-[#475569] dark:text-[#cbd5e1]"
+                                }`}
+                              >
                                 {subject.nameEn}
                               </div>
                             </div>
 
-                            <p className="mt-2.5 text-xs text-[#47010d] leading-relaxed khmer-prose line-clamp-3">
+                            <p
+                              className={`mt-2.5 text-xs sm:text-[13px] leading-relaxed khmer-prose line-clamp-3 ${
+                                isReadyBook
+                                  ? "text-[#3a010a]"
+                                  : "text-[#334155] dark:text-[#cbd5e1]"
+                              }`}
+                            >
                               {subject.descriptionKh}
                             </p>
                           </div>
 
-                          {/* Bottom Open Book Action */}
-                          <div className="mt-4 flex items-center justify-between pt-2 text-xs font-bold">
-                            <span className="text-[#620116] font-semibold">
-                              {hasContent ? "មានមេរៀនរួចរាល់" : "នឹងមកដល់ឆាប់ៗ"}
+                          {/* Bottom Open Book Action — Clear Tappable Button */}
+                          <div className="mt-4 flex items-center justify-between gap-2 pt-2">
+                            <span
+                              className={`text-xs font-bold ${
+                                hasContent
+                                  ? "text-[#005936]"
+                                  : "text-[#475569]"
+                              }`}
+                            >
+                              {hasContent ? "រួចរាល់សម្រាប់អាន" : "នឹងមកដល់ឆាប់ៗ"}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-[#db073d] transition-transform duration-200 group-hover:translate-x-1">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-[13px] font-bold transition-all duration-200 ${
+                                isReadyBook
+                                  ? "bg-[#db073d] text-white shadow-xs group-hover:bg-[#b50532]"
+                                  : "border border-[#94a3b8] bg-white text-[#1e293b] group-hover:border-[#475569] group-hover:bg-[#f1f5f9]"
+                              }`}
+                            >
                               <span>{hasLessons ? "បើកសៀវភៅ" : "មើលព័ត៌មាន"}</span>
-                              <ArrowRight className="h-3.5 w-3.5" />
+                              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                             </span>
                           </div>
                         </div>

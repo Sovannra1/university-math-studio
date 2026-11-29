@@ -174,23 +174,27 @@ function InlineWorkedExampleCard({ example, index }) {
               ដើម្បីមើលដំណោះស្រាយតាមលំដាប់។
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[#160002]/[0.07]">
               {steps.slice(0, shownCount).map((step, sIdx) => (
                 <div
                   key={sIdx}
                   style={{ animationDelay: `${Math.min(sIdx * 65, 260)}ms` }}
-                  className="animate-step-reveal flex items-start gap-2.5 rounded-lg border border-[#ffd3d2] bg-[#fffafa] p-3"
+                  className="animate-step-reveal flex items-start gap-2.5 py-3 first:pt-1"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-[#009b5e] shrink-0 mt-1" />
-                  <div className="text-sm md:text-base font-medium text-[#160002] khmer-prose flex-1">
+                  <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#009b5e]/12 text-[11px] font-bold text-[#006e42]">
+                    {sIdx + 1}
+                  </span>
+                  <div className="text-sm md:text-base font-medium text-[#160002] khmer-prose leading-[2.05] flex-1">
                     <MathText text={step} />
                   </div>
                 </div>
               ))}
               {shownCount === steps.length && example.finalAnswer && (
-                <div className="animate-step-reveal rounded-lg border border-[#009b5e]/40 bg-[#009b5e]/10 px-3.5 py-2.5 text-sm font-bold text-[#160002] khmer-prose">
-                  <span className="text-[#009b5e]">ចម្លើយ៖ </span>
-                  <MathText text={example.finalAnswer} />
+                <div className="animate-step-reveal pt-3">
+                  <div className="border-l-4 border-[#009b5e] bg-[#009b5e]/[0.07] rounded-r-lg px-3.5 py-2.5 text-sm font-bold text-[#160002] khmer-prose leading-[2]">
+                    <span className="text-[#006e42]">ចម្លើយ៖ </span>
+                    <MathText text={example.finalAnswer} />
+                  </div>
                 </div>
               )}
             </div>
@@ -273,33 +277,40 @@ function TextbookExampleBlock({
       </div>
 
       {/* Problem Statement */}
-      <div className={`${bodyFontClass} font-bold khmer-prose leading-[1.9]`}>
+      <div className={`${bodyFontClass} font-bold khmer-prose leading-[2.1]`}>
         <MathText text={example.problem} />
       </div>
 
-      {/* Solution Steps */}
+      {/* Solution Steps (Clean Numbered List inside Single Card — No Nested Step Boxes) */}
       {shownCount > 0 && (
-        <div className="pt-2 border-t border-current/10 space-y-2.5">
+        <div className="pt-3 border-t border-current/10 space-y-2">
           <div className={`text-xs font-bold uppercase tracking-wider ${theme.muted}`}>
             ដំណោះស្រាយ (Solution)
           </div>
-          {steps.slice(0, shownCount).map((step, sIdx) => (
-            <div
-              key={sIdx}
-              style={{ animationDelay: `${Math.min(sIdx * 55, 220)}ms` }}
-              className={`animate-step-reveal rounded-lg border px-3.5 py-3 ${theme.stepBg}`}
-            >
-              <div className={`${bodyFontClass} khmer-prose leading-[1.9]`}>
-                <MathText text={step} />
+          <div className="divide-y divide-current/10">
+            {steps.slice(0, shownCount).map((step, sIdx) => (
+              <div
+                key={sIdx}
+                style={{ animationDelay: `${Math.min(sIdx * 55, 220)}ms` }}
+                className="animate-step-reveal flex items-start gap-2.5 py-3 first:pt-1"
+              >
+                <span className="mt-1.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#009b5e]/15 text-[11px] font-extrabold text-[#006e42]">
+                  {sIdx + 1}
+                </span>
+                <div className={`${bodyFontClass} khmer-prose leading-[2.1] flex-1 min-w-0`}>
+                  <MathText text={step} />
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
           {shownCount === steps.length && example.finalAnswer && (
-            <div className="animate-step-reveal rounded-lg border border-[#009b5e]/45 bg-[#009b5e]/10 px-4 py-2.5 khmer-prose">
-              <span className="font-bold text-[#009b5e]">ចម្លើយចុងក្រោយ៖ </span>
-              <span className="font-bold">
-                <MathText text={example.finalAnswer} />
-              </span>
+            <div className="animate-step-reveal pt-1">
+              <div className="border-l-4 border-[#009b5e] bg-[#009b5e]/10 rounded-r-lg px-4 py-2.5 khmer-prose leading-[2.05]">
+                <span className="font-bold text-[#007a49]">ចម្លើយចុងក្រោយ៖ </span>
+                <span className="font-bold">
+                  <MathText text={example.finalAnswer} />
+                </span>
+              </div>
             </div>
           )}
         </div>
@@ -442,7 +453,7 @@ export default function DetailedReading({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <article className="lg:col-span-8 xl:col-span-9 space-y-5 sm:space-y-6">
           {detailedReading?.introduction && (
-            <div className="rounded-2xl border border-[#ffd3d2] bg-white p-5 sm:p-6 shadow-xs text-base md:text-[17px] text-[#160002] khmer-prose leading-relaxed">
+            <div className="surface-card rounded-2xl p-5 sm:p-6 text-base md:text-[17px] text-[#160002] khmer-prose leading-relaxed">
               <MathText text={detailedReading.introduction} />
             </div>
           )}
@@ -469,12 +480,14 @@ export default function DetailedReading({
               <section
                 key={idx}
                 id={`reading-section-${idx}`}
-                className={`rounded-2xl border p-4 sm:p-6 md:p-8 shadow-xs scroll-mt-24 space-y-4 sm:space-y-5 ${
-                  isTheoremOrDef
-                    ? "border-[#fdbcbc] bg-[#ffe9e8]/45"
-                    : "border-[#ffd3d2] bg-white"
-                }`}
+                className="surface-card relative overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8 scroll-mt-24 space-y-4 sm:space-y-5"
               >
+                {isTheoremOrDef && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 w-1 bg-[#db073d]"
+                  />
+                )}
                 <h3 className="flex items-center gap-2.5 text-lg md:text-xl font-bold text-[#160002] khmer-prose">
                   <BookOpenText className="h-5 w-5 text-[#db073d] shrink-0" />
                   <span>
@@ -526,7 +539,7 @@ export default function DetailedReading({
           {workedExamples.length > 0 && (
             <section
               id="reading-section-examples"
-              className="rounded-2xl border border-[#fdbcbc] bg-white p-6 md:p-8 shadow-xs scroll-mt-24 space-y-4"
+              className="surface-card rounded-2xl p-6 md:p-8 scroll-mt-24 space-y-4"
             >
               <h3 className="flex items-center gap-2.5 text-lg md:text-xl font-bold text-[#160002] khmer-prose">
                 <Sparkles className="h-5 w-5 text-[#db073d] shrink-0" />
@@ -545,8 +558,12 @@ export default function DetailedReading({
           )}
 
           {detailedReading?.summary && (
-            <section className="rounded-2xl border border-[#fdbcbc] bg-[#ffe9e8]/60 p-5 sm:p-6 shadow-xs space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#9c0329]">
+            <section className="surface-card relative overflow-hidden rounded-2xl p-5 sm:p-6 space-y-2">
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-1 bg-[#db073d]"
+              />
+              <div className="text-xs font-bold uppercase tracking-wider text-[#7e021f]">
                 សេចក្តីសង្ខេបខ្លឹមសារ
               </div>
               <div className="text-sm sm:text-base text-[#160002] khmer-prose leading-relaxed">
@@ -557,7 +574,7 @@ export default function DetailedReading({
         </article>
 
         <aside className="hidden lg:block lg:col-span-4 xl:col-span-3">
-          <div className="sticky top-24 rounded-2xl border border-[#ffd3d2] bg-white p-5 shadow-xs">
+          <div className="surface-card sticky top-24 rounded-2xl p-5">
             <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7e021f] mb-3">
               <List className="h-4 w-4 text-[#db073d]" />
               មាតិកាអត្ថបទ
@@ -706,35 +723,38 @@ export default function DetailedReading({
                     </button>
                   </div>
 
-                  {/* Expand / Collapse All Solutions */}
+                  {/* Expand / Collapse All Solutions (Compact Label to Avoid Confusion with Per-Card Button) */}
                   <button
                     type="button"
                     onClick={() => setExpandAllSolutions((v) => !v)}
-                    className={`hidden sm:inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold active:scale-95 transition ${
+                    className={`hidden sm:inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold active:scale-95 transition cursor-pointer ${
                       expandAllSolutions
                         ? "border-[#009b5e] bg-[#009b5e] text-white"
                         : "border-current/15 hover:bg-current/5"
                     }`}
-                    title="បើក ឬលាក់ដំណោះស្រាយទាំងអស់ដូចក្នុងសៀវភៅ"
+                    title="បង្ហាញ ឬលាក់ដំណោះស្រាយទាំងអស់ក្នុងសៀវភៅ"
                   >
                     {expandAllSolutions ? (
                       <>
                         <EyeOff className="h-3.5 w-3.5" />
-                        <span>លាក់ដំណោះស្រាយ</span>
+                        <span>លាក់ចម្លើយ</span>
                       </>
                     ) : (
                       <>
                         <Eye className="h-3.5 w-3.5" />
-                        <span>បង្ហាញដំណោះស្រាយទាំងអស់</span>
+                        <span>បង្ហាញចម្លើយ</span>
                       </>
                     )}
                   </button>
 
-                  {/* Close Full-Screen Reader */}
+                  <span className="h-5 w-px bg-current/15 mx-0.5 sm:mx-1" aria-hidden="true" />
+
+                  {/* Close Full-Screen Reader (Visually Separated & Calm Neutral Pill) */}
                   <button
                     type="button"
                     onClick={() => setIsBookMode(false)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-[#db073d]/35 bg-[#db073d]/10 px-2.5 py-1.5 text-xs font-bold text-[#db073d] hover:bg-[#db073d] hover:text-white active:scale-95 transition"
+                    className="inline-flex items-center gap-1 rounded-xl border border-current/20 bg-current/[0.04] px-2.5 py-1.5 text-xs font-bold hover:border-[#db073d] hover:bg-[#db073d] hover:text-white active:scale-95 transition cursor-pointer"
+                    title="បិទរបៀបអានសៀវភៅ (Esc)"
                     aria-label="បិទរបៀបអានសៀវភៅ"
                   >
                     <X className="h-4 w-4" />
@@ -887,7 +907,7 @@ export default function DetailedReading({
                               បញ្ញត្តិ និងទ្រឹស្តីបទស្នូល
                             </div>
                           )}
-                          <div className={`space-y-4 ${bodyFontClass} khmer-prose leading-[2]`}>
+                          <div className={`space-y-4 ${bodyFontClass} khmer-prose leading-[2.15]`}>
                             {paragraphs.map((para, pIdx) => (
                               <p key={pIdx} className="whitespace-pre-line">
                                 <MathText text={para} />
@@ -896,7 +916,7 @@ export default function DetailedReading({
                           </div>
                         </div>
 
-                        {/* Numbered Textbook Figures (Interactive Graphs) */}
+                        {/* Numbered Textbook Figures (Interactive Graphs — Single Clean Frame) */}
                         {sectionGraphs.length > 0 && (
                           <div className="space-y-5 py-1">
                             {sectionGraphs.map((vg, gIdx) => {
@@ -905,13 +925,13 @@ export default function DetailedReading({
                               return (
                                 <figure
                                   key={gIdx}
-                                  className={`rounded-2xl border p-3.5 sm:p-5 space-y-2.5 ${theme.figureBox}`}
+                                  className="space-y-2"
                                 >
-                                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#db073d]">
+                                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#db073d]">
                                     រូបភាពទី {figNum} (Figure {figNum})
                                   </div>
                                   <div className="text-[#160002]">
-                                    <SlideGraph visualGraph={vg} />
+                                    <SlideGraph visualGraph={vg} height={310} />
                                   </div>
                                 </figure>
                               );
@@ -973,7 +993,7 @@ export default function DetailedReading({
                     <div className="text-xs font-extrabold uppercase tracking-widest text-[#db073d]">
                       សេចក្តីសង្ខេបខ្លឹមសារ (Key Takeaways)
                     </div>
-                    <div className={`${bodyFontClass} khmer-prose leading-[1.95]`}>
+                    <div className={`${bodyFontClass} khmer-prose leading-[2.15]`}>
                       <MathText text={detailedReading.summary} />
                     </div>
                   </section>

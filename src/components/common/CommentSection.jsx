@@ -12,6 +12,7 @@ import {
   Reply,
   ShieldCheck,
   X,
+  ChevronDown,
 } from "lucide-react";
 import {
   collection,
@@ -65,6 +66,7 @@ export default function CommentSection({ contextId = "general", contextTitle = "
   const [text, setText] = useState("");
   const [likedIds, setLikedIds] = useState({});
   const [errorMsg, setErrorMsg] = useState("");
+  const [isExpanded, setIsExpanded] = useState(false);
 
   // Reply state
   const [replyingTo, setReplyingTo] = useState(null); // { parentId, author }
@@ -344,37 +346,68 @@ export default function CommentSection({ contextId = "general", contextTitle = "
   const hasReplyMathSyntax = /(\$|\\\(|\\\[)/.test(replyText);
 
   return (
-    <section className="mt-8 rounded-2xl border border-[#ffd3d2] bg-white p-5 sm:p-6 shadow-xs">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ffe9e8] pb-3.5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ffe9e8] text-[#db073d]">
-            <MessageSquare className="h-4.5 w-4.5" />
+    <section className="surface-card mt-5 rounded-2xl overflow-hidden">
+      {/* Compact Collapsible Header (Collapsed by Default to Keep Slide/Lesson Pages Short) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-3.5 hover:bg-[#faf6f7] dark:hover:bg-white/[0.03] transition-colors">
+        <button
+          type="button"
+          onClick={() => setIsExpanded((v) => !v)}
+          aria-expanded={isExpanded}
+          className="flex flex-1 min-w-0 items-center justify-between gap-3 text-left cursor-pointer"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#ffe9e8] text-[#7e021f]">
+              <MessageSquare className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-sm sm:text-[15px] font-bold text-[#160002]">
+                  មតិយោបល់ និងសំណួរ ({comments.length})
+                </h3>
+                {!isExpanded && comments.length === 0 && (
+                  <span className="hidden sm:inline text-xs font-medium text-[#47010d]">
+                    — ចុចដើម្បីបើក ឬសួរសំណួរ
+                  </span>
+                )}
+                {!isExpanded && typingUsers.length > 0 && (
+                  <span className="rounded-full bg-[#ffe9e8] px-2 py-0.5 text-[11px] font-bold text-[#7e021f]">
+                    កំពុងមានអ្នកសរសេរ...
+                  </span>
+                )}
+              </div>
+              {isExpanded && contextTitle && (
+                <p className="text-xs text-[#47010d] truncate max-w-md">
+                  ប្រធានបទ៖ {contextTitle}
+                </p>
+              )}
+            </div>
           </div>
-          <div>
-            <h3 className="text-sm sm:text-base font-bold text-[#160002]">
-              មតិយោបល់ និងសំណួរ ({comments.length})
-            </h3>
-            {contextTitle && (
-              <p className="text-[11px] text-[#620116] truncate max-w-md">
-                ប្រធានបទ៖ {contextTitle}
-              </p>
-            )}
-          </div>
-        </div>
 
-        {!isLoggedIn && (
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#ffd3d2] bg-[#fff5f5] px-2.5 py-1 text-xs font-bold text-[#7e021f]">
+            <span>{isExpanded ? "បត់ចូល" : "បើកមើល"}</span>
+            <ChevronDown
+              className={`h-4 w-4 transition-transform duration-200 ${
+                isExpanded ? "rotate-180" : ""
+              }`}
+            />
+          </span>
+        </button>
+
+        {isExpanded && !isLoggedIn && (
           <button
             type="button"
             onClick={openLoginModal}
-            className="text-xs font-bold text-[#db073d] hover:underline"
+            className="text-xs font-bold text-[#7e021f] hover:underline cursor-pointer"
           >
             ចូលគណនី Google ដើម្បីបង្ហាញឈ្មោះផ្លូវការ
           </button>
         )}
       </div>
 
+      {isExpanded && (
+        <div className="border-t border-[#160002]/[0.06] dark:border-white/[0.08] px-4 pb-5 pt-4 sm:px-5 sm:pb-6 animate-fade-fast">
       {/* Comment Form */}
-      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+      <form onSubmit={handleSubmit} className="space-y-3">
         {!isLoggedIn && (
           <input
             type="text"
@@ -466,12 +499,12 @@ export default function CommentSection({ contextId = "general", contextTitle = "
       {/* Comments List */}
       <div className="mt-5 space-y-3">
         {loading ? (
-          <div className="flex items-center justify-center gap-2 rounded-xl bg-[#fffafa] border border-[#ffe9e8] px-4 py-4 text-xs text-[#620116]">
+          <div className="flex items-center justify-center gap-2 rounded-xl bg-[#faf6f7]/85 dark:bg-white/[0.03] border border-[#160002]/[0.06] dark:border-white/[0.07] px-4 py-4 text-xs text-[#620116]">
             <Loader2 className="h-4 w-4 animate-spin text-[#db073d]" />
             <span>កំពុងផ្ទុកមតិយោបល់...</span>
           </div>
         ) : comments.length === 0 ? (
-          <p className="rounded-xl bg-[#fffafa] border border-[#ffe9e8] px-4 py-3 text-xs text-[#620116] text-center">
+          <p className="rounded-xl bg-[#faf6f7]/85 dark:bg-white/[0.03] border border-[#160002]/[0.06] dark:border-white/[0.07] px-4 py-3 text-xs text-[#620116] text-center">
             មិនទាន់មានមតិយោបល់នៅឡើយទេ។ សូមជាអ្នកដំបូងដែលចែករំលែកមតិ!
           </p>
         ) : (
@@ -484,7 +517,7 @@ export default function CommentSection({ contextId = "general", contextTitle = "
             return (
               <div
                 key={c.id}
-                className="rounded-xl border border-[#ffe9e8] bg-[#fffafa] p-3.5 transition-all duration-150 hover:border-[#ffd3d2] animate-panel-enter"
+                className="rounded-xl border border-[#160002]/[0.06] dark:border-white/[0.07] bg-[#faf6f7]/85 dark:bg-white/[0.03] p-3.5 transition-all duration-150 hover:border-[#160002]/[0.12] dark:hover:border-white/15 animate-panel-enter"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -739,6 +772,8 @@ export default function CommentSection({ contextId = "general", contextTitle = "
           })
         )}
       </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -70,6 +70,8 @@ export default function MathDictionaryModal({
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [copiedId, setCopiedId] = useState(null);
   const [highlightedId, setHighlightedId] = useState(initialSelectedId);
+  const [expandedEnIds, setExpandedEnIds] = useState({});
+  const [showAllEnDefs, setShowAllEnDefs] = useState(false);
   const inputRef = useRef(null);
   const scrollContainerRef = useRef(null);
 
@@ -196,11 +198,11 @@ export default function MathDictionaryModal({
       aria-label="បទានុក្រមគណិតវិទ្យាត្រីភាសា (ខ្មែរ អង់គ្លេស បារាំង)"
     >
       <div
-        className="relative flex h-[92vh] sm:h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-[#fffafa] dark:bg-[#160c10] shadow-[0_32px_90px_-15px_rgba(22,0,2,0.55)] animate-panel-enter"
+        className="surface-canvas relative flex h-[92vh] sm:h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#160002]/[0.08] dark:border-white/12 shadow-[0_32px_90px_-15px_rgba(22,0,2,0.55)] animate-panel-enter"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Floating Studio Top Bar */}
-        <div className="relative flex items-center justify-between gap-3 border-b border-[#ffd3d2] dark:border-[#3e1f28] bg-gradient-to-r from-white via-[#fffafa] to-[#fff0f1] dark:from-[#1f1116] dark:via-[#1b0e13] dark:to-[#241018] px-4 py-3.5 sm:px-6 sm:py-4">
+        <div className="relative flex items-center justify-between gap-3 border-b border-[#160002]/[0.07] dark:border-white/10 bg-white dark:bg-[#1c1015] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#db073d] to-[#9c0329] text-white shadow-md shadow-[#db073d]/25">
               <BookA className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -215,8 +217,8 @@ export default function MathDictionaryModal({
                   ខ្មែរ • EN • FR
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-[#620116] dark:text-[#d8a7b1] truncate">
-                {meta.totalTerms} ពាក្យបច្ចេកទេសគណិតវិទ្យាកម្រិតឧត្តមសិក្សា (A–Z) • ស្វែងរកបានទាំង ៣ ភាសា
+              <p className="text-xs text-[#47010d] dark:text-[#d8a7b1] truncate">
+                {entries.length} ពាក្យបច្ចេកទេសគណិតវិទ្យាកម្រិតឧត្តមសិក្សា (A–Z) • ស្វែងរកបានទាំង ៣ ភាសា
               </p>
             </div>
           </div>
@@ -232,7 +234,7 @@ export default function MathDictionaryModal({
         </div>
 
         {/* Sticky Search + Category Chips + A–Z Jump Bar */}
-        <div className="space-y-2.5 border-b border-[#ffd3d2] dark:border-[#3e1f28] bg-white/95 dark:bg-[#1a0e13] px-4 py-3 sm:px-6">
+        <div className="space-y-2.5 border-b border-[#160002]/[0.07] dark:border-white/10 bg-white/95 dark:bg-[#1a0e13] px-4 py-3 sm:px-6">
           {/* Search Input Row */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2">
             <div className="relative flex-1">
@@ -246,7 +248,7 @@ export default function MathDictionaryModal({
                   setHighlightedId(null);
                 }}
                 placeholder="វាយពាក្យស្វែងរកជា ខ្មែរ / English / Français (ឧ. ដេរីវេ, derivative, dérivée, matrice)..."
-                className="w-full rounded-2xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-[#fffafa] dark:bg-[#12090c] py-2.5 pl-10 pr-10 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#9c0329]/50 dark:placeholder:text-[#d8a7b1]/50 focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
+                className="w-full rounded-2xl border border-[#160002]/[0.1] dark:border-white/12 bg-[#f7f3f4]/75 focus:bg-white dark:bg-[#12090c] py-2.5 pl-10 pr-10 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#7e021f]/55 dark:placeholder:text-[#d8a7b1]/55 focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
               />
               {query && (
                 <button
@@ -264,7 +266,23 @@ export default function MathDictionaryModal({
               )}
             </div>
 
-            <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAllEnDefs((v) => !v);
+                  setExpandedEnIds({});
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  showAllEnDefs
+                    ? "border-[#005c9e] bg-[#005c9e] text-white"
+                    : "border-[#b6dcf8] dark:border-[#0085dd]/40 bg-[#f4faff] dark:bg-[#0085dd]/15 text-[#004c82] dark:text-[#9bd5ff] hover:bg-[#e8f4fd]"
+                }`}
+                title="បើក ឬលាក់ការពន្យល់ជាភាសាអង់គ្លេសលើគ្រប់កាត"
+              >
+                <Languages className="h-3.5 w-3.5" />
+                <span>{showAllEnDefs ? "លាក់ពន្យល់ EN" : "ពន្យល់ EN"}</span>
+              </button>
               <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#ffd3d2] dark:border-[#4b2731] bg-[#fff5f5] dark:bg-[#241319] px-3 py-1.5 text-xs font-bold text-[#7e021f] dark:text-[#ff9eb3]">
                 <Sparkles className="h-3.5 w-3.5 text-[#db073d]" />
                 បង្ហាញ {filteredEntries.length} / {entries.length}
@@ -273,7 +291,7 @@ export default function MathDictionaryModal({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-white dark:bg-[#241319] px-2.5 py-1.5 text-xs font-bold text-[#9c0329] dark:text-[#ffb3c1] hover:bg-[#ffe9e8] transition cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#fdbcbc] dark:border-[#5b2c39] bg-white dark:bg-[#241319] px-2.5 py-1.5 text-xs font-bold text-[#7e021f] dark:text-[#ffb3c1] hover:bg-[#ffe9e8] transition cursor-pointer"
                   title="កំណត់ឡើងវិញ"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -401,10 +419,10 @@ export default function MathDictionaryModal({
                   return (
                     <article
                       key={entry.id}
-                      className={`group flex flex-col justify-between rounded-2xl border p-4 transition-all ${
+                      className={`group flex flex-col justify-between rounded-2xl p-4 ${
                         isHighlighted
-                          ? "border-[#db073d] bg-[#fff5f6] dark:bg-[#2a121b] ring-2 ring-[#db073d]/25 shadow-md"
-                          : "border-[#ffd3d2] dark:border-[#3e1f28] bg-white dark:bg-[#1e1015] hover:border-[#fdbcbc] dark:hover:border-[#6a3342] hover:shadow-md"
+                          ? "surface-card-elevated ring-2 ring-[#db073d]/35"
+                          : "surface-card-interactive"
                       }`}
                     >
                       <div>
@@ -426,20 +444,22 @@ export default function MathDictionaryModal({
                           <button
                             type="button"
                             onClick={() => handleCopyTerm(entry)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-transparent px-2 py-1 text-[11px] font-semibold text-[#7e021f]/80 dark:text-[#e6bfc5]/80 hover:border-[#ffd3d2] hover:bg-[#fff5f5] dark:hover:bg-white/10 transition cursor-pointer"
+                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                              isCopied
+                                ? "border-[#009b5e] bg-[#e7f7f0] text-[#005936] dark:bg-[#009b5e]/20 dark:text-[#7de8bc]"
+                                : "border-[#fdbcbc] dark:border-[#5b2c39] bg-[#fff5f5] dark:bg-white/10 text-[#7e021f] dark:text-[#ffb3c1] hover:bg-[#ffe9e8]"
+                            }`}
                             title="ចម្លងពាក្យទាំង ៣ ភាសា"
                           >
                             {isCopied ? (
                               <>
-                                <Check className="h-3.5 w-3.5 text-[#009b5e]" />
-                                <span className="text-[#007d4b] dark:text-[#7de8bc]">
-                                  បានចម្លង
-                                </span>
+                                <Check className="h-3.5 w-3.5" />
+                                <span>បានចម្លង</span>
                               </>
                             ) : (
                               <>
                                 <Copy className="h-3.5 w-3.5" />
-                                <span className="hidden sm:inline">ចម្លង</span>
+                                <span>ចម្លង</span>
                               </>
                             )}
                           </button>
@@ -455,22 +475,22 @@ export default function MathDictionaryModal({
                           </h3>
                         </div>
 
-                        {/* English & French Bilingual Badges */}
-                        <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                          <div className="flex items-start gap-1.5 rounded-xl border border-[#d6e9fb] dark:border-[#0085dd]/30 bg-[#f4faff] dark:bg-[#0085dd]/10 px-2.5 py-1.5">
-                            <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-[#0085dd] px-1.5 py-0.2 text-[9px] font-bold tracking-wider text-white">
+                        {/* English & French Bilingual Badges (Larger & High Contrast) */}
+                        <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                          <div className="flex items-start gap-1.5 rounded-xl border border-[#0085dd]/15 dark:border-[#0085dd]/25 bg-[#f4faff] dark:bg-[#0085dd]/12 px-2.5 py-1.5">
+                            <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-[#005c9e] px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-white">
                               EN
                             </span>
-                            <span className="text-xs font-bold text-[#004c82] dark:text-[#9bd5ff] leading-snug">
+                            <span className="text-[13px] font-bold text-[#003d6b] dark:text-[#a8dcff] leading-snug">
                               {entry.en}
                             </span>
                           </div>
 
-                          <div className="flex items-start gap-1.5 rounded-xl border border-[#c6ecef] dark:border-[#0097a8]/30 bg-[#f2fbfc] dark:bg-[#0097a8]/10 px-2.5 py-1.5">
-                            <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-[#0097a8] px-1.5 py-0.2 text-[9px] font-bold tracking-wider text-white">
+                          <div className="flex items-start gap-1.5 rounded-xl border border-[#0097a8]/15 dark:border-[#0097a8]/25 bg-[#f2fbfc] dark:bg-[#0097a8]/12 px-2.5 py-1.5">
+                            <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-[#006b78] px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-white">
                               FR
                             </span>
-                            <span className="text-xs font-bold text-[#005f6b] dark:text-[#8be8f2] leading-snug">
+                            <span className="text-[13px] font-bold text-[#004d57] dark:text-[#96ecf5] leading-snug">
                               {entry.fr}
                             </span>
                           </div>
@@ -478,23 +498,48 @@ export default function MathDictionaryModal({
 
                         {/* KaTeX Formula Box */}
                         {entry.formula && (
-                          <div className="mt-2.5 overflow-x-auto rounded-xl border border-[#ffe2e1] dark:border-[#4b2731] bg-[#fffafa] dark:bg-[#130a0d] px-3 py-2 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee]">
+                          <div className="mt-2.5 overflow-x-auto rounded-xl border border-[#160002]/[0.05] dark:border-white/[0.07] bg-[#f7f3f4]/85 dark:bg-[#140b0f] px-3 py-2 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee]">
                             <MathText text={entry.formula} />
                           </div>
                         )}
 
                         {/* Khmer Definition */}
-                        <p className="mt-2.5 text-xs sm:text-[13px] text-[#3a010a] dark:text-[#ebd0d5] leading-relaxed khmer-prose">
+                        <p className="mt-2.5 text-[13px] sm:text-sm text-[#160002] dark:text-[#f2dce0] leading-relaxed khmer-prose">
                           <MathText text={entry.defKh} />
                         </p>
                       </div>
 
-                      {/* Concise English Definition Footer */}
-                      {entry.defEn && (
-                        <p className="mt-2.5 border-t border-[#ffe9e8] dark:border-white/10 pt-2 text-[11px] sm:text-xs text-[#620116]/85 dark:text-[#cfa6ae] leading-relaxed">
-                          <MathText text={entry.defEn} />
-                        </p>
-                      )}
+                      {/* Collapsible English Definition (Hidden by Default for Cleaner Cards) */}
+                      {entry.defEn && (() => {
+                        const isEnShown = showAllEnDefs || !!expandedEnIds[entry.id];
+                        return (
+                          <div className="mt-2.5 border-t border-[#160002]/[0.06] dark:border-white/[0.08] pt-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setExpandedEnIds((prev) => ({
+                                  ...prev,
+                                  [entry.id]: !prev[entry.id],
+                                }))
+                              }
+                              aria-expanded={isEnShown}
+                              className="inline-flex items-center gap-1 text-xs font-bold text-[#004c82] dark:text-[#9bd5ff] hover:underline cursor-pointer"
+                            >
+                              <span>{isEnShown ? "លាក់ការពន្យល់ EN" : "មើលការពន្យល់ EN"}</span>
+                              <ChevronDown
+                                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                                  isEnShown ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+                            {isEnShown && (
+                              <p className="mt-1.5 rounded-xl bg-[#f8fafc] dark:bg-white/5 px-3 py-2 text-xs sm:text-[13px] font-medium text-[#1e293b] dark:text-[#e2d2d6] leading-relaxed animate-fade-fast">
+                                <MathText text={entry.defEn} />
+                              </p>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </article>
                   );
                 })}

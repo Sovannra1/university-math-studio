@@ -162,7 +162,7 @@ export default function LessonWorkspace({
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#fffafa]">
+    <div className="flex min-h-screen flex-col surface-canvas">
       {/* Floating Sticky Top Header (Logo + Web App Name + Lesson Title) */}
       <Header
         subjectNameKh={activeSubject.nameKh}
@@ -179,7 +179,7 @@ export default function LessonWorkspace({
         <div className="flex flex-1 flex-col min-w-0">
           {/* Clean 4-Tab Navigation Bar with Sliding Active Pill (hidden in Chapter Challenge mode) */}
           {!isChallengeMode && (
-            <div className="mx-2 sm:mx-5 lg:mx-0 mt-2 sm:mt-3 lg:mt-0 rounded-2xl border border-[#ffd3d2] bg-white/95 px-2 sm:px-4 shadow-xs">
+            <div className="surface-card mx-2 sm:mx-5 lg:mx-0 mt-2 sm:mt-3 lg:mt-0 rounded-2xl px-2 sm:px-4">
               <div className="relative flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-2 no-scrollbar snap-x">
             {pillStyle.ready && (
               <div
@@ -232,7 +232,7 @@ export default function LessonWorkspace({
         {/* Tab Content */}
         <main className="flex-1 p-2.5 sm:p-5 lg:p-6 max-w-5xl w-full mx-auto overflow-x-hidden">
           {!lesson ? (
-            <div className="rounded-2xl border border-[#ffd3d2] bg-white p-10 sm:p-12 text-center animate-panel-enter shadow-xs">
+            <div className="surface-card rounded-2xl p-10 sm:p-12 text-center animate-panel-enter">
               <div className="mx-auto max-w-md space-y-3">
                 <div className="inline-flex rounded-full border border-[#fdbcbc] bg-[#ffe9e8] px-3 py-1 text-xs font-bold text-[#9c0329]">
                   កំពុងរៀបចំខ្លឹមសារសៀវភៅ
@@ -289,7 +289,7 @@ export default function LessonWorkspace({
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-[#fdbcbc] bg-white p-8 sm:p-12 text-center animate-panel-enter shadow-xs space-y-4">
+              <div className="surface-card rounded-2xl p-8 sm:p-12 text-center animate-panel-enter space-y-4">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ffe9e8] text-[#db073d]">
                   <Crown className="h-7 w-7" />
                 </div>

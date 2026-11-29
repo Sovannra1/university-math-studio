@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+import { Maximize2, X } from "lucide-react";
 import { Mafs, Coordinates, Plot, Point, Polygon, Line, Circle } from "mafs";
 
 const PRESET_LEGENDS = {
@@ -237,9 +239,44 @@ const PRESET_LEGENDS = {
     { color: "#0085dd", label: "ប្រភាគងាយទី ១៖ f₁(x)" },
     { color: "#009b5e", label: "ប្រភាគងាយទី ២៖ f₂(x)" },
   ],
+  "numerical-integration-rules": [
+    { color: "#160002", label: "ខ្សែកោងពិត y = 1/x លើ [1, 2] (ផ្ទៃពិត ln 2)" },
+    { color: "#0085dd", label: "ផ្ទៃប្រហែល (Mₙ / Tₙ / Sₙ)" },
+    { color: "#db073d", label: "ចំណុចសំណាក / ធ្នូប៉ារ៉ាបូលប្រមាណ" },
+  ],
+  "improper-p-integral": [
+    { color: "#db073d", label: "ខ្សែកោង y = 1/xᵖ (ប្រៀបធៀប p > 1, p = 1, p < 1)" },
+    { color: "#009b5e", label: "ផ្ទៃរួម (Converges) មានតម្លៃកំណត់" },
+    { color: "#0085dd", label: "ខ្សែកោងយោង y = 1/x (កម្រិតព្រំដែន p = 1)" },
+  ],
+  "parametric-curves-explorer": [
+    { color: "#0085dd", label: "គន្លងខ្សែកោងប៉ារ៉ាម៉ែត្រ (x(t), y(t))" },
+    { color: "#db073d", label: "ចំណុចកំពុងផ្លាស់ទី P(t) និងបន្ទាត់ប៉ះ" },
+    { color: "#009b5e", label: "វ៉ិចទ័រប៉ះ (x'(t), y'(t)) / កង់វិលស៊ីក្លូអ៊ីត" },
+  ],
+  "polar-curves-explorer": [
+    { color: "#0085dd", label: "ខ្សែកោងប៉ូលែ r = f(θ)" },
+    { color: "#009b5e", label: "កាំប៉ូលែរ r ≥ 0 តាមទិសមុំ θ" },
+    { color: "#db073d", label: "ចំណុច P(r, θ), បន្ទាត់ប៉ះ និងករណី r < 0 (ឆ្លុះតាមប៉ូល O)" },
+  ],
+  "polar-area-sectors": [
+    { color: "#0085dd", label: "ខ្សែកោងប៉ូលែខាងក្រៅ r_ក្រៅ(θ)" },
+    { color: "#009b5e", label: "ចម្រៀករង្វង់ប្រហែល dA = ½ r² Δθ (ឬ ½(R² − r²)Δθ)" },
+    { color: "#db073d", label: "ខ្សែកោងប៉ូលែខាងក្នុង r_ក្នុង(θ) / កាំព្រំដែន θ" },
+  ],
+  "sequence-convergence-lab": [
+    { color: "#009b5e", label: "តួ aₙ ស្ថិតក្នុងចន្លោះ (L − ε, L + ε) ពេល n > N" },
+    { color: "#db073d", label: "តួ aₙ មុនដល់កម្រិត N ឬរីកចេញក្រៅចន្លោះ" },
+    { color: "#0085dd", label: "បន្ទាត់លីមីត y = L និងព្រំដែន N(ε)" },
+  ],
+  "integral-test-series-lab": [
+    { color: "#0085dd", label: "ខ្សែកោង f(x) = 1/xᵖ (ជាប់ វិជ្ជមាន ចុះ)" },
+    { color: "#009b5e", label: "ចតុកោណកែងចារឹកក្នុង (ក្រោមខ្សែកោង)" },
+    { color: "#db073d", label: "ចតុកោណកែងចារឹកក្រៅ (លើខ្សែកោង)" },
+  ],
 };
 
-export default function SlideGraph({ visualGraph, height = 270 }) {
+export default function SlideGraph({ visualGraph, height = 270, isInModal = false }) {
   const [epsilon, setEpsilon] = useState(visualGraph?.epsilon ?? 0.6);
   const [delta, setDelta] = useState(visualGraph?.delta ?? 0.35);
   const [lineX, setLineX] = useState(visualGraph?.lineX ?? 1);
@@ -279,31 +316,122 @@ export default function SlideGraph({ visualGraph, height = 270 }) {
   const [trigSubDeg, setTrigSubDeg] = useState(visualGraph?.deg ?? 38);
   const [pfCase, setPfCase] = useState(visualGraph?.caseType ?? "distinct");
   const [pfX, setPfX] = useState(visualGraph?.probeX ?? 0.5);
+  const [numIntRule, setNumIntRule] = useState(visualGraph?.rule ?? "trapezoid");
+  const [numIntN, setNumIntN] = useState(visualGraph?.n ?? 4);
+  const [impType, setImpType] = useState(visualGraph?.impType ?? "type1");
+  const [impP, setImpP] = useState(visualGraph?.p ?? 2.0);
+  const [paramCurve, setParamCurve] = useState(visualGraph?.curve ?? "cycloid");
+  const [paramT, setParamT] = useState(visualGraph?.t ?? 2.1);
+  const [polarCurve, setPolarCurve] = useState(visualGraph?.curve ?? "cardioid");
+  const [polarTheta, setPolarTheta] = useState(visualGraph?.theta ?? 1.05);
+  const [polarAreaMode, setPolarAreaMode] = useState(visualGraph?.mode ?? "cardioid");
+  const [polarAreaN, setPolarAreaN] = useState(visualGraph?.n ?? 12);
+  const [seqType, setSeqType] = useState(visualGraph?.seqType ?? "rational");
+  const [seqEps, setSeqEps] = useState(visualGraph?.eps ?? 0.3);
+  const [seriesP, setSeriesP] = useState(visualGraph?.p ?? 2);
+  const [seriesN, setSeriesN] = useState(visualGraph?.n ?? 6);
+  const [seriesBound, setSeriesBound] = useState(visualGraph?.bound ?? "upper");
+  const [showLegend, setShowLegend] = useState(false);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isPopupOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsPopupOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isPopupOpen]);
 
   if (!visualGraph) return null;
 
   const { preset, captionKh } = visualGraph;
   const legendItems = PRESET_LEGENDS[preset] || [];
+  const showLegendItems = isInModal || showLegend;
 
   return (
-    <div className="rounded-2xl border border-[#fdbcbc] bg-[#fffafa]/80 p-3 shadow-2xs space-y-2.5">
-      {legendItems.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 px-1">
-          {legendItems.map((item, idx) => (
-            <span
-              key={idx}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#ffd3d2] bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#160002]"
-            >
-              <span
-                className="h-2 w-2 rounded-full shrink-0"
-                style={{ backgroundColor: item.color }}
-              />
-              <span className="font-mono">{item.label}</span>
-            </span>
-          ))}
+    <>
+    <div className={`${isInModal ? "space-y-3" : "surface-card rounded-2xl p-3 sm:p-4 space-y-2.5"}`}>
+      {(legendItems.length > 0 || !isInModal) && (
+        <div className="space-y-1.5 px-0.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              {legendItems.map((item, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#47010d] dark:text-[#e6bfc5] truncate"
+                  title={item.label}
+                >
+                  <span
+                    className="h-2.5 w-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  {idx < legendItems.length - 1 && (
+                    <span className="text-[#160002]/25 dark:text-white/25 mx-0.5">•</span>
+                  )}
+                </span>
+              ))}
+              {legendItems.length > 0 && (
+                <span className="text-[11px] font-medium text-[#620116] dark:text-[#d8a7b1] truncate">
+                  {showLegendItems ? "ការពន្យល់ពណ៌លើក្រាប" : "ចុច ? ដើម្បីមើលពណ៌"}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {!isInModal && legendItems.length > 0 && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowLegend((v) => !v);
+                  }}
+                  aria-expanded={showLegend}
+                  aria-label="បើក/បិទការពន្យល់ពណ៌លើក្រាប"
+                  className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-extrabold transition cursor-pointer ${
+                    showLegend
+                      ? "border-[#db073d] bg-[#db073d] text-white"
+                      : "border-[#160002]/15 dark:border-white/20 bg-white dark:bg-white/10 text-[#7e021f] dark:text-[#ffb3c1] hover:bg-[#ffe9e8]"
+                  }`}
+                  title="បង្ហាញ ឬលាក់ការពន្យល់ពណ៌"
+                >
+                  ?
+                </button>
+              )}
+              {!isInModal && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsPopupOpen(true);
+                  }}
+                  aria-label="ពង្រីកមើលក្រាបធំ"
+                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#160002]/15 dark:border-white/20 bg-white dark:bg-white/10 text-[#47010d] dark:text-[#fbecee] hover:border-[#db073d] hover:bg-[#ffe9e8] hover:text-[#db073d] transition cursor-pointer"
+                  title="ពង្រីកមើលក្រាបធំ (Pop-up)"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+          {showLegendItems && legendItems.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5 animate-fade-fast">
+              {legendItems.map((item, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#160002]/[0.08] dark:border-white/15 bg-[#faf6f7] dark:bg-white/5 px-2.5 py-0.5 text-[11px] font-bold text-[#160002] dark:text-[#fbecee]"
+                >
+                  <span
+                    className="h-2 w-2 rounded-full shrink-0"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <span>{item.label}</span>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       )}
-      <div className="overflow-hidden rounded-xl border border-[#ffd3d2] bg-white/55 dark:bg-white/[0.03]">
+      <div className={`overflow-hidden rounded-xl border border-[#160002]/[0.06] dark:border-white/10 bg-[#faf6f7]/50 dark:bg-white/[0.02] ${isInModal ? "[&_svg]:max-h-[60vh]!" : ""}`}>
         {preset === "hole-limit" && (
           <Mafs height={height} viewBox={{ x: [-2, 4], y: [-1, 5] }} zoom={false} pan={false}>
             <Coordinates.Cartesian subdivisions={1} />
@@ -3476,6 +3604,1601 @@ export default function SlideGraph({ visualGraph, height = 270 }) {
             </div>
           );
         })()}
+
+        {preset === "numerical-integration-rules" && (() => {
+          // Exact integral of f(x) = 1/x on [1, 2] is ln(2) ≈ 0.69314718
+          const a = 1;
+          const b = 2;
+          const n = Math.max(2, Math.min(10, numIntN % 2 === 0 ? numIntN : numIntN + 1));
+          const dx = (b - a) / n;
+          const f = (x) => 1 / x;
+          const exactVal = Math.LN2;
+
+          // Compute M_n, T_n, S_n live
+          let mSum = 0;
+          let tSum = 0.5 * (f(a) + f(b));
+          let sSum = f(a) + f(b);
+          for (let i = 1; i <= n; i++) {
+            const xPrev = a + (i - 1) * dx;
+            const xCur = a + i * dx;
+            mSum += f((xPrev + xCur) / 2);
+            if (i < n) {
+              tSum += f(xCur);
+              sSum += (i % 2 === 1 ? 4 : 2) * f(xCur);
+            }
+          }
+          const Mn = dx * mSum;
+          const Tn = dx * tSum;
+          const Sn = (dx / 3) * sSum;
+
+          const errM = Math.abs(exactVal - Mn);
+          const errT = Math.abs(exactVal - Tn);
+          const errS = Math.abs(exactVal - Sn);
+
+          // SVG coordinate map for [0.9, 2.1] x [0, 1.18]
+          const pLeft = 40;
+          const pRight = 342;
+          const pTop = 32;
+          const pBottom = 242;
+          const toSx = (x) => pLeft + ((x - 0.9) / 1.2) * (pRight - pLeft);
+          const toSy = (y) => pBottom - (y / 1.18) * (pBottom - pTop);
+
+          // Smooth true curve path y = 1/x on [0.95, 2.06]
+          const curvePts = [];
+          for (let i = 0; i <= 60; i++) {
+            const x = 0.95 + (1.11 * i) / 60;
+            curvePts.push(`${i === 0 ? "M" : "L"} ${toSx(x).toFixed(1)} ${toSy(f(x)).toFixed(1)}`);
+          }
+          const trueCurvePath = curvePts.join(" ");
+
+          // Build Simpson parabolic arcs on each pair [x_{2k}, x_{2k+1}, x_{2k+2}]
+          const simpsonArcs = [];
+          if (numIntRule === "simpson") {
+            for (let k = 0; k < n; k += 2) {
+              const x0 = a + k * dx;
+              const x1 = a + (k + 1) * dx;
+              const x2 = a + (k + 2) * dx;
+              const y0 = f(x0);
+              const y1 = f(x1);
+              const y2 = f(x2);
+              const lagrangeP = (x) =>
+                (y0 * (x - x1) * (x - x2)) / ((x0 - x1) * (x0 - x2)) +
+                (y1 * (x - x0) * (x - x2)) / ((x1 - x0) * (x1 - x2)) +
+                (y2 * (x - x0) * (x - x1)) / ((x2 - x0) * (x2 - x1));
+              const fillPts = [`M ${toSx(x0).toFixed(1)} ${toSy(0).toFixed(1)}`];
+              const strokePts = [];
+              for (let s = 0; s <= 18; s++) {
+                const x = x0 + ((x2 - x0) * s) / 18;
+                const px = toSx(x).toFixed(1);
+                const py = toSy(lagrangeP(x)).toFixed(1);
+                fillPts.push(`L ${px} ${py}`);
+                strokePts.push(`${s === 0 ? "M" : "L"} ${px} ${py}`);
+              }
+              fillPts.push(`L ${toSx(x2).toFixed(1)} ${toSy(0).toFixed(1)} Z`);
+              simpsonArcs.push({
+                id: k,
+                fillPath: fillPts.join(" "),
+                strokePath: strokePts.join(" "),
+                fillColor: (k / 2) % 2 === 0 ? "#009b5e" : "#0085dd",
+              });
+            }
+          }
+
+          const ruleTitle =
+            numIntRule === "midpoint"
+              ? `វិធានចំណុចកណ្តាល M_${n}`
+              : numIntRule === "trapezoid"
+              ? `វិធានចតុកោណព្នាយ T_${n}`
+              : `វិធាន Simpson S_${n}`;
+
+          return (
+            <div className="flex items-center justify-center bg-white p-2 sm:p-3">
+              <svg
+                viewBox="0 0 600 276"
+                className="w-full max-w-[600px] h-auto"
+                role="img"
+                aria-label="ក្រាបអន្តរកម្មប្រៀបធៀបវិធានចំណុចកណ្តាល វិធានចតុកោណព្នាយ និងវិធាន Simpson"
+              >
+                {/* Plot Frame */}
+                <rect
+                  x={pLeft}
+                  y={pTop}
+                  width={pRight - pLeft}
+                  height={pBottom - pTop}
+                  rx="8"
+                  fill="#fffafa"
+                  stroke="#ffd3d2"
+                  strokeWidth="1.2"
+                />
+
+                {/* Horizontal Grid Lines */}
+                {[0.25, 0.5, 0.75, 1.0].map((gy) => (
+                  <g key={`gy-${gy}`}>
+                    <line
+                      x1={pLeft}
+                      y1={toSy(gy)}
+                      x2={pRight}
+                      y2={toSy(gy)}
+                      stroke="#f1e4e6"
+                      strokeWidth="0.9"
+                    />
+                    <text
+                      x={pLeft - 5}
+                      y={toSy(gy) + 3}
+                      textAnchor="end"
+                      className="fill-[#64748b] text-[9.5px] font-bold"
+                    >
+                      {gy.toFixed(2)}
+                    </text>
+                  </g>
+                ))}
+
+                {/* Method Shapes */}
+                {numIntRule === "midpoint" &&
+                  Array.from({ length: n }).map((_, i) => {
+                    const xL = a + i * dx;
+                    const xR = a + (i + 1) * dx;
+                    const xm = (xL + xR) / 2;
+                    const ym = f(xm);
+                    return (
+                      <g key={`m-${i}`}>
+                        <rect
+                          x={toSx(xL)}
+                          y={toSy(ym)}
+                          width={toSx(xR) - toSx(xL)}
+                          height={toSy(0) - toSy(ym)}
+                          fill="#0085dd"
+                          fillOpacity="0.18"
+                          stroke="#0085dd"
+                          strokeWidth="1.5"
+                        />
+                        <circle
+                          cx={toSx(xm)}
+                          cy={toSy(ym)}
+                          r="3.2"
+                          fill="#db073d"
+                          stroke="#fff"
+                          strokeWidth="1"
+                        />
+                      </g>
+                    );
+                  })}
+
+                {numIntRule === "trapezoid" &&
+                  Array.from({ length: n }).map((_, i) => {
+                    const xL = a + i * dx;
+                    const xR = a + (i + 1) * dx;
+                    const pts = `${toSx(xL)},${toSy(0)} ${toSx(xL)},${toSy(f(xL))} ${toSx(xR)},${toSy(f(xR))} ${toSx(xR)},${toSy(0)}`;
+                    return (
+                      <g key={`t-${i}`}>
+                        <polygon
+                          points={pts}
+                          fill="#0097a8"
+                          fillOpacity="0.18"
+                          stroke="#0097a8"
+                          strokeWidth="1.5"
+                        />
+                        <line
+                          x1={toSx(xL)}
+                          y1={toSy(f(xL))}
+                          x2={toSx(xR)}
+                          y2={toSy(f(xR))}
+                          stroke="#db073d"
+                          strokeWidth="2"
+                        />
+                      </g>
+                    );
+                  })}
+
+                {numIntRule === "simpson" &&
+                  simpsonArcs.map((arc) => (
+                    <g key={`s-${arc.id}`}>
+                      <path
+                        d={arc.fillPath}
+                        fill={arc.fillColor}
+                        fillOpacity="0.17"
+                        stroke={arc.fillColor}
+                        strokeWidth="1.1"
+                      />
+                      <path
+                        d={arc.strokePath}
+                        fill="none"
+                        stroke="#db073d"
+                        strokeWidth="2.2"
+                        strokeDasharray="4 2"
+                      />
+                    </g>
+                  ))}
+
+                {/* True Curve y = 1/x */}
+                <path d={trueCurvePath} fill="none" stroke="#160002" strokeWidth="2.2" />
+
+                {/* Partition Endpoints Dots */}
+                {numIntRule !== "midpoint" &&
+                  Array.from({ length: n + 1 }).map((_, i) => {
+                    const xi = a + i * dx;
+                    return (
+                      <circle
+                        key={`pt-${i}`}
+                        cx={toSx(xi)}
+                        cy={toSy(f(xi))}
+                        r="3"
+                        fill="#db073d"
+                        stroke="#fff"
+                        strokeWidth="1"
+                      />
+                    );
+                  })}
+
+                {/* X-axis ticks */}
+                <text x={toSx(1)} y={pBottom + 15} textAnchor="middle" className="fill-[#160002] text-[10.5px] font-bold">
+                  1.0
+                </text>
+                <text x={toSx(1.5)} y={pBottom + 15} textAnchor="middle" className="fill-[#64748b] text-[10px] font-bold">
+                  1.5
+                </text>
+                <text x={toSx(2)} y={pBottom + 15} textAnchor="middle" className="fill-[#160002] text-[10.5px] font-bold">
+                  2.0
+                </text>
+
+                {/* Plot Title */}
+                <text x="191" y="21" textAnchor="middle" className="fill-[#160002] text-[12px] font-extrabold">
+                  {ruleTitle} លើ ∫₁² (1/x) dx (Δx = {dx.toFixed(3)})
+                </text>
+
+                {/* Right Panel: Live Precision Comparison */}
+                <text x="474" y="21" textAnchor="middle" className="fill-[#9c0329] text-[12px] font-extrabold">
+                  ប្រៀបធៀបភាពជាក់លាក់ (n = {n})
+                </text>
+
+                <rect x="358" y="32" width="230" height="36" rx="9" fill="#160002" />
+                <text x="473" y="54" textAnchor="middle" className="fill-white text-[11px] font-extrabold">
+                  តម្លៃពិត ln(2) = {exactVal.toFixed(6)}
+                </text>
+
+                {/* M_n card */}
+                <rect
+                  x="358"
+                  y="76"
+                  width="230"
+                  height="44"
+                  rx="9"
+                  fill={numIntRule === "midpoint" ? "#e8f4fd" : "#f8fafc"}
+                  stroke={numIntRule === "midpoint" ? "#0085dd" : "#e2e8f0"}
+                  strokeWidth={numIntRule === "midpoint" ? "1.6" : "1"}
+                />
+                <text x="368" y="94" className="fill-[#005c9e] text-[10.5px] font-extrabold">
+                  Mₙ (ចំណុចកណ្តាល) = {Mn.toFixed(6)}
+                </text>
+                <text x="368" y="111" className="fill-[#475569] text-[9.5px] font-bold">
+                  |E_M| = {errM.toFixed(6)} (តូចជាង ln 2 ព្រោះផតឡើងលើ)
+                </text>
+
+                {/* T_n card */}
+                <rect
+                  x="358"
+                  y="128"
+                  width="230"
+                  height="44"
+                  rx="9"
+                  fill={numIntRule === "trapezoid" ? "#e6f7f9" : "#f8fafc"}
+                  stroke={numIntRule === "trapezoid" ? "#0097a8" : "#e2e8f0"}
+                  strokeWidth={numIntRule === "trapezoid" ? "1.6" : "1"}
+                />
+                <text x="368" y="146" className="fill-[#006b78] text-[10.5px] font-extrabold">
+                  Tₙ (ចតុកោណព្នាយ) = {Tn.toFixed(6)}
+                </text>
+                <text x="368" y="163" className="fill-[#475569] text-[9.5px] font-bold">
+                  |E_T| = {errT.toFixed(6)} (≈ 2 × |E_M| ធំជាង ln 2)
+                </text>
+
+                {/* S_n card */}
+                <rect
+                  x="358"
+                  y="180"
+                  width="230"
+                  height="52"
+                  rx="9"
+                  fill={numIntRule === "simpson" ? "#e7f7f0" : "#f8fafc"}
+                  stroke={numIntRule === "simpson" ? "#009b5e" : "#e2e8f0"}
+                  strokeWidth={numIntRule === "simpson" ? "1.6" : "1"}
+                />
+                <text x="368" y="199" className="fill-[#005936] text-[10.5px] font-extrabold">
+                  Sₙ (Simpson) = {Sn.toFixed(6)} ★
+                </text>
+                <text x="368" y="216" className="fill-[#006e42] text-[9.5px] font-bold">
+                  |E_S| = {errS.toFixed(6)} (លម្អៀងតូចបំផុត O(1/n⁴)!)
+                </text>
+                <text x="473" y="254" textAnchor="middle" className="fill-[#7e021f] text-[9.5px] font-bold">
+                  ចំណាំ៖ S₂ₙ = (2Mₙ + Tₙ)/3 (ផ្សំលម្អៀងផ្ទុយគ្នា!)
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "improper-p-integral" && (() => {
+          const p = Math.max(0.4, Math.min(2.6, impP));
+          const isType1 = impType === "type1";
+          const converges = isType1 ? p > 1.001 : p < 0.999;
+          const exactLimit = converges
+            ? isType1
+              ? 1 / (p - 1)
+              : 1 / (1 - p)
+            : Infinity;
+
+          // Plot region
+          const pLeft = 42;
+          const pRight = 342;
+          const pTop = 32;
+          const pBottom = 242;
+
+          const xMin = isType1 ? 0.5 : 0;
+          const xMax = isType1 ? 6.0 : 1.15;
+          const yMax = isType1 ? 1.25 : 4.5;
+          const toSx = (x) => pLeft + ((x - xMin) / (xMax - xMin)) * (pRight - pLeft);
+          const toSy = (y) => pBottom - (Math.min(yMax, y) / yMax) * (pBottom - pTop);
+
+          const f = (x) => Math.pow(x, -p);
+          const ref1 = (x) => 1 / x;
+
+          // Build curve & shaded area paths
+          const startX = isType1 ? 1.0 : 0.04;
+          const endX = isType1 ? 5.8 : 1.0;
+          const steps = 80;
+          const curvePts = [];
+          const areaPts = [`M ${toSx(startX).toFixed(1)} ${toSy(0).toFixed(1)}`];
+          const refPts = [];
+
+          for (let i = 0; i <= steps; i++) {
+            const x = startX + ((endX - startX) * i) / steps;
+            const y = f(x);
+            const r = ref1(x);
+            const px = toSx(x).toFixed(1);
+            const py = toSy(y).toFixed(1);
+            curvePts.push(`${i === 0 ? "M" : "L"} ${px} ${py}`);
+            areaPts.push(`L ${px} ${py}`);
+            if (r <= yMax) {
+              refPts.push(`${refPts.length === 0 ? "M" : "L"} ${px} ${toSy(r).toFixed(1)}`);
+            }
+          }
+          areaPts.push(`L ${toSx(endX).toFixed(1)} ${toSy(0).toFixed(1)} Z`);
+
+          // Sample partial integral values as t -> ∞ or t -> 0+
+          const partialAt = (t) => {
+            if (Math.abs(p - 1) < 0.005) {
+              return isType1 ? Math.log(t) : -Math.log(t);
+            }
+            return isType1
+              ? (Math.pow(t, 1 - p) - 1) / (1 - p)
+              : (1 - Math.pow(t, 1 - p)) / (1 - p);
+          };
+
+          const sampleTs = isType1 ? [10, 100, 1000] : [0.1, 0.01, 0.001];
+
+          return (
+            <div className="flex items-center justify-center bg-white p-2 sm:p-3">
+              <svg
+                viewBox="0 0 600 276"
+                className="w-full max-w-[600px] h-auto"
+                role="img"
+                aria-label="ក្រាបអន្តរកម្មអាំងតេក្រាលមិនស្អាត p-integral ប្រភេទទី ១ និងប្រភេទទី ២"
+              >
+                <defs>
+                  <clipPath id="imp-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                </defs>
+
+                {/* Plot Frame */}
+                <rect
+                  x={pLeft}
+                  y={pTop}
+                  width={pRight - pLeft}
+                  height={pBottom - pTop}
+                  rx="8"
+                  fill="#fffafa"
+                  stroke="#ffd3d2"
+                  strokeWidth="1.2"
+                />
+
+                <g clipPath="url(#imp-clip)">
+                  {/* Shaded Improper Region */}
+                  <path
+                    d={areaPts.join(" ")}
+                    fill={converges ? "#009b5e" : "#db073d"}
+                    fillOpacity="0.18"
+                  />
+
+                  {/* Vertical asymptote x = 0 for Type II */}
+                  {!isType1 && (
+                    <line
+                      x1={toSx(0)}
+                      y1={pTop}
+                      x2={toSx(0)}
+                      y2={pBottom}
+                      stroke="#db073d"
+                      strokeWidth="1.6"
+                      strokeDasharray="4 3"
+                    />
+                  )}
+
+                  {/* Reference threshold curve y = 1/x (p = 1) */}
+                  {refPts.length > 1 && (
+                    <path
+                      d={refPts.join(" ")}
+                      fill="none"
+                      stroke="#0085dd"
+                      strokeWidth="1.6"
+                      strokeDasharray="5 3"
+                      opacity="0.8"
+                    />
+                  )}
+
+                  {/* Main curve y = 1/x^p */}
+                  <path
+                    d={curvePts.join(" ")}
+                    fill="none"
+                    stroke={converges ? "#009b5e" : "#db073d"}
+                    strokeWidth="2.6"
+                  />
+                </g>
+
+                {/* Axes labels */}
+                <text x="192" y="21" textAnchor="middle" className="fill-[#160002] text-[12px] font-extrabold">
+                  {isType1
+                    ? `ប្រភេទទី ១៖ ∫₁⁺∞ (1 / xᵖ) dx  (p = ${p.toFixed(2)})`
+                    : `ប្រភេទទី ២៖ ∫₀¹ (1 / xᵖ) dx  (p = ${p.toFixed(2)})`}
+                </text>
+                {isType1 ? (
+                  <>
+                    <text x={toSx(1)} y={pBottom + 15} textAnchor="middle" className="fill-[#160002] text-[10px] font-bold">1</text>
+                    <text x={toSx(3)} y={pBottom + 15} textAnchor="middle" className="fill-[#64748b] text-[10px] font-bold">3</text>
+                    <text x={toSx(5.6)} y={pBottom + 15} textAnchor="middle" className="fill-[#9c0329] text-[10px] font-extrabold">→ +∞</text>
+                  </>
+                ) : (
+                  <>
+                    <text x={toSx(0.03)} y={pBottom + 15} textAnchor="middle" className="fill-[#9c0329] text-[10px] font-extrabold">0⁺</text>
+                    <text x={toSx(0.5)} y={pBottom + 15} textAnchor="middle" className="fill-[#64748b] text-[10px] font-bold">0.5</text>
+                    <text x={toSx(1)} y={pBottom + 15} textAnchor="middle" className="fill-[#160002] text-[10px] font-bold">1</text>
+                  </>
+                )}
+
+                {/* Right Panel: Convergence Status & Limit Table */}
+                <text x="474" y="21" textAnchor="middle" className="fill-[#9c0329] text-[12px] font-extrabold">
+                  ភាពរួម ឬ ភាពរីកនៃ p-Integral
+                </text>
+
+                <rect
+                  x="358"
+                  y="32"
+                  width="230"
+                  height="64"
+                  rx="10"
+                  fill={converges ? "#e7f7f0" : "#ffe9e8"}
+                  stroke={converges ? "#009b5e" : "#db073d"}
+                  strokeWidth="1.5"
+                />
+                <text
+                  x="473"
+                  y="54"
+                  textAnchor="middle"
+                  className={`text-[12.5px] font-extrabold ${
+                    converges ? "fill-[#005936]" : "fill-[#9c0329]"
+                  }`}
+                >
+                  {converges ? "✓ អាំងតេក្រាលរួម (Converges)" : "✕ អាំងតេក្រាលរីក (Diverges)"}
+                </text>
+                <text
+                  x="473"
+                  y="78"
+                  textAnchor="middle"
+                  className={`text-[11px] font-bold ${
+                    converges ? "fill-[#006e42]" : "fill-[#db073d]"
+                  }`}
+                >
+                  {converges
+                    ? `តម្លៃកំណត់ = ${exactLimit.toFixed(3)} (${isType1 ? "p > 1" : "p < 1"})`
+                    : `លីមីត = +∞ (${isType1 ? "p ≤ 1" : "p ≥ 1"})`}
+                </text>
+
+                {/* Live partial integral table */}
+                <rect x="358" y="106" width="230" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.1" />
+                <text x="473" y="124" textAnchor="middle" className="fill-[#1e293b] text-[10.5px] font-extrabold">
+                  {isType1 ? "តម្លៃ I(t) = ∫₁ᵗ dx/xᵖ ពេល t → +∞៖" : "តម្លៃ I(t) = ∫ₜ¹ dx/xᵖ ពេល t → 0⁺៖"}
+                </text>
+                {sampleTs.map((t, idx) => (
+                  <text
+                    key={t}
+                    x="473"
+                    y={145 + idx * 19}
+                    textAnchor="middle"
+                    className="fill-[#334155] text-[10.5px] font-bold"
+                  >
+                    t = {t}  →  I(t) = {partialAt(t).toFixed(3)}
+                  </text>
+                ))}
+
+                {/* Key Duality Rule Card */}
+                <rect x="358" y="210" width="230" height="44" rx="10" fill="#e8f4fd" stroke="#0085dd" strokeWidth="1.1" />
+                <text x="473" y="227" textAnchor="middle" className="fill-[#005c9e] text-[10px] font-extrabold">
+                  ច្បាប់មាស p-Integral (ព្រំដែន p = 1)៖
+                </text>
+                <text x="473" y="244" textAnchor="middle" className="fill-[#004c82] text-[10px] font-bold">
+                  ∫₁⁺∞ រួម ⇔ p &gt; 1   |   ∫₀¹ រួម ⇔ p &lt; 1
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {/* Preset 43: Parametric Curves Explorer (Cycloid, Ellipse, Astroid) */}
+        {preset === "parametric-curves-explorer" && (() => {
+          const pLeft = 36;
+          const pRight = 336;
+          const pTop = 44;
+          const pBottom = 224;
+          const scale = 40; // 40 px/unit in both X and Y (true 1:1 geometry)
+
+          const curves = {
+            cycloid: {
+              title: "ស៊ីក្លូអ៊ីត៖ x = t − sin t,  y = 1 − cos t",
+              cart: "ផ្ទៃ = 3π ≈ 9.42 | ប្រវែងធ្នូ L = 8",
+              xMin: -0.6,
+              yMin: -0.6,
+              x: (t) => t - Math.sin(t),
+              y: (t) => 1 - Math.cos(t),
+              dx: (t) => 1 - Math.cos(t),
+              dy: (t) => Math.sin(t),
+              ddx: (t) => Math.sin(t),
+              ddy: (t) => Math.cos(t),
+            },
+            ellipse: {
+              title: "អេលីប៖ x = 2.5 cos t,  y = 1.5 sin t",
+              cart: "ដេកាត៖ x²/6.25 + y²/2.25 = 1 (ទិសច្រាសនាឡិកា)",
+              xMin: -3.75,
+              yMin: -2.25,
+              x: (t) => 2.5 * Math.cos(t),
+              y: (t) => 1.5 * Math.sin(t),
+              dx: (t) => -2.5 * Math.sin(t),
+              dy: (t) => 1.5 * Math.cos(t),
+              ddx: (t) => -2.5 * Math.cos(t),
+              ddy: (t) => -1.5 * Math.sin(t),
+            },
+            astroid: {
+              title: "ខ្សែកោងផ្កាយ Astroid៖ x = 2 cos³t,  y = 2 sin³t",
+              cart: "ដេកាត៖ x²/³ + y²/³ = 2²/³ | L = 12",
+              xMin: -3.75,
+              yMin: -2.25,
+              x: (t) => 2 * Math.cos(t) ** 3,
+              y: (t) => 2 * Math.sin(t) ** 3,
+              dx: (t) => -6 * Math.cos(t) ** 2 * Math.sin(t),
+              dy: (t) => 6 * Math.sin(t) ** 2 * Math.cos(t),
+              ddx: (t) => 12 * Math.cos(t) * Math.sin(t) ** 2 - 6 * Math.cos(t) ** 3,
+              ddy: (t) => 12 * Math.sin(t) * Math.cos(t) ** 2 - 6 * Math.sin(t) ** 3,
+            },
+          };
+
+          const cfg = curves[paramCurve] || curves.cycloid;
+          const toSx = (xv) => pLeft + (xv - cfg.xMin) * scale;
+          const toSy = (yv) => pBottom - (yv - cfg.yMin) * scale;
+
+          const fullPts = [];
+          const tracedPts = [];
+          const steps = 160;
+          for (let i = 0; i <= steps; i++) {
+            const tv = (i / steps) * Math.PI * 2;
+            const sx = toSx(cfg.x(tv));
+            const sy = toSy(cfg.y(tv));
+            fullPts.push(`${i === 0 ? "M" : "L"}${sx.toFixed(1)},${sy.toFixed(1)}`);
+            if (tv <= paramT + 0.001) {
+              tracedPts.push(`${tracedPts.length === 0 ? "M" : "L"}${sx.toFixed(1)},${sy.toFixed(1)}`);
+            }
+          }
+
+          const px = cfg.x(paramT);
+          const py = cfg.y(paramT);
+          const vx = cfg.dx(paramT);
+          const vy = cfg.dy(paramT);
+          const ax = cfg.ddx(paramT);
+          const ay = cfg.ddy(paramT);
+          const spx = toSx(px);
+          const spy = toSy(py);
+
+          const speed = Math.hypot(vx, vy);
+          const isCusp = speed < 0.06;
+          const isVert = !isCusp && Math.abs(vx) < 0.06;
+          const isHoriz = !isCusp && Math.abs(vy) < 0.06;
+          const dydx = !isCusp && !isVert ? vy / vx : null;
+          const d2ydx2 = !isCusp && Math.abs(vx) > 0.08 ? (vx * ay - vy * ax) / (vx ** 3) : null;
+
+          // Tangent line segment (unit direction)
+          let tanLine = null;
+          if (!isCusp) {
+            const ux = vx / speed;
+            const uy = vy / speed;
+            const segLen = 52;
+            tanLine = {
+              x1: spx - ux * segLen,
+              y1: spy + uy * segLen,
+              x2: spx + ux * segLen,
+              y2: spy - uy * segLen,
+              vx2: spx + ux * 36,
+              vy2: spy - uy * 36,
+            };
+          }
+
+          const ox = toSx(0);
+          const oy = toSy(0);
+
+          return (
+            <div className="w-full flex items-center justify-center py-0.5">
+              <svg viewBox="0 0 600 264" className="w-full h-auto max-h-[264px]" aria-label="Parametric Curves Explorer">
+                <defs>
+                  <clipPath id="param-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                  <marker id="param-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#009b5e" />
+                  </marker>
+                </defs>
+
+                {/* Plot frame */}
+                <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.2" />
+
+                {/* Axes inside plot */}
+                <g clipPath="url(#param-clip)">
+                  <line x1={pLeft} y1={oy} x2={pRight} y2={oy} stroke="#94a3b8" strokeWidth="1.2" />
+                  <line x1={ox} y1={pTop} x2={ox} y2={pBottom} stroke="#94a3b8" strokeWidth="1.2" />
+
+                  {/* Faint full curve */}
+                  <path d={fullPts.join(" ")} fill="none" stroke="#93c5fd" strokeWidth="2" strokeDasharray="4 3" />
+
+                  {/* Rolling wheel for Cycloid */}
+                  {paramCurve === "cycloid" && (
+                    <g>
+                      <circle
+                        cx={toSx(paramT)}
+                        cy={toSy(1)}
+                        r={scale}
+                        fill="#009b5e"
+                        fillOpacity="0.07"
+                        stroke="#009b5e"
+                        strokeWidth="1.5"
+                        strokeDasharray="4 2"
+                      />
+                      <line
+                        x1={toSx(paramT)}
+                        y1={toSy(1)}
+                        x2={spx}
+                        y2={spy}
+                        stroke="#009b5e"
+                        strokeWidth="1.8"
+                      />
+                      <circle cx={toSx(paramT)} cy={toSy(1)} r="3" fill="#009b5e" />
+                    </g>
+                  )}
+
+                  {/* Traced curve from 0 to t */}
+                  {tracedPts.length > 1 && (
+                    <path d={tracedPts.join(" ")} fill="none" stroke="#0085dd" strokeWidth="2.8" />
+                  )}
+
+                  {/* Tangent line & velocity arrow */}
+                  {tanLine && (
+                    <>
+                      <line
+                        x1={tanLine.x1}
+                        y1={tanLine.y1}
+                        x2={tanLine.x2}
+                        y2={tanLine.y2}
+                        stroke="#db073d"
+                        strokeWidth="1.7"
+                        strokeDasharray="5 3"
+                      />
+                      <line
+                        x1={spx}
+                        y1={spy}
+                        x2={tanLine.vx2}
+                        y2={tanLine.vy2}
+                        stroke="#009b5e"
+                        strokeWidth="2.4"
+                        markerEnd="url(#param-arrow)"
+                      />
+                    </>
+                  )}
+
+                  {/* Moving point P(t) */}
+                  <circle cx={spx} cy={spy} r="5.5" fill="#db073d" stroke="#ffffff" strokeWidth="1.8" />
+                </g>
+
+                {/* Title & footer caption on plot */}
+                <text x="186" y="21" textAnchor="middle" className="fill-[#160002] text-[11.5px] font-extrabold">
+                  {cfg.title}
+                </text>
+                <text x="186" y="37" textAnchor="middle" className="fill-[#475569] text-[10px] font-bold">
+                  {cfg.cart}
+                </text>
+                <text x="186" y="244" textAnchor="middle" className="fill-[#64748b] text-[10px] font-bold">
+                  ប៉ារ៉ាម៉ែត្រ t = {paramT.toFixed(2)} rad ({((paramT / Math.PI) * 180).toFixed(0)}°) — ទិសដៅតម្រង់តាមព្រួញពណ៌បៃតង
+                </text>
+
+                {/* Right-side Live Calculus Readout Panel */}
+                <rect x="352" y="28" width="236" height="58" rx="10" fill="#fff5f5" stroke="#fdbcbc" strokeWidth="1.2" />
+                <text x="470" y="47" textAnchor="middle" className="fill-[#9c0329] text-[11px] font-extrabold">
+                  ចំណុចកំពុងផ្លាស់ទី P(t)
+                </text>
+                <text x="470" y="68" textAnchor="middle" className="fill-[#160002] text-[12px] font-extrabold">
+                  x({paramT.toFixed(2)}) = {px.toFixed(2)}  |  y = {py.toFixed(2)}
+                </text>
+
+                <rect x="352" y="95" width="236" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+                <text x="470" y="114" textAnchor="middle" className="fill-[#1e293b] text-[10.5px] font-extrabold">
+                  វិភាគដេរីវេទី ១ និងទី ២ (ប៉ារ៉ាម៉ែត្រ)៖
+                </text>
+                <text x="470" y="133" textAnchor="middle" className="fill-[#006e42] text-[10.5px] font-bold">
+                  dx/dt = {vx.toFixed(2)}   |   dy/dt = {vy.toFixed(2)}
+                </text>
+                <text x="470" y="153" textAnchor="middle" className="fill-[#db073d] text-[11px] font-extrabold">
+                  {isCusp
+                    ? "dy/dx៖ ចំណុចស្រួច (Cusp: x'=0, y'=0)"
+                    : isVert
+                    ? "dy/dx = ∞ (បន្ទាត់ប៉ះឈរ x'=0)"
+                    : isHoriz
+                    ? "dy/dx = 0.00 (បន្ទាត់ប៉ះដេក y'=0)"
+                    : `dy/dx = ${dydx.toFixed(2)}`}
+                </text>
+                <text x="470" y="175" textAnchor="middle" className="fill-[#005c9e] text-[10.5px] font-bold">
+                  {d2ydx2 === null
+                    ? "d²y/dx²៖ មិនកំណត់ត្រង់ចំណុចនេះ"
+                    : `d²y/dx² = ${d2ydx2.toFixed(2)} (${d2ydx2 > 0 ? "ផតឡើងលើ ⌣" : "ផតចុះក្រោម ⌢"})`}
+                </text>
+
+                {/* Formula box */}
+                <rect x="352" y="200" width="236" height="52" rx="10" fill="#e8f4fd" stroke="#0085dd" strokeWidth="1.2" />
+                <text x="470" y="219" textAnchor="middle" className="fill-[#005c9e] text-[10.5px] font-extrabold">
+                  dy/dx = (dy/dt) / (dx/dt)
+                </text>
+                <text x="470" y="239" textAnchor="middle" className="fill-[#004c82] text-[10px] font-bold">
+                  d²y/dx² = [d/dt (dy/dx)] / (dx/dt)
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {/* Preset 44: Polar Curves Explorer (Cardioid, Limaçon, 4-Rose, 3-Rose) */}
+        {preset === "polar-curves-explorer" && (() => {
+          const cx = 186;
+          const cy = 136;
+          const pLeft = 36;
+          const pRight = 336;
+          const pTop = 44;
+          const pBottom = 228;
+
+          const curves = {
+            cardioid: {
+              title: "កាឌីអូអ៊ីត៖ r = 1 + cos θ",
+              sub: "ឆ្លុះតាមអ័ក្សប៉ូលែ (Ox) | ប៉ូលត្រង់ θ = π",
+              scale: 40,
+              rings: [1, 2],
+              r: (th) => 1 + Math.cos(th),
+              dr: (th) => -Math.sin(th),
+            },
+            limacon: {
+              title: "លីម៉ាសុងមានរង្វង់ក្នុង៖ r = 1 + 2 cos θ",
+              sub: "r < 0 លើ (2π/3, 4π/3) → បង្កើតរង្វង់តូចខាងក្នុង!",
+              scale: 27,
+              rings: [1, 2, 3],
+              r: (th) => 1 + 2 * Math.cos(th),
+              dr: (th) => -2 * Math.sin(th),
+            },
+            rose4: {
+              title: "ខ្សែកោងផ្កា ៤ ស្រទាប់៖ r = 2 cos(2θ)",
+              sub: "n = 2 (គូ) → 2n = 4 ស្រទាប់ | ពេញលើ [0, 2π]",
+              scale: 40,
+              rings: [1, 2],
+              r: (th) => 2 * Math.cos(2 * th),
+              dr: (th) => -4 * Math.sin(2 * th),
+            },
+            rose3: {
+              title: "ខ្សែកោងផ្កា ៣ ស្រទាប់៖ r = 2 sin(3θ)",
+              sub: "n = 3 (សេស) → n = 3 ស្រទាប់ | គូស ១ ជុំលើ [0, π]",
+              scale: 40,
+              rings: [1, 2],
+              r: (th) => 2 * Math.sin(3 * th),
+              dr: (th) => 6 * Math.cos(3 * th),
+            },
+          };
+
+          const cfg = curves[polarCurve] || curves.cardioid;
+          const toSx = (xv) => cx + xv * cfg.scale;
+          const toSy = (yv) => cy - yv * cfg.scale;
+
+          const fullPts = [];
+          const tracedPts = [];
+          const steps = 200;
+          for (let i = 0; i <= steps; i++) {
+            const tv = (i / steps) * Math.PI * 2;
+            const rv = cfg.r(tv);
+            const sx = toSx(rv * Math.cos(tv));
+            const sy = toSy(rv * Math.sin(tv));
+            fullPts.push(`${i === 0 ? "M" : "L"}${sx.toFixed(1)},${sy.toFixed(1)}`);
+            if (tv <= polarTheta + 0.001) {
+              tracedPts.push(`${tracedPts.length === 0 ? "M" : "L"}${sx.toFixed(1)},${sy.toFixed(1)}`);
+            }
+          }
+
+          const rv = cfg.r(polarTheta);
+          const drv = cfg.dr(polarTheta);
+          const px = rv * Math.cos(polarTheta);
+          const py = rv * Math.sin(polarTheta);
+          const spx = toSx(px);
+          const spy = toSy(py);
+
+          const dx = drv * Math.cos(polarTheta) - rv * Math.sin(polarTheta);
+          const dy = drv * Math.sin(polarTheta) + rv * Math.cos(polarTheta);
+          const speed = Math.hypot(dx, dy);
+          const isVert = speed > 0.05 && Math.abs(dx) < 0.05;
+          const isHoriz = speed > 0.05 && Math.abs(dy) < 0.05;
+          const dydx = speed > 0.05 && !isVert ? dy / dx : null;
+
+          let tanLine = null;
+          if (speed > 0.05) {
+            const ux = dx / speed;
+            const uy = dy / speed;
+            tanLine = {
+              x1: spx - ux * 42,
+              y1: spy + uy * 42,
+              x2: spx + ux * 42,
+              y2: spy - uy * 42,
+            };
+          }
+
+          // Faint reference ray in direction θ
+          const refRayX = cx + 86 * Math.cos(polarTheta);
+          const refRayY = cy - 86 * Math.sin(polarTheta);
+
+          return (
+            <div className="w-full flex items-center justify-center py-0.5">
+              <svg viewBox="0 0 600 264" className="w-full h-auto max-h-[264px]" aria-label="Polar Curves Explorer">
+                <defs>
+                  <clipPath id="polar-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                </defs>
+
+                {/* Plot frame */}
+                <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.2" />
+
+                <g clipPath="url(#polar-clip)">
+                  {/* Polar grid rings */}
+                  {cfg.rings.map((ringR) => (
+                    <circle
+                      key={ringR}
+                      cx={cx}
+                      cy={cy}
+                      r={ringR * cfg.scale}
+                      fill="none"
+                      stroke="#e2e8f0"
+                      strokeWidth="1"
+                    />
+                  ))}
+                  {/* Polar axes & diagonal rays */}
+                  {[0, 30, 60, 90, 120, 150].map((deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    const len = 135;
+                    const isAxis = deg === 0 || deg === 90;
+                    return (
+                      <line
+                        key={deg}
+                        x1={cx - len * Math.cos(rad)}
+                        y1={cy + len * Math.sin(rad)}
+                        x2={cx + len * Math.cos(rad)}
+                        y2={cy - len * Math.sin(rad)}
+                        stroke={isAxis ? "#94a3b8" : "#f1f5f9"}
+                        strokeWidth={isAxis ? "1.2" : "1"}
+                      />
+                    );
+                  })}
+
+                  {/* Reference ray along angle θ */}
+                  <line
+                    x1={cx}
+                    y1={cy}
+                    x2={refRayX}
+                    y2={refRayY}
+                    stroke="#009b5e"
+                    strokeWidth="1.2"
+                    strokeDasharray="3 3"
+                    opacity="0.55"
+                  />
+
+                  {/* Faint full polar curve */}
+                  <path d={fullPts.join(" ")} fill="none" stroke="#93c5fd" strokeWidth="1.9" strokeDasharray="4 3" />
+
+                  {/* Traced curve from 0 to θ */}
+                  {tracedPts.length > 1 && (
+                    <path d={tracedPts.join(" ")} fill="none" stroke="#0085dd" strokeWidth="2.6" />
+                  )}
+
+                  {/* Radius segment from pole O to P(r, θ) */}
+                  <line
+                    x1={cx}
+                    y1={cy}
+                    x2={spx}
+                    y2={spy}
+                    stroke={rv >= 0 ? "#009b5e" : "#db073d"}
+                    strokeWidth="2.2"
+                    strokeDasharray={rv >= 0 ? undefined : "4 2"}
+                  />
+
+                  {/* Tangent line */}
+                  {tanLine && (
+                    <line
+                      x1={tanLine.x1}
+                      y1={tanLine.y1}
+                      x2={tanLine.x2}
+                      y2={tanLine.y2}
+                      stroke="#db073d"
+                      strokeWidth="1.6"
+                      strokeDasharray="5 3"
+                    />
+                  )}
+
+                  {/* Pole O and Point P(r, θ) */}
+                  <circle cx={cx} cy={cy} r="3" fill="#475569" />
+                  <circle cx={spx} cy={spy} r="5.5" fill="#db073d" stroke="#ffffff" strokeWidth="1.8" />
+                </g>
+
+                {/* Plot Titles */}
+                <text x="186" y="21" textAnchor="middle" className="fill-[#160002] text-[11.5px] font-extrabold">
+                  {cfg.title}
+                </text>
+                <text x="186" y="37" textAnchor="middle" className="fill-[#475569] text-[10px] font-bold">
+                  {cfg.sub}
+                </text>
+                <text x="186" y="246" textAnchor="middle" className="fill-[#64748b] text-[10px] font-bold">
+                  មុំប៉ូលែរ θ = {polarTheta.toFixed(2)} rad ({((polarTheta / Math.PI) * 180).toFixed(0)}°)
+                </text>
+
+                {/* Right-side Live Polar Readout */}
+                <rect x="352" y="28" width="236" height="62" rx="10" fill={rv >= 0 ? "#e7f7f0" : "#fff5f5"} stroke={rv >= 0 ? "#009b5e" : "#db073d"} strokeWidth="1.2" />
+                <text x="470" y="46" textAnchor="middle" className={`text-[11px] font-extrabold ${rv >= 0 ? "fill-[#006e42]" : "fill-[#9c0329]"}`}>
+                  {rv >= 0 ? "r ≥ 0 (លើកាំទិសមុំ θ)" : "r < 0 (ឆ្លុះតាមប៉ូល O ទៅ θ + π!)"}
+                </text>
+                <text x="470" y="66" textAnchor="middle" className="fill-[#160002] text-[12px] font-extrabold">
+                  r = {rv.toFixed(2)}  |  (x, y) = ({px.toFixed(2)}, {py.toFixed(2)})
+                </text>
+                <text x="470" y="82" textAnchor="middle" className="fill-[#475569] text-[9.5px] font-bold">
+                  x = r cos θ,   y = r sin θ
+                </text>
+
+                <rect x="352" y="99" width="236" height="86" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+                <text x="470" y="118" textAnchor="middle" className="fill-[#1e293b] text-[10.5px] font-extrabold">
+                  ដេរីវេ និងបន្ទាត់ប៉ះប៉ូលែ៖
+                </text>
+                <text x="470" y="138" textAnchor="middle" className="fill-[#006e42] text-[10.5px] font-bold">
+                  dr/dθ = {drv.toFixed(2)}  |  dx/dθ = {dx.toFixed(2)}
+                </text>
+                <text x="470" y="158" textAnchor="middle" className="fill-[#db073d] text-[11px] font-extrabold">
+                  {speed <= 0.05
+                    ? "ប៉ូល / ចំណុចស្រួច (r=0, r'=0)"
+                    : isVert
+                    ? "dy/dx = ∞ (បន្ទាត់ប៉ះឈរ)"
+                    : isHoriz
+                    ? "dy/dx = 0.00 (បន្ទាត់ប៉ះដេក)"
+                    : `dy/dx = ${dydx.toFixed(2)}`}
+                </text>
+                <text x="470" y="176" textAnchor="middle" className="fill-[#475569] text-[9.5px] font-bold">
+                  r(θ₀) = 0, r'(θ₀) ≠ 0 ⇒ បន្ទាត់ប៉ះត្រង់ប៉ូល θ = θ₀
+                </text>
+
+                <rect x="352" y="194" width="236" height="58" rx="10" fill="#e8f4fd" stroke="#0085dd" strokeWidth="1.2" />
+                <text x="470" y="212" textAnchor="middle" className="fill-[#005c9e] text-[10.5px] font-extrabold">
+                  ការបម្លែងដេកាត ⇔ ប៉ូលែ៖
+                </text>
+                <text x="470" y="229" textAnchor="middle" className="fill-[#004c82] text-[10px] font-bold">
+                  x = r cos θ,  y = r sin θ
+                </text>
+                <text x="470" y="244" textAnchor="middle" className="fill-[#004c82] text-[10px] font-bold">
+                  r² = x² + y²,  tan θ = y / x
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {/* Preset 45: Polar Area Sectors & Area Between Two Polar Curves */}
+        {preset === "polar-area-sectors" && (() => {
+          const isBetween = polarAreaMode === "between";
+          const cx = isBetween ? 156 : 166;
+          const cy = 136;
+          const scale = isBetween ? 44 : 52;
+          const pLeft = 36;
+          const pRight = 336;
+          const pTop = 44;
+          const pBottom = 228;
+          const toSx = (xv) => cx + xv * scale;
+          const toSy = (yv) => cy - yv * scale;
+
+          const rCard = (t) => 1 + Math.cos(t);
+          const rCirc = (t) => 3 * Math.cos(t);
+
+          const buildPolarPath = (rFn, tStart, tEnd, steps = 160) => {
+            const pts = [];
+            for (let i = 0; i <= steps; i++) {
+              const t = tStart + (i / steps) * (tEnd - tStart);
+              const rv = rFn(t);
+              pts.push(`${i === 0 ? "M" : "L"}${toSx(rv * Math.cos(t)).toFixed(1)},${toSy(rv * Math.sin(t)).toFixed(1)}`);
+            }
+            return pts.join(" ");
+          };
+
+          const cardPath = buildPolarPath(rCard, 0, Math.PI * 2);
+          const circPath = isBetween ? buildPolarPath(rCirc, -Math.PI / 2, Math.PI / 2) : "";
+
+          const aStart = isBetween ? -Math.PI / 3 : 0;
+          const aEnd = isBetween ? Math.PI / 3 : Math.PI * 2;
+          const n = Math.max(4, Math.min(36, Math.round(polarAreaN)));
+          const dTh = (aEnd - aStart) / n;
+
+          const wedges = [];
+          let approxArea = 0;
+
+          for (let i = 0; i < n; i++) {
+            const t1 = aStart + i * dTh;
+            const t2 = t1 + dTh;
+            const tm = (t1 + t2) / 2;
+
+            if (!isBetween) {
+              const rm = rCard(tm);
+              approxArea += 0.5 * rm * rm * dTh;
+              const rp = rm * scale;
+              if (rp > 1) {
+                const x1 = cx + rp * Math.cos(t1);
+                const y1 = cy - rp * Math.sin(t1);
+                const x2 = cx + rp * Math.cos(t2);
+                const y2 = cy - rp * Math.sin(t2);
+                const largeArc = dTh > Math.PI ? 1 : 0;
+                wedges.push(
+                  `M${cx.toFixed(1)},${cy.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${rp.toFixed(1)},${rp.toFixed(1)} 0 ${largeArc},0 ${x2.toFixed(1)},${y2.toFixed(1)} Z`
+                );
+              }
+            } else {
+              const R = rCirc(tm);
+              const r = rCard(tm);
+              approxArea += 0.5 * (R * R - r * r) * dTh;
+              const Rp = R * scale;
+              const rp = r * scale;
+              const ox1 = cx + Rp * Math.cos(t1);
+              const oy1 = cy - Rp * Math.sin(t1);
+              const ox2 = cx + Rp * Math.cos(t2);
+              const oy2 = cy - Rp * Math.sin(t2);
+              const ix2 = cx + rp * Math.cos(t2);
+              const iy2 = cy - rp * Math.sin(t2);
+              const ix1 = cx + rp * Math.cos(t1);
+              const iy1 = cy - rp * Math.sin(t1);
+              wedges.push(
+                `M${ox1.toFixed(1)},${oy1.toFixed(1)} A${Rp.toFixed(1)},${Rp.toFixed(1)} 0 0,0 ${ox2.toFixed(1)},${oy2.toFixed(1)} L${ix2.toFixed(1)},${iy2.toFixed(1)} A${rp.toFixed(1)},${rp.toFixed(1)} 0 0,1 ${ix1.toFixed(1)},${iy1.toFixed(1)} Z`
+              );
+            }
+          }
+
+          const exactArea = isBetween ? Math.PI : 1.5 * Math.PI;
+          const errVal = Math.abs(approxArea - exactArea);
+
+          return (
+            <div className="w-full flex items-center justify-center py-0.5">
+              <svg viewBox="0 0 600 264" className="w-full h-auto max-h-[264px]" aria-label="Polar Area Sectors Explorer">
+                <defs>
+                  <clipPath id="parea-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                </defs>
+
+                <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.2" />
+
+                <g clipPath="url(#parea-clip)">
+                  {/* Axes */}
+                  <line x1={pLeft} y1={cy} x2={pRight} y2={cy} stroke="#cbd5e1" strokeWidth="1.2" />
+                  <line x1={cx} y1={pTop} x2={cx} y2={pBottom} stroke="#cbd5e1" strokeWidth="1.2" />
+
+                  {/* Circular / Annular Sector Wedges */}
+                  {wedges.map((dPath, idx) => (
+                    <path
+                      key={idx}
+                      d={dPath}
+                      fill="#009b5e"
+                      fillOpacity="0.22"
+                      stroke="#009b5e"
+                      strokeWidth="0.9"
+                    />
+                  ))}
+
+                  {/* Boundary rays for between-curves mode */}
+                  {isBetween && (
+                    <>
+                      <line
+                        x1={cx}
+                        y1={cy}
+                        x2={cx + 140 * Math.cos(Math.PI / 3)}
+                        y2={cy - 140 * Math.sin(Math.PI / 3)}
+                        stroke="#db073d"
+                        strokeWidth="1.2"
+                        strokeDasharray="4 3"
+                      />
+                      <line
+                        x1={cx}
+                        y1={cy}
+                        x2={cx + 140 * Math.cos(-Math.PI / 3)}
+                        y2={cy - 140 * Math.sin(-Math.PI / 3)}
+                        stroke="#db073d"
+                        strokeWidth="1.2"
+                        strokeDasharray="4 3"
+                      />
+                    </>
+                  )}
+
+                  {/* Curves */}
+                  {isBetween ? (
+                    <>
+                      <path d={circPath} fill="none" stroke="#0085dd" strokeWidth="2.5" />
+                      <path d={cardPath} fill="none" stroke="#db073d" strokeWidth="2.2" />
+                    </>
+                  ) : (
+                    <path d={cardPath} fill="none" stroke="#0085dd" strokeWidth="2.6" />
+                  )}
+
+                  <circle cx={cx} cy={cy} r="3" fill="#160002" />
+                </g>
+
+                {/* Plot titles */}
+                <text x="186" y="21" textAnchor="middle" className="fill-[#160002] text-[11.5px] font-extrabold">
+                  {isBetween
+                    ? "ផ្ទៃខាងក្នុង r = 3 cos θ និងខាងក្រៅ r = 1 + cos θ"
+                    : "ចម្រៀកកាឌីអូអ៊ីត៖ r = 1 + cos θ  លើ [0, 2π]"}
+                </text>
+                <text x="186" y="37" textAnchor="middle" className="fill-[#475569] text-[10px] font-bold">
+                  {isBetween
+                    ? "មុំប្រសព្វ θ ∈ [−π/3, π/3] | បែងចែកជា n = " + n + " ចម្រៀក"
+                    : "បែងចែកជា n = " + n + " ចម្រៀករង្វង់តូចៗ (Δθ = " + ((360 / n).toFixed(0)) + "°)"}
+                </text>
+                <text x="186" y="246" textAnchor="middle" className="fill-[#64748b] text-[10px] font-bold">
+                  បង្កើន n ដើម្បីមើលផលបូកចម្រៀក ½ r² Δθ ខិតទៅរកអាំងតេក្រាលពិត!
+                </text>
+
+                {/* Right-side Readout Cards */}
+                <rect x="352" y="30" width="236" height="68" rx="10" fill="#e7f7f0" stroke="#009b5e" strokeWidth="1.2" />
+                <text x="470" y="49" textAnchor="middle" className="fill-[#006e42] text-[11px] font-extrabold">
+                  ផលបូកចម្រៀកប្រហែល (n = {n})
+                </text>
+                <text x="470" y="70" textAnchor="middle" className="fill-[#160002] text-[13px] font-extrabold">
+                  Aₙ = {approxArea.toFixed(4)}
+                </text>
+                <text x="470" y="88" textAnchor="middle" className="fill-[#006e42] text-[10px] font-bold">
+                  លម្អៀង |Aₙ − A| = {errVal.toFixed(4)}
+                </text>
+
+                <rect x="352" y="108" width="236" height="66" rx="10" fill="#fff5f5" stroke="#fdbcbc" strokeWidth="1.2" />
+                <text x="470" y="127" textAnchor="middle" className="fill-[#9c0329] text-[11px] font-extrabold">
+                  ក្រឡាផ្ទៃពិតតាមអាំងតេក្រាល
+                </text>
+                <text x="470" y="148" textAnchor="middle" className="fill-[#160002] text-[12.5px] font-extrabold">
+                  {isBetween ? "A = π ≈ 3.1416" : "A = 3π/2 ≈ 4.7124"}
+                </text>
+                <text x="470" y="165" textAnchor="middle" className="fill-[#64748b] text-[9.5px] font-bold">
+                  {isBetween
+                    ? "½ ∫₋π/₃^π/₃ [(3cos θ)² − (1+cos θ)²] dθ"
+                    : "½ ∫₀²π (1 + cos θ)² dθ"}
+                </text>
+
+                <rect x="352" y="184" width="236" height="66" rx="10" fill="#e8f4fd" stroke="#0085dd" strokeWidth="1.2" />
+                <text x="470" y="203" textAnchor="middle" className="fill-[#005c9e] text-[10.5px] font-extrabold">
+                  រូបមន្តមាសចំណុច ៨.៣៖
+                </text>
+                <text x="470" y="222" textAnchor="middle" className="fill-[#004c82] text-[10.5px] font-bold">
+                  A = ½ ∫ₐᵇ (r_ក្រៅ² − r_ក្នុង²) dθ
+                </text>
+                <text x="470" y="240" textAnchor="middle" className="fill-[#004c82] text-[10px] font-bold">
+                  L = ∫ₐᵇ √(r² + (dr/dθ)²) dθ
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {/* Preset 46: Infinite Sequence Convergence Lab (ε-N & Monotonicity) */}
+        {preset === "sequence-convergence-lab" && (() => {
+          const pLeft = 40;
+          const pRight = 386;
+          const pTop = 44;
+          const pBottom = 228;
+          const maxN = 20;
+
+          const seqs = {
+            rational: {
+              title: "aₙ = 2n / (n + 1)  →  L = 2",
+              prop: "កើនដាច់ខាត (ម៉ូណូតូន) & ទ័លលើដោយ 2",
+              converges: true,
+              L: 2,
+              yMin: -0.2,
+              yMax: 2.7,
+              fn: (n) => (2 * n) / (n + 1),
+              calcN: (eps) => Math.max(0, Math.floor(2 / eps - 1)),
+            },
+            alternating: {
+              title: "aₙ = 1 + (−1)ⁿ / n  →  L = 1",
+              prop: "ឆ្លាស់សញ្ញាជុំវិញ L = 1 (មិនម៉ូណូតូន តែរួម!)",
+              converges: true,
+              L: 1,
+              yMin: -0.3,
+              yMax: 2.3,
+              fn: (n) => 1 + (n % 2 === 0 ? 1 : -1) / n,
+              calcN: (eps) => Math.max(0, Math.floor(1 / eps)),
+            },
+            geometric: {
+              title: "aₙ = 2 · (0.75)ⁿ  →  L = 0",
+              prop: "ស្វ៊ីតធរណីមាត្រ |r| = 0.75 < 1 (ចុះ & ទ័លក្រោមដោយ 0)",
+              converges: true,
+              L: 0,
+              yMin: -0.7,
+              yMax: 2.1,
+              fn: (n) => 2 * Math.pow(0.75, n),
+              calcN: (eps) => Math.max(0, Math.floor(Math.log(eps / 2) / Math.log(0.75))),
+            },
+            oscillating: {
+              title: "aₙ = (−1)ⁿ  (រីក — យោល −1 និង +1)",
+              prop: "ទ័លលើ និងក្រោម (|aₙ| ≤ 1) តែមិនរួម!",
+              converges: false,
+              L: 0,
+              yMin: -1.5,
+              yMax: 1.5,
+              fn: (n) => (n % 2 === 0 ? 1 : -1),
+              calcN: () => Infinity,
+            },
+          };
+
+          const cfg = seqs[seqType] || seqs.rational;
+          const eps = Math.max(0.15, Math.min(0.8, seqEps));
+          const Nval = cfg.converges ? cfg.calcN(eps) : Infinity;
+
+          const toSx = (n) => pLeft + ((n - 0.5) / maxN) * (pRight - pLeft);
+          const toSy = (yv) => pBottom - ((yv - cfg.yMin) / (cfg.yMax - cfg.yMin)) * (pBottom - pTop);
+
+          const bandTop = toSy(cfg.L + eps);
+          const bandBot = toSy(cfg.L - eps);
+          const yL = toSy(cfg.L);
+          const yZero = toSy(0);
+
+          const pts = [];
+          for (let n = 1; n <= maxN; n++) {
+            const val = cfg.fn(n);
+            const inside = cfg.converges && n > Nval;
+            pts.push({ n, val, sx: toSx(n), sy: toSy(val), inside });
+          }
+
+          return (
+            <div className="w-full flex items-center justify-center py-0.5">
+              <svg viewBox="0 0 600 268" className="w-full h-auto max-h-[300px]" aria-label="Infinite Sequence Convergence Lab">
+                <defs>
+                  <clipPath id="seq-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                </defs>
+
+                <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.2" />
+
+                <g clipPath="url(#seq-clip)">
+                  {/* ε-band */}
+                  <rect
+                    x={pLeft}
+                    y={Math.min(bandTop, bandBot)}
+                    width={pRight - pLeft}
+                    height={Math.abs(bandBot - bandTop)}
+                    fill={cfg.converges ? "#009b5e" : "#db073d"}
+                    fillOpacity="0.14"
+                  />
+                  <line x1={pLeft} y1={bandTop} x2={pRight} y2={bandTop} stroke={cfg.converges ? "#009b5e" : "#db073d"} strokeWidth="1" strokeDasharray="3 3" />
+                  <line x1={pLeft} y1={bandBot} x2={pRight} y2={bandBot} stroke={cfg.converges ? "#009b5e" : "#db073d"} strokeWidth="1" strokeDasharray="3 3" />
+
+                  {/* y = 0 axis */}
+                  {yZero >= pTop && yZero <= pBottom && (
+                    <line x1={pLeft} y1={yZero} x2={pRight} y2={yZero} stroke="#cbd5e1" strokeWidth="1.2" />
+                  )}
+
+                  {/* Limit line y = L */}
+                  {cfg.converges && (
+                    <line x1={pLeft} y1={yL} x2={pRight} y2={yL} stroke="#0085dd" strokeWidth="1.8" strokeDasharray="5 3" />
+                  )}
+
+                  {/* Vertical threshold N(ε) */}
+                  {cfg.converges && Nval >= 1 && Nval < maxN && (
+                    <line
+                      x1={toSx(Nval + 0.5)}
+                      y1={pTop}
+                      x2={toSx(Nval + 0.5)}
+                      y2={pBottom}
+                      stroke="#0085dd"
+                      strokeWidth="1.5"
+                      strokeDasharray="4 3"
+                    />
+                  )}
+
+                  {/* Sequence dots */}
+                  {pts.map((pt) => (
+                    <g key={pt.n}>
+                      <line
+                        x1={pt.sx}
+                        y1={cfg.converges ? yL : yZero}
+                        x2={pt.sx}
+                        y2={pt.sy}
+                        stroke={pt.inside ? "#009b5e" : "#db073d"}
+                        strokeWidth="1"
+                        opacity="0.35"
+                      />
+                      <circle
+                        cx={pt.sx}
+                        cy={pt.sy}
+                        r="3.8"
+                        fill={pt.inside ? "#009b5e" : "#db073d"}
+                        stroke="#ffffff"
+                        strokeWidth="1"
+                      />
+                    </g>
+                  ))}
+                </g>
+
+                {/* Plot labels (Larger Readable Fonts) */}
+                <text x="213" y="21" textAnchor="middle" className="fill-[#160002] text-[13px] font-extrabold">
+                  {cfg.title}
+                </text>
+                <text x="213" y="37" textAnchor="middle" className="fill-[#475569] text-[11px] font-bold">
+                  {cfg.prop}
+                </text>
+                <text x="213" y="250" textAnchor="middle" className="fill-[#64748b] text-[11px] font-bold">
+                  n = 1 … 20   |   ε = {eps.toFixed(2)}
+                </text>
+                <text x="35" y={Math.max(pTop + 10, Math.min(pBottom - 4, yL + 4))} textAnchor="end" className="fill-[#0085dd] text-[11px] font-extrabold">
+                  {cfg.converges ? `L=${cfg.L}` : "0"}
+                </text>
+
+                {/* Right-side 2 Clean Readout Cards (Reduced from 3 for clarity & larger fonts) */}
+                <rect
+                  x="398"
+                  y="32"
+                  width="192"
+                  height="96"
+                  rx="10"
+                  fill={cfg.converges ? "#e7f7f0" : "#fff5f5"}
+                  stroke={cfg.converges ? "#009b5e" : "#db073d"}
+                  strokeWidth="1.2"
+                />
+                <text
+                  x="494"
+                  y="56"
+                  textAnchor="middle"
+                  className={`text-[13px] font-extrabold ${cfg.converges ? "fill-[#006e42]" : "fill-[#9c0329]"}`}
+                >
+                  {cfg.converges ? `✓ ស្វ៊ីតរួម → L = ${cfg.L}` : "✕ ស្វ៊ីតរីក (គ្មានលីមីត)"}
+                </text>
+                <text x="494" y="80" textAnchor="middle" className="fill-[#160002] text-[12.5px] font-extrabold">
+                  {cfg.converges
+                    ? `ε = ${eps.toFixed(2)} ⇒ N = ${Nval}`
+                    : "គ្មាន N ណាទប់ជាប់ទេ!"}
+                </text>
+                <text x="494" y="102" textAnchor="middle" className="fill-[#334155] text-[11px] font-bold">
+                  {cfg.converges
+                    ? `n > ${Nval} ∈ (${(cfg.L - eps).toFixed(2)}, ${(cfg.L + eps).toFixed(2)})`
+                    : "តួលោតរវាង −1 និង +1"}
+                </text>
+                <text x="494" y="119" textAnchor="middle" className="fill-[#64748b] text-[10.5px] font-bold">
+                  {cfg.converges ? "MCT: ម៉ូណូតូន + ទ័ល ⇒ រួម" : "ទ័លតែមិនម៉ូណូតូន ⇒ អាចរីក"}
+                </text>
+
+                {/* Card 2: Sample values */}
+                <rect x="398" y="138" width="192" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+                <text x="494" y="160" textAnchor="middle" className="fill-[#1e293b] text-[12px] font-extrabold">
+                  តម្លៃតួសំខាន់ៗ៖
+                </text>
+                <text x="494" y="184" textAnchor="middle" className="fill-[#334155] text-[12px] font-bold">
+                  a₁ = {cfg.fn(1).toFixed(3)}  |  a₅ = {cfg.fn(5).toFixed(3)}
+                </text>
+                <text x="494" y="208" textAnchor="middle" className="fill-[#334155] text-[12px] font-bold">
+                  a₁₀ = {cfg.fn(10).toFixed(3)}  |  a₂₀ = {cfg.fn(20).toFixed(3)}
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {/* Preset 47: Integral Test & p-Series Lab */}
+        {preset === "integral-test-series-lab" && (() => {
+          const pLeft = 38;
+          const pRight = 386;
+          const pTop = 44;
+          const pBottom = 228;
+          const N = Math.max(3, Math.min(12, seriesN));
+          const p = seriesP;
+          const isUpper = seriesBound === "upper";
+          const xMax = N + 1.2;
+
+          const toSx = (x) => pLeft + ((x - 0.6) / (xMax - 0.6)) * (pRight - pLeft);
+          const toSy = (y) => pBottom - (y / 1.15) * (pBottom - pTop);
+
+          const f = (x) => 1 / Math.pow(x, p);
+
+          // Curve path x in [0.85, xMax]
+          const curvePts = [];
+          for (let i = 0; i <= 80; i++) {
+            const x = 0.85 + (i / 80) * (xMax - 0.85);
+            const y = Math.min(1.14, f(x));
+            curvePts.push(`${i === 0 ? "M" : "L"}${toSx(x).toFixed(1)},${toSy(y).toFixed(1)}`);
+          }
+          const curveD = curvePts.join(" ");
+
+          // Shaded integral area under f(x) from x=1 to x=N (lower) or N+1 (upper)
+          const intEnd = isUpper ? N + 1 : N;
+          const areaPts = [`M${toSx(1).toFixed(1)},${toSy(0).toFixed(1)}`];
+          for (let i = 0; i <= 60; i++) {
+            const x = 1 + (i / 60) * (intEnd - 1);
+            areaPts.push(`L${toSx(x).toFixed(1)},${toSy(f(x)).toFixed(1)}`);
+          }
+          areaPts.push(`L${toSx(intEnd).toFixed(1)},${toSy(0).toFixed(1)} Z`);
+          const areaD = areaPts.join(" ");
+
+          // Partial sum S_N and tail sum (from n=2 to N)
+          let sN = 0;
+          for (let k = 1; k <= N; k++) sN += f(k);
+          const tailSum = sN - 1;
+
+          // Exact integral ∫_1^intEnd x^(-p) dx
+          const integralVal =
+            Math.abs(p - 1) < 1e-6
+              ? Math.log(intEnd)
+              : (Math.pow(intEnd, 1 - p) - 1) / (1 - p);
+
+          const converges = p > 1;
+          const remBound = converges ? Math.pow(N, 1 - p) / (p - 1) : Infinity;
+
+          // Rectangles
+          const rects = [];
+          if (isUpper) {
+            // Left-endpoint rectangles: base [k, k+1], height f(k) for k=1..N
+            for (let k = 1; k <= N; k++) {
+              const h = f(k);
+              rects.push({
+                k,
+                x1: toSx(k),
+                x2: toSx(k + 1),
+                yTop: toSy(h),
+                yBot: toSy(0),
+              });
+            }
+          } else {
+            // Right-endpoint rectangles: base [k-1, k], height f(k) for k=2..N
+            for (let k = 2; k <= N; k++) {
+              const h = f(k);
+              rects.push({
+                k,
+                x1: toSx(k - 1),
+                x2: toSx(k),
+                yTop: toSy(h),
+                yBot: toSy(0),
+              });
+            }
+          }
+
+          return (
+            <div className="w-full flex items-center justify-center py-0.5">
+              <svg viewBox="0 0 600 268" className="w-full h-auto max-h-[300px]" aria-label="Integral Test and p-Series Lab">
+                <defs>
+                  <clipPath id="inttest-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                </defs>
+
+                <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.2" />
+
+                <g clipPath="url(#inttest-clip)">
+                  {/* Shaded Integral Area */}
+                  <path d={areaD} fill="#0085dd" fillOpacity="0.16" />
+
+                  {/* Comparison Rectangles */}
+                  {rects.map((r) => (
+                    <rect
+                      key={r.k}
+                      x={r.x1}
+                      y={r.yTop}
+                      width={Math.max(1, r.x2 - r.x1)}
+                      height={Math.max(0, r.yBot - r.yTop)}
+                      fill={isUpper ? "#db073d" : "#009b5e"}
+                      fillOpacity="0.18"
+                      stroke={isUpper ? "#db073d" : "#009b5e"}
+                      strokeWidth="1.2"
+                    />
+                  ))}
+
+                  {/* Curve f(x) = 1/x^p */}
+                  <path d={curveD} fill="none" stroke="#0085dd" strokeWidth="2.4" />
+
+                  {/* x-axis */}
+                  <line x1={pLeft} y1={toSy(0)} x2={pRight} y2={toSy(0)} stroke="#94a3b8" strokeWidth="1.1" />
+                </g>
+
+                {/* x ticks 1..N */}
+                {Array.from({ length: N + 1 }, (_, i) => i + 1).map((tick) => (
+                  <text key={tick} x={toSx(tick)} y={pBottom + 15} textAnchor="middle" className="fill-[#64748b] text-[10.5px] font-bold">
+                    {tick}
+                  </text>
+                ))}
+                <text x="32" y={toSy(1) + 4} textAnchor="end" className="fill-[#64748b] text-[10.5px] font-bold">1</text>
+                <text x="32" y={toSy(0.5) + 4} textAnchor="end" className="fill-[#64748b] text-[10.5px] font-bold">0.5</text>
+
+                {/* Header */}
+                <text x="212" y="21" textAnchor="middle" className="fill-[#160002] text-[13px] font-extrabold">
+                  {`ស៊េរី p = ${p} : ∑ 1/n^${p}  ធៀបនឹង  ∫ 1/x^${p} dx`}
+                </text>
+                <text x="212" y="37" textAnchor="middle" className="fill-[#475569] text-[11px] font-bold">
+                  {isUpper
+                    ? `ចតុកោណកែងលើ៖ S_${N} ≥ ∫₁^${N + 1} f(x) dx`
+                    : `ចតុកោណកែងក្រោម៖ S_${N} − 1 ≤ ∫₁^${N} f(x) dx`}
+                </text>
+                <text x="212" y="256" textAnchor="middle" className="fill-[#64748b] text-[10.5px] font-bold">
+                  N = {N}  |  x = 1 … {N + 1}
+                </text>
+
+                {/* Right-side 2 Clean Cards (Reduced from 3 with larger fonts) */}
+                <rect
+                  x="398"
+                  y="32"
+                  width="192"
+                  height="96"
+                  rx="10"
+                  fill={converges ? "#e7f7f0" : "#fff5f5"}
+                  stroke={converges ? "#009b5e" : "#db073d"}
+                  strokeWidth="1.2"
+                />
+                <text
+                  x="494"
+                  y="56"
+                  textAnchor="middle"
+                  className={`text-[13px] font-extrabold ${converges ? "fill-[#006e42]" : "fill-[#9c0329]"}`}
+                >
+                  {converges ? `✓ ស៊េរីរួម (p = ${p} > 1)` : `✕ ស៊េរីរីក (p = ${p} ≤ 1)`}
+                </text>
+                <text x="494" y="80" textAnchor="middle" className="fill-[#160002] text-[12px] font-extrabold">
+                  {converges ? "∫₁^∞ 1/x² dx = 1 ⇒ រួម!" : p === 1 ? "ស៊េរីអាម៉ូនិក ⇒ រីក!" : "∫₁^∞ 1/√x dx = ∞ ⇒ រីក!"}
+                </text>
+                <text x="494" y="102" textAnchor="middle" className="fill-[#334155] text-[11px] font-bold">
+                  {converges ? "ផលបូក S = π²/6 ≈ 1.6449" : "ទោះ lim 1/nᵖ = 0 ក៏រីក!"}
+                </text>
+                <text x="494" y="119" textAnchor="middle" className="fill-[#64748b] text-[10.5px] font-bold">
+                  វិធាន៖ ∑ 1/nᵖ រួម ⇔ p &gt; 1
+                </text>
+
+                {/* Card 2: Live Sum vs Integral */}
+                <rect x="398" y="138" width="192" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+                <text x="494" y="160" textAnchor="middle" className="fill-[#1e293b] text-[12px] font-extrabold">
+                  ប្រៀបធៀបដល់ N = {N}៖
+                </text>
+                <text x="494" y="184" textAnchor="middle" className="fill-[#006e42] text-[12px] font-bold">
+                  S_{N} = {sN.toFixed(4)}
+                </text>
+                <text x="494" y="205" textAnchor="middle" className="fill-[#005c9e] text-[11.5px] font-bold">
+                  {isUpper
+                    ? `∫₁^${N + 1} = ${integralVal.toFixed(4)} (≤ S_${N})`
+                    : `S_${N}−1 = ${tailSum.toFixed(4)} ≤ ∫ = ${integralVal.toFixed(4)}`}
+                </text>
+                <text x="494" y="223" textAnchor="middle" className="fill-[#64748b] text-[10.5px] font-bold">
+                  {converges
+                    ? `សំណល់ R_${N} ≤ ${remBound.toFixed(4)}`
+                    : "ផលបូកកើនគ្មានព្រំដែន"}
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
       </div>
 
       {/* Interactive controls for Antiderivative Family */}
@@ -4048,6 +5771,312 @@ export default function SlideGraph({ visualGraph, height = 270 }) {
               onChange={(e) => setPfX(parseFloat(e.target.value))}
               className="w-full accent-[#db073d] cursor-pointer"
             />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Numerical Integration Rules (Midpoint / Trapezoidal / Simpson) */}
+      {preset === "numerical-integration-rules" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { id: "midpoint", label: "ចំណុចកណ្តាល Mₙ" },
+              { id: "trapezoid", label: "ចតុកោណព្នាយ Tₙ" },
+              { id: "simpson", label: "Simpson Sₙ ★" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setNumIntRule(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  numIntRule === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#006e42] shrink-0 font-mono">
+              ចំនួនចន្លោះរងគូ n = {numIntN}
+            </span>
+            <input
+              type="range"
+              min={2}
+              max={10}
+              step={2}
+              value={numIntN}
+              onChange={(e) => setNumIntN(parseInt(e.target.value, 10))}
+              className="w-full accent-[#009b5e] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Improper p-Integral Explorer */}
+      {preset === "improper-p-integral" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+            {[
+              { id: "type1", label: "ប្រភេទទី ១៖ ∫₁⁺∞ dx/xᵖ (រួម ⇔ p > 1)" },
+              { id: "type2", label: "ប្រភេទទី ២៖ ∫₀¹ dx/xᵖ (រួម ⇔ p < 1)" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setImpType(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  impType === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#9c0329] shrink-0 font-mono">
+              និទស្សន្ត p = {impP.toFixed(2)}
+            </span>
+            <input
+              type="range"
+              min={0.4}
+              max={2.6}
+              step={0.1}
+              value={impP}
+              onChange={(e) => setImpP(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Parametric Curves Explorer */}
+      {preset === "parametric-curves-explorer" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { id: "cycloid", label: "ស៊ីក្លូអ៊ីត (Cycloid)" },
+              { id: "ellipse", label: "អេលីប (Ellipse)" },
+              { id: "astroid", label: "ផ្កាយ (Astroid)" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setParamCurve(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  paramCurve === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#9c0329] shrink-0 font-mono">
+              ប៉ារ៉ាម៉ែត្រ t = {paramT.toFixed(2)} rad
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={6.28}
+              step={0.04}
+              value={paramT}
+              onChange={(e) => setParamT(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Polar Curves Explorer */}
+      {preset === "polar-curves-explorer" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+            {[
+              { id: "cardioid", label: "កាឌីអូអ៊ីត" },
+              { id: "limacon", label: "លីម៉ាសុង (r<0)" },
+              { id: "rose4", label: "ផ្កា ៤ ស្រទាប់" },
+              { id: "rose3", label: "ផ្កា ៣ ស្រទាប់" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setPolarCurve(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  polarCurve === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#9c0329] shrink-0 font-mono">
+              មុំប៉ូលែរ θ = {polarTheta.toFixed(2)} rad
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={6.28}
+              step={0.04}
+              value={polarTheta}
+              onChange={(e) => setPolarTheta(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Polar Area Sectors Explorer */}
+      {preset === "polar-area-sectors" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-2 gap-1.5 text-[11px]">
+            {[
+              { id: "cardioid", label: "ចម្រៀកកាឌីអូអ៊ីត (A = 3π/2)" },
+              { id: "between", label: "ផ្ទៃរវាងរង្វង់ និងកាឌីអូអ៊ីត (A = π)" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setPolarAreaMode(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  polarAreaMode === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#006e42] shrink-0 font-mono">
+              ចំនួនចម្រៀក n = {polarAreaN}
+            </span>
+            <input
+              type="range"
+              min={4}
+              max={36}
+              step={2}
+              value={polarAreaN}
+              onChange={(e) => setPolarAreaN(parseInt(e.target.value, 10))}
+              className="w-full accent-[#009b5e] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Infinite Sequence Convergence Lab */}
+      {preset === "sequence-convergence-lab" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+            {[
+              { id: "rational", label: "2n/(n+1) → 2" },
+              { id: "alternating", label: "1+(−1)ⁿ/n → 1" },
+              { id: "geometric", label: "2(0.75)ⁿ → 0" },
+              { id: "oscillating", label: "(−1)ⁿ (រីក)" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setSeqType(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  seqType === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#006e42] shrink-0 font-mono">
+              គម្លាតលីមីត ε = {seqEps.toFixed(2)}
+            </span>
+            <input
+              type="range"
+              min={0.15}
+              max={0.8}
+              step={0.05}
+              value={seqEps}
+              onChange={(e) => setSeqEps(parseFloat(e.target.value))}
+              className="w-full accent-[#009b5e] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Integral Test & p-Series Lab */}
+      {preset === "integral-test-series-lab" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { p: 2, label: "p = 2 (∑ 1/n² រួម)" },
+              { p: 1, label: "p = 1 (∑ 1/n អាម៉ូនិក រីក)" },
+              { p: 0.5, label: "p = 0.5 (∑ 1/√n រីក)" },
+            ].map((btn) => (
+              <button
+                key={btn.p}
+                type="button"
+                onClick={() => setSeriesP(btn.p)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  seriesP === btn.p
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSeriesBound("upper")}
+                className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  seriesBound === "upper"
+                    ? "border-[#db073d] bg-[#ffe9e8] text-[#7e021f]"
+                    : "border-[#ffd3d2] bg-white text-[#47010d]"
+                }`}
+              >
+                ចតុកោណកែងលើ (S_N ≥ ∫)
+              </button>
+              <button
+                type="button"
+                onClick={() => setSeriesBound("lower")}
+                className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+                  seriesBound === "lower"
+                    ? "border-[#009b5e] bg-[#e7f7f0] text-[#005936]"
+                    : "border-[#ffd3d2] bg-white text-[#47010d]"
+                }`}
+              >
+                ចតុកោណកែងក្រោម (S_N − 1 ≤ ∫)
+              </button>
+            </div>
+            <div className="flex items-center gap-2 flex-1 min-w-[160px]">
+              <span className="font-bold text-[#006e42] shrink-0 font-mono">
+                N = {seriesN}
+              </span>
+              <input
+                type="range"
+                min={3}
+                max={12}
+                step={1}
+                value={seriesN}
+                onChange={(e) => setSeriesN(parseInt(e.target.value, 10))}
+                className="w-full accent-[#009b5e] cursor-pointer"
+              />
+            </div>
           </div>
         </div>
       )}
@@ -4631,5 +6660,39 @@ export default function SlideGraph({ visualGraph, height = 270 }) {
         </p>
       )}
     </div>
+
+    {!isInModal && isPopupOpen && typeof document !== "undefined" &&
+      createPortal(
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#12080b]/80 backdrop-blur-xs p-3 sm:p-6 animate-fade-fast"
+          onClick={() => setIsPopupOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="ក្រាបអន្តរកម្មទំហំធំ"
+        >
+          <div
+            className="surface-card-elevated relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl p-4 sm:p-6 animate-panel-enter"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-[#160002]/[0.08] dark:border-white/10">
+              <div className="text-sm sm:text-base font-bold text-[#160002] dark:text-[#fbecee]">
+                ក្រាបអន្តរកម្ម (ទំហំធំ)
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPopupOpen(false)}
+                aria-label="បិទផ្ទាំងពង្រីកក្រាប"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#160002]/15 dark:border-white/20 bg-white dark:bg-white/10 px-3 py-1.5 text-xs font-bold text-[#160002] dark:text-[#fbecee] hover:border-[#db073d] hover:bg-[#db073d] hover:text-white transition cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+                <span>បិទ</span>
+              </button>
+            </div>
+            <SlideGraph visualGraph={visualGraph} height={460} isInModal={true} />
+          </div>
+        </div>,
+        document.fullscreenElement || document.body
+      )}
+    </>
   );
 }

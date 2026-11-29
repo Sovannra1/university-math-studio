@@ -140,7 +140,7 @@ export default function ChapterChallengeView({ challenge, progressKey = "" }) {
   return (
     <div className="space-y-6">
       {/* Chapter Challenge Hero Header */}
-      <div className="rounded-2xl border border-[#fdbcbc] bg-gradient-to-br from-[#ffe9e8]/80 via-white to-[#fff5f5] dark:bg-none dark:bg-[#1e1015] p-5 sm:p-6 shadow-xs space-y-4">
+      <div className="surface-card-elevated rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#db073d] text-white shadow-sm">
@@ -236,7 +236,7 @@ export default function ChapterChallengeView({ challenge, progressKey = "" }) {
           return (
             <div
               key={ex.id || idx}
-              className="rounded-2xl border border-[#ffd3d2] bg-white p-5 sm:p-6 shadow-xs space-y-4"
+              className="surface-card rounded-2xl p-5 sm:p-6 space-y-4"
             >
               {/* Meta Header */}
               <div className="flex flex-wrap items-center justify-between gap-2">

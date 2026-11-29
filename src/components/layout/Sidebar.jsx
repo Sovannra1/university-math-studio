@@ -124,26 +124,32 @@ export default function Sidebar({
           href={`/?lesson=${encodeURIComponent(lesson.id)}`}
           prefetch={true}
           onClick={onCloseMobile}
-          className={`block rounded-lg px-3 py-2 text-xs transition-all duration-150 active:scale-[0.98] ${
+          className={`block rounded-xl px-3 py-2 text-[13px] transition-all duration-150 active:scale-[0.98] ${
             isActive
               ? "bg-[#db073d] font-bold text-white shadow-xs"
-              : "text-[#160002] font-medium hover:bg-[#ffe9e8] hover:text-[#7e021f]"
+              : lesson.isAvailable === false
+              ? "text-[#334155] font-medium opacity-85 hover:opacity-100 hover:bg-[#f8fafc]"
+              : "text-[#160002] font-semibold hover:bg-[#ffe9e8] hover:text-[#7e021f]"
           }`}
         >
-          <div className="leading-relaxed">{lesson.titleKh}</div>
+          <div className="leading-snug">{lesson.titleKh}</div>
           {(lesson.titleEn || lesson.isAvailable === false) && (
             <div
-              className={`mt-0.5 flex items-center justify-between gap-1.5 text-[10px] ${
-                isActive ? "text-[#ffe9e8]" : "text-[#620116]"
+              className={`mt-1 flex items-center justify-between gap-1.5 text-xs ${
+                isActive
+                  ? "text-white/95 font-medium"
+                  : lesson.isAvailable === false
+                  ? "text-[#475569] font-medium"
+                  : "text-[#47010d] font-medium"
               }`}
             >
               <span className="truncate">{lesson.titleEn}</span>
               {lesson.isAvailable === false && (
                 <span
-                  className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-medium ${
+                  className={`shrink-0 rounded-md px-2 py-0.5 text-[10.5px] font-bold border ${
                     isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-[#ffe9e8] text-[#7e021f]"
+                      ? "border-white/30 bg-white/20 text-white"
+                      : "border-[#cbd5e1] bg-[#f1f5f9] text-[#334155]"
                   }`}
                 >
                   កំពុងរៀបចំ
@@ -175,10 +181,10 @@ export default function Sidebar({
                           onSelectSubTopic(sub.id);
                           onCloseMobile?.();
                         }}
-                        className={`block w-full text-left rounded-md px-2.5 py-1.5 text-[11px] leading-relaxed transition-all duration-150 active:scale-[0.98] ${
+                        className={`block w-full text-left rounded-lg px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                           isSubActive
-                            ? "bg-[#ffe9e8] font-bold text-[#9c0329] border border-[#fdbcbc]"
-                            : "text-[#2d0006] font-medium hover:bg-[#ffe9e8]/70 hover:text-[#7e021f]"
+                            ? "bg-[#ffe9e8] font-bold text-[#7e021f] border border-[#fdbcbc]"
+                            : "text-[#160002] font-medium hover:bg-[#ffe9e8]/70 hover:text-[#7e021f]"
                         }`}
                       >
                         {sub.titleKh}
@@ -193,10 +199,10 @@ export default function Sidebar({
                       )}&subtopic=${encodeURIComponent(sub.id)}`}
                       prefetch={true}
                       onClick={onCloseMobile}
-                      className={`block rounded-md px-2.5 py-1.5 text-[11px] leading-relaxed transition-all duration-150 active:scale-[0.98] ${
+                      className={`block rounded-lg px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] ${
                         isSubActive
-                          ? "bg-[#ffe9e8] font-bold text-[#9c0329] border border-[#fdbcbc]"
-                          : "text-[#2d0006] font-medium hover:bg-[#ffe9e8]/70 hover:text-[#7e021f]"
+                          ? "bg-[#ffe9e8] font-bold text-[#7e021f] border border-[#fdbcbc]"
+                          : "text-[#160002] font-medium hover:bg-[#ffe9e8]/70 hover:text-[#7e021f]"
                       }`}
                     >
                       {sub.titleKh}
@@ -218,10 +224,10 @@ export default function Sidebar({
                             onSelectSubTopic(challengeId);
                             onCloseMobile?.();
                           }}
-                          className={`mt-1 flex w-full items-center gap-1.5 rounded-md px-2.5 py-1.5 text-left text-[11px] leading-relaxed transition-all duration-150 active:scale-[0.98] ${
+                          className={`mt-1 flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-left text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                             isChallengeActive
                               ? "bg-[#db073d] font-bold text-white shadow-2xs"
-                              : "border border-dashed border-[#fdbcbc] bg-[#fff5f5] font-bold text-[#9c0329] hover:bg-[#ffe9e8]"
+                              : "border border-dashed border-[#fdbcbc] bg-[#fff5f5] font-bold text-[#7e021f] hover:bg-[#ffe9e8]"
                           }`}
                         >
                           <Trophy className="h-3.5 w-3.5 shrink-0" />
@@ -237,10 +243,10 @@ export default function Sidebar({
                         )}&subtopic=${encodeURIComponent(challengeId)}`}
                         prefetch={true}
                         onClick={onCloseMobile}
-                        className={`mt-1 flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] leading-relaxed transition-all duration-150 active:scale-[0.98] ${
+                        className={`mt-1 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] ${
                           isChallengeActive
                             ? "bg-[#db073d] font-bold text-white shadow-2xs"
-                            : "border border-dashed border-[#fdbcbc] bg-[#fff5f5] font-bold text-[#9c0329] hover:bg-[#ffe9e8]"
+                            : "border border-dashed border-[#fdbcbc] bg-[#fff5f5] font-bold text-[#7e021f] hover:bg-[#ffe9e8]"
                         }`}
                       >
                         <Trophy className="h-3.5 w-3.5 shrink-0" />
@@ -269,12 +275,12 @@ export default function Sidebar({
 
       {/* Right Sidebar Panel (Table of Contents) */}
       <aside
-        className={`fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col border-l border-[#ffd3d2] bg-white transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-[5.75rem] lg:z-20 lg:h-[calc(100vh-6.75rem)] lg:w-72 xl:w-80 lg:shrink-0 lg:translate-x-0 lg:rounded-2xl lg:border lg:border-[#ffd3d2] lg:shadow-[0_10px_28px_-12px_rgba(219,7,61,0.12)] lg:overflow-hidden ${
+        className={`surface-card fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-[5.75rem] lg:z-20 lg:h-[calc(100vh-6.75rem)] lg:w-72 xl:w-80 lg:shrink-0 lg:translate-x-0 lg:rounded-2xl lg:overflow-hidden ${
           isOpenMobile ? "translate-x-0" : "translate-x-full"
         }`}
       >
         {/* TOC Header */}
-        <div className="flex items-center justify-between border-b border-[#ffd3d2] px-4 py-3.5 bg-[#fffafa]">
+        <div className="flex items-center justify-between border-b border-[#160002]/[0.07] dark:border-white/10 px-4 py-3.5 bg-[#faf6f7]/80 dark:bg-white/[0.03]">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffe9e8] text-[#db073d] border border-[#fdbcbc]">
               <BookOpen className="h-4 w-4" />
@@ -338,8 +344,8 @@ export default function Sidebar({
                         {subject.nameKh}
                       </div>
                       <div
-                        className={`text-[11px] truncate font-medium ${
-                          isCurrentSubject ? "text-[#9c0329]" : "text-[#620116]"
+                        className={`text-xs truncate font-semibold ${
+                          isCurrentSubject ? "text-[#7e021f]" : "text-[#47010d]"
                         }`}
                       >
                         {subject.nameEn}

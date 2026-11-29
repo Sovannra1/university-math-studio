@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fffafa;
+  --background: #f7f3f4;
   --foreground: #160002;
   --brand-primary: #db073d;
   --brand-hover: #bb0533;
@@ -178,6 +178,109 @@ html.dark .hover\:text-\[\#7e021f\]:hover {
   color: #ffb3c1 !important;
 }
 
+/* =========================================================================
+   Unified Surface & Elevation Design System (Light • Dark • Print/PDF Safe)
+   - Light mode: subtle warm canvas (#f7f3f4) + pure white cards + tiered soft shadows (no heavy border stacks)
+   - Dark mode: stepped surface luminance (#12090c -> #1f1318 -> #281820) + subtle hairline
+   - Print/PDF: crisp shadow-free surfaces with subtle 1px hairlines
+   ========================================================================= */
+.surface-canvas {
+  background-color: #f7f3f4;
+}
+
+html.dark .surface-canvas {
+  background-color: #12090c;
+}
+
+.surface-slide-canvas {
+  background-color: #faf6f7;
+  border: 1px solid rgba(22, 0, 2, 0.06);
+  box-shadow: 0 12px 36px -10px rgba(22, 0, 2, 0.11), 0 2px 8px rgba(22, 0, 2, 0.04);
+}
+
+html.dark .surface-slide-canvas {
+  background-color: #160d11 !important;
+  border: 1px solid rgba(255, 220, 226, 0.11) !important;
+  box-shadow: none !important;
+}
+
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 0, 2, 0.055);
+  box-shadow: 0 4px 16px rgba(22, 0, 2, 0.055), 0 1px 3px rgba(22, 0, 2, 0.035);
+}
+
+html.dark .surface-card {
+  background-color: #1f1318 !important;
+  border: 1px solid rgba(255, 220, 226, 0.09) !important;
+  box-shadow: none !important;
+}
+
+.surface-card-elevated {
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 0, 2, 0.065);
+  box-shadow: 0 10px 28px -6px rgba(22, 0, 2, 0.09), 0 2px 6px rgba(22, 0, 2, 0.04);
+}
+
+html.dark .surface-card-elevated {
+  background-color: #24161c !important;
+  border: 1px solid rgba(255, 220, 226, 0.12) !important;
+  box-shadow: none !important;
+}
+
+.surface-card-interactive {
+  background-color: #ffffff;
+  border: 1px solid rgba(22, 0, 2, 0.055);
+  box-shadow: 0 4px 14px rgba(22, 0, 2, 0.055), 0 1px 3px rgba(22, 0, 2, 0.03);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: rgba(219, 7, 61, 0.18);
+  box-shadow: 0 14px 32px -6px rgba(22, 0, 2, 0.12), 0 4px 10px -2px rgba(219, 7, 61, 0.08);
+}
+
+html.dark .surface-card-interactive {
+  background-color: #1f1318 !important;
+  border: 1px solid rgba(255, 220, 226, 0.09) !important;
+  box-shadow: none !important;
+}
+
+html.dark .surface-card-interactive:hover {
+  background-color: #2a1921 !important;
+  border-color: rgba(255, 143, 163, 0.28) !important;
+  box-shadow: none !important;
+}
+
+.surface-card-muted {
+  background-color: #f2eef0;
+  border: 1px dashed rgba(71, 85, 105, 0.3);
+  box-shadow: none;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.surface-card-muted:hover {
+  background-color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.1);
+}
+
+html.dark .surface-card-muted {
+  background-color: #180f13 !important;
+  border: 1px dashed rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+
+html.dark .surface-card-muted:hover {
+  background-color: #22151b !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
 /* Modern slide transition & staggered object assembly animations */
 @keyframes slideEnterNext {
   from {
@@ -204,69 +307,189 @@ html.dark .hover\:text-\[\#7e021f\]:hover {
 @keyframes objFadeUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 @keyframes objScaleIn {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(10px);
+    transform: scale(0.96) translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: none;
   }
 }
 
 @keyframes objSlideRight {
   from {
     opacity: 0;
-    transform: translateX(26px) scale(0.97);
+    transform: translateX(22px);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: none;
   }
 }
 
 @keyframes objStaggerLeft {
   from {
     opacity: 0;
-    transform: translateX(-16px) translateY(6px);
+    transform: translateX(-14px) translateY(5px);
   }
   to {
     opacity: 1;
-    transform: translateX(0) translateY(0);
+    transform: none;
   }
 }
 
 .animate-slide-next {
-  animation: slideEnterNext 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: slideEnterNext 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-slide-prev {
-  animation: slideEnterPrev 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: slideEnterPrev 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-obj-up {
-  animation: objFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: objFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-obj-scale {
-  animation: objScaleIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: objScaleIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-obj-right {
-  animation: objSlideRight 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: objSlideRight 0.44s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-obj-bullet {
-  animation: objStaggerLeft 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: objStaggerLeft 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Upgraded Presentation Slide Transitions (Vector-Sharp: no blur/will-change rasterization) */
+@keyframes slideGlideNext {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideGlidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideZoomNext {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideZoomPrev {
+  from {
+    opacity: 0;
+    transform: scale(1.04) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideFadeFloat {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideFlipNext {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(12deg) translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slideFlipPrev {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-12deg) translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.slide-trans-glide-next {
+  animation: slideGlideNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.slide-trans-glide-prev {
+  animation: slideGlidePrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.slide-trans-zoom-next {
+  animation: slideZoomNext 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.slide-trans-zoom-prev {
+  animation: slideZoomPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.slide-trans-fade-next,
+.slide-trans-fade-prev {
+  animation: slideFadeFloat 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.slide-trans-flip-next {
+  animation: slideFlipNext 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.slide-trans-flip-prev {
+  animation: slideFlipPrev 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-trans-glide-next,
+  .slide-trans-glide-prev,
+  .slide-trans-zoom-next,
+  .slide-trans-zoom-prev,
+  .slide-trans-fade-next,
+  .slide-trans-fade-prev,
+  .slide-trans-flip-next,
+  .slide-trans-flip-prev {
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @keyframes panelEnter {
@@ -591,17 +814,21 @@ html.dark .exam-glass-card {
   scrollbar-width: none;
 }
 
-/* Print / Export Slides as PDF */
+/* Print / Export Slides as PDF: Strictly 1 Slide (16:9) = 1 A4 Landscape Page */
 @page {
   size: A4 landscape;
-  margin: 10mm;
+  margin: 0;
 }
 
 @media print {
+  html,
   body {
+    margin: 0 !important;
+    padding: 0 !important;
     background: #ffffff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
   }
 
   body > *:not(.slide-print-portal) {
@@ -610,15 +837,43 @@ html.dark .exam-glass-card {
 
   .slide-print-portal {
     display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 297mm !important;
   }
 
   .slide-print-page {
+    width: 297mm !important;
+    height: 209.5mm !important;
+    max-height: 209.5mm !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
     break-after: page;
     page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .slide-print-page:last-child {
     break-after: auto;
     page-break-after: auto;
+  }
+
+  /* Print / PDF safety: remove drop shadows so PDF renders razor-sharp and ink-clean */
+  .surface-card,
+  .surface-card-elevated,
+  .surface-card-interactive,
+  .surface-slide-canvas {
+    box-shadow: none !important;
+  }
+
+  .surface-slide-canvas {
+    background-color: #fbf8f9 !important;
+    border: 1px solid #e7d8db !important;
+  }
+
+  .surface-card {
+    background-color: #ffffff !important;
+    border: 1px solid #eadce0 !important;
   }
 }

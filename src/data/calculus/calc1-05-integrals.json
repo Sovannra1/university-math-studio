@@ -740,7 +740,7 @@
           "formulaBox": "$$\\int_{-1}^{1} \\frac{1}{x^2}\\,dx \\neq \\left[-\\frac{1}{x}\\right]_{-1}^{1} = -2 \\quad (\\text{ខុសទាំងស្រុង!})$$",
           "bullets": [
             "**មូលហេតុ**៖ $f(x) = \\frac{1}{x^2}$ **មិនជាប់ត្រង់ $x = 0 \\in [-1, 1]$** ដូច្នេះសម្មតិកម្ម FTC មិនផ្ទៀងផ្ទាត់ទេ!",
-            "លើសពីនេះ $\\frac{1}{x^2} > 0$ ជានិច្ច មិនអាចមានអាំងតេក្រាលស្មើ $-2 < 0$ បានឡើយ (វាជាអាំងតេក្រាលមិនសមរម្យដែលរីកទៅ $+\\infty$)",
+            "លើសពីនេះ $\\frac{1}{x^2} > 0$ ជានិច្ច មិនអាចមានអាំងតេក្រាលស្មើ $-2 < 0$ បានឡើយ (វាជាអាំងតេក្រាលមិនស្អាតដែលរីកទៅ $+\\infty$)",
             "**ទម្លាប់ល្អ**៖ ពិនិត្យភាពជាប់នៃ $f$ លើ $[a, b]$ ជានិច្ចមុនសរសេរ $[F(x)]_a^b$!"
           ],
           "teacherNotes": "ឧទាហរណ៍បដិសេធដ៏ល្បីនេះជួយដាស់តឿននិស្សិតមិនឱ្យប្រើរូបមន្ត Newton-Leibniz ដោយមិនពិនិត្យដែនកំណត់។"
@@ -1459,7 +1459,7 @@
   "chapterChallenge": {
     "titleKh": "លំហាត់សំយោគបញ្ចប់មេរៀនទី ៥៖ អាំងតេក្រាលមិនកំណត់ និងអាំងតេក្រាលកំណត់",
     "titleEn": "Chapter 5 Mastery & Deep Thinking",
-    "descriptionKh": "លំហាត់ហ្វឹកហាត់ការគិតស៊ីជម្រៅគ្របដណ្តប់លើព្រីមីទីវ និងចំណោទតម្លៃដើម ផលបូក Riemann អាំងតេក្រាលកំណត់ ទ្រឹស្តីបទគ្រឹះនៃ Calculus (FTC ផ្នែកទី ១ និងទី ២) វិធីប្តូរអថេរ និងលក្ខណៈឆ្លុះ។",
+    "descriptionKh": "សំណុំលំហាត់សំយោគ ២៤ លំហាត់ (៣ កម្រិត) គ្របដណ្តប់ទាំង ៣ ចំណុចនៃមេរៀនទី ៥៖ ព្រីមីទីវ និងផលបូក Riemann, អាំងតេក្រាលកំណត់ និងទ្រឹស្តីបទគ្រឹះនៃវិភាគ (FTC1 & FTC2), តម្លៃមធ្យម និងចម្ងាយចរសរុប, វិធីប្តូរអថេរ និងលក្ខណៈឆ្លុះ King's Property, ទ្រឹស្តីបទតម្លៃមធ្យមអាំងតេក្រាល និងវិសមភាព Cauchy-Schwarz។",
     "exercises": [
       {
         "id": "ch5-1",
@@ -1589,6 +1589,224 @@
         ],
         "finalAnswer": "$\\frac{1}{2} \\le \\frac{\\pi}{4} \\le 1 \\iff 2 \\le \\pi \\le 4$",
         "keyTakeaway": "លក្ខណៈវិសមភាពអាំងតេក្រាលផ្សំជាមួយ FTC ផ្នែកទី ២ ជាវិធីសាស្ត្រដ៏មានអានុភាពសម្រាប់គាបតម្លៃចំនួនថេរសំខាន់ៗដូច $\\pi$, $e$ និង $\\ln 2$!"
+      },
+      {
+        "id": "ch5-10",
+        "level": "synthesis",
+        "topicTag": "៥.១ ផលបូក Riemann ខាងស្តាំ",
+        "type": "short-answer",
+        "question": "គណនាផលបូក Riemann ខាងស្តាំ $R_4$ សម្រាប់ $f(x) = x^2$ លើចន្លោះ $[0, 4]$ ជាមួយ $n = 4$ (បំពេញជាលេខ)។",
+        "placeholder": "បញ្ចូលតម្លៃ R₄...",
+        "expectedAnswers": [
+          "30"
+        ],
+        "hint": "គណនា $\\Delta x = \\frac{4 - 0}{4} = 1$ និងចំណុចចុងស្តាំ $x_i = 1, 2, 3, 4$ រួចបូក $\\sum_{i=1}^4 f(x_i)\\Delta x$។",
+        "explanation": "$R_4 = 1\\cdot(1^2 + 2^2 + 3^2 + 4^2) = 1 + 4 + 9 + 16 = 30$។"
+      },
+      {
+        "id": "ch5-11",
+        "level": "synthesis",
+        "topicTag": "៥.២ ទ្រឹស្តីបទគ្រឹះនៃវិភាគ ផ្នែកទី ២",
+        "type": "mcq",
+        "question": "គណនាអាំងតេក្រាលកំណត់ $\\int_1^e \\frac{2x^2 + 1}{x}\\,dx$៖",
+        "options": [
+          "$e^2$",
+          "$e^2 - 1$",
+          "$e^2 + 1$",
+          "$2e^2 - 1$"
+        ],
+        "correctIndex": 0,
+        "hint": "បំបែកភាគយកជា $2x + \\frac{1}{x}$ រួចរកព្រីមីទីវ $x^2 + \\ln x$ និងជំនួសគោលពី $1$ ដល់ $e$។",
+        "explanation": "$\\int_1^e \\left(2x + \\frac{1}{x}\\right)dx = \\left[x^2 + \\ln x\\right]_1^e = (e^2 + 1) - (1 + 0) = e^2$។"
+      },
+      {
+        "id": "ch5-12",
+        "level": "synthesis",
+        "topicTag": "៥.២ តម្លៃមធ្យមនៃអនុគមន៍",
+        "type": "short-answer",
+        "question": "រកតម្លៃមធ្យម $f_{\\text{avg}} = \\frac{1}{b - a}\\int_a^b f(x)\\,dx$ នៃអនុគមន៍ $f(x) = 3x^2 + 2x$ លើចន្លោះ $[0, 3]$ (បំពេញជាលេខ)។",
+        "placeholder": "បញ្ចូលតម្លៃមធ្យម...",
+        "expectedAnswers": [
+          "12"
+        ],
+        "hint": "គណនា $\\frac{1}{3 - 0}\\int_0^3 (3x^2 + 2x)\\,dx$។",
+        "explanation": "$f_{\\text{avg}} = \\frac{1}{3}\\left[x^3 + x^2\\right]_0^3 = \\frac{1}{3}(27 + 9) = \\frac{36}{3} = 12$។"
+      },
+      {
+        "id": "ch5-13",
+        "level": "synthesis",
+        "topicTag": "៥.៣ វិធីប្តូរអថេរ (អនុគមន៍អិចស្ប៉ូណង់ស្យែល)",
+        "type": "mcq",
+        "question": "គណនាអាំងតេក្រាលកំណត់ $\\int_0^{\\ln 2} \\frac{e^x}{1 + e^x}\\,dx$៖",
+        "options": [
+          "$\\ln\\frac{3}{2}$",
+          "$\\ln 3$",
+          "$\\ln\\frac{2}{3}$",
+          "$\\frac{1}{2}$"
+        ],
+        "correctIndex": 0,
+        "hint": "តាង $u = 1 + e^x \\implies du = e^x\\,dx$ ហើយប្តូរគោល $x \\in [0, \\ln 2] \\to u \\in [2, 3]$។",
+        "explanation": "$\\int_2^3 \\frac{du}{u} = \\left[\\ln u\\right]_2^3 = \\ln 3 - \\ln 2 = \\ln\\frac{3}{2}$។"
+      },
+      {
+        "id": "ch5-14",
+        "level": "synthesis",
+        "topicTag": "៥.២ លក្ខណៈលីនេអ៊ែរ និងបូកចន្លោះនៃអាំងតេក្រាល",
+        "type": "short-answer",
+        "question": "គេឱ្យ $\\int_0^5 f(x)\\,dx = 14$ និង $\\int_2^5 f(x)\\,dx = 6$។ គណនា $\\int_0^2 \\left(3f(x) - 1\\right)dx$ (បំពេញជាលេខ)។",
+        "placeholder": "បញ្ចូលតម្លៃអាំងតេក្រាល...",
+        "expectedAnswers": [
+          "22"
+        ],
+        "hint": "រក $\\int_0^2 f(x)\\,dx = \\int_0^5 f(x)\\,dx - \\int_2^5 f(x)\\,dx$ ជាមុន រួចប្រើលក្ខណៈលីនេអ៊ែរ។",
+        "explanation": "$\\int_0^2 f(x)\\,dx = 14 - 6 = 8$។ ដូច្នេះ $\\int_0^2 (3f(x) - 1)\\,dx = 3(8) - 1\\cdot(2 - 0) = 24 - 2 = 22$។"
+      },
+      {
+        "id": "ch5-15",
+        "level": "analytical",
+        "topicTag": "៥.២ ទ្រឹស្តីបទបម្រែបម្រួលសុទ្ធ (ចម្ងាយចរសរុប)",
+        "type": "short-answer",
+        "question": "ភាគល្អិតមួយផ្លាស់ទីតាមបន្ទាត់ត្រង់ដោយល្បឿន $v(t) = 3t^2 - 12$ ($\\text{m/s}$)។ គណនា **ចម្ងាយចរសរុប** $\\int_0^3 |v(t)|\\,dt$ (គិតជា $\\text{m}$) ក្នុងចន្លោះពេល $[0, 3]$ (បំពេញជាលេខ)។",
+        "placeholder": "បញ្ចូលចម្ងាយចរសរុប...",
+        "expectedAnswers": [
+          "23"
+        ],
+        "hint": "រកឬស $v(t) = 0 \\iff t = 2 \\in (0, 3)$ រួចបំបែក $\\int_0^2 (12 - 3t^2)\\,dt + \\int_2^3 (3t^2 - 12)\\,dt$។",
+        "explanation": "លើ $[0, 2]$ មាន $v(t) \\le 0$ ឯលើ $[2, 3]$ មាន $v(t) \\ge 0$៖ $\\left[12t - t^3\\right]_0^2 + \\left[t^3 - 12t\\right]_2^3 = 16 + (-9 - (-16)) = 16 + 7 = 23\\text{ m}$។"
+      },
+      {
+        "id": "ch5-16",
+        "level": "analytical",
+        "topicTag": "៥.៣ វិធីប្តូរអថេរជាមួយលោការីត",
+        "type": "mcq",
+        "question": "គណនាអាំងតេក្រាលកំណត់ $\\int_1^e \\frac{(\\ln x)^2}{x}\\,dx$៖",
+        "options": [
+          "$\\frac{1}{3}$",
+          "$1$",
+          "$\\frac{e^3}{3}$",
+          "$\\frac{1}{2}$"
+        ],
+        "correctIndex": 0,
+        "hint": "តាង $u = \\ln x \\implies du = \\frac{dx}{x}$ ដោយគោលថ្មី $u \\in [0, 1]$។",
+        "explanation": "$\\int_0^1 u^2\\,du = \\left[\\frac{u^3}{3}\\right]_0^1 = \\frac{1}{3}$។"
+      },
+      {
+        "id": "ch5-17",
+        "level": "analytical",
+        "topicTag": "៥.២ ទ្រឹស្តីបទគ្រឹះ ផ្នែកទី ១ និងបរមាធៀប",
+        "type": "mcq",
+        "question": "តាង $F(x) = \\int_0^x (t^2 - 4t + 3)\\,dt$។ តើអនុគមន៍ $F(x)$ មាន **អតិបរមាធៀប** ត្រង់ $x$ ស្មើប៉ុន្មាន?",
+        "options": [
+          "$x = 1$",
+          "$x = 3$",
+          "$x = 2$",
+          "$x = 0$"
+        ],
+        "correctIndex": 0,
+        "hint": "តាម FTC ផ្នែកទី ១ យើងមាន $F'(x) = x^2 - 4x + 3 = (x - 1)(x - 3)$។ ពិនិត្យចំណុចដែល $F'(x)$ ប្តូរសញ្ញាពី $+$ ទៅ $-$។",
+        "explanation": "$F'(x) = (x - 1)(x - 3)$ វិជ្ជមានលើ $(-\\infty, 1)$ និងអវិជ្ជមានលើ $(1, 3)$ ដូច្នេះ $F$ មានអតិបរមាធៀបត្រង់ $x = 1$ (និងអប្បបរមាធៀបត្រង់ $x = 3$)។"
+      },
+      {
+        "id": "ch5-18",
+        "level": "analytical",
+        "topicTag": "៥.៣ ប្តូរអថេរទៅទម្រង់ arctan",
+        "type": "short-answer",
+        "question": "គណនាអាំងតេក្រាលកំណត់ $\\int_0^{1/2} \\frac{24}{\\pi(1 + 4x^2)}\\,dx$ (បំពេញជាលេខ)។",
+        "placeholder": "បញ្ចូលតម្លៃអាំងតេក្រាល...",
+        "expectedAnswers": [
+          "3"
+        ],
+        "hint": "សរសេរ $4x^2 = (2x)^2$ រួចតាង $u = 2x$ ($dx = \\frac{du}{2}$, គោល $u \\in [0, 1]$)។",
+        "explanation": "$\\frac{24}{\\pi}\\int_0^1 \\frac{du/2}{1 + u^2} = \\frac{12}{\\pi}\\left[\\arctan u\\right]_0^1 = \\frac{12}{\\pi}\\cdot\\frac{\\pi}{4} = 3$។"
+      },
+      {
+        "id": "ch5-19",
+        "level": "analytical",
+        "topicTag": "៥.១ គណនាអាំងតេក្រាលតាមនិយមន័យផលបូក Riemann",
+        "type": "proof",
+        "question": "ចូរស្រាយបញ្ជាក់ដោយប្រើនិយមន័យលីមីតនៃផលបូក Riemann (មិនប្រើ FTC) ថា $\\int_0^1 x^2\\,dx = \\frac{1}{3}$ ដោយប្រើរូបមន្ត $\\sum_{i=1}^n i^2 = \\frac{n(n + 1)(2n + 1)}{6}$។",
+        "hint": "ចែក $[0, 1]$ ជា $n$ ចន្លោះស្មើគ្នា $\\Delta x = \\frac{1}{n}$, $x_i = \\frac{i}{n}$ សរសេរ $R_n = \\sum_{i=1}^n x_i^2\\Delta x$ រួចយកលីមីត $n \\to \\infty$។",
+        "steps": [
+          "**ជំហាន ១ (បង្កើតផលបូក Riemann ខាងស្តាំ)**៖ យក $\\Delta x = \\frac{1}{n}$ និង $x_i = \\frac{i}{n}$ ($i = 1, \\dots, n$)៖\n$$R_n = \\sum_{i=1}^n \\left(\\frac{i}{n}\\right)^2 \\cdot \\frac{1}{n} = \\frac{1}{n^3}\\sum_{i=1}^n i^2$$",
+          "**ជំហាន ២ (ជំនួសរូបមន្តផលបូកការេ)**៖\n$$R_n = \\frac{1}{n^3}\\cdot\\frac{n(n + 1)(2n + 1)}{6} = \\frac{1}{6}\\left(1 + \\frac{1}{n}\\right)\\left(2 + \\frac{1}{n}\\right)$$",
+          "**ជំហាន ៣ (យកលីមីតពេល $n \\to \\infty$)**៖\n$$\\int_0^1 x^2\\,dx = \\lim_{n \\to \\infty} R_n = \\frac{1}{6}(1 + 0)(2 + 0) = \\frac{2}{6} = \\frac{1}{3}$$"
+        ],
+        "finalAnswer": "$\\int_0^1 x^2\\,dx = \\frac{1}{3}$",
+        "keyTakeaway": "ផលបូក Riemann បង្ហាញយ៉ាងច្បាស់ពីអត្ថន័យធរណីមាត្រនៃអាំងតេក្រាលកំណត់ជាលីមីតនៃផលបូកក្រឡាផ្ទៃចតុកោណកែង។"
+      },
+      {
+        "id": "ch5-20",
+        "level": "challenge",
+        "topicTag": "៥.៣ ការអនុវត្តលក្ខណៈឆ្លុះ King's Property",
+        "type": "short-answer",
+        "question": "ប្រើលក្ខណៈឆ្លុះ $\\int_0^{\\pi/2} f(x)\\,dx = \\int_0^{\\pi/2} f\\!\\left(\\frac{\\pi}{2} - x\\right)dx$ ដើម្បីគណនា $\\int_0^{\\pi/2} \\frac{16}{\\pi}\\cdot\\frac{\\sin^5 x}{\\sin^5 x + \\cos^5 x}\\,dx$ (បំពេញជាលេខ)។",
+        "placeholder": "បញ្ចូលតម្លៃអាំងតេក្រាល...",
+        "expectedAnswers": [
+          "4"
+        ],
+        "hint": "តាង $I = \\int_0^{\\pi/2} \\frac{\\sin^5 x}{\\sin^5 x + \\cos^5 x}\\,dx$ ប្តូរ $x \\mapsto \\frac{\\pi}{2} - x$ ហើយបូកសមីការទាំងពីរដើម្បីរក $2I$។",
+        "explanation": "$I = \\int_0^{\\pi/2} \\frac{\\cos^5 x}{\\cos^5 x + \\sin^5 x}\\,dx \\implies 2I = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2} \\implies I = \\frac{\\pi}{4}$។ គុណនឹង $\\frac{16}{\\pi}$ បាន $4$។"
+      },
+      {
+        "id": "ch5-21",
+        "level": "challenge",
+        "topicTag": "៥.១ + ៥.២ លីមីតផលបូក Riemann លោការីត",
+        "type": "mcq",
+        "question": "គណនាតម្លៃលីមីត $\\lim_{n \\to \\infty} \\frac{1}{n}\\sum_{i=1}^n \\frac{1}{1 + \\frac{i}{n}}$៖",
+        "options": [
+          "$\\ln 2$",
+          "$1$",
+          "$\\frac{1}{2}$",
+          "$\\ln 3$"
+        ],
+        "correctIndex": 0,
+        "hint": "កំណត់ $\\Delta x = \\frac{1}{n}$ និង $x_i = \\frac{i}{n} \\in [0, 1]$ ដើម្បីបំប្លែងជាអាំងតេក្រាលកំណត់ $\\int_0^1 \\frac{1}{1 + x}\\,dx$។",
+        "explanation": "លីមីតនេះជាផលបូក Riemann នៃ $f(x) = \\frac{1}{1 + x}$ លើ $[0, 1]$៖ $\\int_0^1 \\frac{dx}{1 + x} = \\left[\\ln(1 + x)\\right]_0^1 = \\ln 2$។"
+      },
+      {
+        "id": "ch5-22",
+        "level": "challenge",
+        "topicTag": "៥.២ ទ្រឹស្តីបទតម្លៃមធ្យមសម្រាប់អាំងតេក្រាល",
+        "type": "proof",
+        "question": "ឧបមាថា $f$ ជាប់លើចន្លោះបិទ $[a, b]$ ($a < b$)។ ចូរស្រាយបញ្ជាក់ដោយប្រើ FTC ផ្នែកទី ១ និងទ្រឹស្តីបទតម្លៃមធ្យមនៃដេរីវេថា មានយ៉ាងហោចណាស់មួយចំណុច $c \\in (a, b)$ ដែល $\\int_a^b f(x)\\,dx = f(c)(b - a)$។",
+        "hint": "តាង $F(x) = \\int_a^x f(t)\\,dt$ ប្រើ FTC1 ដើម្បីបញ្ជាក់ថា $F'(x) = f(x)$ រួចអនុវត្ត MVT លើ $F$ លើ $[a, b]$។",
+        "steps": [
+          "**ជំហាន ១ (កំណត់អនុគមន៍ព្រីមីទីវ $F$)**៖ តាង $F(x) = \\int_a^x f(t)\\,dt$ លើ $[a, b]$។ ដោយ $f$ ជាប់លើ $[a, b]$ តាម FTC ផ្នែកទី ១ $F$ ជាប់លើ $[a, b]$ មានដេរីវេលើ $(a, b)$ និង $F'(x) = f(x)$។",
+          "**ជំហាន ២ (អនុវត្តទ្រឹស្តីបទតម្លៃមធ្យមលើ $F$)**៖ មានចំណុច $c \\in (a, b)$ ដែល៖\n$$F'(c) = \\frac{F(b) - F(a)}{b - a}$$",
+          "**ជំហាន ៣ (ជំនួសតម្លៃ $F(a), F(b)$ និង $F'(c)$)**៖ ដោយ $F(a) = 0$, $F(b) = \\int_a^b f(x)\\,dx$ និង $F'(c) = f(c)$៖\n$$f(c) = \\frac{\\int_a^b f(x)\\,dx}{b - a} \\implies \\int_a^b f(x)\\,dx = f(c)(b - a)$$"
+        ],
+        "finalAnswer": "$\\exists c \\in (a, b) : \\int_a^b f(x)\\,dx = f(c)(b - a)$",
+        "keyTakeaway": "ទ្រឹស្តីបទនេះបញ្ជាក់ថាអនុគមន៍ជាប់លើ $[a, b]$ តែងសម្រេចបានតម្លៃមធ្យម $f_{\\text{avg}}$ របស់វាយ៉ាងហោចណាស់មួយដងក្នុង $(a, b)$។"
+      },
+      {
+        "id": "ch5-23",
+        "level": "challenge",
+        "topicTag": "៥.២ វិសមភាព Cauchy-Schwarz សម្រាប់អាំងតេក្រាល",
+        "type": "proof",
+        "question": "ឧបមាថា $f$ និង $g$ ជាប់លើ $[a, b]$។ ចូរស្រាយបញ្ជាក់វិសមភាព Cauchy-Schwarz៖\n$$\\left(\\int_a^b f(x)g(x)\\,dx\\right)^2 \\le \\left(\\int_a^b f(x)^2\\,dx\\right)\\left(\\int_a^b g(x)^2\\,dx\\right)$$",
+        "hint": "ពិនិត្យត្រីធាដឺក្រេទី ២ អវិជ្ជមាន $P(t) = \\int_a^b (t\\,f(x) + g(x))^2\\,dx \\ge 0$ ចំពោះគ្រប់ $t \\in \\mathbb{R}$ រួចប្រើឌីស្គ្រីមីណង់ $\\Delta' \\le 0$។",
+        "steps": [
+          "**ជំហាន ១ (បង្កើតត្រីធាអវិជ្ជមានតាម $t \\in \\mathbb{R}$)**៖ ដោយ $(t\\,f(x) + g(x))^2 \\ge 0$ នោះ៖\n$$P(t) = \\int_a^b (t\\,f(x) + g(x))^2\\,dx = A t^2 + 2B t + C \\ge 0 \\quad (\\forall t \\in \\mathbb{R})$$\nដែល $A = \\int_a^b f(x)^2\\,dx$, $B = \\int_a^b f(x)g(x)\\,dx$, $C = \\int_a^b g(x)^2\\,dx$។",
+          "**ជំហាន ២ (ករណី $A = 0$)**៖ ដោយ $f^2 \\ge 0$ និងជាប់ នោះ $A = 0 \\implies f(x) \\equiv 0$ លើ $[a, b]$ នាំឱ្យ $B = 0$ ហើយ $0 \\le 0$ ពិត។",
+          "**ជំហាន ៣ (ករណី $A > 0$)**៖ ត្រីធាដឺក្រេទី ២ $At^2 + 2Bt + C \\ge 0$ គ្រប់ $t \\in \\mathbb{R}$ លុះត្រាតែឌីស្គ្រីមីណង់ $\\Delta' = B^2 - AC \\le 0$៖\n$$B^2 \\le AC \\iff \\left(\\int_a^b f(x)g(x)\\,dx\\right)^2 \\le \\left(\\int_a^b f(x)^2\\,dx\\right)\\left(\\int_a^b g(x)^2\\,dx\\right)$$"
+        ],
+        "finalAnswer": "$\\left(\\int_a^b f(x)g(x)\\,dx\\right)^2 \\le \\left(\\int_a^b f(x)^2\\,dx\\right)\\left(\\int_a^b g(x)^2\\,dx\\right)$",
+        "keyTakeaway": "វិសមភាព Cauchy-Schwarz ជាគ្រឹះនៃលំហផលគុណស្កាលែរ វិភាគអនុគមន៍ និងវិសមភាពអាំងតេក្រាលជាច្រើន។"
+      },
+      {
+        "id": "ch5-24",
+        "level": "challenge",
+        "topicTag": "៥.២ + ៥.៣ អាំងតេក្រាលនៃអនុគមន៍ច្រាស (សមភាព Young)",
+        "type": "proof",
+        "question": "ឧបមាថា $f$ កើនដាច់ខាត និងមានដេរីវេជាប់លើ $[0, a]$ ដោយ $f(0) = 0$ និង $f(a) = b$។ ចូរស្រាយបញ្ជាក់ដោយប្រើ FTC1 ថា $\\int_0^a f(x)\\,dx + \\int_0^b f^{-1}(y)\\,dy = ab$ រួចប្រើលទ្ធផលនេះគណនា $\\int_0^1 \\arcsin y\\,dy$។",
+        "hint": "តាង $G(t) = \\int_0^t f(x)\\,dx + \\int_0^{f(t)} f^{-1}(y)\\,dy - t\\,f(t)$ រួចបង្ហាញថា $G'(t) = 0$ និង $G(0) = 0$។",
+        "steps": [
+          "**ជំហាន ១ (តាងអនុគមន៍ជំនួយ $G(t)$ លើ $[0, a]$)**៖\n$$G(t) = \\int_0^t f(x)\\,dx + \\int_0^{f(t)} f^{-1}(y)\\,dy - t\\,f(t)$$",
+          "**ជំហាន ២ (ដេរីវេដោយ FTC1 + ក្បួនខ្សែសង្វាក់)**៖\n$$G'(t) = f(t) + f^{-1}(f(t))\\cdot f'(t) - \\left(f(t) + t\\,f'(t)\\right) = f(t) + t\\,f'(t) - f(t) - t\\,f'(t) = 0$$\nដោយ $G(0) = 0$ នោះ $G(a) = 0 \\implies \\int_0^a f(x)\\,dx + \\int_0^b f^{-1}(y)\\,dy = ab$។",
+          "**ជំហាន ៣ (អនុវត្តចំពោះ $f(x) = \\sin x$ លើ $[0, \\frac{\\pi}{2}]$ ដោយ $b = 1$)**៖\n$$\\int_0^{\\pi/2} \\sin x\\,dx + \\int_0^1 \\arcsin y\\,dy = \\frac{\\pi}{2}\\cdot 1 \\implies 1 + \\int_0^1 \\arcsin y\\,dy = \\frac{\\pi}{2} \\implies \\int_0^1 \\arcsin y\\,dy = \\frac{\\pi}{2} - 1$$"
+        ],
+        "finalAnswer": "$\\int_0^a f(x)\\,dx + \\int_0^b f^{-1}(y)\\,dy = ab$ និង $\\int_0^1 \\arcsin y\\,dy = \\frac{\\pi}{2} - 1$",
+        "keyTakeaway": "តាមធរណីមាត្រ អាំងតេក្រាលទាំងពីរចែកចតុកោណកែង $[0, a]\\times[0, b]$ ជាពីរផ្នែកបំពេញគ្នាដែលមានក្រឡាផ្ទៃសរុប $ab$។"
       }
     ]
   }

@@ -717,7 +717,7 @@ export default function PracticeQuiz({
   return (
     <div className="space-y-5">
       {/* Main Practice Scoreboard & Full-Screen Exam Launcher */}
-      <div className="rounded-2xl border border-[#fdbcbc] bg-[#ffe9e8]/70 p-4 sm:p-5 space-y-4">
+      <div className="surface-card-elevated rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#db073d] text-white shadow-xs">
