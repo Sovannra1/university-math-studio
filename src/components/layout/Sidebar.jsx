@@ -275,7 +275,7 @@ export default function Sidebar({
 
       {/* Right Sidebar Panel (Table of Contents) */}
       <aside
-        className={`surface-card fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-[5.75rem] lg:z-20 lg:h-[calc(100vh-6.75rem)] lg:w-72 xl:w-80 lg:shrink-0 lg:translate-x-0 lg:rounded-2xl lg:overflow-hidden ${
+        className={`ios-glass fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-[6.75rem] lg:z-20 lg:h-[calc(100vh-8rem)] lg:w-72 xl:w-80 lg:shrink-0 lg:translate-x-0 lg:rounded-2xl lg:overflow-hidden ${
           isOpenMobile ? "translate-x-0" : "translate-x-full"
         }`}
       >

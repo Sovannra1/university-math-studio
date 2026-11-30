@@ -8,8 +8,10 @@ import {
   EyeOff,
   CheckCircle2,
   RotateCcw,
+  ChevronsDown,
 } from "lucide-react";
 import MathText from "@/components/common/MathText";
+import Tooltip from "@/components/common/Tooltip";
 
 const DIFFICULTY_STYLES = {
   Easy: {
@@ -117,39 +119,46 @@ export default function WorkedExamples({ workedExamples = [] }) {
                   <span className="text-xs font-bold text-[#47010d]">
                     ដំណោះស្រាយ ({shownCount} / {steps.length} ជំហាន)
                   </span>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {shownCount < steps.length && (
-                      <button
-                        type="button"
-                        onClick={() => revealNextStep(example.id, steps.length)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#db073d] px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#bb0533] transition"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        បង្ហាញជំហានបន្ទាប់
-                      </button>
+                      <Tooltip label="បង្ហាញជំហានបន្ទាប់" position="top">
+                        <button
+                          type="button"
+                          onClick={() => revealNextStep(example.id, steps.length)}
+                          aria-label="បង្ហាញជំហានបន្ទាប់"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#db073d] text-white shadow-xs hover:bg-[#bb0533] active:scale-95 transition cursor-pointer"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </button>
+                      </Tooltip>
                     )}
 
                     {shownCount < steps.length ? (
-                      <button
-                        type="button"
-                        onClick={() => revealAllSteps(example.id, steps.length)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#fdbcbc] bg-white px-3 py-1.5 text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] transition"
-                      >
-                        បង្ហាញទាំងអស់
-                      </button>
+                      <Tooltip label="បង្ហាញជំហានទាំងអស់" position="top">
+                        <button
+                          type="button"
+                          onClick={() => revealAllSteps(example.id, steps.length)}
+                          aria-label="បង្ហាញជំហានទាំងអស់"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#fdbcbc] bg-white text-[#160002] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
+                        >
+                          <ChevronsDown className="h-4 w-4" />
+                        </button>
+                      </Tooltip>
                     ) : (
-                      <button
-                        type="button"
-                        onClick={() => resetSteps(example.id)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#fdbcbc] bg-white px-3 py-1.5 text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] transition"
-                      >
-                        {shownCount > 0 ? (
-                          <EyeOff className="h-3.5 w-3.5" />
-                        ) : (
-                          <RotateCcw className="h-3.5 w-3.5" />
-                        )}
-                        លាក់ដំណោះស្រាយ
-                      </button>
+                      <Tooltip label="លាក់ដំណោះស្រាយ" position="top">
+                        <button
+                          type="button"
+                          onClick={() => resetSteps(example.id)}
+                          aria-label="លាក់ដំណោះស្រាយ"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#fdbcbc] bg-white text-[#160002] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
+                        >
+                          {shownCount > 0 ? (
+                            <EyeOff className="h-4 w-4" />
+                          ) : (
+                            <RotateCcw className="h-4 w-4" />
+                          )}
+                        </button>
+                      </Tooltip>
                     )}
                   </div>
                 </div>

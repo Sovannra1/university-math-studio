@@ -4,7 +4,7 @@
     "titleEn": "University Mathematics Dictionary",
     "titleFr": "Dictionnaire de Mathématiques Universitaires",
     "sourceNoteKh": "រៀបចំ និងសម្រួលពាក្យបច្ចេកទេសត្រីភាសា (ខ្មែរ • អង់គ្លេស • បារាំង) ផ្អែកតាម RUPP Mathematics Dictionary និងបទានុក្រមគណិតវិទ្យាឧត្តមសិក្សា",
-    "totalTerms": 939
+    "totalTerms": 949
   },
   "categories": [
     {
@@ -3380,6 +3380,21 @@
       "defEn": "A 3D coordinate system extending polar coordinates $(r, \\theta)$ by a vertical height $z$."
     },
     {
+      "id": "continuous-compounding",
+      "letter": "C",
+      "en": "Continuous compounding",
+      "fr": "Intérêt composé continu",
+      "kh": "ការប្រាក់សមាសជាប់",
+      "aliases": [
+        "continuously compounded interest",
+        "ការប្រាក់សមាសបន្តបន្ទាប់"
+      ],
+      "category": "calculus",
+      "formula": "$A(t)=Pe^{rt}=\\lim_{n\\to\\infty}P\\left(1+\\frac{r}{n}\\right)^{nt}$",
+      "defKh": "ការប្រាក់សមាសដែលបូកចូលដើមជាបន្តបន្ទាប់ ($n\\to\\infty$) ផ្តល់ទំហំប្រាក់ $A(t)=Pe^{rt}$។",
+      "defEn": "Compound interest accrued continuously ($n\\to\\infty$), giving $A(t)=Pe^{rt}$."
+    },
+    {
       "id": "damped-oscillation",
       "letter": "D",
       "en": "Damped oscillation",
@@ -4102,6 +4117,20 @@
       "defEn": "The branch of mechanics studying how forces cause or alter the motion of bodies."
     },
     {
+      "id": "doubling-time",
+      "letter": "D",
+      "en": "Doubling time",
+      "fr": "Temps de doublement",
+      "kh": "រយៈពេលទ្វេដង",
+      "aliases": [
+        "time to double"
+      ],
+      "category": "calculus",
+      "formula": "$T_2=\\dfrac{\\ln 2}{k}$",
+      "defKh": "រយៈពេលដែលបរិមាណមួយកើនទ្វេដងក្នុងកំណើនអ៊ិចស្ប៉ូណង់ស្យែល ($T_2=\\frac{\\ln 2}{k}$) មិនអាស្រ័យលើតម្លៃដើម។",
+      "defEn": "The time for a quantity undergoing exponential growth to double, $T_2=\\ln 2/k$, independent of the initial value."
+    },
+    {
       "id": "eccentricity",
       "letter": "E",
       "en": "Eccentricity",
@@ -4602,6 +4631,52 @@
       "formula": "$f \\in C([a, b]) \\implies \\exists c, d \\in [a, b] : f(c) \\le f(x) \\le f(d)$",
       "defKh": "គ្រប់អនុគមន៍ជាប់លើចន្លោះបិទ និងទ័ល $[a, b]$ តែងសម្រេចបានទាំងអតិបរមាដាច់ខាត និងអប្បបរមាដាច់ខាតលើចន្លោះនោះ។",
       "defEn": "Every continuous function on a closed, bounded interval $[a, b]$ attains both an absolute maximum and an absolute minimum."
+    },
+    {
+      "id": "euler-s-number",
+      "letter": "E",
+      "en": "Euler's number (e)",
+      "fr": "Nombre d'Euler (e)",
+      "kh": "ចំនួន Euler ($e$)",
+      "aliases": [
+        "e",
+        "Napier's constant",
+        "ចំនួន e"
+      ],
+      "category": "calculus",
+      "formula": "$e = \\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^n \\approx 2.71828$",
+      "defKh": "ចំនួនអសនិទានពិសេស $e \\approx 2.71828$ ជាគោលតែមួយគត់ដែលធ្វើឱ្យ $\\lim_{h\\to 0}\\frac{e^h-1}{h}=1$ ហើយនាំឱ្យ $(e^x)'=e^x$។",
+      "defEn": "The irrational constant $e \\approx 2.71828$, the unique base for which $\\lim_{h\\to 0}\\frac{e^h-1}{h}=1$, so that $(e^x)'=e^x$."
+    },
+    {
+      "id": "exponential-growth",
+      "letter": "E",
+      "en": "Exponential growth",
+      "fr": "Croissance exponentielle",
+      "kh": "កំណើនអ៊ិចស្ប៉ូណង់ស្យែល",
+      "aliases": [
+        "population growth",
+        "កំណើនអិចស្ប៉ូណង់ស្យែល"
+      ],
+      "category": "calculus",
+      "formula": "$\\dfrac{dy}{dt}=ky,\\; k>0 \\implies y=y_0e^{kt}$",
+      "defKh": "បាតុភូតដែលអត្រាបម្រែបម្រួលសមាមាត្រនឹងបរិមាណបច្ចុប្បន្ន ($k>0$) ដែលនាំឱ្យ $y(t)=y_0e^{kt}$ កើនឡើងលឿនឥតឈប់។",
+      "defEn": "A process whose rate of change is proportional to its current size ($k>0$), giving $y(t)=y_0e^{kt}$."
+    },
+    {
+      "id": "exponential-decay",
+      "letter": "E",
+      "en": "Exponential decay",
+      "fr": "Décroissance exponentielle",
+      "kh": "ដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល",
+      "aliases": [
+        "radioactive decay",
+        "ការថយចុះអ៊ិចស្ប៉ូណង់ស្យែល"
+      ],
+      "category": "calculus",
+      "formula": "$\\dfrac{dy}{dt}=ky,\\; k<0 \\implies y=y_0e^{kt}$",
+      "defKh": "បាតុភូតដែលអត្រាបម្រែបម្រួលសមាមាត្រនឹងបរិមាណបច្ចុប្បន្ន ($k<0$) ធ្វើឱ្យបរិមាណថយចុះជាអ៊ិចស្ប៉ូណង់ស្យែលខិតទៅរក $0$។",
+      "defEn": "A process whose rate of change is proportional to its current size with $k<0$, so the quantity decreases toward $0$."
     },
     {
       "id": "f-distribution",
@@ -5853,6 +5928,21 @@
       "defEn": "A statistical procedure using sample data to decide whether to reject a null hypothesis $H_0$."
     },
     {
+      "id": "half-life",
+      "letter": "H",
+      "en": "Half-life",
+      "fr": "Demi-vie (Période radioactive)",
+      "kh": "ពាក់កណ្តាលជីវិត",
+      "aliases": [
+        "half life",
+        "T1/2"
+      ],
+      "category": "calculus",
+      "formula": "$T_{1/2}=\\dfrac{\\ln 2}{|k|}$",
+      "defKh": "រយៈពេលដែលបរិមាណមួយនៅសល់ពាក់កណ្តាលនៃតម្លៃដើម ក្នុងដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល ($T_{1/2}=\\frac{\\ln 2}{|k|}$)។",
+      "defEn": "The time for a quantity undergoing exponential decay to fall to half its initial value, $T_{1/2}=\\ln 2/|k|$."
+    },
+    {
       "id": "ideal",
       "letter": "I",
       "en": "Ideal",
@@ -6820,6 +6910,23 @@
       "formula": "$x_{n+1} = g(x_n), \\quad n = 0, 1, 2, \\dots$",
       "defKh": "ដំណើរការអនុវត្តច្បាប់គណនាដដែលៗជាបន្តបន្ទាប់ ដើម្បីបង្កើតស្វ៊ីតនៃតម្លៃប្រហែលរួមទៅរកចម្លើយពិត។",
       "defEn": "Repeatedly applying an update rule to generate a sequence of approximations converging toward a solution."
+    },
+    {
+      "id": "inverse-hyperbolic-functions",
+      "letter": "I",
+      "en": "Inverse hyperbolic functions",
+      "fr": "Fonctions hyperboliques réciproques",
+      "kh": "អនុគមន៍អ៊ីពែបូលីកច្រាស",
+      "aliases": [
+        "arsinh",
+        "arcosh",
+        "artanh",
+        "sinh^-1"
+      ],
+      "category": "calculus",
+      "formula": "$\\sinh^{-1}x=\\ln\\!\\left(x+\\sqrt{x^2+1}\\right),\\; (\\sinh^{-1}x)'=\\dfrac{1}{\\sqrt{1+x^2}}$",
+      "defKh": "អនុគមន៍ច្រាសនៃ $\\sinh, \\cosh, \\tanh$ ដែលអាចសរសេរជាលោការីត ឧ. $\\sinh^{-1}x=\\ln(x+\\sqrt{x^2+1})$។",
+      "defEn": "The inverses of $\\sinh,\\cosh,\\tanh$, expressible with logarithms, e.g. $\\sinh^{-1}x=\\ln(x+\\sqrt{x^2+1})$."
     },
     {
       "id": "jacobi-iteration",
@@ -8875,6 +8982,37 @@
       "formula": "$\\int_a^b f(x)\\,dx \\approx \\dfrac{\\Delta x}{3}\\left[y_0 + 4y_1 + 2y_2 + \\cdots + y_n\\right]$",
       "defKh": "វិធីគណនាតម្លៃប្រហែលនៃអាំងតេក្រាលកំណត់ (ដូចជាវិធានចំណុចកណ្តាល ចតុកោណព្នាយ និង Simpson) ពេលរកព្រីមីទីវដោយដៃមិនបាន។",
       "defEn": "Methods (Midpoint, Trapezoidal, Simpson's rules) for approximating definite integrals numerically."
+    },
+    {
+      "id": "natural-logarithm",
+      "letter": "N",
+      "en": "Natural logarithm",
+      "fr": "Logarithme népérien",
+      "kh": "លោការីតនេពែរ (លោការីតធម្មជាតិ)",
+      "aliases": [
+        "ln",
+        "Napierian logarithm",
+        "លោការីតធម្មជាតិ"
+      ],
+      "category": "calculus",
+      "formula": "$\\ln x = \\log_e x, \\quad (\\ln|x|)' = \\dfrac{1}{x}$",
+      "defKh": "លោការីតគោល $e$ កំណត់ដោយ $\\ln x = y \\iff e^y = x$ ($x>0$) ដែលមានដេរីវេ $(\\ln|x|)'=\\frac{1}{x}$។",
+      "defEn": "The logarithm with base $e$, defined by $\\ln x = y \\iff e^y = x$ for $x>0$, with derivative $(\\ln|x|)'=1/x$."
+    },
+    {
+      "id": "newton-s-law-of-cooling",
+      "letter": "N",
+      "en": "Newton's law of cooling",
+      "fr": "Loi de refroidissement de Newton",
+      "kh": "ច្បាប់ចុះត្រជាក់របស់ Newton",
+      "aliases": [
+        "law of cooling",
+        "ច្បាប់ត្រជាក់"
+      ],
+      "category": "ode",
+      "formula": "$\\dfrac{dT}{dt}=k(T-T_s) \\implies T=T_s+(T_0-T_s)e^{kt}$",
+      "defKh": "អត្រាប្រែប្រួលសីតុណ្ហភាពនៃវត្ថុមួយសមាមាត្រនឹងផលសងរវាងសីតុណ្ហភាពវត្ថុ និងបរិស្ថាន ($k<0$)។",
+      "defEn": "The rate of change of an object's temperature is proportional to the difference between its temperature and the ambient temperature."
     },
     {
       "id": "objective-function",
@@ -12999,7 +13137,7 @@
       "letter": "T",
       "en": "Transcendental function",
       "fr": "Fonction transcendante",
-      "kh": "អនុគមន៍អពិជគណិត (ត្រង់សង់ដង់)",
+      "kh": "អនុគមន៍អពិជគណិត",
       "aliases": [],
       "category": "calculus",
       "formula": "$e^x, \\; \\ln x, \\; \\sin x, \\; \\cos x, \\; \\arctan x$",

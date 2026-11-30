@@ -322,6 +322,18 @@ export const SUBJECT_SYMBOL_GROUPS = {
           example: "$\\sin\\left(\\frac{1}{n^2}\\right) \\sim \\frac{1}{n^2}$",
         },
         {
+          symbol: "$\\sum |a_n|$",
+          nameKh: "ស៊េរីតម្លៃដាច់ខាត (Absolute Convergence)",
+          meaningKh: "បើ $\\sum |a_n|$ រួម នោះ $\\sum a_n$ រួមដាច់ខាត (Absolutely Convergent)",
+          example: "$\\sum_{n=1}^{\\infty} \\left|\\frac{(-1)^n}{n^2}\\right| = \\sum \\frac{1}{n^2} < \\infty$",
+        },
+        {
+          symbol: "$\\rho = \\lim \\left|\\frac{a_{n+1}}{a_n}\\right|$",
+          nameKh: "លីមីតតេស្តផលធៀប (Ratio Test Limit)",
+          meaningKh: "$\\rho < 1 \\implies$ រួមដាច់ខាត; $\\rho > 1 \\implies$ រីក; $\\rho = 1 \\implies$ មិនទាន់សន្និដ្ឋាន",
+          example: "$\\sum \\frac{n!}{n^n} \\implies \\rho = \\frac{1}{e} < 1$",
+        },
+        {
           symbol: "$n!$",
           nameKh: "ហ្វាក់តូរីយ៉ែល (Factorial)",
           meaningKh: "$n! = 1 \\cdot 2 \\cdots n$ ($0! = 1$)",

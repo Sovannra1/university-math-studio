@@ -274,6 +274,46 @@ const PRESET_LEGENDS = {
     { color: "#009b5e", label: "ចតុកោណកែងចារឹកក្នុង (ក្រោមខ្សែកោង)" },
     { color: "#db073d", label: "ចតុកោណកែងចារឹកក្រៅ (លើខ្សែកោង)" },
   ],
+  "alternating-series-lab": [
+    { color: "#db073d", label: "ផលបូកដោយផ្នែក S_n យោលជុំវិញលីមីត S" },
+    { color: "#0085dd", label: "បន្ទាត់ផលបូកពិត S" },
+    { color: "#009b5e", label: "ជួរលម្អៀង Leibniz: |S − S_N| ≤ b_{N+1}" },
+  ],
+  "exp-base-tangent": [
+    { color: "#db073d", label: "f(x) = aˣ (អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល)" },
+    { color: "#009b5e", label: "បន្ទាត់ប៉ះត្រង់ (0, 1)៖ មេគុណប្រាប់ទិស ln(a)" },
+    { color: "#0085dd", label: "យោង y = eˣ (មេគុណប្រាប់ទិសត្រង់ x = 0 ស្មើ 1)" },
+  ],
+  "exp-growth-decay": [
+    { color: "#db073d", label: "y(t) = y₀·e^(kt) (គំរូកំណើន / ដំណយចុះ)" },
+    { color: "#009b5e", label: "ពេលពាក់កណ្តាលជីវិត T₁/₂ ឬ ពេលទ្វេដង T₂" },
+    { color: "#0085dd", label: "តម្លៃដើម y(0) = y₀" },
+  ],
+  "hyperbolic-functions": [
+    { color: "#db073d", label: "y = cosh(x) = (eˣ + e⁻ˣ)/2 (ខ្សែកោងច្រវាក់)" },
+    { color: "#0085dd", label: "y = sinh(x) = (eˣ − e⁻ˣ)/2" },
+    { color: "#009b5e", label: "y = tanh(x) និងអាស៊ីមតូត y = ±1" },
+  ],
+  "newtons-method": [
+    { color: "#0085dd", label: "f(x) = x² − 2 (ឫសពិត √2 ≈ 1.4142)" },
+    { color: "#db073d", label: "បន្ទាត់ប៉ះត្រង់ x₁ កាត់អ័ក្ស Ox ត្រង់ x₂" },
+    { color: "#009b5e", label: "បន្ទាត់ប៉ះត្រង់ x₂ កាត់អ័ក្ស Ox ត្រង់ x₃" },
+  ],
+  "newton-failure-cases": [
+    { color: "#0085dd", label: "ខ្សែកោង y = f(x)" },
+    { color: "#db073d", label: "បន្ទាត់ប៉ះបង្ហាញករណីវិធីសាស្ត្រ Newton បរាជ័យ" },
+    { color: "#009b5e", label: "ចំណុចចាប់ផ្តើម x₁ និងចំណុចបន្ទាប់" },
+  ],
+  "work-spring-pump": [
+    { color: "#db073d", label: "កម្លាំងប្រែប្រួល F(x) = kx (ច្បាប់ហ៊ូក) ឬ ស្រទាប់ទឹកដក់ dy" },
+    { color: "#0085dd", label: "កម្មន្ត W = ∫ F(x)dx (ក្រឡាផ្ទៃក្រោមក្រាបកម្លាំង)" },
+    { color: "#009b5e", label: "ចម្ងាយបម្លាស់ទី ឬ កម្ពស់លើកទឹក" },
+  ],
+  "hydrostatic-centroid": [
+    { color: "#0085dd", label: "បន្ទះស្តើងរាប (ឡាមីណា) ឬ ផ្ទៃជ្រមុជក្នុងសន្ទនីយ៍" },
+    { color: "#db073d", label: "ទីប្រជុំទម្ងន់ (x̄, ȳ) ឬ បន្ទះដេកសម្ពាធជលស្តាទិច" },
+    { color: "#009b5e", label: "អ័ក្សឆ្លុះ ឬ ជម្រៅសន្ទនីយ៍ h(x)" },
+  ],
 };
 
 export default function SlideGraph({ visualGraph, height = 270, isInModal = false }) {
@@ -331,6 +371,17 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
   const [seriesP, setSeriesP] = useState(visualGraph?.p ?? 2);
   const [seriesN, setSeriesN] = useState(visualGraph?.n ?? 6);
   const [seriesBound, setSeriesBound] = useState(visualGraph?.bound ?? "upper");
+  const [altType, setAltType] = useState(visualGraph?.altType ?? "harmonic");
+  const [altN, setAltN] = useState(visualGraph?.n ?? 6);
+  const [expBase, setExpBase] = useState(visualGraph?.base ?? Math.E);
+  const [decayK, setDecayK] = useState(visualGraph?.k ?? -0.35);
+  const [hypX, setHypX] = useState(visualGraph?.x0 ?? 0.8);
+  const [newtonX1, setNewtonX1] = useState(visualGraph?.x1 ?? 2.4);
+  const [newtonFailMode, setNewtonFailMode] = useState(visualGraph?.mode ?? "horizontal");
+  const [workMode, setWorkMode] = useState(visualGraph?.mode ?? "spring");
+  const [workParam, setWorkParam] = useState(visualGraph?.param ?? 1.2);
+  const [physMode, setPhysMode] = useState(visualGraph?.mode ?? "centroid");
+  const [physParam, setPhysParam] = useState(visualGraph?.param ?? 2.0);
   const [showLegend, setShowLegend] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
@@ -5199,6 +5250,426 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             </div>
           );
         })()}
+
+        {/* Preset 48: Alternating Series & Leibniz Error Bound Lab */}
+        {preset === "alternating-series-lab" && (() => {
+          const pLeft = 40;
+          const pRight = 386;
+          const pTop = 44;
+          const pBottom = 228;
+          const maxN = 14;
+          const N = Math.max(1, Math.min(maxN, altN));
+
+          const cfgs = {
+            harmonic: {
+              title: "ស៊េរីអាម៉ូនិកឆ្លាស់៖ ∑ (−1)ⁿ⁻¹ / n → ln 2",
+              sub: "bₙ = 1/n ↓ 0 តែ ∑ 1/n រីក ⇒ រួមមានលក្ខខណ្ឌ",
+              isAbs: false,
+              S: Math.LN2,
+              sLabel: "ln 2 ≈ 0.6931",
+              b: (n) => 1 / n,
+            },
+            leibniz: {
+              title: "ស៊េរី Leibniz៖ ∑ (−1)ⁿ⁻¹ / (2n−1) → π/4",
+              sub: "bₙ = 1/(2n−1) ↓ 0 តែ ∑ 1/(2n−1) រីក ⇒ រួមមានលក្ខខណ្ឌ",
+              isAbs: false,
+              S: Math.PI / 4,
+              sLabel: "π/4 ≈ 0.7854",
+              b: (n) => 1 / (2 * n - 1),
+            },
+            abs: {
+              title: "ស៊េរីឆ្លាស់ p = 2៖ ∑ (−1)ⁿ⁻¹ / n² → π²/12",
+              sub: "∑ |aₙ| = ∑ 1/n² រួម (p = 2 > 1) ⇒ រួមដាច់ខាត!",
+              isAbs: true,
+              S: (Math.PI * Math.PI) / 12,
+              sLabel: "π²/12 ≈ 0.8225",
+              b: (n) => 1 / (n * n),
+            },
+          };
+
+          const cfg = cfgs[altType] || cfgs.harmonic;
+          const yMin = 0.4;
+          const yMax = 1.08;
+          const toSx = (n) => pLeft + ((n - 0.5) / maxN) * (pRight - pLeft);
+          const toSy = (y) => pBottom - ((y - yMin) / (yMax - yMin)) * (pBottom - pTop);
+
+          const partials = [];
+          let acc = 0;
+          for (let n = 1; n <= N; n++) {
+            acc += (n % 2 === 1 ? 1 : -1) * cfg.b(n);
+            partials.push({ n, s: acc, sx: toSx(n), sy: toSy(acc) });
+          }
+
+          const sN = partials[partials.length - 1].s;
+          const bNext = cfg.b(N + 1);
+          const actualErr = Math.abs(cfg.S - sN);
+          const bandTop = toSy(Math.min(yMax, sN + bNext));
+          const bandBot = toSy(Math.max(yMin, sN - bNext));
+          const yS = toSy(cfg.S);
+          const polyD = partials.map((pt, i) => `${i === 0 ? "M" : "L"}${pt.sx.toFixed(1)},${pt.sy.toFixed(1)}`).join(" ");
+
+          return (
+            <div className="w-full flex items-center justify-center py-0.5">
+              <svg viewBox="0 0 600 268" className="w-full h-auto max-h-[300px]" aria-label="Alternating Series Lab">
+                <defs>
+                  <clipPath id="alt-clip">
+                    <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} />
+                  </clipPath>
+                </defs>
+
+                <rect x={pLeft} y={pTop} width={pRight - pLeft} height={pBottom - pTop} rx="8" fill="#ffffff" stroke="#e2e8f0" strokeWidth="1.2" />
+
+                <g clipPath="url(#alt-clip)">
+                  {/* Leibniz Error Band [S_N - b_{N+1}, S_N + b_{N+1}] */}
+                  <rect
+                    x={pLeft}
+                    y={Math.min(bandTop, bandBot)}
+                    width={pRight - pLeft}
+                    height={Math.abs(bandBot - bandTop)}
+                    fill="#009b5e"
+                    fillOpacity="0.14"
+                  />
+                  {/* True limit S line */}
+                  <line x1={pLeft} y1={yS} x2={pRight} y2={yS} stroke="#0085dd" strokeWidth="2" strokeDasharray="5 3" />
+                  {/* Zig-zag partial sums */}
+                  <path d={polyD} fill="none" stroke="#db073d" strokeWidth="1.8" opacity="0.75" />
+                  {partials.map((pt) => (
+                    <circle
+                      key={pt.n}
+                      cx={pt.sx}
+                      cy={pt.sy}
+                      r={pt.n === N ? "5" : "3.6"}
+                      fill={pt.n === N ? "#009b5e" : "#db073d"}
+                      stroke="#ffffff"
+                      strokeWidth="1.1"
+                    />
+                  ))}
+                </g>
+
+                <text x="34" y={yS + 4} textAnchor="end" className="fill-[#0085dd] text-[10.5px] font-extrabold">
+                  S
+                </text>
+                <text x="213" y="21" textAnchor="middle" className="fill-[#160002] text-[13px] font-extrabold">
+                  {cfg.title}
+                </text>
+                <text x="213" y="37" textAnchor="middle" className="fill-[#475569] text-[11px] font-bold">
+                  {cfg.sub}
+                </text>
+                <text x="213" y="250" textAnchor="middle" className="fill-[#64748b] text-[11px] font-bold">
+                  ចំនួនតួ N = {N}  |  S_N យោលសងខាង S ហើយរួមចូលគ្នា
+                </text>
+
+                {/* Right Card 1: Convergence Type */}
+                <rect
+                  x="398"
+                  y="32"
+                  width="192"
+                  height="96"
+                  rx="10"
+                  fill={cfg.isAbs ? "#e7f7f0" : "#e8f4fd"}
+                  stroke={cfg.isAbs ? "#009b5e" : "#0085dd"}
+                  strokeWidth="1.2"
+                />
+                <text
+                  x="494"
+                  y="56"
+                  textAnchor="middle"
+                  className={`text-[13px] font-extrabold ${cfg.isAbs ? "fill-[#006e42]" : "fill-[#005c9e]"}`}
+                >
+                  {cfg.isAbs ? "✓ រួមដាច់ខាត" : "✓ រួមមានលក្ខខណ្ឌ"}
+                </text>
+                <text x="494" y="80" textAnchor="middle" className="fill-[#160002] text-[12px] font-extrabold">
+                  {cfg.sLabel}
+                </text>
+                <text x="494" y="102" textAnchor="middle" className="fill-[#334155] text-[11px] font-bold">
+                  {cfg.isAbs ? "∑ |aₙ| រួម ⇒ ស៊េរីរួមដាច់ខាត" : "ស៊េរីឆ្លាស់រួម តែ ∑ |aₙ| រីក"}
+                </text>
+                <text x="494" y="119" textAnchor="middle" className="fill-[#64748b] text-[10.5px] font-bold">
+                  bₙ₊₁ ≤ bₙ និង lim bₙ = 0
+                </text>
+
+                {/* Right Card 2: Leibniz Error Estimate */}
+                <rect x="398" y="138" width="192" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+                <text x="494" y="160" textAnchor="middle" className="fill-[#1e293b] text-[12px] font-extrabold">
+                  លម្អៀង Leibniz (N = {N})៖
+                </text>
+                <text x="494" y="184" textAnchor="middle" className="fill-[#006e42] text-[12px] font-bold">
+                  S_{N} = {sN.toFixed(4)}
+                </text>
+                <text x="494" y="205" textAnchor="middle" className="fill-[#db073d] text-[11.5px] font-bold">
+                  |S − S_{N}| = {actualErr.toFixed(4)}
+                </text>
+                <text x="494" y="223" textAnchor="middle" className="fill-[#005c9e] text-[11px] font-bold">
+                  ≤ តួបន្ទាប់ b_{N + 1} = {bNext.toFixed(4)}
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "exp-base-tangent" && (() => {
+          const a = Math.max(0.25, Math.min(4.5, expBase));
+          const m = Math.log(a);
+          return (
+            <Mafs height={height} viewBox={{ x: [-3.2, 3.6], y: [-1.2, 6.2] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={(x) => Math.exp(x)} color="#0085dd" weight={2} style="dashed" />
+              <Plot.OfX y={(x) => Math.pow(a, x)} color="#db073d" weight={3} />
+              <Plot.OfX y={(x) => 1 + m * x} color="#009b5e" weight={2.5} />
+              <Point x={0} y={1} color="#db073d" />
+              <Point x={1} y={1 + m} color="#009b5e" />
+            </Mafs>
+          );
+        })()}
+
+        {preset === "exp-growth-decay" && (() => {
+          const y0 = 2;
+          const k = decayK;
+          const tHalf = k < -0.04 ? Math.log(2) / Math.abs(k) : null;
+          const tDouble = k > 0.04 ? Math.log(2) / k : null;
+          return (
+            <Mafs height={height} viewBox={{ x: [-0.6, 6.2], y: [-0.6, 6.5] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={(t) => (t >= 0 ? y0 * Math.exp(k * t) : NaN)} color="#db073d" weight={3} />
+              <Point x={0} y={y0} color="#0085dd" />
+              {tHalf && tHalf <= 6 && (
+                <>
+                  <Line.Segment point1={[tHalf, 0]} point2={[tHalf, 1]} color="#009b5e" style="dashed" weight={2} />
+                  <Line.Segment point1={[0, 1]} point2={[tHalf, 1]} color="#009b5e" style="dashed" weight={2} />
+                  <Point x={tHalf} y={1} color="#009b5e" />
+                </>
+              )}
+              {tDouble && tDouble <= 6 && (
+                <>
+                  <Line.Segment point1={[tDouble, 0]} point2={[tDouble, 4]} color="#009b5e" style="dashed" weight={2} />
+                  <Line.Segment point1={[0, 4]} point2={[tDouble, 4]} color="#009b5e" style="dashed" weight={2} />
+                  <Point x={tDouble} y={4} color="#009b5e" />
+                </>
+              )}
+            </Mafs>
+          );
+        })()}
+
+        {preset === "hyperbolic-functions" && (() => {
+          const x0 = hypX;
+          const c0 = Math.cosh(x0);
+          const s0 = Math.sinh(x0);
+          const t0 = Math.tanh(x0);
+          return (
+            <Mafs height={height} viewBox={{ x: [-3.2, 3.2], y: [-3.5, 4.5] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={() => 1} color="#009b5e" weight={1.3} style="dashed" />
+              <Plot.OfX y={() => -1} color="#009b5e" weight={1.3} style="dashed" />
+              <Plot.OfX y={(x) => Math.cosh(x)} color="#db073d" weight={3} />
+              <Plot.OfX y={(x) => Math.sinh(x)} color="#0085dd" weight={2.6} />
+              <Plot.OfX y={(x) => Math.tanh(x)} color="#009b5e" weight={2.4} />
+              <Plot.OfX y={(x) => c0 + s0 * (x - x0)} color="#b95a00" weight={1.8} style="dashed" />
+              <Point x={x0} y={c0} color="#db073d" />
+              <Point x={x0} y={s0} color="#0085dd" />
+              <Point x={x0} y={t0} color="#009b5e" />
+            </Mafs>
+          );
+        })()}
+
+        {preset === "newtons-method" && (() => {
+          const x1 = Math.max(0.5, Math.min(3.0, newtonX1));
+          const f = (x) => x * x - 2;
+          const df = (x) => 2 * x;
+          const y1 = f(x1);
+          const x2 = x1 - y1 / df(x1);
+          const y2 = f(x2);
+          const x3 = x2 - y2 / df(x2);
+          return (
+            <Mafs height={height} viewBox={{ x: [-0.2, 3.4], y: [-2.4, 6.2] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={f} color="#0085dd" weight={3} />
+              {/* Step 1: vertical to (x1, y1) and tangent to (x2, 0) */}
+              <Line.Segment point1={[x1, 0]} point2={[x1, y1]} color="#db073d" style="dashed" weight={1.6} />
+              <Line.Segment point1={[x1, y1]} point2={[x2, 0]} color="#db073d" weight={2.4} />
+              <Point x={x1} y={0} color="#db073d" />
+              <Point x={x1} y={y1} color="#db073d" />
+              {/* Step 2: vertical to (x2, y2) and tangent to (x3, 0) */}
+              <Line.Segment point1={[x2, 0]} point2={[x2, y2]} color="#009b5e" style="dashed" weight={1.6} />
+              <Line.Segment point1={[x2, y2]} point2={[x3, 0]} color="#009b5e" weight={2.4} />
+              <Point x={x2} y={0} color="#009b5e" />
+              <Point x={x2} y={y2} color="#009b5e" />
+              {/* Root √2 */}
+              <Point x={Math.SQRT2} y={0} color="#160002" />
+            </Mafs>
+          );
+        })()}
+
+        {preset === "newton-failure-cases" && (() => {
+          if (newtonFailMode === "horizontal") {
+            const f = (x) => x * x * x - 3 * x + 1;
+            return (
+              <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-2.8, 3.6] }} zoom={false} pan={false}>
+                <Coordinates.Cartesian subdivisions={1} />
+                <Plot.OfX y={f} color="#0085dd" weight={3} />
+                <Plot.OfX y={() => -1} color="#db073d" weight={2.5} style="dashed" />
+                <Line.Segment point1={[1, 0]} point2={[1, -1]} color="#009b5e" style="dashed" weight={1.6} />
+                <Point x={1} y={0} color="#009b5e" />
+                <Point x={1} y={-1} color="#db073d" />
+              </Mafs>
+            );
+          }
+          if (newtonFailMode === "cycle") {
+            const f = (x) => x * x * x - 2 * x + 2;
+            return (
+              <Mafs height={height} viewBox={{ x: [-2.4, 2.4], y: [-1.8, 4.2] }} zoom={false} pan={false}>
+                <Coordinates.Cartesian subdivisions={1} />
+                <Plot.OfX y={f} color="#0085dd" weight={3} />
+                {/* From x1=0 -> (0,2) tangent y=-2x+2 -> x2=1 */}
+                <Line.Segment point1={[0, 2]} point2={[1, 0]} color="#db073d" weight={2.4} />
+                {/* From x2=1 -> (1,1) tangent y=x -> x3=0 */}
+                <Line.Segment point1={[1, 0]} point2={[1, 1]} color="#009b5e" style="dashed" weight={1.6} />
+                <Line.Segment point1={[1, 1]} point2={[0, 0]} color="#009b5e" weight={2.4} />
+                <Point x={0} y={2} color="#db073d" />
+                <Point x={1} y={0} color="#db073d" />
+                <Point x={1} y={1} color="#009b5e" />
+                <Point x={0} y={0} color="#009b5e" />
+              </Mafs>
+            );
+          }
+          // diverge: f(x) = cbrt(x), x1 = 0.5 -> x2 = -1 -> x3 = 2
+          const f = (x) => Math.cbrt(x);
+          return (
+            <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-1.8, 1.8] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={f} color="#0085dd" weight={3} />
+              <Line.Segment point1={[0.5, 0]} point2={[0.5, f(0.5)]} color="#db073d" style="dashed" weight={1.5} />
+              <Line.Segment point1={[0.5, f(0.5)]} point2={[-1, 0]} color="#db073d" weight={2.4} />
+              <Line.Segment point1={[-1, 0]} point2={[-1, -1]} color="#009b5e" style="dashed" weight={1.5} />
+              <Line.Segment point1={[-1, -1]} point2={[2, 0]} color="#009b5e" weight={2.4} />
+              <Point x={0.5} y={f(0.5)} color="#db073d" />
+              <Point x={-1} y={0} color="#db073d" />
+              <Point x={-1} y={-1} color="#009b5e" />
+              <Point x={2} y={0} color="#009b5e" />
+            </Mafs>
+          );
+        })()}
+
+        {preset === "work-spring-pump" && (() => {
+          if (workMode === "spring") {
+            const b = Math.max(0.2, Math.min(2.5, workParam));
+            const k = 2; // scaled k = 2 (represents 20 N/m)
+            const fb = k * b;
+            return (
+              <Mafs height={height} viewBox={{ x: [-0.3, 3.0], y: [-0.5, 5.6] }} zoom={false} pan={false}>
+                <Coordinates.Cartesian subdivisions={1} />
+                <Polygon
+                  points={[[0, 0], [b, 0], [b, fb]]}
+                  color="#0085dd"
+                  fillOpacity={0.22}
+                  strokeOpacity={0.6}
+                />
+                <Plot.OfX y={(x) => (x >= 0 ? k * x : NaN)} color="#db073d" weight={3} />
+                <Line.Segment point1={[b, 0]} point2={[b, fb]} color="#009b5e" style="dashed" weight={2} />
+                <Point x={b} y={0} color="#009b5e" />
+                <Point x={b} y={fb} color="#db073d" />
+              </Mafs>
+            );
+          }
+          // pump mode: SVG cross-section of cylindrical tank H=5m, slice at depth y
+          const depth = Math.max(0.5, Math.min(4.5, workParam * 2));
+          const sy = 44 + (depth / 5) * 165;
+          return (
+            <div className="w-full flex items-center justify-center py-1">
+              <svg viewBox="0 0 560 240" className="w-full h-auto max-h-[270px]" aria-label="Pumping Water Work Diagram">
+                {/* Tank outline */}
+                <rect x="130" y="44" width="160" height="165" fill="#e0f2fe" fillOpacity="0.45" stroke="#0085dd" strokeWidth="2.5" rx="4" />
+                {/* Water surface */}
+                <line x1="130" y1="44" x2="290" y2="44" stroke="#0085dd" strokeWidth="3" />
+                <text x="210" y="34" textAnchor="middle" className="fill-[#005c9e] text-[12px] font-bold">មាត់អាង (y = 0)</text>
+                {/* Thin slice at depth */}
+                <rect x="132" y={sy - 7} width="156" height="14" fill="#db073d" fillOpacity="0.35" stroke="#db073d" strokeWidth="2" />
+                {/* Depth arrow */}
+                <line x1="102" y1="44" x2="102" y2={sy} stroke="#009b5e" strokeWidth="2.2" strokeDasharray="4 3" />
+                <circle cx="102" cy="44" r="3.5" fill="#009b5e" />
+                <circle cx="102" cy={sy} r="3.5" fill="#009b5e" />
+                <text x="64" y={(44 + sy) / 2 + 4} textAnchor="middle" className="fill-[#006e42] text-[12px] font-extrabold">
+                  y = {depth.toFixed(1)} m
+                </text>
+                {/* Right info box */}
+                <rect x="322" y="48" width="218" height="152" rx="12" fill="#fffafa" stroke="#fdbcbc" strokeWidth="1.5" />
+                <text x="431" y="74" textAnchor="middle" className="fill-[#7e021f] text-[12.5px] font-extrabold">
+                  ស្រទាប់ទឹកស្តើងកម្រាស់ dy
+                </text>
+                <text x="431" y="100" textAnchor="middle" className="fill-[#160002] text-[11.5px] font-bold">
+                  មាឌស្រទាប់៖ dV = πR² dy
+                </text>
+                <text x="431" y="124" textAnchor="middle" className="fill-[#005c9e] text-[11.5px] font-bold">
+                  ទម្ងន់ស្រទាប់៖ dF = ρg·dV
+                </text>
+                <text x="431" y="148" textAnchor="middle" className="fill-[#006e42] text-[11.5px] font-bold">
+                  កម្ពស់លើកដល់មាត់អាង៖ y = {depth.toFixed(1)} m
+                </text>
+                <text x="431" y="176" textAnchor="middle" className="fill-[#db073d] text-[12px] font-extrabold">
+                  dW = ρgπR² · y dy
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "hydrostatic-centroid" && (() => {
+          if (physMode === "centroid") {
+            const R = Math.max(1.0, Math.min(3.0, physParam));
+            const yBar = (4 * R) / (3 * Math.PI);
+            const pts = [];
+            for (let i = 0; i <= 40; i++) {
+              const th = (Math.PI * i) / 40;
+              pts.push([R * Math.cos(th), R * Math.sin(th)]);
+            }
+            return (
+              <Mafs height={height} viewBox={{ x: [-3.4, 3.4], y: [-0.6, 3.6] }} zoom={false} pan={false}>
+                <Coordinates.Cartesian subdivisions={1} />
+                <Polygon points={pts} color="#0085dd" fillOpacity={0.2} strokeOpacity={0.85} />
+                <Line.Segment point1={[0, 0]} point2={[0, R]} color="#009b5e" style="dashed" weight={2} />
+                <Point x={0} y={yBar} color="#db073d" />
+              </Mafs>
+            );
+          }
+          // hydrostatic mode: vertical rectangular gate submerged in water
+          const d = Math.max(0.5, Math.min(3.0, physParam));
+          const stripY = 48 + (d / 3.5) * 155;
+          return (
+            <div className="w-full flex items-center justify-center py-1">
+              <svg viewBox="0 0 560 240" className="w-full h-auto max-h-[270px]" aria-label="Hydrostatic Pressure Diagram">
+                {/* Water surface */}
+                <line x1="60" y1="48" x2="290" y2="48" stroke="#0085dd" strokeWidth="3" />
+                <text x="175" y="36" textAnchor="middle" className="fill-[#005c9e] text-[12px] font-bold">ផ្ទៃទឹក (x = 0)</text>
+                {/* Submerged gate */}
+                <rect x="115" y="75" width="120" height="130" fill="#e0f2fe" fillOpacity="0.6" stroke="#0085dd" strokeWidth="2.5" rx="3" />
+                {/* Horizontal strip at depth d */}
+                <rect x="117" y={stripY - 6} width="116" height="12" fill="#db073d" fillOpacity="0.38" stroke="#db073d" strokeWidth="2" />
+                <line x1="88" y1="48" x2="88" y2={stripY} stroke="#009b5e" strokeWidth="2.2" strokeDasharray="4 3" />
+                <circle cx="88" cy="48" r="3.5" fill="#009b5e" />
+                <circle cx="88" cy={stripY} r="3.5" fill="#009b5e" />
+                <text x="52" y={(48 + stripY) / 2 + 4} textAnchor="middle" className="fill-[#006e42] text-[12px] font-extrabold">
+                  x = {d.toFixed(1)} m
+                </text>
+                {/* Right info card */}
+                <rect x="316" y="48" width="224" height="156" rx="12" fill="#fffafa" stroke="#fdbcbc" strokeWidth="1.5" />
+                <text x="428" y="74" textAnchor="middle" className="fill-[#7e021f] text-[12.5px] font-extrabold">
+                  សម្ពាធជលស្តាទិចត្រង់ជម្រៅ x
+                </text>
+                <text x="428" y="102" textAnchor="middle" className="fill-[#005c9e] text-[12px] font-bold">
+                  P(x) = ρgx ≈ {(9.8 * d).toFixed(1)} kPa
+                </text>
+                <text x="428" y="130" textAnchor="middle" className="fill-[#160002] text-[11.5px] font-bold">
+                  ផ្ទៃបន្ទះដេក៖ dA = w(x) dx
+                </text>
+                <text x="428" y="158" textAnchor="middle" className="fill-[#db073d] text-[12px] font-extrabold">
+                  dF = P(x)·dA = ρg·x·w(x) dx
+                </text>
+                <text x="428" y="186" textAnchor="middle" className="fill-[#006e42] text-[11px] font-bold">
+                  កាន់តែជ្រៅ ⇒ សម្ពាធកាន់តែធំតាមលីនេអ៊ែរ!
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
       </div>
 
       {/* Interactive controls for Antiderivative Family */}
@@ -6080,6 +6551,322 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           </div>
         </div>
       )}
+
+      {/* Interactive controls for Alternating Series Lab */}
+      {preset === "alternating-series-lab" && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { id: "harmonic", label: "∑ (−1)ⁿ⁻¹/n (មានលក្ខខណ្ឌ)" },
+              { id: "leibniz", label: "∑ (−1)ⁿ⁻¹/(2n−1) (π/4)" },
+              { id: "abs", label: "∑ (−1)ⁿ⁻¹/n² (ដាច់ខាត)" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setAltType(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  altType === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="font-bold text-[#006e42] shrink-0 font-mono">
+              ចំនួនតួ N = {altN}
+            </span>
+            <input
+              type="range"
+              min={1}
+              max={14}
+              step={1}
+              value={altN}
+              onChange={(e) => setAltN(parseInt(e.target.value, 10))}
+              className="w-full accent-[#009b5e] cursor-pointer"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Exponential Base & Tangent at (0,1) */}
+      {preset === "exp-base-tangent" && (() => {
+        const a = Math.max(0.25, Math.min(4.5, expBase));
+        const lnA = Math.log(a);
+        const isE = Math.abs(a - Math.E) < 0.04;
+        return (
+          <div className="space-y-2 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <span className={isE ? "text-[#009b5e]" : "text-[#db073d]"}>
+                {isE
+                  ? "ពិសេស! ត្រង់ a = e ≈ 2.718 ⇒ f'(0) = ln(e) = 1 ដូច្នេះ (eˣ)' = eˣ"
+                  : `មេគុណប្រាប់ទិសត្រង់ (0, 1) គឺ f'(0) = ln(${a.toFixed(2)}) = ${lnA.toFixed(3)}`}
+              </span>
+              <div className="flex gap-1 text-[11px]">
+                {[
+                  { label: "a = 0.5", val: 0.5 },
+                  { label: "a = 2", val: 2 },
+                  { label: "a = e", val: Math.E },
+                  { label: "a = 3", val: 3 },
+                ].map((btn) => (
+                  <button
+                    key={btn.label}
+                    type="button"
+                    onClick={() => setExpBase(btn.val)}
+                    className={`rounded-md border px-2 py-0.5 font-bold cursor-pointer ${
+                      Math.abs(a - btn.val) < 0.04
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <input
+              type="range"
+              min={0.4}
+              max={4.0}
+              step={0.02}
+              value={a}
+              onChange={(e) => setExpBase(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Exponential Growth & Decay */}
+      {preset === "exp-growth-decay" && (() => {
+        const k = decayK;
+        const info =
+          k > 0.04
+            ? `កំណើនអ៊ិចស្ប៉ូណង់ស្យែល (k = +${k.toFixed(2)}) | ពេលទ្វេដង T₂ = ln(2)/k ≈ ${(Math.log(2) / k).toFixed(2)}`
+            : k < -0.04
+            ? `ដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល (k = ${k.toFixed(2)}) | ពាក់កណ្តាលជីវិត T₁/₂ = ln(2)/|k| ≈ ${(Math.log(2) / Math.abs(k)).toFixed(2)}`
+            : "អត្រា k = 0 ⇒ បរិមាណថេរ y(t) = y₀ = 2";
+        return (
+          <div className="space-y-2 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <span className={k >= 0 ? "text-[#db073d]" : "text-[#006e42]"}>{info}</span>
+              <div className="flex gap-1 text-[11px]">
+                {[
+                  { label: "ដំណយចុះ (-0.35)", val: -0.35 },
+                  { label: "ថេរ (0)", val: 0 },
+                  { label: "កំណើន (+0.45)", val: 0.45 },
+                ].map((btn) => (
+                  <button
+                    key={btn.label}
+                    type="button"
+                    onClick={() => setDecayK(btn.val)}
+                    className={`rounded-md border px-2 py-0.5 font-bold cursor-pointer ${
+                      Math.abs(k - btn.val) < 0.03
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <input
+              type="range"
+              min={-1.0}
+              max={0.8}
+              step={0.05}
+              value={k}
+              onChange={(e) => setDecayK(parseFloat(e.target.value))}
+              className="w-full accent-[#009b5e] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Hyperbolic Functions */}
+      {preset === "hyperbolic-functions" && (() => {
+        const x0 = hypX;
+        const c0 = Math.cosh(x0);
+        const s0 = Math.sinh(x0);
+        const t0 = Math.tanh(x0);
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <span className="text-[#db073d]">
+                រំកិល x₀៖ cosh²(x₀) − sinh²(x₀) = {(c0 * c0 - s0 * s0).toFixed(2)} | ជម្រាល cosh ត្រង់ x₀ = sinh(x₀) = {s0.toFixed(2)}
+              </span>
+              <span className="font-mono text-[#160002]">
+                x₀ = {x0.toFixed(1)} | cosh = {c0.toFixed(2)} | sinh = {s0.toFixed(2)} | tanh = {t0.toFixed(2)}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={-1.8}
+              max={1.8}
+              step={0.1}
+              value={x0}
+              onChange={(e) => setHypX(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Newton's Method */}
+      {preset === "newtons-method" && (() => {
+        const x1 = Math.max(0.5, Math.min(3.0, newtonX1));
+        const x2 = 0.5 * (x1 + 2 / x1);
+        const x3 = 0.5 * (x2 + 2 / x2);
+        const err3 = Math.abs(x3 - Math.SQRT2);
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <span className="text-[#db073d]">
+                រំកិលតម្លៃចាប់ផ្តើម x₁ ដើម្បីមើលបន្ទាត់ប៉ះរួមយ៉ាងលឿនទៅរក √2 ≈ 1.41421
+              </span>
+              <span className="font-mono text-[#160002]">
+                x₁ = {x1.toFixed(2)} → x₂ = {x2.toFixed(4)} → x₃ = {x3.toFixed(5)} (|e₃| ≈ {err3.toExponential(1)})
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0.6}
+              max={3.0}
+              step={0.1}
+              value={x1}
+              onChange={(e) => setNewtonX1(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Newton's Method Failure Cases */}
+      {preset === "newton-failure-cases" && (
+        <div className="space-y-1.5 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { id: "horizontal", label: "១) f'(x₁) = 0 (ប៉ះដេក)" },
+              { id: "cycle", label: "២) យោលវិលជុំ (0 ↔ 1)" },
+              { id: "diverge", label: "៣) រីកចេញ (∛x, xₙ₊₁=−2xₙ)" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => setNewtonFailMode(btn.id)}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                  newtonFailMode === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="rounded-lg bg-[#fff5f5] border border-[#fdbcbc] px-3 py-1.5 font-bold text-[#7e021f]">
+            {newtonFailMode === "horizontal"
+              ? "ត្រង់ x₁ = 1 មាន f'(1) = 0 ⇒ បន្ទាត់ប៉ះស្របនឹងអ័ក្ស Ox មិនអាចចែកនឹង 0 បានទេ!"
+              : newtonFailMode === "cycle"
+              ? "f(x) = x³ − 2x + 2 ចាប់ផ្តើមពី x₁ = 0 ⇒ យោល 0 → 1 → 0 → 1 រហូតមិនរួមទៅរកឫសទេ!"
+              : "f(x) = ∛x មានបន្ទាត់ប៉ះឈរត្រង់ឫស 0 ⇒ xₙ₊₁ = −2xₙ រីកឆ្ងាយពី 0 ទ្វេដងរៀងរាល់ជំហាន!"}
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for Work (Hooke's Law & Pumping Water) */}
+      {preset === "work-spring-pump" && (() => {
+        const b = Math.max(0.2, Math.min(2.5, workParam));
+        const W = 0.5 * 20 * b * b;
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <div className="flex gap-1.5 text-[11px]">
+                {[
+                  { id: "spring", label: "រ៉ឺស័រ (ច្បាប់ហ៊ូក F = kx)" },
+                  { id: "pump", label: "បូមទឹកចេញពីអាង (dW = ρg·y·dV)" },
+                ].map((btn) => (
+                  <button
+                    key={btn.id}
+                    type="button"
+                    onClick={() => setWorkMode(btn.id)}
+                    className={`rounded-lg border px-2.5 py-1 font-bold cursor-pointer ${
+                      workMode === btn.id
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono text-[#005c9e]">
+                {workMode === "spring"
+                  ? `k = 20 N/m | x = ${b.toFixed(2)} m | W = ½kx² = ${W.toFixed(1)} J`
+                  : `ជម្រៅស្រទាប់ y = ${(b * 2).toFixed(1)} m`}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0.3}
+              max={2.2}
+              step={0.1}
+              value={b}
+              onChange={(e) => setWorkParam(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Hydrostatic Force & Centroid */}
+      {preset === "hydrostatic-centroid" && (() => {
+        const val = Math.max(0.8, Math.min(3.0, physParam));
+        const yBar = (4 * val) / (3 * Math.PI);
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <div className="flex gap-1.5 text-[11px]">
+                {[
+                  { id: "centroid", label: "ទីប្រជុំទម្ងន់កន្លះថាស (x̄, ȳ)" },
+                  { id: "hydrostatic", label: "សម្ពាធជលស្តាទិច P = ρgx" },
+                ].map((btn) => (
+                  <button
+                    key={btn.id}
+                    type="button"
+                    onClick={() => setPhysMode(btn.id)}
+                    className={`rounded-lg border px-2.5 py-1 font-bold cursor-pointer ${
+                      physMode === btn.id
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono text-[#db073d]">
+                {physMode === "centroid"
+                  ? `កាំ R = ${val.toFixed(1)} ⇒ (x̄, ȳ) = (0, 4R/3π) ≈ (0, ${yBar.toFixed(2)})`
+                  : `ជម្រៅ x = ${val.toFixed(1)} m ⇒ P = ρgx ≈ ${(9.8 * val).toFixed(1)} kPa`}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0.8}
+              max={3.0}
+              step={0.1}
+              value={val}
+              onChange={(e) => setPhysParam(parseFloat(e.target.value))}
+              className="w-full accent-[#0085dd] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
 
       {/* Interactive slider for L'Hôpital's Rule */}
       {preset === "lhopital-ratio" && (() => {

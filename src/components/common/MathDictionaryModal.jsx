@@ -14,6 +14,7 @@ import {
   Languages,
 } from "lucide-react";
 import MathText from "@/components/common/MathText";
+import Tooltip from "@/components/common/Tooltip";
 import mathDictionaryData from "@/data/mathDictionary.json";
 import { searchDictionaryEntries } from "@/lib/mathDictionarySearch";
 
@@ -223,14 +224,16 @@ export default function MathDictionaryModal({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="បិទបទានុក្រម"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#241319] text-[#47010d] dark:text-[#fbecee] hover:bg-[#ffe9e8] hover:text-[#db073d] transition cursor-pointer"
-          >
-            <X className="h-4 w-4 sm:h-5 sm:w-5" />
-          </button>
+          <Tooltip label="បិទបទានុក្រម (Esc)" position="left">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="បិទបទានុក្រម"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#241319] text-[#47010d] dark:text-[#fbecee] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition cursor-pointer"
+            >
+              <X className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
+          </Tooltip>
         </div>
 
         {/* Sticky Search + Category Chips + A–Z Jump Bar */}
@@ -251,18 +254,22 @@ export default function MathDictionaryModal({
                 className="w-full rounded-2xl border border-[#160002]/[0.1] dark:border-white/12 bg-[#f7f3f4]/75 focus:bg-white dark:bg-[#12090c] py-2.5 pl-10 pr-10 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#7e021f]/55 dark:placeholder:text-[#d8a7b1]/55 focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
               />
               {query && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery("");
-                    setHighlightedId(null);
-                    inputRef.current?.focus();
-                  }}
-                  aria-label="លុបពាក្យស្វែងរក"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#7e021f] hover:bg-[#ffe9e8] transition cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <div className="absolute right-2.5 top-1/2 -translate-y-1/2">
+                  <Tooltip label="លុបពាក្យស្វែងរក" position="top">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        setHighlightedId(null);
+                        inputRef.current?.focus();
+                      }}
+                      aria-label="លុបពាក្យស្វែងរក"
+                      className="rounded-lg p-1 text-[#7e021f] hover:bg-[#ffe9e8] transition cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </Tooltip>
+                </div>
               )}
             </div>
 

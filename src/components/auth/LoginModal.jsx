@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { X, LogIn, Sparkles, AlertCircle, Loader2 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthContext";
+import Tooltip from "@/components/common/Tooltip";
 
 export default function LoginModal() {
   const { isLoginModalOpen, closeLoginModal, signInWithGoogle } = useAuth();
@@ -40,14 +41,18 @@ export default function LoginModal() {
       />
 
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#ffd3d2] bg-white p-6 shadow-2xl animate-modal-pop">
-        <button
-          type="button"
-          onClick={closeLoginModal}
-          aria-label="បិទ"
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#620116] hover:bg-[#ffe9e8] transition-colors"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="absolute right-4 top-4">
+          <Tooltip label="បិទផ្ទាំង" position="left">
+            <button
+              type="button"
+              onClick={closeLoginModal}
+              aria-label="បិទ"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#620116] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition-colors cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </Tooltip>
+        </div>
 
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ffe9e8] text-[#db073d]">

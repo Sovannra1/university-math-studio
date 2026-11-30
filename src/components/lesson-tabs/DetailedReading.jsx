@@ -20,9 +20,11 @@ import {
   FileText,
   ArrowLeft,
   Bookmark,
+  ChevronsDown,
 } from "lucide-react";
 import MathText from "@/components/common/MathText";
 import SlideGraph from "@/components/lesson-tabs/SlideGraph";
+import Tooltip from "@/components/common/Tooltip";
 
 const DIFFICULTY_STYLES = {
   Easy: {
@@ -132,37 +134,44 @@ function InlineWorkedExampleCard({ example, index }) {
             <span className="text-xs font-bold text-[#47010d]">
               ដំណោះស្រាយ ({shownCount} / {steps.length} ជំហាន)
             </span>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               {shownCount < steps.length && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setShownCount((c) => Math.min(c + 1, steps.length))
-                  }
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#db073d] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#bb0533] active:scale-95 transition"
-                >
-                  <Eye className="h-3.5 w-3.5" />
-                  បង្ហាញជំហានបន្ទាប់
-                </button>
+                <Tooltip label="បង្ហាញជំហានបន្ទាប់" position="top">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setShownCount((c) => Math.min(c + 1, steps.length))
+                    }
+                    aria-label="បង្ហាញជំហានបន្ទាប់"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#db073d] text-white hover:bg-[#bb0533] active:scale-95 transition cursor-pointer"
+                  >
+                    <Eye className="h-4 w-4" />
+                  </button>
+                </Tooltip>
               )}
 
               {shownCount < steps.length ? (
-                <button
-                  type="button"
-                  onClick={() => setShownCount(steps.length)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#fdbcbc] bg-white px-2.5 py-1 text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] active:scale-95 transition"
-                >
-                  បង្ហាញទាំងអស់
-                </button>
+                <Tooltip label="បង្ហាញជំហានទាំងអស់" position="top">
+                  <button
+                    type="button"
+                    onClick={() => setShownCount(steps.length)}
+                    aria-label="បង្ហាញជំហានទាំងអស់"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#fdbcbc] bg-white text-[#160002] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
+                  >
+                    <ChevronsDown className="h-4 w-4" />
+                  </button>
+                </Tooltip>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setShownCount(0)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#fdbcbc] bg-white px-2.5 py-1 text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] active:scale-95 transition"
-                >
-                  <EyeOff className="h-3.5 w-3.5" />
-                  លាក់ដំណោះស្រាយ
-                </button>
+                <Tooltip label="លាក់ដំណោះស្រាយ" position="top">
+                  <button
+                    type="button"
+                    onClick={() => setShownCount(0)}
+                    aria-label="លាក់ដំណោះស្រាយ"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#fdbcbc] bg-white text-[#160002] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
+                  >
+                    <EyeOff className="h-4 w-4" />
+                  </button>
+                </Tooltip>
               )}
             </div>
           </div>
@@ -244,34 +253,41 @@ function TextbookExampleBlock({
 
         <div className="flex items-center gap-1.5">
           {shownCount < steps.length && (
-            <button
-              type="button"
-              onClick={() =>
-                setShownCount((c) => Math.min(c + 1, steps.length))
-              }
-              className="inline-flex items-center gap-1 rounded-lg bg-[#db073d] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#bb0533] active:scale-95 transition"
-            >
-              <Eye className="h-3 w-3" />
-              ជំហានបន្ទាប់ ({shownCount}/{steps.length})
-            </button>
+            <Tooltip label={`បង្ហាញជំហានបន្ទាប់ (${shownCount}/${steps.length})`} position="top">
+              <button
+                type="button"
+                onClick={() =>
+                  setShownCount((c) => Math.min(c + 1, steps.length))
+                }
+                aria-label="បង្ហាញជំហានបន្ទាប់"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#db073d] text-white hover:bg-[#bb0533] active:scale-95 transition cursor-pointer"
+              >
+                <Eye className="h-3.5 w-3.5" />
+              </button>
+            </Tooltip>
           )}
           {shownCount < steps.length ? (
-            <button
-              type="button"
-              onClick={() => setShownCount(steps.length)}
-              className="rounded-lg border border-[#db073d]/30 px-2.5 py-1 text-[11px] font-bold text-[#db073d] hover:bg-[#db073d]/10 active:scale-95 transition"
-            >
-              បង្ហាញទាំងអស់
-            </button>
+            <Tooltip label="បង្ហាញជំហានទាំងអស់" position="top">
+              <button
+                type="button"
+                onClick={() => setShownCount(steps.length)}
+                aria-label="បង្ហាញជំហានទាំងអស់"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#db073d]/30 text-[#db073d] hover:bg-[#db073d]/10 active:scale-95 transition cursor-pointer"
+              >
+                <ChevronsDown className="h-3.5 w-3.5" />
+              </button>
+            </Tooltip>
           ) : (
-            <button
-              type="button"
-              onClick={() => setShownCount(0)}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#db073d]/25 px-2.5 py-1 text-[11px] font-bold opacity-80 hover:opacity-100 active:scale-95 transition"
-            >
-              <EyeOff className="h-3 w-3" />
-              លាក់ដំណោះស្រាយ
-            </button>
+            <Tooltip label="លាក់ដំណោះស្រាយ" position="top">
+              <button
+                type="button"
+                onClick={() => setShownCount(0)}
+                aria-label="លាក់ដំណោះស្រាយ"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#db073d]/25 opacity-80 hover:opacity-100 active:scale-95 transition cursor-pointer"
+              >
+                <EyeOff className="h-3.5 w-3.5" />
+              </button>
+            </Tooltip>
           )}
         </div>
       </div>
@@ -622,17 +638,18 @@ export default function DetailedReading({
               <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
                 {/* Left: Back / TOC + Running Title */}
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <button
-                    type="button"
-                    onClick={() => setIsTocOpen((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border border-current/15 px-2.5 py-1.5 text-xs font-bold hover:bg-[#db073d]/10 active:scale-95 transition ${
-                      isTocOpen ? "bg-[#db073d] text-white border-[#db073d]" : ""
-                    }`}
-                    title="មាតិកាចំណុចរង"
-                  >
-                    <List className="h-4 w-4" />
-                    <span className="hidden sm:inline">មាតិកា</span>
-                  </button>
+                  <Tooltip label="មាតិកាចំណុចរង" position="bottom">
+                    <button
+                      type="button"
+                      onClick={() => setIsTocOpen((v) => !v)}
+                      aria-label="មាតិកាចំណុចរង"
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-current/15 hover:bg-[#db073d]/10 active:scale-95 transition cursor-pointer ${
+                        isTocOpen ? "bg-[#db073d] text-white border-[#db073d]" : ""
+                      }`}
+                    >
+                      <List className="h-4 w-4" />
+                    </button>
+                  </Tooltip>
 
                   <div className="min-w-0">
                     <div className={`text-[10px] sm:text-[11px] font-bold truncate ${theme.muted}`}>
@@ -647,119 +664,131 @@ export default function DetailedReading({
                 {/* Right: Paper Theme + Font Size + Solutions Toggle + Close */}
                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   {/* Paper Theme Switcher */}
-                  <div className="hidden md:inline-flex items-center rounded-xl border border-current/15 p-0.5">
+                  <div className="hidden md:inline-flex items-center rounded-xl border border-current/15 p-0.5 gap-0.5">
                     {[
-                      { id: "white", icon: Sun, label: "ស" },
-                      { id: "sepia", icon: FileText, label: "ក្រដាស" },
-                      { id: "dark", icon: Moon, label: "ងងឹត" },
+                      { id: "white", icon: Sun, label: "ក្រដាសស (Light)" },
+                      { id: "sepia", icon: FileText, label: "ក្រដាសសៀវភៅ (Sepia)" },
+                      { id: "dark", icon: Moon, label: "ផ្ទៃងងឹត (Dark)" },
                     ].map((opt) => {
                       const Icon = opt.icon;
                       const active = paperThemeKey === opt.id;
                       return (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setPaperThemeKey(opt.id)}
-                          className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition ${
-                            active
-                              ? "bg-[#db073d] text-white"
-                              : "opacity-75 hover:opacity-100"
-                          }`}
-                        >
-                          <Icon className="h-3 w-3" />
-                          <span>{opt.label}</span>
-                        </button>
+                        <Tooltip key={opt.id} label={opt.label} position="bottom">
+                          <button
+                            type="button"
+                            onClick={() => setPaperThemeKey(opt.id)}
+                            aria-label={opt.label}
+                            className={`inline-flex h-7 w-7 items-center justify-center rounded-lg transition cursor-pointer ${
+                              active
+                                ? "bg-[#db073d] text-white"
+                                : "opacity-75 hover:opacity-100"
+                            }`}
+                          >
+                            <Icon className="h-3.5 w-3.5" />
+                          </button>
+                        </Tooltip>
                       );
                     })}
                   </div>
 
                   {/* Mobile single-click theme cycler */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setPaperThemeKey((prev) =>
-                        prev === "sepia" ? "white" : prev === "white" ? "dark" : "sepia"
-                      )
-                    }
-                    className="md:hidden inline-flex items-center justify-center rounded-xl border border-current/15 p-2 active:scale-95 transition"
-                    title="ប្តូរពណ៌ក្រដាស"
-                    aria-label="ប្តូរពណ៌ក្រដាស"
-                  >
-                    {paperThemeKey === "dark" ? (
-                      <Moon className="h-4 w-4" />
-                    ) : paperThemeKey === "sepia" ? (
-                      <FileText className="h-4 w-4" />
-                    ) : (
-                      <Sun className="h-4 w-4" />
-                    )}
-                  </button>
+                  <Tooltip label="ប្តូរពណ៌ក្រដាស" position="bottom" className="md:hidden">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPaperThemeKey((prev) =>
+                          prev === "sepia" ? "white" : prev === "white" ? "dark" : "sepia"
+                        )
+                      }
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-current/15 active:scale-95 transition cursor-pointer"
+                      aria-label="ប្តូរពណ៌ក្រដាស"
+                    >
+                      {paperThemeKey === "dark" ? (
+                        <Moon className="h-4 w-4" />
+                      ) : paperThemeKey === "sepia" ? (
+                        <FileText className="h-4 w-4" />
+                      ) : (
+                        <Sun className="h-4 w-4" />
+                      )}
+                    </button>
+                  </Tooltip>
 
                   {/* Font Size Controls */}
                   <div className="inline-flex items-center rounded-xl border border-current/15 p-0.5">
-                    <button
-                      type="button"
-                      disabled={fontIdx === 0}
-                      onClick={() => setFontIdx((i) => Math.max(0, i - 1))}
-                      className="rounded-lg p-1.5 hover:bg-current/10 disabled:opacity-35 transition"
-                      title="បង្រួមអក្សរ"
-                      aria-label="បង្រួមអក្សរ"
-                    >
-                      <Minus className="h-3.5 w-3.5" />
-                    </button>
+                    <Tooltip label="បង្រួមអក្សរ" position="bottom">
+                      <button
+                        type="button"
+                        disabled={fontIdx === 0}
+                        onClick={() => setFontIdx((i) => Math.max(0, i - 1))}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg hover:bg-current/10 disabled:opacity-35 transition cursor-pointer"
+                        aria-label="បង្រួមអក្សរ"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                    </Tooltip>
                     <span className="px-1.5 text-[11px] font-bold select-none">
                       A
                     </span>
-                    <button
-                      type="button"
-                      disabled={fontIdx === FONT_SIZES.length - 1}
-                      onClick={() =>
-                        setFontIdx((i) => Math.min(FONT_SIZES.length - 1, i + 1))
-                      }
-                      className="rounded-lg p-1.5 hover:bg-current/10 disabled:opacity-35 transition"
-                      title="ពង្រីកអក្សរ"
-                      aria-label="ពង្រីកអក្សរ"
-                    >
-                      <Plus className="h-3.5 w-3.5" />
-                    </button>
+                    <Tooltip label="ពង្រីកអក្សរ" position="bottom">
+                      <button
+                        type="button"
+                        disabled={fontIdx === FONT_SIZES.length - 1}
+                        onClick={() =>
+                          setFontIdx((i) => Math.min(FONT_SIZES.length - 1, i + 1))
+                        }
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg hover:bg-current/10 disabled:opacity-35 transition cursor-pointer"
+                        aria-label="ពង្រីកអក្សរ"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </Tooltip>
                   </div>
 
-                  {/* Expand / Collapse All Solutions (Compact Label to Avoid Confusion with Per-Card Button) */}
-                  <button
-                    type="button"
-                    onClick={() => setExpandAllSolutions((v) => !v)}
-                    className={`hidden sm:inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold active:scale-95 transition cursor-pointer ${
+                  {/* Expand / Collapse All Solutions */}
+                  <Tooltip
+                    label={
                       expandAllSolutions
-                        ? "border-[#009b5e] bg-[#009b5e] text-white"
-                        : "border-current/15 hover:bg-current/5"
-                    }`}
-                    title="បង្ហាញ ឬលាក់ដំណោះស្រាយទាំងអស់ក្នុងសៀវភៅ"
+                        ? "លាក់ដំណោះស្រាយទាំងអស់"
+                        : "បង្ហាញដំណោះស្រាយទាំងអស់"
+                    }
+                    position="bottom"
+                    className="hidden sm:inline-flex"
                   >
-                    {expandAllSolutions ? (
-                      <>
-                        <EyeOff className="h-3.5 w-3.5" />
-                        <span>លាក់ចម្លើយ</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>បង្ហាញចម្លើយ</span>
-                      </>
-                    )}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setExpandAllSolutions((v) => !v)}
+                      aria-label={
+                        expandAllSolutions
+                          ? "លាក់ដំណោះស្រាយទាំងអស់"
+                          : "បង្ហាញដំណោះស្រាយទាំងអស់"
+                      }
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border active:scale-95 transition cursor-pointer ${
+                        expandAllSolutions
+                          ? "border-[#009b5e] bg-[#009b5e] text-white"
+                          : "border-current/15 hover:bg-current/5"
+                      }`}
+                    >
+                      {expandAllSolutions ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
+                  </Tooltip>
 
                   <span className="h-5 w-px bg-current/15 mx-0.5 sm:mx-1" aria-hidden="true" />
 
-                  {/* Close Full-Screen Reader (Visually Separated & Calm Neutral Pill) */}
-                  <button
-                    type="button"
-                    onClick={() => setIsBookMode(false)}
-                    className="inline-flex items-center gap-1 rounded-xl border border-current/20 bg-current/[0.04] px-2.5 py-1.5 text-xs font-bold hover:border-[#db073d] hover:bg-[#db073d] hover:text-white active:scale-95 transition cursor-pointer"
-                    title="បិទរបៀបអានសៀវភៅ (Esc)"
-                    aria-label="បិទរបៀបអានសៀវភៅ"
-                  >
-                    <X className="h-4 w-4" />
-                    <span className="hidden sm:inline">បិទ</span>
-                  </button>
+                  {/* Close Full-Screen Reader */}
+                  <Tooltip label="បិទរបៀបអានសៀវភៅ (Esc)" position="bottom">
+                    <button
+                      type="button"
+                      onClick={() => setIsBookMode(false)}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-current/20 bg-current/[0.04] hover:border-[#db073d] hover:bg-[#db073d] hover:text-white active:scale-95 transition cursor-pointer"
+                      aria-label="បិទរបៀបអានសៀវភៅ"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </Tooltip>
                 </div>
               </div>
 

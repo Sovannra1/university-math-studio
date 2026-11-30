@@ -28,6 +28,7 @@ import {
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/components/auth/AuthContext";
+import Tooltip from "@/components/common/Tooltip";
 import MathText from "@/components/common/MathText";
 
 const LATEX_SNIPPETS = [
@@ -551,51 +552,60 @@ export default function CommentSection({ contextId = "general", contextTitle = "
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => handleToggleLike(c.id)}
-                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-all duration-150 active:scale-90 ${
-                        isLiked
-                          ? "bg-[#ffe9e8] text-[#db073d]"
-                          : "text-[#620116] hover:bg-[#ffe9e8]/70"
-                      }`}
-                    >
-                      <ThumbsUp className="h-3.5 w-3.5" />
-                      <span>{Math.max(0, c.likes || 0)}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (isReplyingHere) {
-                          setReplyingTo(null);
-                          setReplyText("");
-                        } else {
-                          setReplyingTo({ parentId: c.id, author: c.author });
-                          setReplyText("");
-                        }
-                      }}
-                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-all duration-150 active:scale-95 ${
-                        isReplyingHere
-                          ? "bg-[#db073d] text-white"
-                          : "text-[#620116] hover:bg-[#ffe9e8]/80 hover:text-[#db073d]"
-                      }`}
-                    >
-                      <Reply className="h-3.5 w-3.5" />
-                      <span>ឆ្លើយតប</span>
-                    </button>
-
-                    {canDelete && (
+                  <div className="flex items-center gap-1 shrink-0">
+                    <Tooltip label={isLiked ? "ដកចិត្តចេញ" : "ចូលចិត្ត"} position="top">
                       <button
                         type="button"
-                        onClick={() => handleDelete(c.id)}
-                        aria-label="លុបមតិ"
-                        title={isAdmin ? "លុបមតិ (Admin)" : "លុបមតិរបស់អ្នក"}
-                        className="rounded-lg p-1 text-[#620116] hover:bg-[#ffe9e8] hover:text-[#db073d] transition-colors"
+                        onClick={() => handleToggleLike(c.id)}
+                        aria-label={isLiked ? "ដកចិត្តចេញ" : "ចូលចិត្ត"}
+                        className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-all duration-150 active:scale-90 cursor-pointer ${
+                          isLiked
+                            ? "bg-[#ffe9e8] text-[#db073d]"
+                            : "text-[#620116] hover:bg-[#ffe9e8]/70"
+                        }`}
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <ThumbsUp className="h-3.5 w-3.5" />
+                        <span>{Math.max(0, c.likes || 0)}</span>
                       </button>
+                    </Tooltip>
+
+                    <Tooltip label="ឆ្លើយតបមតិនេះ" position="top">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (isReplyingHere) {
+                            setReplyingTo(null);
+                            setReplyText("");
+                          } else {
+                            setReplyingTo({ parentId: c.id, author: c.author });
+                            setReplyText("");
+                          }
+                        }}
+                        aria-label="ឆ្លើយតបមតិនេះ"
+                        className={`inline-flex h-7 w-7 items-center justify-center rounded-lg transition-all duration-150 active:scale-95 cursor-pointer ${
+                          isReplyingHere
+                            ? "bg-[#db073d] text-white"
+                            : "text-[#620116] hover:bg-[#ffe9e8]/80 hover:text-[#db073d]"
+                        }`}
+                      >
+                        <Reply className="h-3.5 w-3.5" />
+                      </button>
+                    </Tooltip>
+
+                    {canDelete && (
+                      <Tooltip
+                        label={isAdmin ? "លុបមតិ (Admin)" : "លុបមតិរបស់អ្នក"}
+                        position="top"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(c.id)}
+                          aria-label="លុបមតិ"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[#620116] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </Tooltip>
                     )}
                   </div>
                 </div>
@@ -729,28 +739,34 @@ export default function CommentSection({ contextId = "general", contextTitle = "
                                 <span>{Math.max(0, r.likes || 0)}</span>
                               </button>
 
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setReplyingTo({ parentId: c.id, author: r.author });
-                                  setReplyText("");
-                                }}
-                                className="inline-flex items-center gap-0.5 rounded-lg px-1.5 py-0.5 text-[11px] font-bold text-[#620116] hover:bg-[#ffe9e8]/80 hover:text-[#db073d] transition-colors"
-                              >
-                                <Reply className="h-3 w-3" />
-                                <span className="hidden sm:inline">ឆ្លើយតប</span>
-                              </button>
-
-                              {canDeleteReply && (
+                              <Tooltip label="ឆ្លើយតប" position="top">
                                 <button
                                   type="button"
-                                  onClick={() => handleDelete(r.id)}
-                                  aria-label="លុបការឆ្លើយតប"
-                                  title={isAdmin ? "លុបការឆ្លើយតប (Admin)" : "លុបការឆ្លើយតបរបស់អ្នក"}
-                                  className="rounded-lg p-1 text-[#620116] hover:bg-[#ffe9e8] hover:text-[#db073d] transition-colors"
+                                  onClick={() => {
+                                    setReplyingTo({ parentId: c.id, author: r.author });
+                                    setReplyText("");
+                                  }}
+                                  aria-label="ឆ្លើយតប"
+                                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[#620116] hover:bg-[#ffe9e8]/80 hover:text-[#db073d] active:scale-95 transition-colors cursor-pointer"
                                 >
-                                  <Trash2 className="h-3 w-3" />
+                                  <Reply className="h-3.5 w-3.5" />
                                 </button>
+                              </Tooltip>
+
+                              {canDeleteReply && (
+                                <Tooltip
+                                  label={isAdmin ? "លុបការឆ្លើយតប (Admin)" : "លុបការឆ្លើយតបរបស់អ្នក"}
+                                  position="top"
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDelete(r.id)}
+                                    aria-label="លុបការឆ្លើយតប"
+                                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[#620116] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition-colors cursor-pointer"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </button>
+                                </Tooltip>
                               )}
                             </div>
                           </div>

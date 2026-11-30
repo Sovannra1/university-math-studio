@@ -78,7 +78,7 @@
         {
           "slideNumber": 6,
           "slideType": "example",
-          "heading": "ឧទាហរណ៍ ១៖ ផលគុណពហុធា និងអិចស្ប៉ូណង់ស្យែល $\\int x e^x\\,dx$",
+          "heading": "ឧទាហរណ៍ ១៖ ផលគុណពហុធា និងអ៊ិចស្ប៉ូណង់ស្យែល $\\int x e^x\\,dx$",
           "formulaBox": "$$\\int x e^x\\,dx = x e^x - \\int e^x\\,dx = (x - 1)e^x + C$$",
           "bullets": [
             "តាម LIATE (A មុន E)៖ តាង $u = x \\implies du = dx$ និង $dv = e^x\\,dx \\implies v = e^x$",
@@ -802,8 +802,8 @@
             ]
           },
           {
-            "subHeading": "៧.២.៤ ការបំពេញការ៉េ អាំងតេក្រាលកំណត់ និងជំនួសអ៊ីពែរបូលីក",
-            "content": "**១. ការបំពេញការ៉េសម្រាប់ $\\sqrt{Ax^2 + Bx + C}$**\n\nនៅពេលមានកន្សោមដឺក្រេទី ២ ពេញលេញក្នុងឫស ត្រូវបំពេញការ៉េជាមុន៖\n$$Ax^2 + Bx + C = A\\left(x + \\frac{B}{2A}\\right)^2 + \\left(C - \\frac{B^2}{4A}\\right)$$\nរួចតាង $u = x + \\frac{B}{2A}$ ដើម្បីនាំមករាង $\\sqrt{a^2 - u^2}$, $\\sqrt{a^2 + u^2}$ ឬ $\\sqrt{u^2 - a^2}$។\n\n**២. ជម្រើសជំនួសអ៊ីពែរបូលីក (Hyperbolic Substitution)**\n\nដោយប្រើអត្តសញ្ញាណ $\\cosh^2 t - \\sinh^2 t = 1$ យើងក៏អាចជំនួស៖\n• ចំពោះ $\\sqrt{x^2 + a^2}$៖ តាង $x = a\\sinh t$ ($dx = a\\cosh t\\,dt$, $\\sqrt{x^2 + a^2} = a\\cosh t$) — ចៀសវាង $\\int \\sec^3\\theta\\,d\\theta$ បានយ៉ាងស្អាត!\n• ចំពោះ $\\sqrt{x^2 - a^2}$ ($x \\ge a$)៖ តាង $x = a\\cosh t$ ($t \\ge 0$, $dx = a\\sinh t\\,dt$, $\\sqrt{x^2 - a^2} = a\\sinh t$)។",
+            "subHeading": "៧.២.៤ ការបំពេញការ៉េ អាំងតេក្រាលកំណត់ និងជំនួសអ៊ីពែបូលីក",
+            "content": "**១. ការបំពេញការ៉េសម្រាប់ $\\sqrt{Ax^2 + Bx + C}$**\n\nនៅពេលមានកន្សោមដឺក្រេទី ២ ពេញលេញក្នុងឫស ត្រូវបំពេញការ៉េជាមុន៖\n$$Ax^2 + Bx + C = A\\left(x + \\frac{B}{2A}\\right)^2 + \\left(C - \\frac{B^2}{4A}\\right)$$\nរួចតាង $u = x + \\frac{B}{2A}$ ដើម្បីនាំមករាង $\\sqrt{a^2 - u^2}$, $\\sqrt{a^2 + u^2}$ ឬ $\\sqrt{u^2 - a^2}$។\n\n**២. ជម្រើសជំនួសអ៊ីពែបូលីក (Hyperbolic Substitution)**\n\nដោយប្រើអត្តសញ្ញាណ $\\cosh^2 t - \\sinh^2 t = 1$ យើងក៏អាចជំនួស៖\n• ចំពោះ $\\sqrt{x^2 + a^2}$៖ តាង $x = a\\sinh t$ ($dx = a\\cosh t\\,dt$, $\\sqrt{x^2 + a^2} = a\\cosh t$) — ចៀសវាង $\\int \\sec^3\\theta\\,d\\theta$ បានយ៉ាងស្អាត!\n• ចំពោះ $\\sqrt{x^2 - a^2}$ ($x \\ge a$)៖ តាង $x = a\\cosh t$ ($t \\ge 0$, $dx = a\\sinh t\\,dt$, $\\sqrt{x^2 - a^2} = a\\sinh t$)។",
             "examples": [
               {
                 "id": "ex-7-2-4-1",
@@ -818,7 +818,7 @@
               {
                 "id": "ex-7-2-4-2",
                 "difficulty": "Hard",
-                "problem": "ប្រើជំនួសអ៊ីពែរបូលីក $x = \\sinh t$ គណនា $\\int \\frac{dx}{\\sqrt{x^2 + 1}}$ លើ $\\mathbb{R}$។",
+                "problem": "ប្រើជំនួសអ៊ីពែបូលីក $x = \\sinh t$ គណនា $\\int \\frac{dx}{\\sqrt{x^2 + 1}}$ លើ $\\mathbb{R}$។",
                 "steps": [
                   "**ជំហាន ១ (ជំនួស $x = \\sinh t$)**៖ $dx = \\cosh t\\,dt$ និង $\\sqrt{\\sinh^2 t + 1} = \\cosh t > 0$៖\n$$\\int \\frac{\\cosh t\\,dt}{\\cosh t} = \\int 1\\,dt = t + C = \\operatorname{arsinh}(x) + C$$",
                   "**ជំហាន ២ (បំប្លែងជាលោការីត)**៖ ដោយ $\\operatorname{arsinh}(x) = \\ln\\bigl(x + \\sqrt{x^2 + 1}\\bigr)$ យើងទទួលបានលទ្ធផលដូចជំនួស $x = \\tan\\theta$ ក្នុង ២ បន្ទាត់!"
@@ -962,7 +962,7 @@
             "00:00 - យុទ្ធសាស្ត្រ sinᵐx·cosⁿx (គូ/សេស) និងផលគុណមុំខុសគ្នា",
             "07:00 - យុទ្ធសាស្ត្រ tanᵐx·secⁿx និងសម្រាយ ∫ sec x dx, ∫ sec³x dx",
             "13:30 - វិធីជំនួសត្រីកោណមាត្រទាំង ៣ ករណី និងត្រីកោណកែងប្តូរត្រឡប់",
-            "20:00 - ការបំពេញការ៉េ អាំងតេក្រាលកំណត់ និងជំនួសអ៊ីពែរបូលីក"
+            "20:00 - ការបំពេញការ៉េ អាំងតេក្រាលកំណត់ និងជំនួសអ៊ីពែបូលីក"
           ]
         }
       ]

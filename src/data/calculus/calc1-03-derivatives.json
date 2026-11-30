@@ -1317,7 +1317,7 @@
             "ដេរីវេអាំព្លីស៊ីត៖ ដេរីវេ $F(x, y) = 0$ ធៀបនឹង $x$ ដោយប្រើច្បាប់បណ្តាក់លើតួ $y$",
             "ត្រីកោណមាត្រច្រាស៖ $(\\arcsin x)' = \\frac{1}{\\sqrt{1-x^2}}$, $(\\arccos x)' = -\\frac{1}{\\sqrt{1-x^2}}$, $(\\arctan x)' = \\frac{1}{1+x^2}$"
           ],
-          "teacherNotes": "ភ្ជាប់ទៅ ៣.៤៖ បន្ទាប់មកយើងនឹងសិក្សាដេរីវេនៃអនុគមន៍អិចស្ប៉ូណង់ស្យែល លោការីត និងដេរីវេលំដាប់ខ្ពស់។"
+          "teacherNotes": "ភ្ជាប់ទៅ ៣.៤៖ បន្ទាប់មកយើងនឹងសិក្សាដេរីវេនៃអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល លោការីត និងដេរីវេលំដាប់ខ្ពស់។"
         }
       ],
       "detailedReading": {
@@ -2117,6 +2117,574 @@
           ]
         }
       ]
+    },
+    {
+      "id": "3.5",
+      "titleKh": "៣.៥ ដេរីវេអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល លោការីត និងអ៊ីពែបូលីក",
+      "titleEn": "Derivatives of Exponential, Logarithmic, and Hyperbolic Functions",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "slideType": "objective",
+          "heading": "គោលបំណងសិក្សា៖ ដេរីវេអ៊ិចស្ប៉ូណង់ស្យែល លោការីត និងអ៊ីពែបូលីក",
+          "bullets": [
+            "គណនាដេរីវេនៃអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល $e^x, a^x$ និងអនុគមន៍លោការីត $\\ln x, \\ln|x|, \\log_a x$",
+            "ប្រើ **ការរកដេរីវេដោយប្រើលោការីត (Logarithmic Differentiation)** សម្រាប់អនុគមន៍ទម្រង់ $f(x)^{g(x)}$ និងផលគុណស្មុគស្មាញ",
+            "បង្កើត និងដោះស្រាយគំរូ **កំណើន និងដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល** (ពាក់កណ្តាលជីវិត និងច្បាប់ចុះត្រជាក់ Newton)",
+            "យល់ពីនិយមន័យ សមភាព និងរូបមន្តដេរីវេនៃ **អនុគមន៍អ៊ីពែបូលីក** ($\\sinh, \\cosh, \\tanh$) និងអនុគមន៍ច្រាសរបស់វា"
+          ],
+          "teacherNotes": "ចំណុច ៣.៥ នេះបំពេញប្រព័ន្ធរូបមន្តដេរីវេទាំងអស់នៃអនុគមន៍អពិជគណិត (Transcendental Functions) ដែលជាមូលដ្ឋានចាំបាច់សម្រាប់មេរៀន L'Hôpital អាំងតេក្រាល និងស៊េរី។"
+        },
+        {
+          "slideNumber": 2,
+          "slideType": "intuition",
+          "heading": "ហេតុអ្វីចំនួន $e$ ពិសេសបំផុតក្នុងដេរីវេ?",
+          "formulaBox": "$$f(x) = a^x \\implies f'(x) = a^x \\cdot \\lim_{h \\to 0} \\frac{a^h - 1}{h} = f'(0)\\,a^x$$",
+          "bullets": [
+            "តាមនិយមន័យដេរីវេ៖ $\\frac{d}{dx}(a^x) = \\lim_{h \\to 0}\\frac{a^{x+h} - a^x}{h} = a^x \\lim_{h \\to 0}\\frac{a^h - 1}{h}$",
+            "លីមីត $f'(0) = \\lim_{h \\to 0}\\frac{a^h - 1}{h}$ គឺជាមេគុណប្រាប់ទិសនៃបន្ទាត់ប៉ះត្រង់ $(0, 1)$ (ស្មើ $\\ln a$)",
+            "ចំនួន **Euler** $e \\approx 2.71828\\ldots$ ត្រូវបានកំណត់ជាគោលតែមួយគត់ដែលធ្វើឱ្យ $\\lim_{h \\to 0}\\frac{e^h - 1}{h} = 1$",
+            "ដូច្នេះ ត្រង់ $a = e$ បន្ទាត់ប៉ះនៅ $(0,1)$ មានមេគុណប្រាប់ទិសស្មើ $1$ ហើយអនុគមន៍ស្មើដេរីវេរបស់ខ្លួនឯង៖ **$(e^x)' = e^x$**"
+          ],
+          "teacherNotes": "ឱ្យសិស្សរំកិលគ្រាប់រំកិល a លើក្រាបអន្តរកម្ម ដើម្បីមើលផ្ទាល់ភ្នែកថា មានតែ a = e ទេដែល f'(0) = 1។",
+          "visualGraph": {
+            "preset": "exp-base-tangent",
+            "captionKh": "សាកល្បងរំកិលគោល a៖ ត្រង់ a = e ≈ 2.72 បន្ទាត់ប៉ះត្រង់ (0, 1) មានមេគុណប្រាប់ទិស f'(0) = ln(e) = 1 ដូច្នេះ (eˣ)' = eˣ"
+          }
+        },
+        {
+          "slideNumber": 3,
+          "slideType": "definition",
+          "heading": "ទ្រឹស្តីបទ៖ ដេរីវេនៃអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល ($e^x$ និង $a^x$)",
+          "formulaBox": "$$\\frac{d}{dx}(e^x) = e^x \\qquad | \\qquad \\frac{d}{dx}(a^x) = a^x \\ln a \\quad (a > 0, a \\neq 1)$$",
+          "bullets": [
+            "**សម្រាយបញ្ជាក់សម្រាប់ $a^x$**៖ សរសេរ $a^x = e^{x \\ln a}$ រួចប្រើច្បាប់បណ្តាក់៖ $(e^{x\\ln a})' = e^{x\\ln a}\\cdot \\ln a = a^x \\ln a$",
+            "**ទម្រង់អនុគមន៍បណ្តាក់** (ចំពោះ $u = u(x)$ មានដេរីវេ)៖",
+            "$\\frac{d}{dx}\\left(e^u\\right) = e^u \\cdot u'$",
+            "$\\frac{d}{dx}\\left(a^u\\right) = a^u \\cdot (\\ln a) \\cdot u'$"
+          ],
+          "teacherNotes": "សង្កត់ធ្ងន់ថា ពេលគោលមិនមែន e (ដូចជា 2^x, 10^x) កុំភ្លេចគុណកត្តា ln(a) ឱ្យសោះ!"
+        },
+        {
+          "slideNumber": 4,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ១៖ ដេរីវេអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល",
+          "formulaBox": "$$(e^u)' = u' e^u \\qquad | \\qquad (a^u)' = u' a^u \\ln a$$",
+          "bullets": [
+            "**ក) $f(x) = x^2 e^{-3x}$** (ប្រើវិធានដេរីវេនៃផលគុណ + បណ្តាក់)៖\n$f'(x) = 2x e^{-3x} + x^2(-3e^{-3x}) = x(2 - 3x)e^{-3x}$",
+            "**ខ) $g(x) = 2^{\\sin x}$** (គោល $a = 2$ និង $u = \\sin x$)៖\n$g'(x) = 2^{\\sin x} (\\ln 2)(\\cos x)$",
+            "**គ) $h(x) = e^{\\sqrt{x^2+1}}$**៖\n$h'(x) = e^{\\sqrt{x^2+1}} \\cdot \\frac{2x}{2\\sqrt{x^2+1}} = \\frac{x e^{\\sqrt{x^2+1}}}{\\sqrt{x^2+1}}$"
+          ],
+          "teacherNotes": "ការដាក់កត្តារួម e^(-3x) មានប្រយោជន៍ខ្លាំងពេលសិក្សាសញ្ញា f'(x) នៅមេរៀនទី ៤ ព្រោះ e^u > 0 ជានិច្ច។"
+        },
+        {
+          "slideNumber": 5,
+          "slideType": "definition",
+          "heading": "ទ្រឹស្តីបទ៖ ដេរីវេនៃអនុគមន៍លោការីត ($\\ln x$ និង $\\log_a x$)",
+          "formulaBox": "$$\\frac{d}{dx}(\\ln x) = \\frac{1}{x} \\quad (x > 0) \\qquad | \\qquad \\frac{d}{dx}(\\log_a x) = \\frac{1}{x \\ln a}$$",
+          "bullets": [
+            "**សម្រាយបញ្ជាក់តាមអាំព្លីស៊ីត**៖ តាង $y = \\ln x \\iff e^y = x$។ ដេរីវេធៀបនឹង $x$៖ $e^y \\frac{dy}{dx} = 1 \\implies \\frac{dy}{dx} = \\frac{1}{e^y} = \\frac{1}{x}$",
+            "**សម្រាប់គោលទូទៅ $a > 0, a \\neq 1$**៖ ប្តូរគោល $\\log_a x = \\frac{\\ln x}{\\ln a} \\implies (\\log_a x)' = \\frac{1}{x \\ln a}$",
+            "**ការពង្រីកទៅ $x \\neq 0$**៖ $\\frac{d}{dx}(\\ln|x|) = \\frac{1}{x}$ (ព្រោះពេល $x < 0$, $(\\ln(-x))' = \\frac{-1}{-x} = \\frac{1}{x}$)"
+          ],
+          "teacherNotes": "រូបមន្ត (ln|x|)' = 1/x មានសារៈសំខាន់ខ្លាំងណាស់នៅពេលរៀនអាំងតេក្រាល ∫(1/x)dx = ln|x| + C។",
+          "visualGraph": {
+            "preset": "exp-log-inverse",
+            "captionKh": "y = eˣ និង y = ln(x) ឆ្លុះគ្នាតាមបន្ទាត់ y = x៖ ជម្រាលនៃ eˣ ត្រង់ (0,1) ស្មើ 1 នាំឱ្យជម្រាលនៃ ln(x) ត្រង់ (1,0) ក៏ស្មើ 1/1 = 1 ដែរ"
+          }
+        },
+        {
+          "slideNumber": 6,
+          "slideType": "definition",
+          "heading": "រូបមន្តបណ្តាក់ និងល្បិចបំបែកលោការីតមុនដេរីវេ",
+          "formulaBox": "$$\\frac{d}{dx}\\big(\\ln|u(x)|\\big) = \\frac{u'(x)}{u(x)} \\qquad | \\qquad \\frac{d}{dx}\\big(\\log_a|u(x)|\\big) = \\frac{u'(x)}{u(x)\\ln a}$$",
+          "bullets": [
+            "**កុំប្រញាប់ដេរីវេផលចែកក្នុង $\\ln$ ភ្លាមៗ!** សូមប្រើលក្ខណៈលោការីតបំបែកសិន៖",
+            "$\\ln(AB) = \\ln A + \\ln B$",
+            "$\\ln\\left(\\frac{A}{B}\\right) = \\ln A - \\ln B$",
+            "$\\ln(A^r) = r\\ln A$"
+          ],
+          "teacherNotes": "ការបំបែកលោការីតមុនដេរីវេកាត់បន្ថយកំហុសពិជគណិតបានដល់ទៅ ៨០%។"
+        },
+        {
+          "slideNumber": 7,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ២៖ បំបែកលោការីតមុនដេរីវេ",
+          "formulaBox": "$$y = \\ln\\left(\\frac{x^2\\sqrt{x + 1}}{(2x - 3)^4}\\right)$$",
+          "bullets": [
+            "**ជំហាន ១ (បំបែកដោយលក្ខណៈលោការីត)**៖\n$y = 2\\ln x + \\frac{1}{2}\\ln(x + 1) - 4\\ln(2x - 3)$",
+            "**ជំហាន ២ (ដេរីវេតាមតួនីមួយៗដោយប្រើ $\\frac{u'}{u}$)**៖\n$y' = \\frac{2}{x} + \\frac{1}{2(x + 1)} - \\frac{4 \\cdot 2}{2x - 3}$",
+            "**លទ្ធផល**៖ $y' = \\frac{2}{x} + \\frac{1}{2(x + 1)} - \\frac{8}{2x - 3}$ (ងាយជាងប្រើ Quotient Rule ឆ្ងាយណាស់!)"
+          ],
+          "teacherNotes": "ប្រៀបធៀបជាមួយការប្រើ u'/u ដោយផ្ទាល់លើប្រភាគដើម ដើម្បីឱ្យសិស្សឃើញថាមូលហេតុអ្វីលក្ខណៈលោការីតជួយសន្សំពេលវេលា។"
+        },
+        {
+          "slideNumber": 8,
+          "slideType": "definition",
+          "heading": "ការរកដេរីវេដោយប្រើលោការីត (Logarithmic Differentiation)",
+          "formulaBox": "$$y = f(x)^{g(x)} \\implies \\ln y = g(x)\\ln f(x) \\implies y' = y\\left[g'(x)\\ln f(x) + g(x)\\frac{f'(x)}{f(x)}\\right]$$",
+          "bullets": [
+            "**ពេលណាត្រូវប្រើ?** ១) អនុគមន៍មានអថេរទាំងគោល និងនិទស្សន្ត $f(x)^{g(x)}$ និង ២) ផលគុណ/ផលចែកស្វ័យគុណច្រើនកត្តា",
+            "**ជំហាន ១**៖ បំពាក់លោការីតនេពែរ $\\ln$ លើអង្គទាំងពីរនៃ $y = F(x)$ (ឬ $\\ln|y|$)",
+            "**ជំហាន ២**៖ បំបែកផលគុណ ផលចែក និងទម្លាក់ស្វ័យគុណចុះក្រោម",
+            "**ជំហាន ៣–៤**៖ ដេរីវេអាំព្លីស៊ីតធៀបនឹង $x$ ដើម្បីបាន $\\frac{y'}{y} = \\dots$ រួចគុណនឹង $y$ ត្រឡប់វិញ"
+          ],
+          "teacherNotes": "វិធីនេះក៏អាចប្រើសម្រាប់ស្រាយបញ្ជាក់វិធានស្វ័យគុណ (x^r)' = r·x^(r-1) ចំពោះគ្រប់ចំនួនពិត r ផងដែរ!"
+        },
+        {
+          "slideNumber": 9,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៣៖ ដេរីវេនៃ $y = x^x$ និង $y = (\\sin x)^x$",
+          "formulaBox": "$$y = x^x \\implies \\ln y = x \\ln x \\implies \\frac{y'}{y} = \\ln x + 1$$",
+          "bullets": [
+            "**ក) $y = x^x$ ($x > 0$)**៖\n• $\\ln y = x \\ln x$\n• ដេរីវេធៀបនឹង $x$៖ $\\frac{y'}{y} = 1 \\cdot \\ln x + x \\cdot \\frac{1}{x} = \\ln x + 1$\n• ដូច្នេះ **$y' = x^x(\\ln x + 1)$**",
+            "**ខ) $y = (\\sin x)^x$ ($\\sin x > 0$)**៖\n• $\\ln y = x \\ln(\\sin x) \\implies \\frac{y'}{y} = \\ln(\\sin x) + x\\frac{\\cos x}{\\sin x}$\n• ដូច្នេះ **$y' = (\\sin x)^x\\big(\\ln(\\sin x) + x\\cot x\\big)$**"
+          ],
+          "teacherNotes": "អាចបញ្ជាក់វិធីទី ២ គឺសរសេរ x^x = e^(x ln x) រួចដេរីវេតាម (e^u)' = u' e^u ដែលឱ្យចម្លើយដូចគ្នាបេះបិទ។"
+        },
+        {
+          "slideNumber": 10,
+          "slideType": "intuition",
+          "heading": "ប្រយ័ត្ន! បែងចែក $x^n$, $a^x$ និង $x^x$ កុំច្រឡំរូបមន្ត",
+          "formulaBox": "$$(x^n)' = n x^{n-1} \\quad \\neq \\quad (a^x)' = a^x \\ln a \\quad \\neq \\quad (x^x)' = x^x(\\ln x + 1)$$",
+          "bullets": [
+            "**ប្រភេទ ១ (អថេរនៅគោល, ថេរនៅស្វ័យគុណ)**៖ $x^{\\pi} \\implies$ ប្រើ Power Rule៖ $\\pi x^{\\pi - 1}$",
+            "**ប្រភេទ ២ (ថេរនៅគោល, អថេរនៅស្វ័យគុណ)**៖ $\\pi^x \\implies$ ប្រើ Exponential Rule៖ $\\pi^x \\ln \\pi$",
+            "**ប្រភេទ ៣ (អថេរទាំងគោល និងស្វ័យគុណ)**៖ $x^x \\implies$ ត្រូវប្រើ Logarithmic Differentiation",
+            "**ប្រភេទ ៤ (ថេរទាំងពីរ)**៖ $\\pi^e \\implies$ ជាចំនួនថេរ ដូច្នេះដេរីវេស្មើ **$0$**!"
+          ],
+          "teacherNotes": "នេះគឺជាកំហុសញឹកញាប់បំផុតក្នុងការប្រឡង Calculus I — ជាពិសេសសិស្សច្រឡំសរសេរ (x^x)' = x·x^(x-1) ឬ (e^x)' = x·e^(x-1)។"
+        },
+        {
+          "slideNumber": 11,
+          "slideType": "definition",
+          "heading": "គំរូកំណើន និងដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល (Exponential Growth & Decay)",
+          "formulaBox": "$$\\frac{dy}{dt} = k y \\iff y(t) = y_0 e^{kt} \\qquad (y_0 = y(0))$$",
+          "bullets": [
+            "**ទ្រឹស្តីបទ**៖ រាល់ចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែល $\\frac{dy}{dt} = ky$ មានទម្រង់តែមួយគត់ $y(t) = y_0 e^{kt}$",
+            "**កំណើន ($k > 0$)**៖ អត្រាកើនសមាមាត្រនឹងបរិមាណបច្ចុប្បន្ន (បាក់តេរី ប្រជាជន ការប្រាក់សមាសជាប់) — **ពេលទ្វេដង** $T_2 = \\frac{\\ln 2}{k}$",
+            "**ដំណយចុះ ($k < 0$)**៖ បរិមាណថយចុះតាមសមាមាត្រ (ធាតុវិទ្យុសកម្ម ឱសថក្នុងឈាម) — **ពាក់កណ្តាលជីវិត** $T_{1/2} = \\frac{\\ln 2}{|k|}$"
+          ],
+          "teacherNotes": "សាកល្បងរំកិលតម្លៃ k ពីអវិជ្ជមានទៅវិជ្ជមាន ដើម្បីឱ្យសិស្សមើលឃើញពាក់កណ្តាលជីវិត និងពេលទ្វេដង។",
+          "visualGraph": {
+            "preset": "exp-growth-decay",
+            "captionKh": "សាកល្បងរំកិលអត្រា k៖ ពេល k < 0 បង្ហាញពេលពាក់កណ្តាលជីវិត T₁/₂ = ln(2)/|k|; ពេល k > 0 បង្ហាញពេលទ្វេដង T₂ = ln(2)/k"
+          }
+        },
+        {
+          "slideNumber": 12,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៤៖ ពាក់កណ្តាលជីវិត និងការគណនាអាយុកាលកាបូន-14",
+          "formulaBox": "$$m(t) = m_0 e^{kt} = m_0 \\left(\\frac{1}{2}\\right)^{t / T_{1/2}}$$",
+          "bullets": [
+            "**បញ្ហា**៖ កាបូន-14 ($^{14}\\text{C}$) មានពាក់កណ្តាលជីវិត $T_{1/2} = 5730$ ឆ្នាំ។ វត្ថុបុរាណមួយនៅសល់ $74\\%$ នៃ $^{14}\\text{C}$ ដើម។ រកអាយុកាលរបស់វា។",
+            "**ជំហាន ១ (រក $k$)**៖ $e^{5730k} = \\frac{1}{2} \\implies k = -\\frac{\\ln 2}{5730}$",
+            "**ជំហាន ២ (ដោះស្រាយរក $t$)**៖ $e^{kt} = 0.74 \\implies t = \\frac{\\ln(0.74)}{k} = -5730\\frac{\\ln(0.74)}{\\ln 2}$",
+            "**លទ្ធផល**៖ $t \\approx 2489$ ឆ្នាំ"
+          ],
+          "teacherNotes": "បង្ហាញថា យើងអាចសរសេរផ្ទាល់ (1/2)^(t/5730) = 0.74 ដែលផ្តល់ចម្លើយដូចគ្នា និងងាយផ្ទៀងផ្ទាត់។"
+        },
+        {
+          "slideNumber": 13,
+          "slideType": "definition",
+          "heading": "ច្បាប់ចុះត្រជាក់របស់ Newton និងការប្រាក់សមាសជាប់",
+          "formulaBox": "$$\\frac{dT}{dt} = k(T - T_s) \\implies T(t) = T_s + (T_0 - T_s)e^{kt}$$",
+          "bullets": [
+            "**ច្បាប់ចុះត្រជាក់ Newton (Newton's Law of Cooling)**៖ អត្រាប្រែប្រួលសីតុណ្ហភាពវត្ថុសមាមាត្រនឹងផលសង $T - T_s$ (ដែល $T_s$ ជាសីតុណ្ហភាពបរិស្ថាន)",
+            "តាង $y(t) = T(t) - T_s \\implies \\frac{dy}{dt} = ky \\implies T(t) - T_s = (T_0 - T_s)e^{kt}$",
+            "**ការប្រាក់សមាសជាប់ (Continuously Compounded Interest)**៖ ប្រាក់ដើម $P$ អត្រាការប្រាក់ប្រចាំឆ្នាំ $r$៖\n$$A(t) = \\lim_{n\\to\\infty} P\\left(1 + \\frac{r}{n}\\right)^{nt} = Pe^{rt}$$"
+          ],
+          "teacherNotes": "ទាំង Newton's Law of Cooling និងការប្រាក់សមាសជាប់ សុទ្ធតែកើតចេញពីសមីការគ្រឹះ dy/dt = ky តែមួយ។"
+        },
+        {
+          "slideNumber": 14,
+          "slideType": "definition",
+          "heading": "និយមន័យអនុគមន៍អ៊ីពែបូលីក (Hyperbolic Functions)",
+          "formulaBox": "$$\\sinh x = \\frac{e^x - e^{-x}}{2} \\qquad | \\qquad \\cosh x = \\frac{e^x + e^{-x}}{2} \\qquad | \\qquad \\tanh x = \\frac{\\sinh x}{\\cosh x}$$",
+          "bullets": [
+            "**ស៊ីនុសអ៊ីពែបូលីក ($\\sinh x$)**៖ ជាអនុគមន៍ **សេស** ($\\sinh(-x) = -\\sinh x$), $\\sinh 0 = 0$, ដែនរូបភាព $\\mathbb{R}$",
+            "**កូស៊ីនុសអ៊ីពែបូលីក ($\\cosh x$)**៖ ជាអនុគមន៍ **គូ** ($\\cosh(-x) = \\cosh x$), តម្លៃអប្បបរមា $\\cosh 0 = 1$, ក្រាបរាង **ខ្សែកោងច្រវាក់ (Catenary)**",
+            "**តង់សង់អ៊ីពែបូលីក ($\\tanh x$)**៖ ស្ថិតក្នុង $(-1, 1)$ មានអាស៊ីមតូតដេក $y = \\pm 1$",
+            "**អនុគមន៍ចម្រាស**៖ $\\operatorname{csch} x = \\frac{1}{\\sinh x}$, $\\operatorname{sech} x = \\frac{1}{\\cosh x}$, $\\coth x = \\frac{\\cosh x}{\\sinh x}$"
+          ],
+          "teacherNotes": "ហេតុអ្វីឈ្មោះ «អ៊ីពែបូលីក»? ព្រោះចំណុច (cosh t, sinh t) ស្ថិតលើអ៊ីពែបូលឯកតា x² - y² = 1 ដូច (cos t, sin t) ស្ថិតលើរង្វង់ x² + y² = 1!",
+          "visualGraph": {
+            "preset": "hyperbolic-functions",
+            "captionKh": "រំកិល x₀ ដើម្បីមើលក្រាប cosh(x), sinh(x), tanh(x) និងផ្ទៀងផ្ទាត់ cosh²(x₀) − sinh²(x₀) = 1 និងជម្រាល cosh ស្មើ sinh(x₀)"
+          }
+        },
+        {
+          "slideNumber": 15,
+          "slideType": "definition",
+          "heading": "សមភាពអ៊ីពែបូលីកគ្រឹះ (Hyperbolic Identities)",
+          "formulaBox": "$$\\cosh^2 x - \\sinh^2 x = 1 \\qquad | \\qquad 1 - \\tanh^2 x = \\operatorname{sech}^2 x$$",
+          "bullets": [
+            "**សមភាពគោល**៖ $\\cosh^2 x - \\sinh^2 x = \\left(\\frac{e^x+e^{-x}}{2}\\right)^2 - \\left(\\frac{e^x-e^{-x}}{2}\\right)^2 = 1$",
+            "**បំបែកពីសមភាពគោល** (ចែកនឹង $\\cosh^2 x$ និង $\\sinh^2 x$)៖\n$1 - \\tanh^2 x = \\operatorname{sech}^2 x$ និង $\\coth^2 x - 1 = \\operatorname{csch}^2 x$",
+            "**រូបមន្តផលបូក និងមុំទ្វេ**៖\n• $\\sinh(x + y) = \\sinh x \\cosh y + \\cosh x \\sinh y$\n• $\\cosh(x + y) = \\cosh x \\cosh y + \\sinh x \\sinh y$ *(សញ្ញាបូក!)*\n• $\\sinh(2x) = 2\\sinh x \\cosh x$, $\\cosh(2x) = \\cosh^2 x + \\sinh^2 x$"
+          ],
+          "teacherNotes": "វិធាន Osborn៖ ប្តូរពីរូបមន្តត្រីកោណមាត្រទៅអ៊ីពែបូលីក ដោយប្តូរសញ្ញាគ្រប់តួដែលមានផលគុណ (ឬស្វ័យគុណគូ) នៃ sin×sin!"
+        },
+        {
+          "slideNumber": 16,
+          "slideType": "definition",
+          "heading": "រូបមន្តដេរីវេនៃអនុគមន៍អ៊ីពែបូលីកទាំង ៦",
+          "formulaBox": "$$(\\sinh x)' = \\cosh x \\qquad | \\qquad (\\cosh x)' = \\sinh x \\qquad | \\qquad (\\tanh x)' = \\operatorname{sech}^2 x$$",
+          "bullets": [
+            "**សង្កេតសញ្ញា!** $(\\cosh x)' = +\\sinh x$ (**គ្មានសញ្ញាដកទេ** ខុសពី $(\\cos x)' = -\\sin x$!)",
+            "**សម្រាយបញ្ជាក់**៖ $\\frac{d}{dx}(\\cosh x) = \\frac{d}{dx}\\left(\\frac{e^x + e^{-x}}{2}\\right) = \\frac{e^x - e^{-x}}{2} = \\sinh x$",
+            "**៣ រូបមន្តដែលសល់ (សុទ្ធតែមានសញ្ញាដក)**៖\n• $(\\operatorname{csch} x)' = -\\operatorname{csch} x \\coth x$\n• $(\\operatorname{sech} x)' = -\\operatorname{sech} x \\tanh x$\n• $(\\coth x)' = -\\operatorname{csch}^2 x$"
+          ],
+          "teacherNotes": "វិធីចងចាំ៖ ៣ អនុគមន៍ដើម (sinh, cosh, tanh) ដេរីវេមានសញ្ញាបូក (+); ៣ អនុគមន៍ច្រាស (csch, sech, coth) ដេរីវេមានសញ្ញាដក (−)!"
+        },
+        {
+          "slideNumber": 17,
+          "slideType": "definition",
+          "heading": "អនុគមន៍អ៊ីពែបូលីកច្រាស (Inverse Hyperbolic Functions)",
+          "formulaBox": "$$\\frac{d}{dx}(\\sinh^{-1} x) = \\frac{1}{\\sqrt{1 + x^2}} \\quad | \\quad \\frac{d}{dx}(\\cosh^{-1} x) = \\frac{1}{\\sqrt{x^2 - 1}} \\quad | \\quad \\frac{d}{dx}(\\tanh^{-1} x) = \\frac{1}{1 - x^2}$$",
+          "bullets": [
+            "ដោយសារអនុគមន៍អ៊ីពែបូលីកបង្កើតពី $e^x$ អនុគមន៍ច្រាសរបស់វាអាចសរសេរជា **លោការីត** ពិតប្រាកដ៖",
+            "$\\sinh^{-1} x = \\ln\\left(x + \\sqrt{x^2 + 1}\\right) \\quad (x \\in \\mathbb{R})$",
+            "$\\cosh^{-1} x = \\ln\\left(x + \\sqrt{x^2 - 1}\\right) \\quad (x \\ge 1)$",
+            "$\\tanh^{-1} x = \\frac{1}{2}\\ln\\left(\\frac{1 + x}{1 - x}\\right) \\quad (|x| < 1)$"
+          ],
+          "teacherNotes": "រូបមន្តដេរីវេទាំង ៣ នេះនឹងក្លាយជារូបមន្តអាំងតេក្រាលដ៏សំខាន់ក្នុងមេរៀនទី ៧ (ជំនួសអ៊ីពែបូលីក)។"
+        },
+        {
+          "slideNumber": 18,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៥៖ ដេរីវេអ៊ីពែបូលីក និងខ្សែកោងច្រវាក់ (Catenary)",
+          "formulaBox": "$$y = a\\cosh\\left(\\frac{x}{a}\\right) \\implies \\frac{d^2y}{dx^2} = \\frac{1}{a}\\cosh\\left(\\frac{x}{a}\\right) = \\frac{1}{a}\\sqrt{1 + (y')^2}$$",
+          "bullets": [
+            "**ក) $f(x) = \\cosh(\\sqrt{x})$**៖ $f'(x) = \\sinh(\\sqrt{x}) \\cdot \\frac{1}{2\\sqrt{x}} = \\frac{\\sinh(\\sqrt{x})}{2\\sqrt{x}}$",
+            "**ខ) $g(x) = \\ln(\\cosh x)$**៖ $g'(x) = \\frac{\\sinh x}{\\cosh x} = \\tanh x$",
+            "**គ) $h(x) = \\sinh^{-1}(\\tan x)$** ($-\\frac{\\pi}{2} < x < \\frac{\\pi}{2}$)៖\n$h'(x) = \\frac{\\sec^2 x}{\\sqrt{1 + \\tan^2 x}} = \\frac{\\sec^2 x}{\\sec x} = \\sec x$"
+          ],
+          "teacherNotes": "លទ្ធផល (គ) គួរឱ្យចាប់អារម្មណ៍ណាស់៖ ដេរីវេនៃ sinh⁻¹(tan x) ស្មើ sec x — នេះជាវិធីមួយទៀតដើម្បីរក ∫sec(x)dx!"
+        },
+        {
+          "slideNumber": 19,
+          "slideType": "practice",
+          "heading": "លំហាត់អនុវត្តរហ័សក្នុងថ្នាក់",
+          "bullets": [
+            "**១)** គណនាដេរីវេនៃ $f(x) = 3^{2x} + \\log_5(x^2 + 1)$",
+            "**២)** ប្រើ Logarithmic Differentiation ដើម្បីរក $y'$ ចំពោះ $y = x^{\\cos x}$ ($x > 0$)",
+            "**៣)** គណនាដេរីវេនៃ $g(x) = x\\sinh x - \\cosh x$ និង $h(x) = \\tanh^{-1}(\\sin x)$"
+          ],
+          "practiceAnswer": "១) $f'(x) = 2 \\cdot 3^{2x}\\ln 3 + \\frac{2x}{(x^2+1)\\ln 5}$  |  ២) $y' = x^{\\cos x}\\left(-\\sin x\\ln x + \\frac{\\cos x}{x}\\right)$  |  ៣) $g'(x) = x\\cosh x$ និង $h'(x) = \\sec x$ ($|x| < \\frac{\\pi}{2}$)",
+          "teacherNotes": "ទុកពេល ៣–៤ នាទីឱ្យសិស្សគិត មុនបើកចម្លើយផ្ទៀងផ្ទាត់។"
+        },
+        {
+          "slideNumber": 20,
+          "slideType": "summary",
+          "heading": "សេចក្តីសង្ខេបខ្លឹមសារ ៣.៥",
+          "formulaBox": "$$(e^u)' = u'e^u \\quad | \\quad (\\ln|u|)' = \\frac{u'}{u} \\quad | \\quad (\\sinh u)' = u'\\cosh u \\quad | \\quad (\\cosh u)' = u'\\sinh u$$",
+          "bullets": [
+            "**អ៊ិចស្ប៉ូណង់ស្យែល**៖ $(e^x)' = e^x$ និង $(a^x)' = a^x \\ln a$",
+            "**លោការីត**៖ $(\\ln|x|)' = \\frac{1}{x}$ និង $(\\log_a|x|)' = \\frac{1}{x\\ln a}$ — តែងបំបែក $\\ln$ មុនដេរីវេ!",
+            "**Logarithmic Differentiation**៖ ប្រើសម្រាប់ $f(x)^{g(x)}$ និងផលគុណ/ផលចែកស្មុគស្មាញ",
+            "**កំណើន/ដំណយចុះ**៖ $\\frac{dy}{dt} = ky \\iff y(t) = y_0 e^{kt}$ ($T_{1/2} = \\frac{\\ln 2}{|k|}$)",
+            "**អ៊ីពែបូលីក**៖ $\\cosh^2 x - \\sinh^2 x = 1$, $(\\cosh x)' = +\\sinh x$, និង $(\\sinh^{-1} x)' = \\frac{1}{\\sqrt{1+x^2}}$"
+          ],
+          "teacherNotes": "ជាមួយចំណុច ៣.៥ នេះ សិស្សមានរូបមន្តដេរីវេពេញលេញ ១០០% នៃ Calculus I ដើម្បីឈានទៅមេរៀនទី ៤ (អនុវត្តន៍នៃដេរីវេ)។"
+        }
+      ],
+      "detailedReading": {
+        "introduction": "នៅក្នុងចំណុច ៣.២ និង ៣.៣ យើងបានសិក្សាដេរីវេនៃអនុគមន៍ពហុធា សនិទាន ត្រីកោណមាត្រ និងត្រីកោណមាត្រច្រាស។ ចំណុច **៣.៥** នេះបំពេញប្រព័ន្ធរូបមន្តដេរីវេនៃអនុគមន៍អពិជគណិត (Transcendental Functions) ដែលសំខាន់បំផុតក្នុងវិទ្យាសាស្ត្រ និងវិស្វកម្ម៖ **អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល ($e^x, a^x$)**, **អនុគមន៍លោការីត ($\\ln x, \\log_a x$)**, **ការរកដេរីវេដោយប្រើលោការីត (Logarithmic Differentiation)**, **គំរូកំណើន និងដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល** និង **អនុគមន៍អ៊ីពែបូលីក ($\\sinh, \\cosh, \\tanh$)**។",
+        "sections": [
+          {
+            "subHeading": "៣.៥.១ ដេរីវេនៃអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល ($e^x$ និង $a^x$)",
+            "content": "**១. ប្រភពនៃចំនួន Euler $e$ តាមរយៈដេរីវេ**\n\nពិនិត្យអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល $f(x) = a^x$ ដែល $a > 0$ និង $a \\neq 1$។ តាមនិយមន័យដេរីវេ៖\n$$f'(x) = \\lim_{h \\to 0} \\frac{a^{x+h} - a^x}{h} = \\lim_{h \\to 0} \\frac{a^x(a^h - 1)}{h} = a^x \\lim_{h \\to 0} \\frac{a^h - 1}{h}$$\nដោយសារ $f'(0) = \\lim_{h \\to 0} \\frac{a^h - 1}{h}$ គឺជាមេគុណប្រាប់ទិសនៃបន្ទាត់ប៉ះនឹងក្រាប $y = a^x$ ត្រង់ $(0, 1)$ យើងបានលក្ខណៈអស្ចារ្យមួយ៖ **ដេរីវេនៃ $a^x$ សមាមាត្រនឹងខ្លួនវាផ្ទាល់** $f'(x) = f'(0)\\,a^x$។\n\nគណិតវិទូកំណត់ **ចំនួន $e \\approx 2.718281828\\ldots$** ជាគោលតែមួយគត់ដែលធ្វើឱ្យបន្ទាត់ប៉ះត្រង់ $(0, 1)$ មានមេគុណប្រាប់ទិសស្មើ $1$ ពោលគឺ៖\n$$\\lim_{h \\to 0} \\frac{e^h - 1}{h} = 1$$\n\n**២. ទ្រឹស្តីបទដេរីវេអ៊ិចស្ប៉ូណង់ស្យែល**\n\nចំពោះគ្រប់ $x \\in \\mathbb{R}$ និងគោល $a > 0, a \\neq 1$៖\n$$\\frac{d}{dx}(e^x) = e^x \\qquad \\text{និង} \\qquad \\frac{d}{dx}(a^x) = a^x \\ln a$$\n\n*សម្រាយបញ្ជាក់សម្រាប់ $a^x$*៖ ដោយសារ $a = e^{\\ln a}$ យើងសរសេរ $a^x = (e^{\\ln a})^x = e^{x\\ln a}$។ អនុវត្តច្បាប់បណ្តាក់ជាមួយ $u = x\\ln a$៖\n$$\\frac{d}{dx}(a^x) = \\frac{d}{dx}\\left(e^{x\\ln a}\\right) = e^{x\\ln a} \\cdot \\frac{d}{dx}(x\\ln a) = a^x \\ln a$$\n\n**៣. រូបមន្តបណ្តាក់ (Chain Rule)**\n\nបើ $u = u(x)$ មានដេរីវេលើចន្លោះ $I$ នោះ៖\n• $\\left(e^{u(x)}\\right)' = u'(x)\\,e^{u(x)}$\n• $\\left(a^{u(x)}\\right)' = u'(x)\\,a^{u(x)}\\ln a$\n\n**ប្រយ័ត្ន**៖ ហាមប្រើវិធានស្វ័យគុណ $(x^n)' = nx^{n-1}$ លើ $e^x$ ឬ $a^x$ (ឧ. $(e^x)' \\neq x e^{x-1}$) ព្រោះអថេរ $x$ ស្ថិតនៅលើ **និទស្សន្ត** មិនមែននៅគោលទេ!",
+            "visualGraph": {
+              "preset": "exp-base-tangent",
+              "captionKh": "ក្រាបអន្តរកម្ម y = aˣ និងបន្ទាត់ប៉ះត្រង់ (0, 1)៖ មានតែគោល a = e ប៉ុណ្ណោះដែលផ្តល់មេគុណប្រាប់ទិស f'(0) = 1"
+            },
+            "examples": [
+              {
+                "id": "ex-3-5-1-1",
+                "difficulty": "Easy",
+                "problem": "គណនាដេរីវេនៃអនុគមន៍ $f(x) = e^{x^2 - 4x}$ និង $g(x) = 5^{3x+1}$។",
+                "steps": [
+                  "**ចំពោះ $f(x) = e^{x^2 - 4x}$**៖ តាង $u = x^2 - 4x \\implies u' = 2x - 4$។ អនុវត្ត $(e^u)' = u'e^u$៖\n$$f'(x) = (2x - 4)e^{x^2 - 4x}$$",
+                  "**ចំពោះ $g(x) = 5^{3x+1}$**៖ គោល $a = 5$ និង $u = 3x + 1 \\implies u' = 3$។ អនុវត្ត $(a^u)' = u' a^u \\ln a$៖\n$$g'(x) = 3 \\cdot 5^{3x+1}\\ln 5$$"
+                ],
+                "finalAnswer": "$f'(x) = (2x - 4)e^{x^2 - 4x}$ និង $g'(x) = 3 \\cdot 5^{3x+1}\\ln 5$"
+              },
+              {
+                "id": "ex-3-5-1-2",
+                "difficulty": "Medium",
+                "problem": "រកសមីការបន្ទាត់ប៉ះនឹងខ្សែកោង $y = (x + 1)e^{-x}$ ត្រង់ចំណុចដែលមានអាប់ស៊ីស $x = 0$។",
+                "steps": [
+                  "**ជំហាន ១ (កូអរដោនេចំណុចប៉ះ)**៖ ត្រង់ $x = 0$, $y(0) = (0 + 1)e^0 = 1 \\implies M(0, 1)$។",
+                  "**ជំហាន ២ (គណនាដេរីវេ)**៖ ប្រើវិធានដេរីវេនៃផលគុណ៖\n$$y' = (1)e^{-x} + (x + 1)(-e^{-x}) = -x e^{-x}$$",
+                  "**ជំហាន ៣ (មេគុណប្រាប់ទិស និងបន្ទាត់ប៉ះ)**៖ $y'(0) = 0$។ ដូច្នេះបន្ទាត់ប៉ះជាបន្ទាត់ដេក៖\n$$y = 1 + 0(x - 0) \\iff y = 1$$"
+                ],
+                "finalAnswer": "បន្ទាត់ប៉ះត្រង់ $(0, 1)$ គឺ $y = 1$ (បន្ទាត់ប៉ះដេក)"
+              }
+            ]
+          },
+          {
+            "subHeading": "៣.៥.២ ដេរីវេនៃអនុគមន៍លោការីត ($\\ln x$, $\\ln|x|$ និង $\\log_a x$)",
+            "content": "**១. ទ្រឹស្តីបទដេរីវេនៃលោការីត**\n\nដោយសារ $y = \\ln x$ ($x > 0$) ជាអនុគមន៍ច្រាសនៃ $e^y = x$ យើងដេរីវេអាំព្លីស៊ីតធៀបនឹង $x$៖\n$$\\frac{d}{dx}(e^y) = \\frac{d}{dx}(x) \\implies e^y \\frac{dy}{dx} = 1 \\implies \\frac{dy}{dx} = \\frac{1}{e^y} = \\frac{1}{x}$$\n\nសម្រាប់លោការីតគោលទូទៅ $a > 0, a \\neq 1$ ប្រើរូបមន្តប្តូរគោល $\\log_a x = \\frac{\\ln x}{\\ln a}$៖\n$$\\frac{d}{dx}(\\log_a x) = \\frac{1}{\\ln a} \\cdot \\frac{d}{dx}(\\ln x) = \\frac{1}{x \\ln a}$$\n\n**២. ករណីតម្លៃដាច់ខាត $\\ln|x|$ ($x \\neq 0$)**\n\n• បើ $x > 0$៖ $|x| = x \\implies (\\ln|x|)' = (\\ln x)' = \\frac{1}{x}$\n• បើ $x < 0$៖ $|x| = -x > 0 \\implies (\\ln|x|)' = (\\ln(-x))' = \\frac{-1}{-x} = \\frac{1}{x}$\n\nដូច្នេះ ចំពោះគ្រប់ $x \\neq 0$៖\n$$\\frac{d}{dx}\\big(\\ln|x|\\big) = \\frac{1}{x} \\qquad \\text{និង} \\qquad \\frac{d}{dx}\\big(\\ln|u(x)|\\big) = \\frac{u'(x)}{u(x)}$$\n\n**៣. យុទ្ធសាស្ត្របំបែកលោការីតមុនដេរីវេ**\n\nមុននឹងដេរីវេកន្សោមលោការីតស្មុគស្មាញ ត្រូវបំបែកផលគុណ ផលចែក និងស្វ័យគុណសិនដោយប្រើ $\\ln(AB) = \\ln A + \\ln B$, $\\ln(A/B) = \\ln A - \\ln B$, និង $\\ln(A^r) = r\\ln A$ ដើម្បីជៀសវាង Quotient Rule ដ៏វែងអន្លាយ។",
+            "visualGraph": {
+              "preset": "exp-log-inverse",
+              "captionKh": "ទំនាក់ទំនងអនុគមន៍ច្រាសរវាង y = eˣ និង y = ln(x) ឆ្លុះគ្នាតាមបន្ទាត់ y = x"
+            },
+            "examples": [
+              {
+                "id": "ex-3-5-2-1",
+                "difficulty": "Easy",
+                "problem": "គណនាដេរីវេនៃ $f(x) = \\ln(x^3 + 2x + 5)$ និង $g(x) = \\log_{10}(\\cos x)$ ($\\cos x > 0$)។",
+                "steps": [
+                  "**ចំពោះ $f(x)$**៖ ប្រើ $(\\ln u)' = \\frac{u'}{u}$ ដោយ $u = x^3 + 2x + 5$៖\n$$f'(x) = \\frac{3x^2 + 2}{x^3 + 2x + 5}$$",
+                  "**ចំពោះ $g(x)$**៖ ប្រើ $(\\log_a u)' = \\frac{u'}{u\\ln a}$ ដោយ $a = 10$ និង $u = \\cos x$៖\n$$g'(x) = \\frac{-\\sin x}{(\\cos x)\\ln 10} = -\\frac{\\tan x}{\\ln 10}$$"
+                ],
+                "finalAnswer": "$f'(x) = \\frac{3x^2 + 2}{x^3 + 2x + 5}$ និង $g'(x) = -\\frac{\\tan x}{\\ln 10}$"
+              },
+              {
+                "id": "ex-3-5-2-2",
+                "difficulty": "Medium",
+                "problem": "គណនាដេរីវេនៃ $y = \\ln\\left(\\frac{e^{2x}\\sqrt[3]{x^2 + 1}}{(3x - 1)^5}\\right)$។",
+                "steps": [
+                  "**ជំហាន ១ (បំបែកលោការីត)**៖\n$$y = \\ln(e^{2x}) + \\frac{1}{3}\\ln(x^2 + 1) - 5\\ln(3x - 1) = 2x + \\frac{1}{3}\\ln(x^2 + 1) - 5\\ln(3x - 1)$$",
+                  "**ជំហាន ២ (ដេរីវេតាមតួ)**៖\n$$y' = 2 + \\frac{1}{3}\\cdot\\frac{2x}{x^2 + 1} - 5\\cdot\\frac{3}{3x - 1} = 2 + \\frac{2x}{3(x^2 + 1)} - \\frac{15}{3x - 1}$$"
+                ],
+                "finalAnswer": "$y' = 2 + \\frac{2x}{3(x^2 + 1)} - \\frac{15}{3x - 1}$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៣.៥.៣ ការរកដេរីវេដោយប្រើលោការីត (Logarithmic Differentiation)",
+            "content": "**១. និយមន័យ និងការប្រើប្រាស់**\n\n**ការរកដេរីវេដោយប្រើលោការីត** គឺជាបច្ចេកទេសបំពាក់ $\\ln$ លើអង្គទាំងពីរនៃសមីការ $y = F(x)$ មុនពេលដេរីវេ។ វាមានប្រយោជន៍ពិសេសក្នុងករណី ២ ធំៗ៖\n• **ករណីទី ១ (ចាំបាច់)**៖ អនុគមន៍ដែលមានអថេរទាំងនៅគោល និងនៅនិទស្សន្ត $y = f(x)^{g(x)}$ ដូចជា $x^x, (\\sin x)^x, (1 + 1/x)^x$។\n• **ករណីទី ២ (សម្រួលការគណនា)**៖ អនុគមន៍ដែលជាផលគុណ ផលចែក និងឫសច្រើនជាន់ ដូចជា $y = \\frac{x^{3/4}\\sqrt{x^2+1}}{(3x+2)^5}$។\n\n**២. ក្បួន ៤ ជំហាន**\n\n1. បំពាក់លោការីតនេពែរលើអង្គទាំងពីរ៖ $\\ln|y| = \\ln|F(x)|$។\n2. ប្រើលក្ខណៈលោការីតដើម្បីបំបែកផលគុណ/ផលចែក និងទម្លាក់ស្វ័យគុណចុះក្រោម។\n3. ដេរីវេអាំព្លីស៊ីតធៀបនឹង $x$៖ អង្គឆ្វេងតែងតែក្លាយជា $\\frac{y'}{y}$។\n4. គុណអង្គទាំងពីរនឹង $y$ រួចជំនួសកន្សោមដើម $F(x)$ ជំនួស $y$ វិញ។\n\n**វិធីជំនួសសម្រាប់ $f(x)^{g(x)}$**៖ អាចបម្លែង $f(x)^{g(x)} = e^{g(x)\\ln f(x)}$ រួចប្រើច្បាប់បណ្តាក់ $(e^u)' = u'e^u$ ដោយផ្ទាល់។",
+            "examples": [
+              {
+                "id": "ex-3-5-3-1",
+                "difficulty": "Medium",
+                "problem": "គណនាដេរីវេនៃ $y = x^{\\sqrt{x}}$ ចំពោះ $x > 0$។",
+                "steps": [
+                  "**ជំហាន ១–២**៖ បំពាក់ $\\ln$ លើអង្គទាំងពីរ៖\n$$\\ln y = \\sqrt{x}\\,\\ln x$$",
+                  "**ជំហាន ៣ (ដេរីវេធៀបនឹង $x$)**៖ ប្រើវិធានដេរីវេនៃផលគុណលើអង្គស្តាំ៖\n$$\\frac{y'}{y} = \\frac{1}{2\\sqrt{x}}\\ln x + \\sqrt{x}\\cdot\\frac{1}{x} = \\frac{\\ln x + 2}{2\\sqrt{x}}$$",
+                  "**ជំហាន ៤ (គុណនឹង $y$)**៖\n$$y' = x^{\\sqrt{x}}\\cdot\\frac{\\ln x + 2}{2\\sqrt{x}}$$"
+                ],
+                "finalAnswer": "$y' = \\frac{x^{\\sqrt{x}}(\\ln x + 2)}{2\\sqrt{x}}$"
+              },
+              {
+                "id": "ex-3-5-3-2",
+                "difficulty": "Hard",
+                "problem": "ប្រើការរកដេរីវេដោយប្រើលោការីត ដើម្បីរក $y'$ ចំពោះ $y = \\frac{x^{3/4}\\sqrt{x^2 + 1}}{(3x + 2)^5}$ ($x > 0$)។",
+                "steps": [
+                  "**ជំហាន ១–២**៖ បំពាក់ $\\ln$ រួចបំបែក៖\n$$\\ln y = \\frac{3}{4}\\ln x + \\frac{1}{2}\\ln(x^2 + 1) - 5\\ln(3x + 2)$$",
+                  "**ជំហាន ៣ (ដេរីវេអាំព្លីស៊ីត)**៖\n$$\\frac{y'}{y} = \\frac{3}{4x} + \\frac{x}{x^2 + 1} - \\frac{15}{3x + 2}$$",
+                  "**ជំហាន ៤ (គុណនឹង $y$)**៖\n$$y' = \\frac{x^{3/4}\\sqrt{x^2 + 1}}{(3x + 2)^5}\\left(\\frac{3}{4x} + \\frac{x}{x^2 + 1} - \\frac{15}{3x + 2}\\right)$$"
+                ],
+                "finalAnswer": "$y' = \\frac{x^{3/4}\\sqrt{x^2 + 1}}{(3x + 2)^5}\\left(\\frac{3}{4x} + \\frac{x}{x^2 + 1} - \\frac{15}{3x + 2}\\right)$"
+              }
+            ]
+          },
+          {
+            "subHeading": "៣.៥.៤ កំណើន និងដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល (Exponential Growth & Decay)",
+            "content": "**១. ច្បាប់កំណើន និងដំណយចុះធម្មជាតិ**\n\nក្នុងជីវវិទ្យា រូបវិទ្យា គីមីវិទ្យា និងសេដ្ឋកិច្ច បាតុភូតជាច្រើនមានអត្រាបម្រែបម្រួលសមាមាត្រផ្ទាល់នឹងបរិមាណបច្ចុប្បន្នរបស់វា៖\n$$\\frac{dy}{dt} = k y$$\n\n**ទ្រឹស្តីបទ**៖ ចម្លើយតែមួយគត់នៃសមីការ $\\frac{dy}{dt} = ky$ ជាមួយលក្ខខណ្ឌដើម $y(0) = y_0$ គឺ៖\n$$y(t) = y_0 e^{kt}$$\n*សម្រាយបញ្ជាក់ភាពតែមួយគត់*៖ ពិនិត្យអនុគមន៍ $g(t) = y(t)e^{-kt}$។ ដេរីវេវា៖ $g'(t) = y'(t)e^{-kt} - ky(t)e^{-kt} = (y' - ky)e^{-kt} = 0$។ ដូច្នេះ $g(t) = C = g(0) = y_0 \\implies y(t) = y_0 e^{kt}$។\n\n**២. ពេលទ្វេដង ($T_2$) និងពេលពាក់កណ្តាលជីវិត ($T_{1/2}$)**\n\n• បើ $k > 0$ (**កំណើន**)៖ រយៈពេលដែលបរិមាណកើនទ្វេដង ($y = 2y_0$) គឺ $T_2 = \\frac{\\ln 2}{k}$ (មិនអាស្រ័យលើ $y_0$ ទេ!)។\n• បើ $k < 0$ (**ការបំបែកវិទ្យុសកម្ម**)៖ រយៈពេលដែលបរិមាណថយសល់ពាក់កណ្តាល ($y = \\frac{1}{2}y_0$) គឺ $T_{1/2} = \\frac{\\ln 2}{|k|}$។\n\n**៣. ច្បាប់ចុះត្រជាក់របស់ Newton (Newton's Law of Cooling)**\n\nសីតុណ្ហភាព $T(t)$ នៃវត្ថុមួយក្នុងបរិស្ថានសីតុណ្ហភាពថេរ $T_s$ គោរពតាម៖\n$$\\frac{dT}{dt} = k(T - T_s) \\implies T(t) = T_s + (T_0 - T_s)e^{kt} \\qquad (k < 0)$$",
+            "visualGraph": {
+              "preset": "exp-growth-decay",
+              "captionKh": "ពិសោធន៍អត្រា k លើគំរូ y(t) = y₀e^(kt)៖ សង្កេតពេលពាក់កណ្តាលជីវិត T₁/₂ (k < 0) និងពេលទ្វេដង T₂ (k > 0)"
+            },
+            "examples": [
+              {
+                "id": "ex-3-5-4-1",
+                "difficulty": "Easy",
+                "problem": "បណ្តុំបាក់តេរីមួយចាប់ផ្តើមពី $500$ កោសិកា ហើយកើនឡើងដល់ $2000$ កោសិកាក្នុងរយៈពេល $3$ ម៉ោង ដោយគោរពតាមច្បាប់កំណើនអ៊ិចស្ប៉ូណង់ស្យែល។ រកចំនួនបាក់តេរីក្រោយ $5$ ម៉ោង។",
+                "steps": [
+                  "**ជំហាន ១ (សរសេរគំរូ)**៖ $P(t) = 500 e^{kt}$។",
+                  "**ជំហាន ២ (រក $k$)**៖ $P(3) = 2000 \\implies 500 e^{3k} = 2000 \\implies e^{3k} = 4 \\implies k = \\frac{\\ln 4}{3} = \\frac{2\\ln 2}{3}$។",
+                  "**ជំហាន ៣ (គណនា $P(5)$)**៖\n$$P(5) = 500 e^{\\frac{10\\ln 2}{3}} = 500 \\cdot 2^{10/3} \\approx 500 \\times 10.079 \\approx 5040\\text{ កោសិកា}$$"
+                ],
+                "finalAnswer": "$P(5) = 500 \\cdot 2^{10/3} \\approx 5040$ កោសិកា"
+              },
+              {
+                "id": "ex-3-5-4-2",
+                "difficulty": "Medium",
+                "problem": "កាហ្វេក្តៅ $95^\\circ\\text{C}$ ត្រូវបានដាក់ក្នុងបន្ទប់សីតុណ្ហភាព $25^\\circ\\text{C}$។ ក្រោយ $10$ នាទី សីតុណ្ហភាពកាហ្វេចុះមក $60^\\circ\\text{C}$។ តើត្រូវការពេលប៉ុន្មាននាទីទៀត (រាប់ពីដើម) ទើបកាហ្វេចុះមកដល់ $42.5^\\circ\\text{C}$?",
+                "steps": [
+                  "**ជំហាន ១**៖ តាមច្បាប់ចុះត្រជាក់ Newton ($T_s = 25, T_0 = 95$)៖\n$$T(t) = 25 + (95 - 25)e^{kt} = 25 + 70e^{kt}$$",
+                  "**ជំហាន ២ (រក $e^{10k}$)**៖ $T(10) = 60 \\implies 25 + 70e^{10k} = 60 \\implies e^{10k} = \\frac{35}{70} = \\frac{1}{2}$។",
+                  "**ជំហាន ៣ (រក $t$ ពេល $T = 42.5$)**៖\n$$25 + 70e^{kt} = 42.5 \\implies e^{kt} = \\frac{17.5}{70} = \\frac{1}{4} = \\left(\\frac{1}{2}\\right)^2 = e^{20k} \\implies t = 20\\text{ នាទី}$$"
+                ],
+                "finalAnswer": "$t = 20$ នាទី (ពោលគឺ ១០ នាទីបន្ថែមទៀត)"
+              }
+            ]
+          },
+          {
+            "subHeading": "៣.៥.៥ អនុគមន៍អ៊ីពែបូលីក និងអ៊ីពែបូលីកច្រាស (Hyperbolic Functions)",
+            "content": "**១. និយមន័យ និងអត្ថន័យធរណីមាត្រ**\n\nអនុគមន៍អ៊ីពែបូលីកកើតពីបន្សំស៊ីមេទ្រីនៃ $e^x$ និង $e^{-x}$៖\n$$\\sinh x = \\frac{e^x - e^{-x}}{2}, \\qquad \\cosh x = \\frac{e^x + e^{-x}}{2}, \\qquad \\tanh x = \\frac{\\sinh x}{\\cosh x} = \\frac{e^x - e^{-x}}{e^x + e^{-x}}$$\nនិងអនុគមន៍ចម្រាស៖ $\\operatorname{csch} x = \\frac{1}{\\sinh x}$, $\\operatorname{sech} x = \\frac{1}{\\cosh x}$, $\\coth x = \\frac{\\cosh x}{\\sinh x}$។\n\nចំណុច $P(\\cosh t, \\sinh t)$ ស្ថិតនៅលើអ៊ីពែបូលឯកតា $x^2 - y^2 = 1$ ព្រោះ៖\n$$\\cosh^2 t - \\sinh^2 t = 1$$\nក្នុងវិស្វកម្ម ខ្សែភ្លើង ឬច្រវាក់ឯកសណ្ឋានដែលព្យួរសេរីក្រោមទំនាញផែនដី មានរាងជាខ្សែកោង **Catenary** $y = a\\cosh(x/a)$ (មិនមែនប៉ារ៉ាបូលទេ!) ដូចខ្លោងទ្វារ Gateway Arch នៅសហរដ្ឋអាមេរិក។\n\n**២. តារាងរូបមន្តដេរីវេនៃអនុគមន៍អ៊ីពែបូលីក**\n\n• $\\frac{d}{dx}(\\sinh x) = \\cosh x$   |   $\\frac{d}{dx}(\\operatorname{csch} x) = -\\operatorname{csch} x\\coth x$\n• $\\frac{d}{dx}(\\cosh x) = \\sinh x$   |   $\\frac{d}{dx}(\\operatorname{sech} x) = -\\operatorname{sech} x\\tanh x$\n• $\\frac{d}{dx}(\\tanh x) = \\operatorname{sech}^2 x$   |   $\\frac{d}{dx}(\\coth x) = -\\operatorname{csch}^2 x$\n\n**៣. អនុគមន៍អ៊ីពែបូលីកច្រាស និងដេរីវេ**\n\n• $\\sinh^{-1} x = \\ln(x + \\sqrt{x^2 + 1}) \\implies \\frac{d}{dx}(\\sinh^{-1} x) = \\frac{1}{\\sqrt{1 + x^2}}$ ($x \\in \\mathbb{R}$)\n• $\\cosh^{-1} x = \\ln(x + \\sqrt{x^2 - 1}) \\implies \\frac{d}{dx}(\\cosh^{-1} x) = \\frac{1}{\\sqrt{x^2 - 1}}$ ($x > 1$)\n• $\\tanh^{-1} x = \\frac{1}{2}\\ln\\left(\\frac{1+x}{1-x}\\right) \\implies \\frac{d}{dx}(\\tanh^{-1} x) = \\frac{1}{1 - x^2}$ ($|x| < 1$)\n\n*សម្រាយបញ្ជាក់គំរូ*៖ តាង $y = \\sinh^{-1} x \\iff \\sinh y = x$។ ដេរីវេធៀបនឹង $x$៖\n$$\\cosh y \\frac{dy}{dx} = 1 \\implies \\frac{dy}{dx} = \\frac{1}{\\cosh y} = \\frac{1}{\\sqrt{1 + \\sinh^2 y}} = \\frac{1}{\\sqrt{1 + x^2}}$$\n(យកឫសវិជ្ជមាន ព្រោះ $\\cosh y \\ge 1 > 0$ ជានិច្ច)។",
+            "visualGraph": {
+              "preset": "hyperbolic-functions",
+              "captionKh": "ក្រាបអន្តរកម្មនៃ cosh(x), sinh(x) និង tanh(x)៖ ផ្ទៀងផ្ទាត់សមភាព cosh²(x) − sinh²(x) = 1 និងមេគុណប្រាប់ទិសបន្ទាត់ប៉ះ"
+            },
+            "examples": [
+              {
+                "id": "ex-3-5-5-1",
+                "difficulty": "Easy",
+                "problem": "គណនាដេរីវេនៃ $f(x) = \\sinh(3x^2 - 1)$ និង $g(x) = \\tanh(\\ln x)$ ($x > 0$)។",
+                "steps": [
+                  "**ចំពោះ $f(x)$**៖ ប្រើ $(\\sinh u)' = u'\\cosh u$៖\n$$f'(x) = 6x\\cosh(3x^2 - 1)$$",
+                  "**ចំពោះ $g(x)$**៖ ប្រើ $(\\tanh u)' = u'\\operatorname{sech}^2 u$៖\n$$g'(x) = \\frac{1}{x}\\operatorname{sech}^2(\\ln x)$$"
+                ],
+                "finalAnswer": "$f'(x) = 6x\\cosh(3x^2 - 1)$ និង $g'(x) = \\frac{\\operatorname{sech}^2(\\ln x)}{x}$"
+              },
+              {
+                "id": "ex-3-5-5-2",
+                "difficulty": "Medium",
+                "problem": "បង្ហាញថា $\\frac{d}{dx}\\left(\\tanh^{-1}(\\sin x)\\right) = \\sec x$ ចំពោះ $-\\frac{\\pi}{2} < x < \\frac{\\pi}{2}$។",
+                "steps": [
+                  "**ជំហាន ១ (អនុវត្តច្បាប់បណ្តាក់)**៖ ចំពោះ $|x| < \\frac{\\pi}{2}$ យើងមាន $|\\sin x| < 1$ និង $\\cos x > 0$៖\n$$\\frac{d}{dx}\\left(\\tanh^{-1}(\\sin x)\\right) = \\frac{1}{1 - \\sin^2 x} \\cdot (\\sin x)' = \\frac{\\cos x}{1 - \\sin^2 x}$$",
+                  "**ជំហាន ២ (សម្រួលដោយ $1 - \\sin^2 x = \\cos^2 x$)**៖\n$$\\frac{\\cos x}{\\cos^2 x} = \\frac{1}{\\cos x} = \\sec x$$"
+                ],
+                "finalAnswer": "$\\frac{d}{dx}\\left(\\tanh^{-1}(\\sin x)\\right) = \\sec x$"
+              }
+            ]
+          }
+        ],
+        "summary": "ចំណុច ៣.៥ បានបំពេញប្រព័ន្ធរូបមន្តដេរីវេទាំងអស់នៃអនុគមន៍អពិជគណិត៖ ដេរីវេអ៊ិចស្ប៉ូណង់ស្យែល $(e^u)' = u'e^u$ និង $(a^u)' = u'a^u\\ln a$, ដេរីវេលោការីត $(\\ln|u|)' = \\frac{u'}{u}$, ការរកដេរីវេដោយប្រើលោការីតសម្រាប់ $f(x)^{g(x)}$, គំរូកំណើន/ដំណយចុះ $y(t) = y_0 e^{kt}$ និងច្បាប់ចុះត្រជាក់ Newton, ព្រមទាំងអនុគមន៍អ៊ីពែបូលីក និងអ៊ីពែបូលីកច្រាស។"
+      },
+      "workedExamples": [
+        {
+          "id": "we-3-5-1",
+          "difficulty": "Easy",
+          "problem": "គណនាដេរីវេនៃអនុគមន៍ $f(x) = e^{-2x}\\ln(x^2 + 1)$ និង $g(x) = 4^{x^2} - \\log_2(3x)$ ($x > 0$)។",
+          "steps": [
+            "**ជំហាន ១ (គណនា $f'(x)$ ដោយប្រើ Product Rule)**៖\n$$f'(x) = \\left(e^{-2x}\\right)'\\ln(x^2 + 1) + e^{-2x}\\big(\\ln(x^2 + 1)\\big)'$$",
+            "**ជំហាន ២ (អនុវត្តច្បាប់បណ្តាក់)**៖\n$$f'(x) = -2e^{-2x}\\ln(x^2 + 1) + e^{-2x}\\cdot\\frac{2x}{x^2 + 1} = 2e^{-2x}\\left(\\frac{x}{x^2 + 1} - \\ln(x^2 + 1)\\right)$$",
+            "**ជំហាន ៣ (គណនា $g'(x)$)**៖ ប្រើ $(a^u)' = u'a^u\\ln a$ និង $(\\log_a u)' = \\frac{u'}{u\\ln a}$៖\n$$g'(x) = 2x \\cdot 4^{x^2}\\ln 4 - \\frac{3}{3x\\ln 2} = 2x \\cdot 4^{x^2}\\ln 4 - \\frac{1}{x\\ln 2}$$"
+          ],
+          "finalAnswer": "$f'(x) = 2e^{-2x}\\left(\\frac{x}{x^2 + 1} - \\ln(x^2 + 1)\\right)$ និង $g'(x) = 2x\\cdot 4^{x^2}\\ln 4 - \\frac{1}{x\\ln 2}$"
+        },
+        {
+          "id": "we-3-5-2",
+          "difficulty": "Medium",
+          "problem": "ប្រើការរកដេរីវេដោយប្រើលោការីត ដើម្បីរកសមីការបន្ទាត់ប៉ះនឹងខ្សែកោង $y = (x^2 + 1)^x$ ត្រង់ចំណុច $x = 1$។",
+          "steps": [
+            "**ជំហាន ១ (រកអ័រដោនេចំណុចប៉ះ)**៖ ត្រង់ $x = 1$, $y(1) = (1^2 + 1)^1 = 2 \\implies M(1, 2)$។",
+            "**ជំហាន ២ (បំពាក់ $\\ln$ លើអង្គទាំងពីរ)**៖\n$$\\ln y = x\\ln(x^2 + 1)$$",
+            "**ជំហាន ៣ (ដេរីវេអាំព្លីស៊ីតធៀបនឹង $x$)**៖\n$$\\frac{y'}{y} = \\ln(x^2 + 1) + x\\cdot\\frac{2x}{x^2 + 1} = \\ln(x^2 + 1) + \\frac{2x^2}{x^2 + 1}$$",
+            "**ជំហាន ៤ (ជំនួស $x = 1, y = 2$ រកមេគុណប្រាប់ទិស)**៖\n$$y'(1) = 2\\left(\\ln 2 + \\frac{2}{2}\\right) = 2\\ln 2 + 2$$",
+            "**ជំហាន ៥ (សមីការបន្ទាត់ប៉ះ)**៖\n$$y - 2 = (2\\ln 2 + 2)(x - 1) \\iff y = (2\\ln 2 + 2)x - 2\\ln 2$$"
+          ],
+          "finalAnswer": "$y = (2\\ln 2 + 2)x - 2\\ln 2$"
+        },
+        {
+          "id": "we-3-5-3",
+          "difficulty": "Hard",
+          "problem": "បង្ហាញថាអនុគមន៍ $y(x) = \\sinh^{-1}(x) = \\ln\\left(x + \\sqrt{x^2 + 1}\\right)$ ផ្ទៀងផ្ទាត់សមីការឌីផេរ៉ង់ស្យែល $(1 + x^2)y'' + x y' = 0$ ហើយរកតម្លៃ $y'(0)$ និង $y''(0)$។",
+          "steps": [
+            "**ជំហាន ១ (ផ្ទៀងផ្ទាត់ $y'(x)$ ពីទម្រង់លោការីត)**៖\n$$y'(x) = \\frac{1 + \\frac{x}{\\sqrt{x^2 + 1}}}{x + \\sqrt{x^2 + 1}} = \\frac{\\frac{\\sqrt{x^2 + 1} + x}{\\sqrt{x^2 + 1}}}{x + \\sqrt{x^2 + 1}} = \\frac{1}{\\sqrt{1 + x^2}} = (1 + x^2)^{-1/2}$$",
+            "**ជំហាន ២ (គណនាដេរីវេទី ២ $y''(x)$)**៖\n$$y''(x) = -\\frac{1}{2}(1 + x^2)^{-3/2}(2x) = \\frac{-x}{(1 + x^2)^{3/2}}$$",
+            "**ជំហាន ៣ (ជំនួសចូលសមីការឌីផេរ៉ង់ស្យែល)**៖\n$$(1 + x^2)y'' + x y' = (1 + x^2)\\cdot\\frac{-x}{(1 + x^2)^{3/2}} + x\\cdot\\frac{1}{\\sqrt{1 + x^2}} = \\frac{-x + x}{\\sqrt{1 + x^2}} = 0$$",
+            "**ជំហាន ៤ (គណនាត្រង់ $x = 0$)**៖ $y'(0) = \\frac{1}{\\sqrt{1}} = 1$ និង $y''(0) = 0$ (ចំណុចរបត់ត្រង់គល់អ័ក្ស)។"
+          ],
+          "finalAnswer": "$(1 + x^2)y'' + xy' = 0$ ពិតគ្រប់ $x \\in \\mathbb{R}$; $y'(0) = 1$, $y''(0) = 0$"
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "pe-3-5-1",
+          "type": "mcq",
+          "question": "តើដេរីវេនៃអនុគមន៍ $f(x) = 3^{x^2}$ ស្មើនឹងមួយណា?",
+          "options": [
+            "$x^2 \\cdot 3^{x^2 - 1}$",
+            "$2x \\cdot 3^{x^2}$",
+            "$2x \\cdot 3^{x^2} \\ln 3$",
+            "$\\frac{2x \\cdot 3^{x^2}}{\\ln 3}$"
+          ],
+          "correctIndex": 2,
+          "hint": "ប្រើរូបមន្ត $(a^u)' = u' \\cdot a^u \\ln a$ ដោយ $a = 3$ និង $u = x^2$។",
+          "explanation": "ដោយ $a = 3$ និង $u = x^2 \\implies u' = 2x$ យើងបាន $f'(x) = 2x \\cdot 3^{x^2}\\ln 3$។"
+        },
+        {
+          "id": "pe-3-5-2",
+          "type": "mcq",
+          "question": "គណនាដេរីវេនៃ $g(x) = \\ln\\left(\\frac{x^3}{(2x + 1)^2}\\right)$ ចំពោះ $x > 0$៖",
+          "options": [
+            "$\\frac{3}{x} - \\frac{2}{2x + 1}$",
+            "$\\frac{3}{x} - \\frac{4}{2x + 1}$",
+            "$\\frac{3}{x} + \\frac{4}{2x + 1}$",
+            "$\\frac{3x^2}{2(2x + 1)}$"
+          ],
+          "correctIndex": 1,
+          "hint": "បំបែក $g(x) = 3\\ln x - 2\\ln(2x + 1)$ មុនពេលដេរីវេ។",
+          "explanation": "$g(x) = 3\\ln x - 2\\ln(2x+1) \\implies g'(x) = \\frac{3}{x} - 2\\cdot\\frac{2}{2x+1} = \\frac{3}{x} - \\frac{4}{2x+1}$។"
+        },
+        {
+          "id": "pe-3-5-3",
+          "type": "mcq",
+          "question": "ប្រើការរកដេរីវេដោយប្រើលោការីត រក $y'$ ចំពោះ $y = x^{\\sin x}$ ($x > 0$)៖",
+          "options": [
+            "$\\sin x \\cdot x^{\\sin x - 1}$",
+            "$x^{\\sin x}(\\cos x \\ln x)$",
+            "$x^{\\sin x}\\left(\\cos x \\ln x + \\frac{\\sin x}{x}\\right)$",
+            "$x^{\\sin x}\\left(\\sin x \\ln x + \\frac{\\cos x}{x}\\right)$"
+          ],
+          "correctIndex": 2,
+          "hint": "សរសេរ $\\ln y = \\sin x \\cdot \\ln x$ រួចដេរីវេតាម Product Rule។",
+          "explanation": "$\\frac{y'}{y} = \\cos x \\ln x + \\sin x \\cdot \\frac{1}{x} \\implies y' = x^{\\sin x}\\left(\\cos x\\ln x + \\frac{\\sin x}{x}\\right)$។"
+        },
+        {
+          "id": "pe-3-5-4",
+          "type": "mcq",
+          "question": "ធាតុវិទ្យុសកម្មមួយមានម៉ាសដើម $80\\text{ g}$ និងមានពាក់កណ្តាលជីវិត $T_{1/2} = 4$ ថ្ងៃ។ តើក្រោយ $12$ ថ្ងៃ នៅសល់ម៉ាសប៉ុន្មានក្រាម?",
+          "options": [
+            "$20\\text{ g}$",
+            "$10\\text{ g}$",
+            "$5\\text{ g}$",
+            "$40\\text{ g}$"
+          ],
+          "correctIndex": 1,
+          "hint": "ប្រើ $m(t) = m_0\\left(\\frac{1}{2}\\right)^{t / T_{1/2}}$ ដោយ $t / T_{1/2} = 12 / 4 = 3$។",
+          "explanation": "ក្រោយ $12$ ថ្ងៃ គឺឆ្លងកាត់ $3$ ពាក់កណ្តាលជីវិត៖ $m(12) = 80 \\cdot \\left(\\frac{1}{2}\\right)^3 = \\frac{80}{8} = 10\\text{ g}$។"
+        },
+        {
+          "id": "pe-3-5-5",
+          "type": "mcq",
+          "question": "តើដេរីវេនៃអនុគមន៍ $f(x) = \\cosh(2x) - 2\\sinh(x)$ ស្មើនឹងមួយណា?",
+          "options": [
+            "$-2\\sinh(2x) - 2\\cosh(x)$",
+            "$2\\sinh(2x) - 2\\cosh(x)$",
+            "$\\sinh(2x) - 2\\cosh(x)$",
+            "$2\\sinh(2x) + 2\\cosh(x)$"
+          ],
+          "correctIndex": 1,
+          "hint": "ចងចាំថា $(\\cosh u)' = +u'\\sinh u$ (គ្មានសញ្ញាដកទេ!) និង $(\\sinh x)' = \\cosh x$។",
+          "explanation": "$f'(x) = 2\\sinh(2x) - 2\\cosh(x)$។"
+        },
+        {
+          "id": "pe-3-5-6",
+          "type": "mcq",
+          "question": "គណនាដេរីវេនៃ $h(x) = \\sinh^{-1}(2x)$៖",
+          "options": [
+            "$\\frac{2}{\\sqrt{1 - 4x^2}}$",
+            "$\\frac{1}{\\sqrt{1 + 4x^2}}$",
+            "$\\frac{2}{\\sqrt{1 + 4x^2}}$",
+            "$\\frac{2}{1 + 4x^2}$"
+          ],
+          "correctIndex": 2,
+          "hint": "ប្រើរូបមន្ត $(\\sinh^{-1} u)' = \\frac{u'}{\\sqrt{1 + u^2}}$ ដោយ $u = 2x$។",
+          "explanation": "ដោយ $u = 2x \\implies u' = 2$ និង $u^2 = 4x^2$ យើងបាន $h'(x) = \\frac{2}{\\sqrt{1 + 4x^2}}$។"
+        }
+      ],
+      "videos": [
+        {
+          "id": "vid-3-5-1",
+          "titleKh": "៣.៥ ដេរីវេអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល លោការីត និងអ៊ីពែបូលីក",
+          "duration": "២៨:០០",
+          "youtubeId": "",
+          "outline": [
+            "00:00 - ហេតុអ្វី (eˣ)' = eˣ និងរូបមន្តដេរីវេនៃ aˣ",
+            "06:30 - ដេរីវេនៃ ln(x), ln|x|, logₐ(x) និងល្បិចបំបែកលោការីត",
+            "12:00 - ការរកដេរីវេដោយប្រើលោការីត (Logarithmic Differentiation) សម្រាប់ xˣ និងផលគុណស្មុគស្មាញ",
+            "18:00 - គំរូកំណើន/ដំណយចុះអ៊ិចស្ប៉ូណង់ស្យែល ពាក់កណ្តាលជីវិត និងច្បាប់ចុះត្រជាក់ Newton",
+            "22:30 - អនុគមន៍អ៊ីពែបូលីក (sinh, cosh, tanh) និងអ៊ីពែបូលីកច្រាស"
+          ]
+        }
+      ]
     }
   ],
   "chapterChallenge": {
@@ -2436,7 +3004,7 @@
         "level": "challenge",
         "topicTag": "៣.៣ គ្រួសារខ្សែកោងកែងគ្នា (Orthogonal Trajectories)",
         "type": "proof",
-        "question": "ចូរស្រាយបញ្ជាក់ដោយប្រើដេរីវេអាំព្លីស៊ីតថា គ្រួសារអ៊ីពែរបូល $x^2 - y^2 = c$ ($c \\neq 0$) និង $xy = k$ ($k \\neq 0$) **កែងគ្នា** នៅគ្រប់ចំណុចប្រសព្វទាំងអស់។",
+        "question": "ចូរស្រាយបញ្ជាក់ដោយប្រើដេរីវេអាំព្លីស៊ីតថា គ្រួសារអ៊ីពែបូល $x^2 - y^2 = c$ ($c \\neq 0$) និង $xy = k$ ($k \\neq 0$) **កែងគ្នា** នៅគ្រប់ចំណុចប្រសព្វទាំងអស់។",
         "hint": "រកមេគុណប្រាប់ទិស $y'_1$ និង $y'_2$ នៃគ្រួសារខ្សែកោងទាំងពីរនៅចំណុចប្រសព្វ $(x, y)$ រួចបង្ហាញថា $y'_1 \\cdot y'_2 = -1$។",
         "steps": [
           "**ជំហាន ១ (មេគុណប្រាប់ទិសនៃ $x^2 - y^2 = c$)**៖ ដេរីវេអាំព្លីស៊ីតតាម $x$៖\n$$2x - 2yy'_1 = 0 \\implies y'_1 = \\frac{x}{y}$$\n(ដោយ $k \\neq 0$ នោះ $x \\neq 0$ និង $y \\neq 0$ នៅគ្រប់ចំណុចប្រសព្វ)។",
@@ -2463,7 +3031,7 @@
       {
         "id": "ch3-24",
         "level": "challenge",
-        "topicTag": "៣.១ + ៣.៣ លក្ខណៈពិសេសនៃអនុគមន៍អិចស្ប៉ូណង់ស្យែល",
+        "topicTag": "៣.១ + ៣.៣ លក្ខណៈពិសេសនៃអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល",
         "type": "proof",
         "question": "ឧបមាថា $f$ មានដេរីវេលើ $\\mathbb{R}$ និងផ្ទៀងផ្ទាត់ $f(x + y) = f(x)f(y)$ ចំពោះគ្រប់ $x, y \\in \\mathbb{R}$ ដោយ $f(0) = 1$ និង $f'(0) = k$។ ចូរស្រាយបញ្ជាក់តាមនិយមន័យដេរីវេថា $f'(x) = k\\,f(x)$ រួចបង្ហាញថា $f(x) = e^{kx}$។",
         "hint": "ប្រើនិយមន័យ $f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$ រួចពិនិត្យដេរីវេនៃអនុគមន៍ជំនួយ $g(x) = f(x)e^{-kx}$។",
@@ -2473,7 +3041,7 @@
           "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ ដោយ $g'(x) = 0$ លើ $\\mathbb{R}$ នោះ $g(x)$ ជាចំនួនថេរ៖\n$$g(x) = g(0) = f(0)e^0 = 1 \\implies f(x)e^{-kx} = 1 \\implies f(x) = e^{kx}$$"
         ],
         "finalAnswer": "$f'(x) = k\\,f(x)$ និង $f(x) = e^{kx}$",
-        "keyTakeaway": "សមីការអនុគមន៍ $f(x+y) = f(x)f(y)$ បូកនឹងភាពមានដេរីវេកំណត់អនុគមន៍អិចស្ប៉ូណង់ស្យែល $e^{kx}$ តែមួយគត់។"
+        "keyTakeaway": "សមីការអនុគមន៍ $f(x+y) = f(x)f(y)$ បូកនឹងភាពមានដេរីវេកំណត់អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល $e^{kx}$ តែមួយគត់។"
       }
     ]
   }

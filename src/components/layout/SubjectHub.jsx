@@ -33,6 +33,7 @@ import {
 import { APP_VERSION } from "@/lib/appConfig";
 import AuthButton from "@/components/auth/AuthButton";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import Tooltip from "@/components/common/Tooltip";
 import { useAuth } from "@/components/auth/AuthContext";
 import Footer from "@/components/layout/Footer";
 import MathText from "@/components/common/MathText";
@@ -281,29 +282,31 @@ export default function SubjectHub({ subjects = [] }) {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => openDictionary("", null)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#fdbcbc] bg-[#ffe9e8] px-2.5 py-1.5 text-xs font-bold text-[#9c0329] hover:bg-[#ffd3d2] transition cursor-pointer"
-              title="បើកបទានុក្រមគណិតវិទ្យា (ខ្មែរ • អង់គ្លេស • បារាំង)"
-            >
-              <BookA className="h-3.5 w-3.5 text-[#db073d]" />
-              <span className="hidden sm:inline">បទានុក្រម</span>
-            </button>
+            <Tooltip label="បើកបទានុក្រមគណិតវិទ្យា (ខ្មែរ • អង់គ្លេស • បារាំង)" position="bottom">
+              <button
+                type="button"
+                onClick={() => openDictionary("", null)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#fdbcbc] bg-[#ffe9e8] text-[#9c0329] hover:bg-[#ffd3d2] active:scale-95 transition-all duration-150 cursor-pointer"
+                aria-label="បើកបទានុក្រមគណិតវិទ្យា"
+              >
+                <BookA className="h-4 w-4 text-[#db073d]" />
+              </button>
+            </Tooltip>
             <span className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-[#fdbcbc] bg-[#ffe9e8] px-3 py-1 text-xs font-bold text-[#9c0329]">
               <Sparkles className="h-3.5 w-3.5 text-[#db073d]" />
               បណ្ណាល័យសៀវភៅ ({subjects.length} មុខវិជ្ជា)
             </span>
             <ThemeToggle />
             {isAdmin && (
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1 rounded-xl border border-[#fdbcbc] bg-[#ffe9e8] px-2.5 py-1.5 text-xs font-bold text-[#9c0329] hover:bg-[#ffd3d2] transition"
-                title="ផ្ទាំងគ្រប់គ្រង Admin"
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Admin</span>
-              </Link>
+              <Tooltip label="ផ្ទាំងគ្រប់គ្រង Admin" position="bottom">
+                <Link
+                  href="/admin"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#fdbcbc] bg-[#ffe9e8] text-[#9c0329] hover:bg-[#ffd3d2] active:scale-95 transition-all duration-150"
+                  aria-label="ផ្ទាំងគ្រប់គ្រង Admin"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                </Link>
+              </Tooltip>
             )}
             <AuthButton />
             <span className="hidden sm:inline-flex rounded-full border border-[#ffd3d2] bg-white px-2.5 py-1 text-xs font-bold text-[#620116]">
@@ -372,21 +375,26 @@ export default function SubjectHub({ subjects = [] }) {
             />
             <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
               {quickDictQuery && (
-                <button
-                  type="button"
-                  onClick={() => setQuickDictQuery("")}
-                  aria-label="លុបពាក្យស្វែងរក"
-                  className="rounded-lg p-1.5 text-[#7e021f] hover:bg-[#ffe9e8] transition cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+                <Tooltip label="លុបពាក្យស្វែងរក" position="top">
+                  <button
+                    type="button"
+                    onClick={() => setQuickDictQuery("")}
+                    aria-label="លុបពាក្យស្វែងរក"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#7e021f] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </Tooltip>
               )}
-              <button
-                type="submit"
-                className="rounded-xl bg-[#ffe9e8] dark:bg-[#db073d]/25 px-3 py-1.5 text-xs font-bold text-[#9c0329] dark:text-[#ff9eb3] hover:bg-[#ffd3d2] transition cursor-pointer"
-              >
-                ស្វែងរក
-              </button>
+              <Tooltip label="ស្វែងរកក្នុងបទានុក្រម" position="top">
+                <button
+                  type="submit"
+                  aria-label="ស្វែងរកក្នុងបទានុក្រម"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffe9e8] dark:bg-[#db073d]/25 text-[#9c0329] dark:text-[#ff9eb3] hover:bg-[#ffd3d2] active:scale-95 transition cursor-pointer"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </Tooltip>
             </div>
           </form>
 
@@ -727,14 +735,18 @@ export default function SubjectHub({ subjects = [] }) {
 
           {!isTearing ? (
             <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#ffd3d2] bg-white p-6 shadow-2xl animate-modal-pop">
-              <button
-                type="button"
-                onClick={handleClosePopup}
-                aria-label="បិទផ្ទាំង"
-                className="absolute right-4 top-4 rounded-lg p-1.5 text-[#620116] hover:bg-[#ffe9e8] transition-colors"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <div className="absolute right-4 top-4">
+                <Tooltip label="បិទផ្ទាំង" position="left">
+                  <button
+                    type="button"
+                    onClick={handleClosePopup}
+                    aria-label="បិទផ្ទាំង"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#620116] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition-colors cursor-pointer"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </Tooltip>
+              </div>
 
               <div className="flex items-center gap-3">
                 <div

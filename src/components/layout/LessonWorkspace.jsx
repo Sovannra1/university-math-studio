@@ -174,12 +174,12 @@ export default function LessonWorkspace({
       />
 
       {/* Workspace Body: Main Content (Left) + Table of Contents (Right) */}
-      <div className="flex flex-1 items-start gap-0 lg:gap-5 lg:px-6 pt-[4.5rem] sm:pt-[5.5rem]">
+      <div className="flex flex-1 items-start gap-0 lg:gap-6 lg:px-6 pt-[5.5rem] sm:pt-[6.75rem]">
         {/* Main Content Area */}
         <div className="flex flex-1 flex-col min-w-0">
-          {/* Clean 4-Tab Navigation Bar with Sliding Active Pill (hidden in Chapter Challenge mode) */}
+          {/* Clean 4-Tab Navigation Bar with Frosted Glass & Sliding Active Pill (hidden in Chapter Challenge mode) */}
           {!isChallengeMode && (
-            <div className="surface-card mx-2 sm:mx-5 lg:mx-0 mt-2 sm:mt-3 lg:mt-0 rounded-2xl px-2 sm:px-4">
+            <div className="ios-glass mx-2.5 sm:mx-5 lg:mx-0 mt-1 rounded-2xl px-2.5 sm:px-4 transition-all">
               <div className="relative flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-2 no-scrollbar snap-x">
             {pillStyle.ready && (
               <div
@@ -230,7 +230,7 @@ export default function LessonWorkspace({
           )}
 
         {/* Tab Content */}
-        <main className="flex-1 p-2.5 sm:p-5 lg:p-6 max-w-5xl w-full mx-auto overflow-x-hidden">
+        <main className="flex-1 px-2.5 pt-4 pb-6 sm:px-5 sm:pt-5 sm:pb-8 lg:px-2 lg:pt-5 lg:pb-8 max-w-5xl w-full mx-auto overflow-x-hidden">
           {!lesson ? (
             <div className="surface-card rounded-2xl p-10 sm:p-12 text-center animate-panel-enter">
               <div className="mx-auto max-w-md space-y-3">

@@ -313,7 +313,7 @@
                 "problem": "ប្រើច្បាប់ L'Hôpital និងទ្រឹស្តីបទអនុគមន៍ជាប់ដើម្បីគណនា $\\lim_{n \\to \\infty} \\frac{\\ln n}{n}$ រួចទាញរក $\\lim_{n \\to \\infty} \\sqrt[n]{n}$។",
                 "steps": [
                   "**ជំហាន ១ (គណនា $\\lim_{n \\to \\infty} \\frac{\\ln n}{n}$ តាមអនុគមន៍ភ្ជាប់ $f(x) = \\frac{\\ln x}{x}$)**៖ រាង $\\frac{\\infty}{\\infty}$៖\n$$\\lim_{x \\to +\\infty} \\frac{\\ln x}{x} \\overset{\\text{L'H}}{=} \\lim_{x \\to +\\infty} \\frac{1/x}{1} = 0 \\implies \\lim_{n \\to \\infty} \\frac{\\ln n}{n} = 0$$",
-                  "**ជំហាន ២ (សរសេរ $\\sqrt[n]{n} = n^{1/n} = e^{\\frac{\\ln n}{n}}$)**៖ ដោយអនុគមន៍អិចស្ប៉ូណង់ស្យែល $g(u) = e^u$ ជាប់ត្រង់ $u = 0$៖\n$$\\lim_{n \\to \\infty} \\sqrt[n]{n} = \\lim_{n \\to \\infty} e^{\\frac{\\ln n}{n}} = e^{\\lim_{n \\to \\infty} \\frac{\\ln n}{n}} = e^0 = 1$$"
+                  "**ជំហាន ២ (សរសេរ $\\sqrt[n]{n} = n^{1/n} = e^{\\frac{\\ln n}{n}}$)**៖ ដោយអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល $g(u) = e^u$ ជាប់ត្រង់ $u = 0$៖\n$$\\lim_{n \\to \\infty} \\sqrt[n]{n} = \\lim_{n \\to \\infty} e^{\\frac{\\ln n}{n}} = e^{\\lim_{n \\to \\infty} \\frac{\\ln n}{n}} = e^0 = 1$$"
                 ],
                 "finalAnswer": "$\\lim_{n \\to \\infty} \\frac{\\ln n}{n} = 0$ និង $\\lim_{n \\to \\infty} \\sqrt[n]{n} = 1$"
               }
@@ -397,7 +397,7 @@
           "steps": [
             "**ជំហាន ១ (ពិនិត្យអនុគមន៍ភ្ជាប់ $f(x) = \\left(1 + \\frac{3}{x}\\right)^{2x}$ រាង $1^{\\infty}$)**៖ យកលោការីតនេពែរ៖\n$$\\ln f(x) = 2x\\ln\\!\\left(1 + \\frac{3}{x}\\right) = \\frac{2\\ln\\!\\left(1 + \\frac{3}{x}\\right)}{\\frac{1}{x}}$$",
             "**ជំហាន ២ (អនុវត្តច្បាប់ L'Hôpital រាង $\\frac{0}{0}$)**៖\n$$\\lim_{x \\to +\\infty} \\ln f(x) = \\lim_{x \\to +\\infty} \\frac{2\\cdot\\frac{-3/x^2}{1 + 3/x}}{-1/x^2} = \\lim_{x \\to +\\infty} \\frac{6}{1 + 3/x} = 6$$",
-            "**ជំហាន ៣ (យកអិចស្ប៉ូណង់ស្យែលត្រឡប់វិញ)**៖\n$$\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^{2n} = e^6$$"
+            "**ជំហាន ៣ (យកអ៊ិចស្ប៉ូណង់ស្យែលត្រឡប់វិញ)**៖\n$$\\lim_{n \\to \\infty} \\left(1 + \\frac{3}{n}\\right)^{2n} = e^6$$"
           ],
           "finalAnswer": "$e^6$"
         },
@@ -454,7 +454,7 @@
           ],
           "correctIndex": 0,
           "hint": "ប្រើលំដាប់កំណើន $a^n \\ll n!$ ឬកៀប $0 < \\frac{3^n}{n!} \\le \\frac{3^3}{3!}\\cdot\\frac{3}{n}$ ចំពោះ $n \\ge 4$។",
-          "explanation": "ហ្វាក់តូរីយ៉ែល $n!$ កើនលឿនជាងអិចស្ប៉ូណង់ស្យែល $3^n$ ដាច់ឆ្ងាយ ដូច្នេះ $\\lim_{n \\to \\infty} \\frac{3^n}{n!} = 0$។"
+          "explanation": "ហ្វាក់តូរីយ៉ែល $n!$ កើនលឿនជាងអ៊ិចស្ប៉ូណង់ស្យែល $3^n$ ដាច់ឆ្ងាយ ដូច្នេះ $\\lim_{n \\to \\infty} \\frac{3^n}{n!} = 0$។"
         },
         {
           "id": "ex-9-1-p4",
@@ -1043,35 +1043,519 @@
     {
       "id": "9.3",
       "titleKh": "៩.៣ ស៊េរីឆ្លាស់ ភាពរួមដាច់ខាត តេស្តផលធៀប និងតេស្តឫស",
-      "titleEn": "Alternating Series, Ratio & Root Tests",
+      "titleEn": "Alternating Series, Absolute Convergence, Ratio & Root Tests",
       "slides": [
         {
           "slideNumber": 1,
           "slideType": "title",
-          "heading": "៩.៣ ស៊េរីឆ្លាស់ ភាពរួមដាច់ខាត តេស្តផលធៀប និងតេស្តឫស (Alternating Series, Ratio & Root Tests)",
-          "subtitle": "ខ្លឹមសារលម្អិតកំពុងរៀបចំ",
+          "heading": "៩.៣ ស៊េរីឆ្លាស់ ភាពរួមដាច់ខាត តេស្តផលធៀប និងតេស្តឫស",
+          "subtitle": "Alternating Series, Absolute Convergence, Ratio & Root Tests",
           "bullets": [
-            "តេស្តស៊េរីឆ្លាស់ (Alternating Series Test) និងដែនកំណត់លម្អៀង",
-            "ភាពរួមដាច់ខាត (Absolute Convergence) និងភាពរួមមានលក្ខខណ្ឌ",
-            "តេស្តផលធៀប (Ratio Test) និងតេស្តឫស (Root Test)"
+            "**ស៊េរីឆ្លាស់សញ្ញា (Alternating Series)** និងលក្ខណៈវិនិច្ឆ័យ Leibniz ព្រមទាំងដែនកំណត់លម្អៀង $|S - S_N| \\le b_{N+1}$",
+            "**ភាពរួមដាច់ខាត (Absolute Convergence)** និង **ភាពរួមមានលក្ខខណ្ឌ (Conditional Convergence)**",
+            "**លក្ខណៈវិនិច្ឆ័យផលធៀប (Ratio Test — d'Alembert)** និង **តេស្តឫសទី $n$ (Root Test — Cauchy)**"
           ],
-          "teacherNotes": "ចំណុច 9.3 នឹងត្រូវបានបន្ថែមពេញលេញនៅជំហានបន្ទាប់។"
+          "teacherNotes": "ចំណុច ៩.៣ បើកទ្វារទៅកាន់ស៊េរីដែលមានតួវិជ្ជមាននិងអវិជ្ជមានឆ្លាស់គ្នា ព្រមទាំងស៊េរីដែលមានហ្វាក់តូរីយ៉ែល n! និងស្វ័យគុណ n។"
+        },
+        {
+          "slideNumber": 2,
+          "slideType": "concept",
+          "heading": "តើស៊េរីឆ្លាស់សញ្ញា (Alternating Series) ជាអ្វី?",
+          "formulaBox": "$$\\sum_{n=1}^{\\infty} (-1)^{n-1} b_n = b_1 - b_2 + b_3 - b_4 + \\dots \\qquad (b_n > 0)$$",
+          "bullets": [
+            "ជាស៊េរីដែលសញ្ញានៃតួបន្តបន្ទាប់ **ឆ្លាស់គ្នា (+, −, +, −, ...)** តាមរយៈ $(-1)^{n-1}$ ឬ $(-1)^n$ ឬ $\\cos(n\\pi)$",
+            "**ឧទាហរណ៍ល្បី**៖ ស៊េរីអាម៉ូនិកឆ្លាស់ $1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots = \\ln 2$",
+            "ដោយសារតួបូកនិងតួដកទប់ទល់គ្នា ស៊េរីឆ្លាស់ងាយ **រួម** ជាងស៊េរីវិជ្ជមាន!"
+          ],
+          "teacherNotes": "បញ្ជាក់ថា b_n > 0 ជានិច្ច; សញ្ញាដកត្រូវបានញែកចេញទៅក្នុង (-1)^n ឬ (-1)^{n-1}។"
+        },
+        {
+          "slideNumber": 3,
+          "slideType": "formula",
+          "heading": "លក្ខណៈវិនិច្ឆ័យស៊េរីឆ្លាស់ (Alternating Series Test — Leibniz)",
+          "formulaBox": "$$\\text{បើ } \\begin{cases} 1)\\; b_{n+1} \\le b_n \\;(\\text{ចុះម៉ូណូតូន}) \\\\ 2)\\; \\lim_{n\\to\\infty} b_n = 0 \\end{cases} \\implies \\sum_{n=1}^{\\infty} (-1)^{n-1} b_n \\text{ រួម!}$$",
+          "bullets": [
+            "**វិធីផ្ទៀងផ្ទាត់លក្ខខណ្ឌទី ១ ($b_{n+1} \\le b_n$)**៖ បង្ហាញថា $b_{n+1} - b_n \\le 0$, ឬ $\\frac{b_{n+1}}{b_n} \\le 1$, ឬ $f'(x) \\le 0$",
+            "**ប្រយ័ត្ន**៖ បើ $\\lim_{n\\to\\infty} b_n \\ne 0$ នោះ $\\lim_{n\\to\\infty} (-1)^{n-1} b_n$ គ្មានលីមីត ⇒ ស៊េរី **រីក** តាមតេស្តភាពរីក!",
+            "លក្ខខណ្ឌចុះគ្រាន់តែពិតចាប់ពី $n \\ge N_0$ ណាមួយឡើងទៅក៏គ្រប់គ្រាន់ដែរ"
+          ],
+          "teacherNotes": "សង្កត់ធ្ងន់ថាលក្ខខណ្ឌទាំងពីរត្រូវតែផ្ទៀងផ្ទាត់។"
+        },
+        {
+          "slideNumber": 4,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍តេស្តស៊េរីឆ្លាស់៖ $\\sum_{n=1}^{\\infty} (-1)^n \\frac{n}{n^2 + 4}$",
+          "formulaBox": "$$a_n = (-1)^n b_n \\quad \\text{ដោយ} \\quad b_n = \\frac{n}{n^2 + 4} > 0$$",
+          "bullets": [
+            "ផ្ទៀងផ្ទាត់ទាំងពីរលក្ខខណ្ឌនៃតេស្ត Leibniz លើ $b_n = \\frac{n}{n^2 + 4}$"
+          ],
+          "exampleSteps": [
+            "**១) ពិនិត្យភាពចុះ**៖ តាង $f(x) = \\frac{x}{x^2 + 4}$។ គណនាដេរីវេ $f'(x) = \\frac{(x^2+4) - x(2x)}{(x^2+4)^2} = \\frac{4 - x^2}{(x^2+4)^2}$។ ចំពោះ $x \\ge 2$ យើងមាន $f'(x) \\le 0$ ⇒ $b_{n+1} \\le b_n$ ចំពោះ $n \\ge 2$។",
+            "**២) ពិនិត្យលីមីត**៖ $\\lim_{n\\to\\infty} \\frac{n}{n^2 + 4} = \\lim_{n\\to\\infty} \\frac{1/n}{1 + 4/n^2} = 0$។",
+            "**សន្និដ្ឋាន**៖ លក្ខខណ្ឌទាំង ២ ពិត ⇒ ស៊េរី $\\sum_{n=1}^{\\infty} (-1)^n \\frac{n}{n^2 + 4}$ **រួម**។"
+          ],
+          "teacherNotes": "លំហាត់នេះល្អណាស់ព្រោះភាពចុះចាប់ផ្តើមពី n ≥ 2 (មិនមែន n=1)។"
+        },
+        {
+          "slideNumber": 5,
+          "slideType": "concept",
+          "heading": "ការប៉ាន់ស្មានលម្អៀងស៊េរីឆ្លាស់ (Alternating Series Estimation)",
+          "formulaBox": "$$|R_N| = |S - S_N| \\le b_{N+1} \\qquad \\text{(សញ្ញានៃ } S - S_N \\text{ ដូចតួដំបូងដែលកាត់ចោល } a_{N+1} \\text{)}$$",
+          "bullets": [
+            "ពេល $b_n$ ចុះទៅ $0$ ផលបូកពិត $S$ ស្ថិតនៅចន្លោះ $S_N$ និង $S_{N+1}$ ជានិច្ច!",
+            "ដូច្នេះលម្អៀងនៃការកាត់យក $S_N$ **មិនលើសពីតម្លៃដាច់ខាតនៃតួបន្ទាប់ $b_{N+1}$** ឡើយ",
+            "**ឧទាហរណ៍**៖ ដើម្បីឱ្យ $\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{n!}$ មានលម្អៀង $< 0.001$ យើងដោះស្រាយ $\\frac{1}{(N+1)!} < \\frac{1}{1000} \\implies (N+1)! > 1000$ ($7! = 5040$) ⇒ $N = 6$"
+          ],
+          "teacherNotes": "រូបមន្តប៉ាន់ស្មានលម្អៀងនេះងាយជាងតេស្តអាំងតេក្រាលឆ្ងាយណាស់!"
+        },
+        {
+          "slideNumber": 6,
+          "slideType": "intuition",
+          "heading": "ក្រាបអន្តរកម្ម៖ មន្ទីរពិសោធន៍ស៊េរីឆ្លាស់ និងសំណល់ Leibniz",
+          "formulaBox": "$$S_2 < S_4 < \\dots < S < \\dots < S_3 < S_1, \\qquad |S - S_N| \\le b_{N+1}$$",
+          "bullets": [
+            "ចុចប្តូរស៊េរីឆ្លាស់ទាំង ៣៖ **ស៊េរីអាម៉ូនិកឆ្លាស់**, **ស៊េរី Leibniz ($\\pi/4$)**, និង **$\\sum (-1)^{n-1}/n^2$**",
+            "រំកិល **$N \\in [1, 14]$** ដើម្បីមើល $S_N$ យោលសងខាងលីមីត $S$ និងជួរពណ៌បៃតង $[S_N - b_{N+1}, S_N + b_{N+1}]$ រួមតូច!"
+          ],
+          "visualGraph": {
+            "preset": "alternating-series-lab",
+            "altType": "harmonic",
+            "n": 6,
+            "captionKh": "សង្កេត S_N យោលសងខាងផលបូកពិត S និងលម្អៀង |S − S_N| ≤ b_{N+1}"
+          },
+          "teacherNotes": "អាចចុចប៊ូតុងពង្រីក Pop-up នៅជ្រុងលើស្តាំនៃក្រាបដើម្បីបង្ហាញសិស្សឱ្យច្បាស់!"
+        },
+        {
+          "slideNumber": 7,
+          "slideType": "concept",
+          "heading": "ភាពរួមដាច់ខាត (Absolute) និងភាពរួមមានលក្ខខណ្ឌ (Conditional)",
+          "formulaBox": "$$\\sum |a_n| \\text{ រួម} \\implies \\sum a_n \\text{ រួម (រួមដាច់ខាត)} \\qquad | \\qquad \\sum a_n \\text{ រួម តែ } \\sum |a_n| \\text{ រីក} \\implies \\text{រួមមានលក្ខខណ្ឌ}$$",
+          "bullets": [
+            "**ភាពរួមដាច់ខាត (Absolutely Convergent)**៖ បើ $\\sum_{n=1}^{\\infty} |a_n|$ រួម នោះ $\\sum_{n=1}^{\\infty} a_n$ ក៏រួមដែរ (ខ្លាំងនិងមានស្ថិរភាព!)",
+            "**ភាពរួមមានលក្ខខណ្ឌ (Conditionally Convergent)**៖ $\\sum_{n=1}^{\\infty} a_n$ រួម ប៉ុន្តែ $\\sum_{n=1}^{\\infty} |a_n|$ រីក (ឧ. $\\sum \\frac{(-1)^{n-1}}{n}$)",
+            "**ប្រយ័ត្នការរៀបលំដាប់តួឡើងវិញ (Rearrangement)**៖ ស៊េរីរួមដាច់ខាតបូកដូរលំដាប់យ៉ាងណាក៏បានផលបូកដដែល; ចំណែកស៊េរីរួមមានលក្ខខណ្ឌអាចដូរលំដាប់ទៅជាចំនួនណាក៏បាន (ទ្រឹស្តីបទ Riemann)!"
+          ],
+          "teacherNotes": "អត្ថប្រយោជន៍មួយទៀតនៃទ្រឹស្តីបទភាពរួមដាច់ខាត៖ វាអាចវិនិច្ឆ័យស៊េរីដូច ∑ sin(n)/n² ដែលមិនមែនវិជ្ជមានសុទ្ធ និងមិនឆ្លាស់ទៀងទាត់!"
+        },
+        {
+          "slideNumber": 8,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍៖ វិនិច្ឆ័យភាពរួមដាច់ខាត vs មានលក្ខខណ្ឌ",
+          "formulaBox": "$$\\text{១) } \\sum_{n=1}^{\\infty} \\frac{\\cos(n)}{n^2 + 1} \\qquad \\text{២) } \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{\\sqrt{n}}$$",
+          "bullets": [
+            "ពិនិត្យ $\\sum |a_n|$ មុនគេជានិច្ច — បើរួម សន្និដ្ឋានភ្លាមថា **រួមដាច់ខាត**"
+          ],
+          "exampleSteps": [
+            "**១) ពិនិត្យ $\\left|\\frac{\\cos n}{n^2+1}\\right| \\le \\frac{1}{n^2+1} < \\frac{1}{n^2}$**។ ដោយ $\\sum \\frac{1}{n^2}$ រួម នោះ $\\sum \\left|\\frac{\\cos n}{n^2+1}\\right|$ រួមតាម DCT ⇒ ស៊េរីដើម **រួមដាច់ខាត** (មិនបាច់ខ្វល់ថាសញ្ញា $\\cos n$ ផ្លាស់ប្តូរយ៉ាងណាទេ!)។",
+            "**២) ពិនិត្យ $\\sum \\left|\\frac{(-1)^{n-1}}{\\sqrt{n}}\\right| = \\sum \\frac{1}{n^{1/2}}$**៖ រីក ($p = \\frac{1}{2} \\le 1$)។ ប៉ុន្តែ $b_n = \\frac{1}{\\sqrt{n}}$ ចុះទៅ $0$ ⇒ ស៊េរីដើមរួមតាម Leibniz ⇒ **រួមមានលក្ខខណ្ឌ**។"
+          ],
+          "teacherNotes": "ស៊េរី ∑ cos(n)/(n²+1) ជាឧទាហរណ៍សំខាន់បំផុតដែលបង្ហាញអំណាចនៃភាពរួមដាច់ខាត។"
+        },
+        {
+          "slideNumber": 9,
+          "slideType": "formula",
+          "heading": "លក្ខណៈវិនិច្ឆ័យផលធៀប (Ratio Test — d'Alembert)",
+          "formulaBox": "$$\\rho = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| \\quad \\implies \\quad \\begin{cases} \\rho < 1 & \\implies \\text{រួមដាច់ខាត} \\\\ \\rho > 1 \\text{ (ឬ } +\\infty\\text{)} & \\implies \\text{រីក} \\\\ \\rho = 1 & \\implies \\text{មិនអាចសន្និដ្ឋាន (សាកតេស្តផ្សេង!)} \\end{cases}$$",
+          "bullets": [
+            "**ពេលណាត្រូវប្រើ Ratio Test?** — នៅពេលតួ $a_n$ មាន **ហ្វាក់តូរីយ៉ែល ($n!$)**, **ស្វ័យគុណអ៊ិចស្ប៉ូណង់ស្យែល ($2^n, 3^n$)**, ឬ **$n^n$**",
+            "**កុំប្រើលើស៊េរី $p$ ឬប្រភាគពហុធាសុទ្ធ** ព្រោះ $\\rho$ នឹងចេញ $1$ ជានិច្ច (ខាតពេល)!",
+            "ចងចាំ៖ $(n+1)! = (n+1)\\cdot n!$ និង $a^{n+1} = a \\cdot a^n$"
+          ],
+          "teacherNotes": "Ratio Test គឺជាឧបករណ៍សំខាន់បំផុតសម្រាប់រកកាំរួមនៃស៊េរីស្វ័យគុណក្នុង ៩.៤!"
+        },
+        {
+          "slideNumber": 10,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍តេស្តផលធៀប៖ $\\sum_{n=1}^{\\infty} (-1)^n \\frac{n^2 3^n}{n!}$",
+          "formulaBox": "$$a_n = (-1)^n \\frac{n^2 3^n}{n!}$$",
+          "bullets": [
+            "មានទាំង $n!$ និង $3^n$ — តេស្តផលធៀបជាជម្រើសល្អបំផុត"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១ (សរសេរផលធៀប $\\left|\\frac{a_{n+1}}{a_n}\\right|$)**៖\n$$\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{(n+1)^2 3^{n+1}}{(n+1)!} \\cdot \\frac{n!}{n^2 3^n}$$",
+            "**ជំហាន ២ (សម្រួល $3^n$ និង $n!$)**៖ ដោយ $(n+1)! = (n+1)n!$៖\n$$\\left|\\frac{a_{n+1}}{a_n}\\right| = \\left(\\frac{n+1}{n}\\right)^2 \\cdot \\frac{3}{n+1} = 3\\left(1 + \\frac{1}{n}\\right)^2 \\cdot \\frac{1}{n+1}$$",
+            "**ជំហាន ៣ (យកលីមីតពេល $n \\to \\infty$)**៖\n$$\\rho = \\lim_{n\\to\\infty} 3\\left(1 + \\frac{1}{n}\\right)^2 \\cdot \\frac{1}{n+1} = 3(1)^2 \\cdot 0 = 0 < 1$$\n⇒ ស៊េរី **រួមដាច់ខាត**!"
+          ],
+          "teacherNotes": "សង្កេតថា (n+1)²/(n+1) = n+1 ក៏សម្រួលបានដែរ ប៉ុន្តែរក្សា (1+1/n)² ងាយមើលលីមីត។"
+        },
+        {
+          "slideNumber": 11,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍តេស្តផលធៀបដែល $\\rho > 1$ និង $\\rho = 1$",
+          "formulaBox": "$$\\text{១) } \\sum_{n=1}^{\\infty} \\frac{n^n}{n!} \\qquad \\text{២) } \\sum_{n=1}^{\\infty} \\frac{1}{n^2} \\text{ vs } \\sum_{n=1}^{\\infty} \\frac{1}{n}$$",
+          "bullets": [
+            "បង្ហាញថា Ratio Test ប្រាប់ $\\rho = e > 1$ (រីក) លើ (១) និងមិនអាចបំបែក $\\frac{1}{n^2}$ ពី $\\frac{1}{n}$ បានទេលើ (២)"
+          ],
+          "exampleSteps": [
+            "**១) $\\frac{a_{n+1}}{a_n} = \\frac{(n+1)^{n+1}}{(n+1)!} \\cdot \\frac{n!}{n^n} = \\frac{(n+1)^n}{n^n} = \\left(1 + \\frac{1}{n}\\right)^n$** ⇒ $\\rho = \\lim_{n\\to\\infty} \\left(1+\\frac{1}{n}\\right)^n = e \\approx 2.718 > 1$ ⇒ **រីក**!",
+            "**២) ចំពោះ $\\sum \\frac{1}{n^2}$**៖ $\\rho = \\lim \\frac{n^2}{(n+1)^2} = 1$ (រួម); ចំពោះ $\\sum \\frac{1}{n}$៖ $\\rho = \\lim \\frac{n}{n+1} = 1$ (រីក)។ ហេតុនេះពេល $\\rho = 1$ ត្រូវប្តូរទៅប្រើតេស្ត $p$, អាំងតេក្រាល, ឬ LCT!"
+          ],
+          "teacherNotes": "កុំភ្លេចលីមីតគ្រឹះ (1 + 1/n)^n → e ដែលរៀនក្នុង ៩.១!"
+        },
+        {
+          "slideNumber": 12,
+          "slideType": "formula",
+          "heading": "លក្ខណៈវិនិច្ឆ័យឫសទី $n$ (Root Test — Cauchy)",
+          "formulaBox": "$$\\lambda = \\lim_{n \\to \\infty} \\sqrt[n]{|a_n|} = \\lim_{n \\to \\infty} |a_n|^{1/n} \\quad \\implies \\quad \\begin{cases} \\lambda < 1 & \\implies \\text{រួមដាច់ខាត} \\\\ \\lambda > 1 \\text{ (ឬ } +\\infty\\text{)} & \\implies \\text{រីក} \\\\ \\lambda = 1 & \\implies \\text{មិនអាចសន្និដ្ឋាន} \\end{cases}$$",
+          "bullets": [
+            "**ពេលណាត្រូវប្រើ Root Test?** — នៅពេលតួ $a_n$ ទាំងមូល (ឬស្ទើរទាំងមូល) ស្ថិតនៅក្រោម **ស្វ័យគុណ $n$** ឬ **$n^2$** ដូចជា $\\left(\\frac{2n+1}{3n+5}\\right)^n$ ឬ $\\left(1 - \\frac{1}{n}\\right)^{n^2}$",
+            "**ការពិតគួរដឹង**៖ Root Test ខ្លាំងជាង Ratio Test បន្តិច (បើ Ratio Test ដោះស្រាយបាន Root Test ក៏ដោះស្រាយបានដែរ តែ Ratio Test ងាយគណនាជាងពេលមាន $n!$)"
+          ],
+          "teacherNotes": "ចងចាំថា lim n^(1/n) = 1 និង lim (c)^(1/n) = 1 (c > 0)។"
+        },
+        {
+          "slideNumber": 13,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍តេស្តឫស៖ $\\sum_{n=1}^{\\infty} \\left(\\frac{3n + 2}{5n - 1}\\right)^n$ និង $\\sum_{n=1}^{\\infty} \\left(1 - \\frac{2}{n}\\right)^{n^2}$",
+          "formulaBox": "$$\\lambda = \\lim_{n \\to \\infty} |a_n|^{1/n}$$",
+          "bullets": [
+            "ដកឫសទី $n$ ដើម្បីលុបស្វ័យគុណ $n$ ឱ្យសល់កន្សោមងាយគណនាលីមីត"
+          ],
+          "exampleSteps": [
+            "**១) $|a_n|^{1/n} = \\frac{3n + 2}{5n - 1}$** ⇒ $\\lambda = \\lim_{n\\to\\infty} \\frac{3n+2}{5n-1} = \\frac{3}{5} < 1$ ⇒ **រួមដាច់ខាត**!",
+            "**២) $|a_n|^{1/n} = \\left|1 - \\frac{2}{n}\\right|^n = \\left(1 - \\frac{2}{n}\\right)^n$** ($n \\ge 2$) ⇒ $\\lambda = \\lim_{n\\to\\infty} \\left(1 - \\frac{2}{n}\\right)^n = e^{-2} = \\frac{1}{e^2} < 1$ ⇒ **រួមដាច់ខាត**!"
+          ],
+          "teacherNotes": "លំហាត់ទី ២ បង្ហាញថា Root Test ងាយជាង Ratio Test ឆ្ងាយណាស់ពេលស្វ័យគុណជា n²!"
+        },
+        {
+          "slideNumber": 14,
+          "slideType": "warning",
+          "heading": "កំហុសញឹកញាប់ក្នុង ៩.៣",
+          "formulaBox": "$$\\text{កំហុស ១៖ } \\rho = 1 \\text{ មិនមែនមានន័យថារួម ឬរីកទេ!} \\qquad \\text{កំហុស ២៖ } \\sum a_n \\text{ រួម មិនធានាថា } \\sum |a_n| \\text{ រួមទេ!}$$",
+          "bullets": [
+            "កុំសន្និដ្ឋានថា «រួម» ឬ «រីក» ពេល Ratio/Root Test ចេញ $\\rho = 1$ (ឬ $\\lambda = 1$)",
+            "ក្នុង Leibniz Test កុំភ្លេចពិនិត្យ **ភាពចុះ ($b_{n+1} \\le b_n$)** ផង មិនមែនពិនិត្យតែ $\\lim b_n = 0$ ទេ",
+            "បើតេស្តភាពរីក $\\lim |a_n| \\ne 0$ (ឧ. $\\sum (-1)^n \\frac{n}{n+1}$) ស៊េរី **រីកភ្លាម** មិនបាច់ពិនិត្យភាពចុះទេ"
+          ],
+          "teacherNotes": "ពិនិត្យតេស្តភាពរីកមុនគេជានិច្ច សន្សំពេលវេលាបានច្រើន!"
+        },
+        {
+          "slideNumber": 15,
+          "slideType": "practice",
+          "heading": "លំហាត់អនុវត្តន៍រហ័ស #1៖ ស៊េរីឆ្លាស់ និងតេស្តផលធៀប",
+          "formulaBox": "$$\\text{ក) } \\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{1}{3n + 1} \\qquad \\text{ខ) } \\sum_{n=1}^{\\infty} \\frac{n!}{2^n}$$",
+          "bullets": [
+            "កំណត់ថាស៊េរី (ក) **រួមដាច់ខាត**, **រួមមានលក្ខខណ្ឌ**, ឬ **រីក**",
+            "កំណត់ភាពរួម ឬភាពរីកនៃស៊េរី (ខ)"
+          ],
+          "practiceAnswer": "**ក)** $b_n = \\frac{1}{3n+1}$ ចុះទៅ $0$ ⇒ រួមតាម Leibniz; ប៉ុន្តែ $\\sum \\frac{1}{3n+1}$ រីក (LCT ជាមួយ $\\frac{1}{n}$) ⇒ **រួមមានលក្ខខណ្ឌ**។  |  **ខ)** $\\rho = \\lim \\frac{n+1}{2} = +\\infty > 1 \\implies$ **រីក**។",
+          "teacherNotes": "សួរសិស្សឱ្យឆ្លើយក្នុង ២ នាទី។"
+        },
+        {
+          "slideNumber": 16,
+          "slideType": "practice",
+          "heading": "លំហាត់អនុវត្តន៍រហ័ស #2៖ តេស្តឫស និងលម្អៀង Leibniz",
+          "formulaBox": "$$\\text{ក) } \\sum_{n=1}^{\\infty} \\frac{(-1)^n n^3}{3^n} \\qquad \\text{ខ) ប្រហែល } \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^3} \\text{ ដោយ } N = 4$$",
+          "bullets": [
+            "(ក) ប្រើតេស្តផលធៀប ឬតេស្តឫសដើម្បីវិនិច្ឆ័យ",
+            "(ខ) រកដែនកំណត់លម្អៀងអតិបរមា $|S - S_4|$"
+          ],
+          "practiceAnswer": "**ក)** $\\lambda = \\lim_{n\\to\\infty} \\frac{(n^{1/n})^3}{3} = \\frac{1}{3} < 1 \\implies$ **រួមដាច់ខាត**។  |  **ខ)** $|S - S_4| \\le b_5 = \\frac{1}{5^3} = \\frac{1}{125} = 0.008$។",
+          "teacherNotes": "ចំណាំ៖ n^(1/n) → 1 ជាលីមីតគ្រឹះក្នុង ៩.១!"
+        },
+        {
+          "slideNumber": 17,
+          "slideType": "summary",
+          "heading": "យុទ្ធសាស្ត្រជ្រើសរើសតេស្តវិនិច្ឆ័យស៊េរី (៩.១–៩.៣)",
+          "formulaBox": "$$\\text{១. } \\lim a_n \\ne 0 \\;(\\text{រីក}) \\;\\to\\; \\text{២. ទម្រង់ពិសេស / } (-1)^n b_n \\;\\to\\; \\text{៣. } n! \\text{ (Ratio)} / (\\dots)^n \\text{ (Root)} / \\text{ប្រៀបធៀប}$$",
+          "bullets": [
+            "មាន **$n!$** ឬ **$a^n$** លាយជាមួយ $n^k$ ⇒ **Ratio Test**",
+            "មាន **$(f(n))^n$** ឬ **$(\\dots)^{n^2}$** ⇒ **Root Test**",
+            "មាន **$(-1)^n b_n$** (និង $\\rho = 1$) ⇒ **Alternating Series Test (Leibniz)** + ពិនិត្យ $\\sum |a_n|$ ដើម្បីដឹងថាដាច់ខាតឬមានលក្ខខណ្ឌ"
+          ],
+          "teacherNotes": "តារាងនេះសង្ខេបរាល់តេស្តវិនិច្ឆ័យស៊េរីចំនួនទាំងអស់!"
+        },
+        {
+          "slideNumber": 18,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ចម្រុះ៖ តេស្តផលធៀបលើ $\\sum_{n=1}^{\\infty} \\frac{(2n)!}{(n!)^2 \\cdot 5^n}$",
+          "formulaBox": "$$a_n = \\frac{(2n)!}{(n!)^2 \\cdot 5^n}$$",
+          "bullets": [
+            "ប្រុងប្រយ័ត្នពេលសរសេរ $(2(n+1))! = (2n+2)! = (2n+2)(2n+1)(2n)!$"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១**៖ $\\frac{a_{n+1}}{a_n} = \\frac{(2n+2)!}{((n+1)!)^2 5^{n+1}} \\cdot \\frac{(n!)^2 5^n}{(2n)!}$",
+            "**ជំហាន ២**៖ $= \\frac{(2n+2)(2n+1)}{(n+1)^2 \\cdot 5} = \\frac{2(n+1)(2n+1)}{5(n+1)^2} = \\frac{2(2n+1)}{5(n+1)}$",
+            "**ជំហាន ៣**៖ $\\rho = \\lim_{n\\to\\infty} \\frac{4n+2}{5n+5} = \\frac{4}{5} < 1 \\implies$ ស៊េរី **រួមដាច់ខាត**!"
+          ],
+          "teacherNotes": "លំហាត់ប្រភេទ (2n)!/(n!)² ញឹកញាប់ចេញក្នុងការប្រឡងសាកលវិទ្យាល័យ។"
+        },
+        {
+          "slideNumber": 19,
+          "slideType": "concept",
+          "heading": "ទំនាក់ទំនងរវាង Ratio Test និង Root Test",
+          "formulaBox": "$$\\liminf \\left|\\frac{a_{n+1}}{a_n}\\right| \\le \\liminf |a_n|^{1/n} \\le \\limsup |a_n|^{1/n} \\le \\limsup \\left|\\frac{a_{n+1}}{a_n}\\right|$$",
+          "bullets": [
+            "ប្រសិនបើ $\\lim \\left|\\frac{a_{n+1}}{a_n}\\right| = \\rho$ មាន នោះ $\\lim |a_n|^{1/n} = \\rho$ ដូចគ្នា!",
+            "ប៉ុន្តែមានស៊េរីខ្លះ (ដូចស៊េរីលោត $1 + \\frac{1}{2} + \\frac{1}{2^2} + \\frac{1}{2^4} + \\dots$) ដែលផលធៀបរេ $\\frac{a_{n+1}}{a_n}$ គ្មានលីមីត តែឫសទី $n$ មានលីមីត $< 1$!",
+            "ក្នុងការអនុវត្ត៖ ប្រើ **Ratio** ពេលមាន $n!$, ប្រើ **Root** ពេលមានស្វ័យគុណ $n$"
+          ],
+          "teacherNotes": "ចំណេះដឹងបន្ថែមសម្រាប់និស្សិតពូកែ។"
+        },
+        {
+          "slideNumber": 20,
+          "slideType": "summary",
+          "heading": "សេចក្តីសង្ខេប ៩.៣ និងការតភ្ជាប់ទៅ ៩.៤",
+          "formulaBox": "$$\\text{រួមដាច់ខាត} \\implies \\text{រួម} \\qquad | \\qquad \\rho < 1 \\text{ ឬ } \\lambda < 1 \\implies \\text{រួមដាច់ខាត}$$",
+          "bullets": [
+            "**Leibniz Test** វិនិច្ឆ័យស៊េរីឆ្លាស់ $(-1)^{n-1} b_n$ និងផ្តល់លម្អៀង $|S - S_N| \\le b_{N+1}$",
+            "**Ratio & Root Tests** ជាឧបករណ៍ខ្លាំងបំផុតសម្រាប់ $n!$, $a^n$, និង $(f(n))^n$",
+            "**បន្តទៅ ៩.៤**៖ យើងនឹងជំនួសលេខថេរដោយអថេរ $x$ ដើម្បីសិក្សា **ស៊េរីស្វ័យគុណ $\\sum c_n (x-a)^n$ និងកាំនៃភាពរួម $R$** ដោយប្រើ Ratio/Root Test!"
+          ],
+          "teacherNotes": "៩.៤ ប្រើ Ratio Test និង Root Test ស្ទើរតែគ្រប់លំហាត់។"
         }
       ],
       "detailedReading": {
-        "introduction": "ខ្លឹមសារលម្អិតសម្រាប់ចំណុច ៩.៣ ស៊េរីឆ្លាស់ ភាពរួមដាច់ខាត តេស្តផលធៀប និងតេស្តឫស កំពុងរៀបចំ។",
+        "introduction": "រហូតមកដល់ចំណុច ៩.២ តេស្តអាំងតេក្រាល និងតេស្តប្រៀបធៀបសុទ្ធតែទាមទារឱ្យតួស៊េរី $a_n \\ge 0$។ ក្នុង **ចំណុច ៩.៣** យើងពង្រីកការសិក្សាទៅកាន់ស៊េរីដែលមានទាំងតួវិជ្ជមាន និងតួអវិជ្ជមាន — ជាពិសេស **ស៊េរីឆ្លាស់សញ្ញា**, គំនិត **ភាពរួមដាច់ខាត vs មានលក្ខខណ្ឌ**, និងតេស្តដ៏មានឥទ្ធិពលពីរគឺ **តេស្តផលធៀប (Ratio Test)** និង **តេស្តឫសទី $n$ (Root Test)**។",
         "sections": [
           {
-            "subHeading": "9.3.1 កំពុងរៀបចំខ្លឹមសារ",
-            "content": "សូមសិក្សាចំណុច ៩.១ ស្វ៊ីតអនន្ត ជាមុនសិន ខណៈចំណុច 9.3 កំពុងរៀបចំលម្អិត។",
-            "examples": []
+            "subHeading": "៩.៣.១ ស៊េរីឆ្លាស់សញ្ញា (Alternating Series) និងការប៉ាន់ស្មានលម្អៀង Leibniz",
+            "content": "**១. និយមន័យស៊េរីឆ្លាស់សញ្ញា**\n\nស៊េរីដែលតួបន្តបន្ទាប់មានសញ្ញាបូក និងដកឆ្លាស់គ្នា មានទម្រង់ទូទៅ៖\n$$\\sum_{n=1}^{\\infty} (-1)^{n-1} b_n = b_1 - b_2 + b_3 - b_4 + \\dots \\quad \\text{ឬ} \\quad \\sum_{n=1}^{\\infty} (-1)^n b_n \\qquad (b_n > 0)$$\n\n**២. លក្ខណៈវិនិច្ឆ័យស៊េរីឆ្លាស់ (Alternating Series Test — Leibniz)**\n\nស៊េរីឆ្លាស់ $\\sum_{n=1}^{\\infty} (-1)^{n-1} b_n$ **រួម** ប្រសិនបើ $b_n > 0$ បំពេញលក្ខខណ្ឌទាំង ២៖\n1. $b_{n+1} \\le b_n$ ចំពោះគ្រប់ $n \\ge N_0$ (ស្វ៊ីត $b_n$ **ចុះម៉ូណូតូន**)\n2. $\\lim_{n \\to \\infty} b_n = 0$\n\n*(ចំណាំ៖ ប្រសិនបើ $\\lim_{n \\to \\infty} b_n \\ne 0$ នោះ $\\lim_{n\\to\\infty} a_n$ គ្មានទេ ដូច្នេះស៊េរី **រីក** ភ្លាមតាមតេស្តភាពរីក!)*\n\n**៣. ការប៉ាន់ស្មានសំណល់ (Error Estimation)**\n\nនៅពេលលក្ខខណ្ឌ Leibniz ទាំង ២ ពិត ផលបូកពិត $S$ ត្រូវបានកៀបរវាង $S_N$ និង $S_{N+1}$ ជានិច្ច។ ហេតុនេះលម្អៀង $R_N = S - S_N$ ផ្ទៀងផ្ទាត់៖\n$$|R_N| = |S - S_N| \\le b_{N+1}$$\nហើយសញ្ញារបស់ $S - S_N$ ដូចនឹងសញ្ញានៃតួដំបូងដែលត្រូវបានកាត់ចោល ($a_{N+1}$)។",
+            "visualGraph": {
+              "preset": "alternating-series-lab",
+              "altType": "harmonic",
+              "n": 6,
+              "captionKh": "មន្ទីរពិសោធន៍ស៊េរីឆ្លាស់៖ សង្កេត S_N យោលសងខាងលីមីត S និងជួរលម្អៀង Leibniz"
+            },
+            "examples": [
+              {
+                "id": "ex-9-3-1-1",
+                "difficulty": "Easy",
+                "problem": "កំណត់ភាពរួម ឬភាពរីកនៃស៊េរី $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{n}{2n + 1}$ និង $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{\\ln(n+1)}$។",
+                "steps": [
+                  "**១) ពិនិត្យ $\\sum (-1)^{n-1} \\frac{n}{2n+1}$**៖ តាង $b_n = \\frac{n}{2n+1}$។ យើងមាន $\\lim_{n\\to\\infty} b_n = \\frac{1}{2} \\ne 0$។ ដូច្នេះ $\\lim_{n\\to\\infty} (-1)^{n-1}\\frac{n}{2n+1}$ គ្មានលីមីត ⇒ **រីក** តាមតេស្តភាពរីក!",
+                  "**២) ពិនិត្យ $\\sum \\frac{(-1)^n}{\\ln(n+1)}$**៖ តាង $b_n = \\frac{1}{\\ln(n+1)} > 0$។\n• ដោយ $\\ln(n+2) > \\ln(n+1)$ ⇒ $b_{n+1} < b_n$ (ចុះម៉ូណូតូន)។\n• $\\lim_{n\\to\\infty} \\frac{1}{\\ln(n+1)} = 0$។\n⇒ លក្ខខណ្ឌទាំង ២ នៃតេស្ត Leibniz ពិត ⇒ ស៊េរី **រួម**។"
+                ],
+                "finalAnswer": "១) រីក; ២) រួម"
+              },
+              {
+                "id": "ex-9-3-1-2",
+                "difficulty": "Medium",
+                "problem": "រកចំនួនតួអប្បបរមា $N$ ដើម្បីប្រហែលផលបូក $S = \\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^3}$ ដោយមានលម្អៀង $|S - S_N| < 0.001$។",
+                "steps": [
+                  "**ជំហាន ១ (ផ្ទៀងផ្ទាត់តេស្ត Leibniz)**៖ $b_n = \\frac{1}{n^3} > 0$ ចុះដាច់ខាត និង $\\lim \\frac{1}{n^3} = 0$។",
+                  "**ជំហាន ២ (ប្រើដែនកំណត់លម្អៀង Leibniz)**៖\n$$|S - S_N| \\le b_{N+1} = \\frac{1}{(N+1)^3} < 0.001 = \\frac{1}{1000}$$",
+                  "**ជំហាន ៣ (ដោះស្រាយវិសមភាព)**៖ $(N+1)^3 > 1000 \\implies N + 1 > 10 \\implies N \\ge 10$ (ព្រោះ $11^3 = 1331 > 1000$)។"
+                ],
+                "finalAnswer": "ត្រូវការយ៉ាងតិច $N = 10$ តួ"
+              }
+            ]
+          },
+          {
+            "subHeading": "៩.៣.២ ភាពរួមដាច់ខាត (Absolute) និងភាពរួមមានលក្ខខណ្ឌ (Conditional)",
+            "content": "**១. និយមន័យ**\n\n• ស៊េរី $\\sum_{n=1}^{\\infty} a_n$ ហៅថា **រួមដាច់ខាត (Absolutely Convergent)** ប្រសិនបើស៊េរីតម្លៃដាច់ខាត $\\sum_{n=1}^{\\infty} |a_n|$ **រួម**។\n• ស៊េរី $\\sum_{n=1}^{\\infty} a_n$ ហៅថា **រួមមានលក្ខខណ្ឌ (Conditionally Convergent)** ប្រសិនបើ $\\sum_{n=1}^{\\infty} a_n$ **រួម** ប៉ុន្តែ $\\sum_{n=1}^{\\infty} |a_n|$ **រីក**។\n\n**២. ទ្រឹស្តីបទគ្រឹះនៃភាពរួមដាច់ខាត**\n\n> **ប្រសិនបើ $\\sum_{n=1}^{\\infty} |a_n|$ រួម នោះ $\\sum_{n=1}^{\\infty} a_n$ ក៏រួមដែរ។**\n\n*(សម្រាយខ្លី)*៖ ដោយ $0 \\le a_n + |a_n| \\le 2|a_n|$ និង $\\sum 2|a_n|$ រួម នោះ $\\sum (a_n + |a_n|)$ រួមតាម DCT។ ដូច្នេះ $a_n = (a_n + |a_n|) - |a_n|$ ក៏មានស៊េរីរួមដែរ!\n\n**៣. ភាពខុសគ្នាសំខាន់ (ការរៀបលំដាប់តួឡើងវិញ — Rearrangement)**\n\n• **ស៊េរីរួមដាច់ខាត** មានលក្ខណៈដូចផលបូកធម្មតា៖ ទោះដូរលំដាប់តួបូកយ៉ាងណាក៏ផលបូកនៅតែស្មើ $S$ ដដែល។\n• **ស៊េរីរួមមានលក្ខខណ្ឌ** ងាយប្រែប្រួល៖ តាម **ទ្រឹស្តីបទ Riemann** យើងអាចរៀបលំដាប់តួឡើងវិញឱ្យវារួមទៅចំនួនពិតណាមួយក៏បាន ឬឱ្យរីកក៏បាន!",
+            "examples": [
+              {
+                "id": "ex-9-3-2-1",
+                "difficulty": "Easy",
+                "problem": "កំណត់ថាតើស៊េរី $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n\\sqrt{n}}$ រួមដាច់ខាត, រួមមានលក្ខខណ្ឌ, ឬរីក។",
+                "steps": [
+                  "**ជំហាន ១ (ពិនិត្យស៊េរីតម្លៃដាច់ខាត)**៖\n$$\\sum_{n=1}^{\\infty} \\left|\\frac{(-1)^n}{n\\sqrt{n}}\\right| = \\sum_{n=1}^{\\infty} \\frac{1}{n^{3/2}}$$",
+                  "**ជំហាន ២ (សន្និដ្ឋាន)**៖ នេះជាស៊េរី $p$ ដែលមាន $p = \\frac{3}{2} > 1$ ⇒ **រួម**។ ដូច្នេះស៊េរីដើម **រួមដាច់ខាត**។"
+                ],
+                "finalAnswer": "រួមដាច់ខាត (Absolutely Convergent)"
+              },
+              {
+                "id": "ex-9-3-2-2",
+                "difficulty": "Medium",
+                "problem": "កំណត់ថាតើស៊េរី $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1} \\arctan n}{n}$ រួមដាច់ខាត, រួមមានលក្ខខណ្ឌ, ឬរីក។",
+                "steps": [
+                  "**ជំហាន ១ (ពិនិត្យ $\\sum |a_n|$)**៖ ដោយ $\\arctan n \\ge \\frac{\\pi}{4}$ ចំពោះ $n \\ge 1$ នោះ $\\frac{\\arctan n}{n} \\ge \\frac{\\pi}{4n}$។ ដោយ $\\sum \\frac{1}{n}$ រីក ⇒ $\\sum |a_n|$ **រីក** តាម DCT (មិនរួមដាច់ខាតទេ)។",
+                  "**ជំហាន ២ (ពិនិត្យតេស្ត Leibniz)**៖ តាង $f(x) = \\frac{\\arctan x}{x}$ លើ $[1, \\infty)$៖\n• $\\lim_{n\\to\\infty} \\frac{\\arctan n}{n} = 0$ (ព្រោះ $0 < \\arctan n < \\frac{\\pi}{2}$)\n• $f'(x) = \\frac{\\frac{x}{1+x^2} - \\arctan x}{x^2} < 0$ ចំពោះ $x \\ge 1$ (ព្រោះ $\\arctan x \\ge \\frac{\\pi}{4} > \\frac{x}{1+x^2}$ ចំពោះ $x \\ge 1$) ⇒ $b_n$ ចុះ។",
+                  "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ ស៊េរីដើមរួមតាម Leibniz តែ $\\sum |a_n|$ រីក ⇒ **រួមមានលក្ខខណ្ឌ**។"
+                ],
+                "finalAnswer": "រួមមានលក្ខខណ្ឌ (Conditionally Convergent)"
+              }
+            ]
+          },
+          {
+            "subHeading": "៩.៣.៣ លក្ខណៈវិនិច្ឆ័យផលធៀប (Ratio Test — d'Alembert)",
+            "content": "**១. ពំនោលទ្រឹស្តីបទ**\n\nតាង $\\sum_{n=1}^{\\infty} a_n$ ជាស៊េរីដែល $a_n \\ne 0$ ហើយឧបមាថា៖\n$$\\rho = \\lim_{n \\to \\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$$\n• បើ **$0 \\le \\rho < 1$** នោះ $\\sum a_n$ **រួមដាច់ខាត** (ហេតុនេះវាក៏រួមដែរ)។\n• បើ **$\\rho > 1$** ឬ **$\\rho = +\\infty$** នោះ $\\sum a_n$ **រីក** (ព្រោះ $|a_n|$ កើនទៅ $+\\infty$ មិនអាចទៅ $0$ ទេ!)។\n• បើ **$\\rho = 1$** តេស្តនេះ **មិនអាចសន្និដ្ឋានបានទេ** — ត្រូវប្រើតេស្តផ្សេងទៀត (ដូចជា $p$-series, LCT, Leibniz ឬ Integral Test)។\n\n**២. ពេលណា Ratio Test មានប្រសិទ្ធភាពខ្ពស់បំផុត?**\n\nប្រើ Ratio Test ភ្លាមៗនៅពេល $a_n$ មាន៖\n• **ហ្វាក់តូរីយ៉ែល**៖ $n!$, $(2n)!$, $(3n+1)!$\n• **ស្វ័យគុណអ៊ិចស្ប៉ូណង់ស្យែល**៖ $2^n$, $e^n$, $x^n$\n• **ផលគុណតម្រៀប**៖ $1 \\cdot 3 \\cdot 5 \\cdots (2n-1)$",
+            "examples": [
+              {
+                "id": "ex-9-3-3-1",
+                "difficulty": "Easy",
+                "problem": "ប្រើលក្ខណៈវិនិច្ឆ័យផលធៀបដើម្បីកំណត់ភាពរួម ឬភាពរីកនៃ $\\sum_{n=1}^{\\infty} \\frac{(-3)^n}{n \\cdot 4^n}$។",
+                "steps": [
+                  "**ជំហាន ១ (សរសេរផលធៀប $\\left|\\frac{a_{n+1}}{a_n}\\right|$)**៖\n$$\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{3^{n+1}}{(n+1)4^{n+1}} \\cdot \\frac{n \\cdot 4^n}{3^n} = \\frac{3}{4} \\cdot \\frac{n}{n+1}$$",
+                  "**ជំហាន ២ (គណនាលីមីត $\\rho$)**៖\n$$\\rho = \\lim_{n\\to\\infty} \\frac{3}{4}\\left(\\frac{n}{n+1}\\right) = \\frac{3}{4} < 1$$",
+                  "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ ដោយ $\\rho = \\frac{3}{4} < 1$ ⇒ ស៊េរី **រួមដាច់ខាត**។"
+                ],
+                "finalAnswer": "រួមដាច់ខាត (Absolutely Convergent)"
+              },
+              {
+                "id": "ex-9-3-3-2",
+                "difficulty": "Hard",
+                "problem": "កំណត់ភាពរួម ឬភាពរីកនៃ $\\sum_{n=1}^{\\infty} \\frac{n!}{n^n}$។",
+                "steps": [
+                  "**ជំហាន ១ (គណនា $\\left|\\frac{a_{n+1}}{a_n}\\right|$)**៖\n$$\\frac{a_{n+1}}{a_n} = \\frac{(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{n!} = \\frac{(n+1)n^n}{(n+1)(n+1)^n} = \\left(\\frac{n}{n+1}\\right)^n = \\frac{1}{\\left(1 + \\frac{1}{n}\\right)^n}$$",
+                  "**ជំហាន ២ (យកលីមីតពេល $n \\to \\infty$)**៖ ដោយ $\\lim_{n\\to\\infty} \\left(1 + \\frac{1}{n}\\right)^n = e$៖\n$$\\rho = \\frac{1}{e} \\approx 0.3679 < 1$$",
+                  "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ ដោយ $\\rho < 1$ ⇒ ស៊េរី $\\sum_{n=1}^{\\infty} \\frac{n!}{n^n}$ **រួមដាច់ខាត** (បង្ហាញថា $n^n$ កើនលឿនជាង $n!$ ដាច់!)។"
+                ],
+                "finalAnswer": "រួមដាច់ខាត ($\\rho = \\frac{1}{e} < 1$)"
+              }
+            ]
+          },
+          {
+            "subHeading": "៩.៣.៤ លក្ខណៈវិនិច្ឆ័យឫសទី $n$ (Root Test — Cauchy) និងតារាងយុទ្ធសាស្ត្រ",
+            "content": "**១. ពំនោលទ្រឹស្តីបទ**\n\nតាង $\\sum_{n=1}^{\\infty} a_n$ ជាស៊េរីអនន្ត ហើយឧបមាថា៖\n$$\\lambda = \\lim_{n \\to \\infty} \\sqrt[n]{|a_n|} = \\lim_{n \\to \\infty} |a_n|^{1/n}$$\n• បើ **$0 \\le \\lambda < 1$** នោះ $\\sum a_n$ **រួមដាច់ខាត**។\n• បើ **$\\lambda > 1$** ឬ **$\\lambda = +\\infty$** នោះ $\\sum a_n$ **រីក**។\n• បើ **$\\lambda = 1$** តេស្តនេះ **មិនអាចសន្និដ្ឋានបានទេ**។\n\n**២. ពេលណាត្រូវប្រើ Root Test ជំនួស Ratio Test?**\n\n• នៅពេល $a_n$ មានទម្រង់ $(f(n))^n$ ដូចជា $\\left(\\frac{2n^2 + 1}{5n^2 - 3}\\right)^n$ ឬ $\\frac{(-1)^n n^2}{2^n}$ (ចាំថា $\\lim n^{k/n} = 1$!)។\n• នៅពេលស្វ័យគុណជា $n^2$ ដូចជា $\\left(1 + \\frac{1}{n}\\right)^{-n^2}$។\n\n**៣. សង្ខេបយុទ្ធសាស្ត្រវិនិច្ឆ័យស៊េរីទាំងមូល (៩.១–៩.៣)**\n\n1. **តេស្តភាពរីក**៖ $\\lim a_n \\ne 0 \\implies$ រីក។\n2. **ស៊េរីពិសេស**៖ ធរណីមាត្រ ($|r| < 1$), $p$-series ($p > 1$), តេឡេស្កូប។\n3. **ស៊េរីវិជ្ជមាន**៖ LCT (ប្រភាគពហុធា/រ៉ាឌីកាល់), DCT (អនុគមន៍ទ័ល), Integral Test ($\\frac{1}{n\\ln n}, ne^{-n^2}$), Ratio ($n!$), Root ($(\\dots)^n$)។\n4. **ស៊េរីឆ្លាស់/ចម្រុះសញ្ញា**៖ សាក $\\sum |a_n|$ (ឬ Ratio/Root) ដើម្បីរកភាពរួមដាច់ខាតជាមុន បើមិនបានសាក **Leibniz Test**។",
+            "examples": [
+              {
+                "id": "ex-9-3-4-1",
+                "difficulty": "Medium",
+                "problem": "ប្រើលក្ខណៈវិនិច្ឆ័យឫសទី $n$ ដើម្បីកំណត់ភាពរួម ឬភាពរីកនៃ $\\sum_{n=1}^{\\infty} \\frac{(-1)^n (2n + 3)^n}{(3n + 1)^n}$។",
+                "steps": [
+                  "**ជំហាន ១ (គណនា $|a_n|^{1/n}$)**៖\n$$|a_n|^{1/n} = \\left(\\frac{(2n + 3)^n}{(3n + 1)^n}\\right)^{1/n} = \\frac{2n + 3}{3n + 1}$$",
+                  "**ជំហាន ២ (គណនាលីមីត $\\lambda$)**៖\n$$\\lambda = \\lim_{n\\to\\infty} \\frac{2n + 3}{3n + 1} = \\frac{2}{3} < 1$$",
+                  "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ ដោយ $\\lambda = \\frac{2}{3} < 1$ ⇒ ស៊េរី **រួមដាច់ខាត**។"
+                ],
+                "finalAnswer": "រួមដាច់ខាត ($\\lambda = \\frac{2}{3} < 1$)"
+              },
+              {
+                "id": "ex-9-3-4-2",
+                "difficulty": "Hard",
+                "problem": "ប្រើលក្ខណៈវិនិច្ឆ័យឫសទី $n$ ដើម្បីកំណត់ភាពរួម ឬភាពរីកនៃ $\\sum_{n=2}^{\\infty} \\frac{1}{(\\ln n)^n}$។",
+                "steps": [
+                  "**ជំហាន ១ (គណនា $|a_n|^{1/n}$)**៖\n$$|a_n|^{1/n} = \\left(\\frac{1}{(\\ln n)^n}\\right)^{1/n} = \\frac{1}{\\ln n}$$",
+                  "**ជំហាន ២ (គណនាលីមីត $\\lambda$)**៖ ដោយ $\\lim_{n\\to\\infty} \\ln n = +\\infty$៖\n$$\\lambda = \\lim_{n\\to\\infty} \\frac{1}{\\ln n} = 0 < 1$$",
+                  "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ ដោយ $\\lambda = 0 < 1$ ⇒ ស៊េរី **រួមដាច់ខាត**។"
+                ],
+                "finalAnswer": "រួមដាច់ខាត ($\\lambda = 0 < 1$)"
+              }
+            ]
           }
         ],
-        "summary": "ចំណុច 9.3 នឹងមកដល់ឆាប់ៗនេះ។"
+        "summary": "**សរុបខ្លឹមសារ ៩.៣**៖ (១) **Leibniz Test**៖ $\\sum (-1)^{n-1} b_n$ រួម ពេល $b_{n+1} \\le b_n$ និង $\\lim b_n = 0$, ជាមួយលម្អៀង $|S - S_N| \\le b_{N+1}$; (២) **ភាពរួមដាច់ខាត** ($\\sum |a_n|$ រួម) ធានាភាពរួមនៃ $\\sum a_n$ និងរក្សាផលបូកថេរពេលដូរលំដាប់តួ; (៣) **Ratio Test** ($\\rho = \\lim |a_{n+1}/a_n|$) និង **Root Test** ($\\lambda = \\lim |a_n|^{1/n}$) ឱ្យផលដូចគ្នា៖ $< 1$ រួមដាច់ខាត, $> 1$ រីក, $= 1$ មិនទាន់សន្និដ្ឋាន។"
       },
-      "workedExamples": [],
-      "practiceExercises": [],
-      "videos": []
+      "workedExamples": [
+        {
+          "id": "ex-9-3-1",
+          "difficulty": "Easy",
+          "problem": "កំណត់ភាពរួមដាច់ខាត, រួមមានលក្ខខណ្ឌ, ឬភាពរីកនៃស៊េរី $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{2n + 3}$។",
+          "steps": [
+            "**ជំហាន ១ (ពិនិត្យ $\\sum |a_n|$)**៖ $\\sum_{n=1}^{\\infty} \\frac{1}{2n + 3}$ ប្រៀបធៀបលីមីតជាមួយ $b_n = \\frac{1}{n}$៖ $\\lim_{n\\to\\infty} \\frac{n}{2n+3} = \\frac{1}{2} \\in (0, \\infty)$ ⇒ រីក (មិនរួមដាច់ខាតទេ)។",
+            "**ជំហាន ២ (ពិនិត្យតេស្ត Leibniz)**៖ តាង $b_n = \\frac{1}{2n + 3} > 0$។ យើងមាន $b_{n+1} = \\frac{1}{2n+5} < \\frac{1}{2n+3} = b_n$ (ចុះ) និង $\\lim_{n\\to\\infty} \\frac{1}{2n+3} = 0$ ⇒ រួមតាម Leibniz។"
+          ],
+          "finalAnswer": "ស៊េរីរួមមានលក្ខខណ្ឌ (Conditionally Convergent)"
+        },
+        {
+          "id": "ex-9-3-2",
+          "difficulty": "Medium",
+          "problem": "ប្រើតេស្តផលធៀប (Ratio Test) ដើម្បីកំណត់ភាពរួម ឬភាពរីកនៃ $\\sum_{n=1}^{\\infty} \\frac{n!}{(2n + 1)!}$។",
+          "steps": [
+            "**ជំហាន ១ (សរសេរផលធៀប $\\left|\\frac{a_{n+1}}{a_n}\\right|$)**៖\n$$\\frac{a_{n+1}}{a_n} = \\frac{(n+1)!}{(2n+3)!} \\cdot \\frac{(2n+1)!}{n!}$$",
+            "**ជំហាន ២ (សម្រួលហ្វាក់តូរីយ៉ែល)**៖ ដោយ $(n+1)! = (n+1)n!$ និង $(2n+3)! = (2n+3)(2n+2)(2n+1)!$៖\n$$\\frac{a_{n+1}}{a_n} = \\frac{n+1}{(2n+3)(2n+2)} = \\frac{n+1}{2(n+1)(2n+3)} = \\frac{1}{2(2n+3)}$$",
+            "**ជំហាន ៣ (យកលីមីត)**៖ $\\rho = \\lim_{n\\to\\infty} \\frac{1}{4n+6} = 0 < 1$ ⇒ ស៊េរី **រួមដាច់ខាត**។"
+          ],
+          "finalAnswer": "រួមដាច់ខាត ($\\rho = 0 < 1$)"
+        },
+        {
+          "id": "ex-9-3-3",
+          "difficulty": "Hard",
+          "problem": "កំណត់ភាពរួម ឬភាពរីកនៃ $\\sum_{n=1}^{\\infty} \\left(\\frac{n}{n + 1}\\right)^{n^2}$ ដោយប្រើតេស្តឫសទី $n$។",
+          "steps": [
+            "**ជំហាន ១ (គណនា $|a_n|^{1/n}$)**៖\n$$|a_n|^{1/n} = \\left[\\left(\\frac{n}{n+1}\\right)^{n^2}\\right]^{1/n} = \\left(\\frac{n}{n+1}\\right)^n = \\frac{1}{\\left(1 + \\frac{1}{n}\\right)^n}$$",
+            "**ជំហាន ២ (គណនាលីមីត $\\lambda$)**៖ ដោយ $\\lim_{n\\to\\infty} \\left(1 + \\frac{1}{n}\\right)^n = e$៖\n$$\\lambda = \\frac{1}{e} < 1$$",
+            "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ ដោយ $\\lambda = \\frac{1}{e} < 1$ ⇒ ស៊េរី **រួមដាច់ខាត**។"
+          ],
+          "finalAnswer": "រួមដាច់ខាត ($\\lambda = \\frac{1}{e} < 1$)"
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "ex-9-3-p1",
+          "difficulty": "Easy",
+          "type": "multiple-choice",
+          "question": "តើស៊េរីអាម៉ូនិកឆ្លាស់ $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}$ មានចរិតដូចម្តេច?",
+          "options": [
+            "រួមដាច់ខាត (Absolutely Convergent)",
+            "រួមមានលក្ខខណ្ឌ (Conditionally Convergent)",
+            "រីក (Divergent)",
+            "មិនអាចសន្និដ្ឋានបាន"
+          ],
+          "correctIndex": 1,
+          "hint": "ស៊េរីឆ្លាស់រួមតាម Leibniz តែ ∑ |a_n| = ∑ 1/n ជាស៊េរីអាម៉ូនិករីក។",
+          "explanation": "$\\sum \\frac{(-1)^{n-1}}{n}$ រួម (ទៅ $\\ln 2$) ប៉ុន្តែ $\\sum \\frac{1}{n}$ រីក ដូច្នេះវា **រួមមានលក្ខខណ្ឌ**។"
+        },
+        {
+          "id": "ex-9-3-p2",
+          "difficulty": "Easy",
+          "type": "short-answer",
+          "question": "គណនា $\\rho = \\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right|$ សម្រាប់ស៊េរី $\\sum_{n=1}^{\\infty} \\frac{n}{4^n}$ (សរសេរជា `a/b`)។",
+          "placeholder": "ឧ. 1/4",
+          "expectedAnswers": [
+            "1/4",
+            "0.25"
+          ],
+          "hint": "សរសេរ |a_{n+1}/a_n| = ((n+1)/n) * (1/4) រួចយកលីមីតពេល n → ∞។",
+          "explanation": "$\\rho = \\lim_{n\\to\\infty} \\frac{n+1}{4n} = \\frac{1}{4} < 1$ ⇒ រួមដាច់ខាត។"
+        },
+        {
+          "id": "ex-9-3-p3",
+          "difficulty": "Medium",
+          "type": "multiple-choice",
+          "question": "ប្រសិនបើក្នុងតេស្តផលធៀបយើងគណនាបាន $\\rho = \\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = 1$ តើយើងអាចសន្និដ្ឋានអ្វីបាន?",
+          "options": [
+            "ស៊េរីប្រាកដជារួមដាច់ខាត",
+            "ស៊េរីប្រាកដជារីក",
+            "មិនអាចសន្និដ្ឋានបានទេ ត្រូវសាកល្បងតេស្តផ្សេងទៀត",
+            "ស៊េរីរួមមានលក្ខខណ្ឌជានិច្ច"
+          ],
+          "correctIndex": 2,
+          "hint": "ឧទាហរណ៍ ∑ 1/n (រីក) និង ∑ 1/n² (រួម) សុទ្ធតែមាន ρ = 1 ដូចគ្នា!",
+          "explanation": "ពេល $\\rho = 1$ តេស្តផលធៀប **មិនអាចសន្និដ្ឋានបានទេ** (Inconclusive) ត្រូវប្រើតេស្តផ្សេង។"
+        },
+        {
+          "id": "ex-9-3-p4",
+          "difficulty": "Medium",
+          "type": "short-answer",
+          "question": "ប្រើតេស្តឫសទី $n$ គណនាតម្លៃ $\\lambda = \\lim_{n\\to\\infty} \\sqrt[n]{|a_n|}$ សម្រាប់ $\\sum_{n=1}^{\\infty} \\left(\\frac{4n - 1}{5n + 2}\\right)^n$ (សរសេរជា `a/b`)។",
+          "placeholder": "ឧ. 4/5",
+          "expectedAnswers": [
+            "4/5",
+            "0.8"
+          ],
+          "hint": "ដកឫសទី n នៅសល់ (4n-1)/(5n+2) រួចរកលីមីត។",
+          "explanation": "$\\lambda = \\lim_{n\\to\\infty} \\frac{4n - 1}{5n + 2} = \\frac{4}{5} < 1$ ⇒ រួមដាច់ខាត។"
+        },
+        {
+          "id": "ex-9-3-p5",
+          "difficulty": "Medium",
+          "type": "short-answer",
+          "question": "ចំពោះស៊េរីឆ្លាស់ $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^2}$ ប្រសិនបើយើងយក $S_3$ មកប្រហែល $S$ តើលម្អៀងអតិបរមា $|S - S_3|$ មិនលើសពីប៉ុន្មាន? (សរសេរជា `a/b`)",
+          "placeholder": "ឧ. 1/16",
+          "expectedAnswers": [
+            "1/16",
+            "0.0625"
+          ],
+          "hint": "ប្រើវិសមភាព Leibniz៖ |S - S_N| ≤ b_{N+1} ត្រង់ N = 3 ⇒ b_4។",
+          "explanation": "$|S - S_3| \\le b_4 = \\frac{1}{4^2} = \\frac{1}{16}$។"
+        },
+        {
+          "id": "ex-9-3-p6",
+          "difficulty": "Hard",
+          "type": "multiple-choice",
+          "question": "តើស៊េរីណាមួយខាងក្រោមដែល **រួមដាច់ខាត**?",
+          "options": [
+            "$\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{\\sqrt{n}}$",
+            "$\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{2n + 1}$",
+            "$\\sum_{n=1}^{\\infty} \\frac{\\sin(n)}{n^2 + 1}$",
+            "$\\sum_{n=1}^{\\infty} (-1)^n \\frac{n}{n + 1}$"
+          ],
+          "correctIndex": 2,
+          "hint": "ពិនិត្យ ∑ |a_n|៖ តួ |sin(n)| ≤ 1 ប្រៀបធៀបជាមួយ 1/n²។",
+          "explanation": "$\\left|\\frac{\\sin n}{n^2+1}\\right| \\le \\frac{1}{n^2}$ និង $\\sum \\frac{1}{n^2}$ រួម ⇒ $\\sum \\frac{\\sin n}{n^2+1}$ **រួមដាច់ខាត**។"
+        }
+      ],
+      "videos": [
+        {
+          "id": "vid-9-3-1",
+          "titleKh": "៩.៣ ស៊េរីឆ្លាស់ ភាពរួមដាច់ខាត តេស្តផលធៀប និងតេស្តឫស",
+          "duration": "25:00",
+          "youtubeId": "",
+          "descriptionKh": "វីដេអូពន្យល់លម្អិតអំពីតេស្ត Leibniz, លម្អៀងស៊េរីឆ្លាស់, ភាពរួមដាច់ខាត vs មានលក្ខខណ្ឌ, Ratio Test និង Root Test។"
+        }
+      ]
     },
     {
       "id": "9.4",

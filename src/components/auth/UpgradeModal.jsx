@@ -18,6 +18,7 @@ import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/components/auth/AuthContext";
 import { getSubjectPrice } from "@/lib/accessControl";
+import Tooltip from "@/components/common/Tooltip";
 
 export default function UpgradeModal() {
   const {
@@ -155,14 +156,18 @@ export default function UpgradeModal() {
       />
 
       <div className="relative z-10 w-full max-w-lg rounded-2xl border border-[#ffd3d2] bg-white p-5 sm:p-6 shadow-2xl animate-modal-pop space-y-4 my-auto">
-        <button
-          type="button"
-          onClick={closeUpgradeModal}
-          aria-label="បិទ"
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#620116] hover:bg-[#ffe9e8] transition-colors"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="absolute right-4 top-4">
+          <Tooltip label="បិទផ្ទាំង" position="left">
+            <button
+              type="button"
+              onClick={closeUpgradeModal}
+              aria-label="បិទ"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#620116] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition-colors cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </Tooltip>
+        </div>
 
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ffe9e8] text-[#db073d]">

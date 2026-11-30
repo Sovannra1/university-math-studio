@@ -17,6 +17,7 @@ import {
   Tv,
   ChevronRight,
 } from "lucide-react";
+import Tooltip from "@/components/common/Tooltip";
 
 /**
  * Converts "MM:SS" or "HH:MM:SS" into total seconds.
@@ -257,25 +258,29 @@ export default function VideoTutorial({
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 {activeVideo.isAvailable && !isInlinePlaying && (
+                  <Tooltip label="ចាក់វីដេអូក្នុងទំព័រ" position="top">
+                    <button
+                      type="button"
+                      onClick={() => setIsInlinePlaying(true)}
+                      aria-label="ចាក់វីដេអូក្នុងទំព័រ"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[#f5dce1] hover:bg-white/15 active:scale-95 transition cursor-pointer"
+                    >
+                      <Tv className="h-4 w-4" />
+                    </button>
+                  </Tooltip>
+                )}
+                <Tooltip label="បើករោងកុនអណ្តែត" position="top">
                   <button
                     type="button"
-                    onClick={() => setIsInlinePlaying(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-[#f5dce1] hover:bg-white/12 transition"
+                    onClick={() => openCinemaAt(startSeconds)}
+                    aria-label="បើករោងកុនអណ្តែត"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#db073d] text-white shadow-sm hover:bg-[#ff1c55] active:scale-95 transition cursor-pointer"
                   >
-                    <Tv className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">ចាក់ក្នុងទំព័រ</span>
+                    <Maximize2 className="h-4 w-4" />
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => openCinemaAt(startSeconds)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#db073d] px-3 py-1 text-[11px] font-extrabold text-white shadow-sm hover:bg-[#ff1c55] active:scale-95 transition"
-                >
-                  <Maximize2 className="h-3.5 w-3.5" />
-                  <span>បើករោងកុនអណ្តែត</span>
-                </button>
+                </Tooltip>
               </div>
             </div>
 

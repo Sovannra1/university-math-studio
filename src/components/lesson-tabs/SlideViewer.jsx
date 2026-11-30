@@ -983,14 +983,13 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             type="button"
             onClick={cycleTransition}
             aria-label={`ប្តូរចលនាផ្លាស់ប្តូរស្លាយ៖ ${activeTransitionMeta.labelKh}`}
-            className={`group/tip relative inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold transition cursor-pointer ${
               isFullscreen
                 ? "text-[#ffe9e8] hover:bg-white/15"
                 : "text-[#7e021f] hover:bg-[#ffe9e8]"
             }`}
           >
             <Wand2 className="h-3.5 w-3.5 text-[#db073d]" />
-            <span className="hidden sm:inline">{activeTransitionMeta.shortKh}</span>
             <span className={tipBubbleClass}>ចលនាប្តូរស្លាយ៖ {activeTransitionMeta.labelKh}</span>
           </button>
 
@@ -1025,7 +1024,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             type="button"
             onClick={() => setTool("pointer")}
             aria-label="ទ្រនិចធម្មតា (Pointer)"
-            className={`group/tip relative inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold transition cursor-pointer ${
               tool === "pointer"
                 ? "bg-[#db073d] text-white shadow-2xs"
                 : isFullscreen
@@ -1034,7 +1033,6 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             }`}
           >
             <MousePointer className="h-3.5 w-3.5" />
-            <span className="hidden xl:inline">ទ្រនិច</span>
             <span className={tipBubbleClass}>ទ្រនិចធម្មតា (Pointer)</span>
           </button>
 
@@ -1042,7 +1040,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             type="button"
             onClick={() => setTool("laser")}
             aria-label="ឡាស៊ែរ (Laser Pointer)"
-            className={`group/tip relative inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold transition cursor-pointer ${
               tool === "laser"
                 ? "bg-[#db073d] text-white shadow-2xs"
                 : isFullscreen
@@ -1051,7 +1049,6 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span className="hidden xl:inline">ឡាស៊ែរ</span>
             <span className={tipBubbleClass}>ឡាស៊ែរចង្អុល (Laser)</span>
           </button>
 
@@ -1059,7 +1056,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             type="button"
             onClick={() => setTool("pen")}
             aria-label="ប៊ិកគូសចំណាំ (Pen)"
-            className={`group/tip relative inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold transition cursor-pointer ${
               tool === "pen"
                 ? "bg-[#9a4a00] text-white shadow-2xs"
                 : isFullscreen
@@ -1068,7 +1065,6 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             }`}
           >
             <PenTool className="h-3.5 w-3.5" />
-            <span className="hidden xl:inline">សរសេរ</span>
             <span className={tipBubbleClass}>ប៊ិកគូសលើស្លាយ (Pen)</span>
           </button>
 
@@ -1076,7 +1072,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             type="button"
             onClick={() => setTool("eraser")}
             aria-label="ជ័រលុប (Eraser)"
-            className={`group/tip relative inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold transition cursor-pointer ${
               tool === "eraser"
                 ? "bg-[#7e021f] text-white shadow-2xs"
                 : isFullscreen
@@ -1194,14 +1190,13 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
               type="button"
               onClick={() => setShowExportMenu((v) => !v)}
               aria-label="នាំចេញស្លាយ 16:9 ជា PDF"
-              className={`group/tip relative inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+              className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-xl border text-xs font-bold transition cursor-pointer ${
                 isFullscreen
                   ? "border-white/15 bg-white/10 text-white hover:bg-white/20"
                   : "border-[#fdbcbc] bg-[#ffe9e8] text-[#7e021f] hover:bg-[#ffd3d2]"
               }`}
             >
-              <FileDown className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">PDF</span>
+              <FileDown className="h-4 w-4" />
               <span className={tipBubbleClass}>នាំចេញ PDF (១ ស្លាយ = ១ ទំព័រ)</span>
             </button>
 
@@ -1252,7 +1247,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
                 : setShowNotes((v) => !v)
             }
             aria-label="បើក/បិទការពន្យល់បន្ថែម (N)"
-            className={`group/tip relative inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition cursor-pointer ${
+            className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-xl border text-xs font-bold transition cursor-pointer ${
               notesActive
                 ? "border-[#007a88] bg-[#007a88] text-white shadow-xs"
                 : isFullscreen
@@ -1260,8 +1255,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
                 : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
             }`}
           >
-            <StickyNote className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">ពន្យល់</span>
+            <StickyNote className="h-4 w-4" />
             <span className={tipBubbleClass}>បើក/បិទការពន្យល់បន្ថែម (N)</span>
           </button>
 
@@ -1269,22 +1263,16 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             type="button"
             onClick={toggleFullscreen}
             aria-label="បើក/ចេញពីពេញអេក្រង់ (F)"
-            className={`group/tip relative inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer shadow-xs ${
+            className={`group/tip relative inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-bold transition cursor-pointer shadow-xs ${
               isFullscreen
                 ? "bg-[#db073d] text-white hover:bg-[#bb0533]"
                 : "bg-gradient-to-r from-[#160002] to-[#47010d] text-white hover:from-[#db073d] hover:to-[#9c0329]"
             }`}
           >
             {isFullscreen ? (
-              <>
-                <Minimize2 className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">ចេញ</span>
-              </>
+              <Minimize2 className="h-4 w-4" />
             ) : (
-              <>
-                <Maximize2 className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">ពេញអេក្រង់</span>
-              </>
+              <Maximize2 className="h-4 w-4" />
             )}
             <span className={tipBubbleClass}>
               {isFullscreen ? "ចេញពីពេញអេក្រង់ (Esc)" : "បង្ហាញស្លាយពេញអេក្រង់ (F)"}

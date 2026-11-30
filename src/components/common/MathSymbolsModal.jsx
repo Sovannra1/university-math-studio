@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { X, Search, Sigma, Info } from "lucide-react";
 import MathText from "@/components/common/MathText";
+import Tooltip from "@/components/common/Tooltip";
 import { getSymbolGroupsForSubject } from "@/data/mathSymbols";
 
 export default function MathSymbolsModal({
@@ -86,14 +87,16 @@ export default function MathSymbolsModal({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#ffd3d2] bg-[#fffafa] text-[#47010d] hover:bg-[#ffe9e8] hover:text-[#db073d] transition"
-            aria-label="បិទផ្ទាំងនិមិត្តសញ្ញា"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <Tooltip label="បិទផ្ទាំងនិមិត្តសញ្ញា (Esc)" position="left">
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#ffd3d2] bg-[#fffafa] text-[#47010d] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition cursor-pointer"
+              aria-label="បិទផ្ទាំងនិមិត្តសញ្ញា"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </Tooltip>
         </div>
 
         {/* Search + Category Pills */}

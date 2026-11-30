@@ -1,6 +1,6 @@
 {
   "name": "math-web-app",
-  "version": "1.8.3",
+  "version": "1.8.6",
   "private": true,
   "scripts": {
     "dev": "next dev",

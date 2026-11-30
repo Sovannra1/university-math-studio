@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Mafs, Coordinates, Plot, Point, Polygon, Line } from "mafs";
 import { RotateCcw, Sliders, Info, AlertCircle } from "lucide-react";
 import MathText from "@/components/common/MathText";
+import Tooltip from "@/components/common/Tooltip";
 
 /**
  * Safely compiles a math expression string (e.g. "a * x^2 + b" or "sin(a * x) + b")
@@ -258,14 +259,16 @@ export default function GraphLab({ graphConfig }) {
               <Sliders className="h-4 w-4 text-[#db073d]" />
               ការកំណត់ប៉ារ៉ាម៉ែត្រ
             </h3>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#fdbcbc] bg-[#ffe9e8] px-2.5 py-1 text-xs font-bold text-[#7e021f] hover:bg-[#ffd3d2] transition"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              កំណត់ឡើងវិញ
-            </button>
+            <Tooltip label="កំណត់ប៉ារ៉ាម៉ែត្រឡើងវិញ" position="top">
+              <button
+                type="button"
+                onClick={handleReset}
+                aria-label="កំណត់ប៉ារ៉ាម៉ែត្រឡើងវិញ"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#fdbcbc] bg-[#ffe9e8] text-[#7e021f] hover:bg-[#ffd3d2] active:scale-95 transition cursor-pointer"
+              >
+                <RotateCcw className="h-4 w-4" />
+              </button>
+            </Tooltip>
           </div>
 
           {/* Equation Input */}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, BookMarked, LayoutGrid, GraduationCap, ShieldCheck, Sigma } from "lucide-react";
 import AuthButton from "@/components/auth/AuthButton";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import Tooltip from "@/components/common/Tooltip";
 import { useAuth } from "@/components/auth/AuthContext";
 
 export default function Header({
@@ -17,7 +18,7 @@ export default function Header({
 }) {
   const { isAdmin } = useAuth();
   return (
-    <header className="fixed top-2 sm:top-3 inset-x-2 sm:inset-x-5 lg:inset-x-6 z-40 rounded-2xl ios-glass transition-all">
+    <header className="fixed top-2.5 sm:top-3.5 inset-x-2.5 sm:inset-x-5 lg:inset-x-6 z-40 rounded-2xl ios-glass transition-all">
       <div className="flex items-center justify-between gap-2 sm:gap-3 px-2.5 py-2 sm:px-5 sm:py-3">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           {/* Fixed Brand Logo & Web App Name */}
@@ -57,45 +58,50 @@ export default function Header({
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {onOpenSymbols && (
-            <button
-              type="button"
-              onClick={onOpenSymbols}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#ffd3d2] bg-[#fffafa] px-2.5 sm:px-3 py-1.5 text-xs font-bold text-[#7e021f] transition-all duration-150 hover:border-[#fdbcbc] hover:bg-[#ffe9e8] active:scale-95"
-              title="និមិត្តសញ្ញាគណិតវិទ្យាប្រើក្នុងមុខវិជ្ជានេះ"
-              aria-label="បើកតារាងនិមិត្តសញ្ញាគណិតវិទ្យា"
-            >
-              <Sigma className="h-3.5 w-3.5 text-[#db073d]" />
-              <span className="hidden md:inline">និមិត្តសញ្ញា</span>
-            </button>
+            <Tooltip label="និមិត្តសញ្ញាគណិតវិទ្យា" position="bottom">
+              <button
+                type="button"
+                onClick={onOpenSymbols}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#ffd3d2] bg-[#fffafa] text-[#7e021f] transition-all duration-150 hover:border-[#fdbcbc] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 cursor-pointer"
+                aria-label="បើកតារាងនិមិត្តសញ្ញាគណិតវិទ្យា"
+              >
+                <Sigma className="h-4 w-4 text-[#db073d]" />
+              </button>
+            </Tooltip>
           )}
           <ThemeToggle />
           {isAdmin && (
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1 rounded-xl border border-[#fdbcbc] bg-[#ffe9e8] px-2.5 py-1.5 text-xs font-bold text-[#9c0329] hover:bg-[#ffd3d2] transition"
-              title="ផ្ទាំងគ្រប់គ្រង Admin"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">Admin</span>
-            </Link>
+            <Tooltip label="ផ្ទាំងគ្រប់គ្រង Admin" position="bottom">
+              <Link
+                href="/admin"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#fdbcbc] bg-[#ffe9e8] text-[#9c0329] transition-all duration-150 hover:bg-[#ffd3d2] active:scale-95"
+                aria-label="ផ្ទាំងគ្រប់គ្រង Admin"
+              >
+                <ShieldCheck className="h-4 w-4" />
+              </Link>
+            </Tooltip>
           )}
           <AuthButton />
-          <Link
-            href="/"
-            prefetch={true}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#ffd3d2] bg-[#fffafa] px-2.5 sm:px-3 py-1.5 text-xs font-bold text-[#7e021f] transition-all duration-150 hover:border-[#fdbcbc] hover:bg-[#ffe9e8] active:scale-95"
-          >
-            <LayoutGrid className="h-3.5 w-3.5 text-[#db073d]" />
-            <span className="hidden md:inline">ធ្នើរសៀវភៅ</span>
-          </Link>
-          <button
-            type="button"
-            onClick={onOpenMobileMenu}
-            className="inline-flex items-center justify-center rounded-xl border border-[#fdbcbc] bg-[#fffafa] p-2 text-[#160002] hover:bg-[#ffe9e8] lg:hidden"
-            aria-label="បើកមាតិកាសៀវភៅ"
-          >
-            <Menu className="h-4 w-4" />
-          </button>
+          <Tooltip label="ត្រឡប់ទៅធ្នើរសៀវភៅ" position="bottom">
+            <Link
+              href="/"
+              prefetch={true}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#ffd3d2] bg-[#fffafa] text-[#7e021f] transition-all duration-150 hover:border-[#fdbcbc] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95"
+              aria-label="ត្រឡប់ទៅធ្នើរសៀវភៅ"
+            >
+              <LayoutGrid className="h-4 w-4 text-[#db073d]" />
+            </Link>
+          </Tooltip>
+          <Tooltip label="បើកមាតិកាសៀវភៅ" position="bottom" className="lg:hidden">
+            <button
+              type="button"
+              onClick={onOpenMobileMenu}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#fdbcbc] bg-[#fffafa] text-[#160002] transition-all duration-150 hover:bg-[#ffe9e8] active:scale-95 cursor-pointer"
+              aria-label="បើកមាតិកាសៀវភៅ"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+          </Tooltip>
         </div>
       </div>
     </header>

@@ -36,24 +36,25 @@ export async function getSubjectsData() {
   );
 }
 
-function buildPlaceholderLesson(targetMeta, subjectId = "") {
-  const subTopics = (targetMeta.subTopics || []).map((st) => ({
+function buildPlaceholderSubTopic(st) {
+  return {
     id: st.id,
     titleKh: st.titleKh,
     titleEn: st.titleEn || "",
     slides: [
       {
-        id: `${st.id}-placeholder`,
-        type: "objective",
-        titleKh: st.titleKh,
-        content: [
+        slideNumber: 1,
+        slideType: "title",
+        heading: st.titleKh,
+        subtitle: "ខ្លឹមសារលម្អិតកំពុងរៀបចំ",
+        bullets: [
           st.descriptionKh
             ? `ខ្លឹមសារមេរៀន៖ ${st.descriptionKh}`
             : "ខ្លឹមសារលម្អិតសម្រាប់ចំណុចរងនេះកំពុងស្ថិតក្នុងដំណាក់កាលរៀបចំ។",
           "ស្លាយបង្រៀន ក្រាបអន្តរកម្ម លំហាត់គំរូ និងលំហាត់អនុវត្ត នឹងត្រូវបានបន្ថែមក្នុងពេលឆាប់ៗនេះ។",
         ],
         teacherNotes:
-          "មេរៀននេះត្រូវបានបញ្ចូលក្នុងមាតិកាមុខវិជ្ជា Calculus រួចរាល់ហើយ និងកំពុងរៀបចំខ្លឹមសារលម្អិត។",
+          "ចំណុចរងនេះត្រូវបានបញ្ចូលក្នុងមាតិកាមុខវិជ្ជា Calculus រួចរាល់ហើយ និងកំពុងរៀបចំខ្លឹមសារលម្អិត។",
       },
     ],
     detailedReading: {
@@ -62,18 +63,23 @@ function buildPlaceholderLesson(targetMeta, subjectId = "") {
         "ឯកសារអានលម្អិតសម្រាប់ចំណុចរងនេះកំពុងរៀបចំ។",
       sections: [
         {
-          headingKh: st.titleKh,
-          body:
+          subHeading: `${st.id}.1 កំពុងរៀបចំខ្លឹមសារ`,
+          content:
             st.descriptionKh ||
             "ខ្លឹមសារពន្យល់លម្អិតនឹងត្រូវបានបន្ថែមក្នុងពេលឆាប់ៗនេះ។",
+          examples: [],
         },
       ],
-      summary:
-        "សូមជ្រើសរើសមេរៀនទី ២ (លីមីត និងភាពជាប់នៃអនុគមន៍) នៅក្នុងរបារចំហៀង ដើម្បីសិក្សាខ្លឹមសារពេញលេញ។",
+      summary: `ចំណុច ${st.id} នឹងត្រូវបានបន្ថែមខ្លឹមសារពេញលេញក្នុងពេលឆាប់ៗនេះ។`,
     },
     workedExamples: [],
     practiceExercises: [],
-  }));
+    videos: [],
+  };
+}
+
+function buildPlaceholderLesson(targetMeta, subjectId = "") {
+  const subTopics = (targetMeta.subTopics || []).map(buildPlaceholderSubTopic);
 
   return {
     id: targetMeta.id,
@@ -84,6 +90,28 @@ function buildPlaceholderLesson(targetMeta, subjectId = "") {
     isPlaceholder: true,
     subTopics,
   };
+}
+
+function mergeMissingSubTopics(lesson, targetMeta) {
+  const metaSubTopics = targetMeta?.subTopics || [];
+  if (metaSubTopics.length === 0) return lesson;
+
+  const existingSubTopics = lesson?.subTopics || [];
+  const existingById = new Map(existingSubTopics.map((st) => [st.id, st]));
+
+  const merged = metaSubTopics.map(
+    (metaSt) => existingById.get(metaSt.id) || buildPlaceholderSubTopic(metaSt)
+  );
+
+  // Preserve any extra subTopics present in the lesson file but not listed in subjects.json
+  const metaIds = new Set(metaSubTopics.map((st) => st.id));
+  for (const st of existingSubTopics) {
+    if (!metaIds.has(st.id)) {
+      merged.push(st);
+    }
+  }
+
+  return { ...lesson, subTopics: merged };
 }
 
 /**
@@ -115,7 +143,7 @@ export async function getLessonById(lessonId, subjectId) {
     }
     const lessonPath = path.join(DATA_DIR, targetMeta.file);
     const rawLesson = await fs.readFile(lessonPath, "utf-8");
-    const lesson = JSON.parse(rawLesson);
+    const lesson = mergeMissingSubTopics(JSON.parse(rawLesson), targetMeta);
     return { subjects, lesson, activeSubjectId: targetSubject.id };
   }
 
@@ -145,7 +173,7 @@ export async function getLessonById(lessonId, subjectId) {
 
   const lessonPath = path.join(DATA_DIR, targetMeta.file);
   const rawLesson = await fs.readFile(lessonPath, "utf-8");
-  const lesson = JSON.parse(rawLesson);
+  const lesson = mergeMissingSubTopics(JSON.parse(rawLesson), targetMeta);
 
   return {
     subjects,
