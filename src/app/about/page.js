@@ -135,30 +135,31 @@ export default function AboutPage() {
       </div>
 
       {/* Floating Frosted-Glass Navigation Pill */}
-      <div className="sticky top-3 z-30 px-3 sm:px-6">
-        <header className="ios-glass mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-2xl px-4 py-3 sm:px-6">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#db073d] to-[#9c0329] text-white shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
-              <GraduationCap className="h-5 w-5" />
+      <div className="sticky top-3 z-30 px-2.5 sm:px-6">
+        <header className="ios-glass mx-auto flex max-w-5xl items-center justify-between gap-2 sm:gap-3 rounded-2xl px-3 py-2.5 sm:px-6 sm:py-3">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 group">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#db073d] to-[#9c0329] text-white shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
+              <GraduationCap className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
             </div>
-            <div>
-              <div className="text-sm sm:text-base font-extrabold text-[#160002]">
+            <div className="min-w-0">
+              <div className="text-xs sm:text-base font-extrabold text-[#160002] truncate">
                 គណិតវិទ្យាសាកលវិទ្យាល័យ
               </div>
-              <div className="text-[11px] font-bold text-[#7e021f]">
+              <div className="text-[10px] sm:text-[11px] font-bold text-[#7e021f] truncate">
                 {BRAND_NAME} • {APP_VERSION}
               </div>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <AuthButton />
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#ffd3d2] bg-white/90 px-3.5 py-2 text-xs font-extrabold text-[#7e021f] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ffe9e8] active:scale-95"
+              aria-label="ត្រឡប់ទៅទំព័រដើម"
+              className="inline-flex h-9 w-9 sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-[#ffd3d2] bg-white/90 sm:px-3.5 sm:py-2 text-xs font-extrabold text-[#7e021f] shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ffe9e8] active:scale-95 whitespace-nowrap"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>ទំព័រដើម</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">ទំព័រដើម</span>
             </Link>
           </div>
         </header>

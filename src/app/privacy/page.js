@@ -20,30 +20,31 @@ export default function PrivacyPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#fffafa]">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#ffd3d2] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#db073d] text-white shadow-xs transition-transform duration-150 group-hover:scale-105">
-              <GraduationCap className="h-5 w-5" />
+      <header className="sticky top-3 z-30 px-2.5 sm:px-6">
+        <div className="ios-glass mx-auto flex max-w-5xl items-center justify-between gap-2 sm:gap-4 rounded-2xl px-3 py-2.5 sm:px-6 sm:py-3">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 group">
+            <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-[#db073d] text-white shadow-xs transition-transform duration-150 group-hover:scale-105">
+              <GraduationCap className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
             </div>
-            <div>
-              <div className="text-sm sm:text-base font-bold text-[#160002]">
+            <div className="min-w-0">
+              <div className="text-xs sm:text-base font-bold text-[#160002] truncate">
                 គណិតវិទ្យាសាកលវិទ្យាល័យ
               </div>
-              <div className="text-[11px] font-semibold text-[#7e021f]">
+              <div className="text-[10px] sm:text-[11px] font-semibold text-[#7e021f] truncate">
                 {BRAND_NAME} • {APP_VERSION}
               </div>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <AuthButton />
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#ffd3d2] bg-[#fffafa] px-3 py-1.5 text-xs font-bold text-[#7e021f] transition-all duration-150 hover:bg-[#ffe9e8] active:scale-95"
+              aria-label="ត្រឡប់ទៅទំព័រដើម"
+              className="inline-flex h-9 w-9 sm:w-auto items-center justify-center gap-1.5 rounded-xl border border-[#ffd3d2] bg-[#fffafa] sm:px-3 sm:py-1.5 text-xs font-bold text-[#7e021f] transition-all duration-150 hover:bg-[#ffe9e8] active:scale-95 whitespace-nowrap"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>ទំព័រដើម</span>
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">ទំព័រដើម</span>
             </Link>
           </div>
         </div>

@@ -11,22 +11,22 @@ export default function AuthButton() {
   if (isLoggedIn && user) {
     const initial = (user.name || "U").charAt(0).toUpperCase();
     return (
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1.5 shrink-0">
         <Tooltip label={`${user.name} (${user.plan || "Free"})`} position="bottom">
-          <div className="flex items-center gap-1.5 rounded-full border border-[#fdbcbc] bg-[#ffe9e8]/80 pl-1 pr-2 py-1">
+          <div className="flex h-9 items-center gap-1.5 rounded-full border border-[#fdbcbc] bg-[#ffe9e8]/80 pl-1.5 pr-2 py-1 shrink-0 whitespace-nowrap">
             {user.picture ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={user.picture}
                 alt={user.name}
-                className="h-6 w-6 rounded-full object-cover"
+                className="h-6 w-6 shrink-0 rounded-full object-cover"
               />
             ) : (
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#db073d] text-[11px] font-bold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#db073d] text-[11px] font-bold text-white">
                 {initial}
               </span>
             )}
-            <span className="rounded-full bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#009b5e]">
+            <span className="rounded-full bg-white px-1.5 py-0.5 text-[9px] font-bold uppercase text-[#009b5e] shrink-0">
               {user.plan}
             </span>
           </div>

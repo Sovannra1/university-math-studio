@@ -400,6 +400,18 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
   // Exact 16:9 Stage dimensions & Native Vector Auto-Fit font multiplier (ZERO transform: scale!)
   const [stageBox, setStageBox] = useState({ width: 960, height: 540 });
   const [contentScale, setContentScale] = useState(1);
+  const [isCompactViewport, setIsCompactViewport] = useState(false);
+
+  useEffect(() => {
+    const checkViewport = () => {
+      setIsCompactViewport(window.innerWidth < 1024 || window.innerHeight < 560);
+    };
+    checkViewport();
+    window.addEventListener("resize", checkViewport);
+    return () => window.removeEventListener("resize", checkViewport);
+  }, []);
+
+  const isCompactFullscreen = isFullscreen && isCompactViewport;
 
   const [tool, setTool] = useState("pointer"); // "pointer" | "laser" | "pen" | "eraser"
   const [penColor, setPenColor] = useState(PEN_COLORS[0].value);
@@ -585,9 +597,9 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
       const naturalH = content.scrollHeight;
       if (availH <= 100 || naturalH <= 0) return;
 
-      if (naturalH > availH && contentScale > 0.56) {
+      if (naturalH > availH && contentScale > 0.42) {
         const ratio = availH / naturalH;
-        const next = Math.max(0.56, Number((contentScale * ratio * 0.96).toFixed(3)));
+        const next = Math.max(0.42, Number((contentScale * ratio * 0.95).toFixed(3)));
         if (next < contentScale - 0.008) {
           fitAttemptsRef.current += 1;
           setContentScale(next);
@@ -626,10 +638,30 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
           // Fallback to fixed overlay fullscreen
         }
       }
+      // Auto-rotate mobile device to landscape for full-width 16:9 slide show
+      if (
+        typeof window !== "undefined" &&
+        window.innerWidth < 1024 &&
+        typeof screen !== "undefined" &&
+        screen.orientation?.lock
+      ) {
+        try {
+          await screen.orientation.lock("landscape");
+        } catch {
+          // Browser/OS may disallow orientation lock (e.g. iOS Safari)
+        }
+      }
     } else {
       setIsFullscreen(false);
       setShowOverview(false);
       setShowFsNotes(false);
+      if (typeof screen !== "undefined" && screen.orientation?.unlock) {
+        try {
+          screen.orientation.unlock();
+        } catch {
+          // ignore
+        }
+      }
       if (document.fullscreenElement) {
         try {
           await document.exitFullscreen();
@@ -919,7 +951,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
 
   // Native Vector Typography Base Size (crisp ClearType/Retina rendering, ZERO transform: scale blur!)
   // Generous 19.5px reference so normal 3-bullet slides fill the 16:9 canvas comfortably while Auto-Fit shrinks dense slides cleanly
-  const baseFontPx = Math.max(10.5, (stageBox.width / DESIGN_W) * 19.5 * contentScale);
+  const baseFontPx = Math.max(7.5, (stageBox.width / DESIGN_W) * 19.5 * contentScale);
   const dynamicGraphHeight = Math.max(
     140,
     Math.min(340, Math.round(stageBox.height * 0.42 * contentScale))
@@ -933,7 +965,9 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
       ref={containerRef}
       className={`flex flex-col ${
         isFullscreen
-          ? "fixed inset-0 z-[9990] h-dvh w-screen overflow-hidden bg-[#0e0509] px-2.5 py-2 sm:px-5 sm:py-3 gap-2 sm:gap-2.5"
+          ? isCompactFullscreen
+            ? "fixed inset-0 z-[9990] h-dvh w-screen overflow-hidden bg-[#0e0509] p-1.5 gap-0"
+            : "fixed inset-0 z-[9990] h-dvh w-screen overflow-hidden bg-[#0e0509] px-2.5 py-2 sm:px-5 sm:py-3 gap-2 sm:gap-2.5"
           : "gap-3"
       }`}
       style={
@@ -944,7 +978,20 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
           : undefined
       }
     >
-      {/* Presentation Studio Top Bar — Organized into 3 Clean Visual Groups with Instant Tooltips */}
+      {/* Discreet Floating Exit Button in Mobile Pure-Slide Fullscreen */}
+      {isCompactFullscreen && (
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label="ចេញពីពេញអេក្រង់"
+          className="fixed top-2.5 right-2.5 z-[9995] inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white/90 backdrop-blur-md shadow-lg active:scale-95 transition cursor-pointer"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      )}
+
+      {/* Presentation Studio Top Bar — Hidden in Mobile Compact Fullscreen for Pure Slide View */}
+      {!isCompactFullscreen && (
       <div
         className={`shrink-0 flex flex-wrap items-center justify-between gap-2 rounded-2xl transition-all ${
           isFullscreen
@@ -1280,6 +1327,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
           </button>
         </div>
       </div>
+      )}
 
       {/* Exact 16:9 Stage Outer Host */}
       <div
@@ -1682,7 +1730,8 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
         </div>
       </div>
 
-      {/* Floating Bottom Navigation Dock */}
+      {/* Floating Bottom Navigation Dock — Hidden in Mobile Compact Fullscreen for Pure Slide View */}
+      {!isCompactFullscreen && (
       <div
         className={`shrink-0 flex flex-wrap items-center justify-between gap-2.5 ${
           isFullscreen
@@ -1741,6 +1790,7 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
+      )}
 
       {/* Collapsible Teacher Notes Bar (Collapsed by Default to Keep Slide Page Compact) */}
       {!isFullscreen && activeSlide.teacherNotes && (
