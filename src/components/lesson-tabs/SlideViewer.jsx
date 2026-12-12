@@ -388,7 +388,12 @@ function PrintSlidePage({
   );
 }
 
-export default function SlideViewer({ slides = [], lessonTitle = "" }) {
+export default function SlideViewer({
+  slides = [],
+  lessonTitle = "",
+  nextSubTopicTitle = "",
+  onNextSubTopic,
+}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
@@ -1040,18 +1045,6 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
             <span className={tipBubbleClass}>ចលនាប្តូរស្លាយ៖ {activeTransitionMeta.labelKh}</span>
           </button>
 
-          <span
-            className={`group/tip relative hidden xl:inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-mono font-bold ${
-              isFullscreen
-                ? "bg-[#009b5e]/20 text-[#7de8bc]"
-                : "bg-[#e7f7f0] text-[#005936]"
-            }`}
-          >
-            <Scan className="h-3 w-3" />
-            <span>16:9{contentScale < 1 ? ` • ${Math.round(contentScale * 100)}%` : ""}</span>
-            <span className={tipBubbleClass}>ទំហំស្លាយស្តង់ដារ 16:9 Vector HD</span>
-          </span>
-
           {isFullscreen && lessonTitle && (
             <span className="hidden xl:inline pl-1.5 text-xs font-bold text-[#ffe9e8]/90 truncate max-w-[200px]">
               {lessonTitle}
@@ -1432,9 +1425,6 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
                     <SlideTypeIcon className="h-[1.1em] w-[1.1em]" />
                     {slideMeta.label}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-[#160002]/[0.08] dark:border-white/10 bg-white/80 dark:bg-white/[0.06] px-[0.9em] py-[0.22em] text-[0.82em] font-bold text-[#7e021f] dark:text-[#ffb3c1]">
-                    ស្លាយទី {activeSlide.slideNumber || currentIndex + 1} / {totalSlides}
-                  </span>
                 </div>
 
                 {/* Slide Heading & Optional Subtitle */}
@@ -1753,72 +1743,82 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
           <span>ស្លាយមុន</span>
         </button>
 
-        {/* Interactive Slide Dots + Progress Indicator */}
-        <div className="flex items-center gap-2 min-w-0 max-w-full overflow-x-auto py-1">
-          <div className="flex items-center gap-1.5">
-            {slides.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => jumpToSlide(idx)}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === currentIndex
-                    ? "w-7 bg-[#db073d] shadow-[0_0_10px_rgba(219,7,61,0.55)]"
-                    : isFullscreen
-                    ? "w-2 bg-white/30 hover:bg-white/60"
-                    : "w-2 bg-[#faa6a6] hover:bg-[#e33f52]"
-                }`}
-                aria-label={`ទៅស្លាយទី ${idx + 1}`}
-              />
-            ))}
+        {/* Sleek Interactive Slide Progress Bar */}
+        <div className="flex flex-1 items-center justify-center gap-3 min-w-0 px-2">
+          <div
+            className={`relative h-2 flex-1 max-w-md overflow-hidden rounded-full cursor-pointer ${
+              isFullscreen ? "bg-white/15" : "bg-[#ffe9e8] dark:bg-white/10"
+            }`}
+            onClick={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+              const targetIdx = Math.min(totalSlides - 1, Math.floor(ratio * totalSlides));
+              jumpToSlide(targetIdx);
+            }}
+            role="slider"
+            aria-label="វឌ្ឍនភាពស្លាយ"
+            aria-valuemin={1}
+            aria-valuemax={totalSlides}
+            aria-valuenow={currentIndex + 1}
+          >
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#db073d] to-[#ff4d79] transition-all duration-200 ease-out"
+              style={{ width: `${((currentIndex + 1) / Math.max(1, totalSlides)) * 100}%` }}
+            />
           </div>
-
-          {isFullscreen && (
-            <span className="hidden lg:inline-flex items-center rounded-lg border border-white/10 bg-white/6 px-2 py-0.5 text-[10px] font-medium text-white/60 ml-2">
-              ← → Space • G បញ្ជី • N ពន្យល់ • F ពេញអេក្រង់
-            </span>
-          )}
+          <span
+            className={`shrink-0 text-[11px] font-mono font-bold ${
+              isFullscreen ? "text-white/80" : "text-[#7e021f]"
+            }`}
+          >
+            {currentIndex + 1}/{totalSlides}
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={goNext}
-          disabled={currentIndex === totalSlides - 1}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#db073d] to-[#b50532] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm shadow-[#db073d]/30 transition hover:brightness-110 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
-        >
-          <span>ស្លាយបន្ទាប់</span>
-          <ChevronRight className="h-4 w-4" />
-        </button>
+        {currentIndex === totalSlides - 1 && onNextSubTopic ? (
+          <button
+            type="button"
+            onClick={onNextSubTopic}
+            title={nextSubTopicTitle}
+            className="md-state-layer inline-flex items-center gap-1.5 rounded-xl bg-[#009b5e] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm transition hover:bg-[#00824f] active:scale-95 cursor-pointer"
+          >
+            <span>ចំណុចរងបន្ទាប់</span>
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={goNext}
+            disabled={currentIndex === totalSlides - 1}
+            className="md-state-layer inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#db073d] to-[#b50532] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm shadow-[#db073d]/30 transition hover:brightness-110 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <span>ស្លាយបន្ទាប់</span>
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        )}
       </div>
       )}
 
-      {/* Collapsible Teacher Notes Bar (Collapsed by Default to Keep Slide Page Compact) */}
-      {!isFullscreen && activeSlide.teacherNotes && (
-        <div className="surface-card rounded-2xl overflow-hidden transition-all">
-          <button
-            type="button"
-            onClick={() => setShowNotes((v) => !v)}
-            aria-expanded={showNotes}
-            className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left hover:bg-[#faf6f7] dark:hover:bg-white/[0.04] transition cursor-pointer"
-          >
-            <span className="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-[#7e021f] dark:text-[#ffb3c1]">
-              <StickyNote className="h-4 w-4 text-[#007a88] shrink-0" />
-              <span>ការពន្យល់បន្ថែមតាមស្លាយ (Teaching Notes)</span>
+      {/* Teacher Notes Panel (Shown only when toggled via Toolbar StickyNote button) */}
+      {!isFullscreen && showNotes && activeSlide.teacherNotes && (
+        <div className="surface-card rounded-2xl overflow-hidden animate-panel-enter">
+          <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-[#160002]/[0.06] dark:border-white/[0.08] bg-[#faf6f7]/80 dark:bg-white/[0.02]">
+            <span className="flex items-center gap-2 text-xs font-bold text-[#7e021f] dark:text-[#ffb3c1]">
+              <StickyNote className="h-3.5 w-3.5 text-[#007a88] shrink-0" />
+              <span>ការពន្យល់បន្ថែមតាមស្លាយ</span>
             </span>
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#7e021f] dark:text-[#ffb3c1]">
-              <span className="hidden sm:inline">{showNotes ? "បត់ចូល" : "មើលការពន្យល់"}</span>
-              <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  showNotes ? "rotate-180" : ""
-                }`}
-              />
-            </span>
-          </button>
-          {showNotes && (
-            <div className="border-t border-[#160002]/[0.06] dark:border-white/[0.08] bg-[#faf6f7]/80 dark:bg-white/[0.02] px-4 py-3 text-sm md:text-base font-medium khmer-prose text-[#160002] dark:text-[#fbecee] leading-relaxed animate-fade-fast">
-              <MathText text={activeSlide.teacherNotes} />
-            </div>
-          )}
+            <button
+              type="button"
+              onClick={() => setShowNotes(false)}
+              aria-label="បិទការពន្យល់បន្ថែម"
+              className="rounded-lg p-1 text-[#7e021f] hover:bg-[#ffe9e8] transition cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <div className="px-4 py-3 text-sm md:text-base font-medium khmer-prose text-[#160002] dark:text-[#fbecee] leading-relaxed">
+            <MathText text={activeSlide.teacherNotes} />
+          </div>
         </div>
       )}
 

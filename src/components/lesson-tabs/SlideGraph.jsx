@@ -443,7 +443,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
   return (
     <>
     <div
-      className={`${
+      className={`relative ${
         isInModal
           ? "space-y-3"
           : isCompact
@@ -451,7 +451,21 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           : "surface-card rounded-2xl p-3 sm:p-4 space-y-2.5"
       }`}
     >
-      {(legendItems.length > 0 || !isInModal) && (
+      {!isInModal && legendItems.length === 0 && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setIsPopupOpen(true);
+          }}
+          aria-label="ពង្រីកមើលក្រាបធំ"
+          className="ios-glass md-state-layer absolute top-4 right-4 z-10 inline-flex h-8 w-8 items-center justify-center rounded-xl text-[#47010d] dark:text-[#fbecee] hover:text-[#db073d] active:scale-95 transition cursor-pointer"
+          title="ពង្រីកមើលក្រាបធំ (Pop-up)"
+        >
+          <Maximize2 className="h-3.5 w-3.5" />
+        </button>
+      )}
+      {legendItems.length > 0 && (
         <div className="space-y-1.5 px-0.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 min-w-0">
@@ -8136,7 +8150,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
       })()}
 
       {captionKh && (
-        <p className="text-xs font-bold text-[#7e021f] text-center leading-relaxed px-1">
+        <p className="text-[11px] sm:text-xs font-medium text-[#620116] dark:text-[#d8a7b1] text-center leading-relaxed px-1">
           {captionKh}
         </p>
       )}

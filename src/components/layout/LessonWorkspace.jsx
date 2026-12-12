@@ -145,6 +145,13 @@ export default function LessonWorkspace({
   const activeSubTopic = isChallengeMode
     ? null
     : subTopics.find((s) => s.id === activeSubTopicId) || subTopics[0] || null;
+  const activeSubTopicIndex = activeSubTopic
+    ? subTopics.findIndex((s) => s.id === activeSubTopic.id)
+    : -1;
+  const nextSubTopic =
+    activeSubTopicIndex >= 0 && activeSubTopicIndex < subTopics.length - 1
+      ? subTopics[activeSubTopicIndex + 1]
+      : null;
 
   // Use sub-topic content when available, otherwise fall back to top-level lesson content
   const contentSource = activeSubTopic || lesson || {};
@@ -188,9 +195,9 @@ export default function LessonWorkspace({
             {pillStyle.ready && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-2.5 bottom-2.5 rounded-xl bg-[#db073d] shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="pointer-events-none absolute left-0 top-2.5 bottom-2.5 rounded-xl bg-[#db073d] shadow-sm transition-all duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] will-change-transform"
                 style={{
-                  transform: `translateX(${pillStyle.left}px)`,
+                  transform: `translate3d(${pillStyle.left}px, 0, 0)`,
                   width: `${pillStyle.width}px`,
                 }}
               />
@@ -219,13 +226,6 @@ export default function LessonWorkspace({
                     }`}
                   />
                   <span>{tab.labelKh}</span>
-                  <span
-                    className={`hidden xl:inline text-[11px] font-medium transition-colors duration-200 ${
-                      isActive ? "text-[#ffe9e8]" : "text-[#620116]"
-                    }`}
-                  >
-                    ({tab.labelEn})
-                  </span>
                 </button>
               );
             })}
@@ -347,6 +347,10 @@ export default function LessonWorkspace({
                     activeSubTopic
                       ? `${lesson.titleKh} — ${activeSubTopic.titleKh}`
                       : lesson.titleKh
+                  }
+                  nextSubTopicTitle={nextSubTopic?.titleKh || ""}
+                  onNextSubTopic={
+                    nextSubTopic ? () => handleSelectSubTopic(nextSubTopic.id) : undefined
                   }
                 />
               )}

@@ -172,24 +172,30 @@ input[type="range"].md-slider::-moz-range-thumb {
   box-shadow: 0 2px 8px rgba(219, 7, 61, 0.35);
 }
 
-/* Mafs container styling: transparent background & crisp axes/grid */
+/* Mafs container styling: clean Desmos-style scientific canvas & crisp muted axes */
 .MafsView {
-  --mafs-bg: transparent;
-  --mafs-fg: #160002;
-  --mafs-origin-color: #9c0329;
-  --mafs-line-color: rgba(219, 7, 61, 0.14);
-  --mafs-axis-color: rgba(22, 0, 2, 0.45);
-  background: transparent !important;
-  border-radius: 0.75rem;
-  font-family: var(--font-sans);
+  --mafs-bg: #fcf9fa;
+  --mafs-fg: rgba(22, 0, 2, 0.58);
+  --mafs-origin-color: rgba(22, 0, 2, 0.48);
+  --mafs-line-color: rgba(22, 0, 2, 0.055);
+  --mafs-axis-color: rgba(22, 0, 2, 0.34);
+  background: var(--mafs-bg) !important;
+  border-radius: 0.9rem;
+  font-family: var(--font-mono);
+}
+
+.MafsView svg text {
+  font-size: 11px !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 500 !important;
 }
 
 html.dark .MafsView {
-  --mafs-bg: transparent;
-  --mafs-fg: #ffe9e8;
-  --mafs-origin-color: #ff6b8b;
-  --mafs-line-color: rgba(255, 180, 190, 0.14);
-  --mafs-axis-color: rgba(255, 220, 225, 0.45);
+  --mafs-bg: #140b0e;
+  --mafs-fg: rgba(255, 226, 232, 0.62);
+  --mafs-origin-color: rgba(255, 226, 232, 0.52);
+  --mafs-line-color: rgba(255, 220, 226, 0.06);
+  --mafs-axis-color: rgba(255, 220, 226, 0.34);
 }
 
 /* App-wide Dark Mode surface, border & typography harmony */
@@ -551,32 +557,39 @@ html.dark .surface-card-muted:hover {
 }
 
 .slide-trans-glide-next {
-  animation: slideGlideNext 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: slideGlideNext 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  will-change: transform, opacity;
 }
 
 .slide-trans-glide-prev {
-  animation: slideGlidePrev 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: slideGlidePrev 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  will-change: transform, opacity;
 }
 
 .slide-trans-zoom-next {
-  animation: slideZoomNext 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: slideZoomNext 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  will-change: transform, opacity;
 }
 
 .slide-trans-zoom-prev {
-  animation: slideZoomPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: slideZoomPrev 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  will-change: transform, opacity;
 }
 
 .slide-trans-fade-next,
 .slide-trans-fade-prev {
-  animation: slideFadeFloat 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: slideFadeFloat 0.2s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  will-change: transform, opacity;
 }
 
 .slide-trans-flip-next {
-  animation: slideFlipNext 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: slideFlipNext 0.28s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  will-change: transform, opacity;
 }
 
 .slide-trans-flip-prev {
-  animation: slideFlipPrev 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: slideFlipPrev 0.28s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -595,42 +608,42 @@ html.dark .surface-card-muted:hover {
 @keyframes panelEnter {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translate3d(0, 10px, 0) scale(0.988);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes tabEnterNext {
   from {
     opacity: 0;
-    transform: translateX(30px) scale(0.985);
+    transform: translate3d(18px, 0, 0) scale(0.99);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes tabEnterPrev {
   from {
     opacity: 0;
-    transform: translateX(-30px) scale(0.985);
+    transform: translate3d(-18px, 0, 0) scale(0.99);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes iconPop {
   0% {
-    transform: scale(0.8) rotate(-10deg);
+    transform: scale(0.85) rotate(-8deg);
   }
-  60% {
-    transform: scale(1.18) rotate(4deg);
+  65% {
+    transform: scale(1.12) rotate(3deg);
   }
   100% {
     transform: scale(1) rotate(0deg);
@@ -647,40 +660,36 @@ html.dark .surface-card-muted:hover {
 }
 
 .animate-panel-enter {
-  animation: panelEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: panelEnter 0.19s cubic-bezier(0.2, 0.9, 0.25, 1) both;
   will-change: transform, opacity;
 }
 
 .animate-tab-next {
-  animation: tabEnterNext 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tabEnterNext 0.2s cubic-bezier(0.2, 0.9, 0.25, 1) both;
   will-change: transform, opacity;
 }
 
 .animate-tab-prev {
-  animation: tabEnterPrev 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: tabEnterPrev 0.2s cubic-bezier(0.2, 0.9, 0.25, 1) both;
   will-change: transform, opacity;
 }
 
 .animate-icon-pop {
-  animation: iconPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: iconPop 0.22s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 
 .animate-fade-fast {
-  animation: fadeInFast 0.18s ease-out both;
+  animation: fadeInFast 0.12s ease-out both;
 }
 
 @keyframes modalPopIn {
   0% {
     opacity: 0;
-    transform: scale(0.86) translateY(18px);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.02) translateY(-2px);
+    transform: translate3d(0, 12px, 0) scale(0.94);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -715,7 +724,53 @@ html.dark .surface-card-muted:hover {
 }
 
 .animate-modal-pop {
-  animation: modalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalPopIn 0.18s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes modalPopOut {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+}
+
+@keyframes fadeOutFast {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sheetExitDown {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+}
+
+.animate-modal-exit {
+  animation: modalPopOut 0.17s cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-out-fast {
+  animation: fadeOutFast 0.17s ease-out forwards;
+}
+
+.animate-sheet-exit {
+  animation: sheetExitDown 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+  will-change: transform, opacity;
 }
 
 @keyframes stepReveal {
@@ -896,13 +951,15 @@ html.dark .exam-glass-card {
 }
 
 .animate-paper-tear-left {
-  animation: paperTearLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: paperTearLeft 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
   transform-origin: bottom right;
+  will-change: transform, opacity;
 }
 
 .animate-paper-tear-right {
-  animation: paperTearRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: paperTearRight 0.24s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
   transform-origin: bottom left;
+  will-change: transform, opacity;
 }
 
 .no-scrollbar::-webkit-scrollbar {

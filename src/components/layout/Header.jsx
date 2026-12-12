@@ -46,9 +46,7 @@ export default function Header({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1 text-[10px] sm:text-xs font-bold text-[#db073d]">
               <BookMarked className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-              <span className="truncate">
-                {subjectNameKh} {subjectNameEn ? `(${subjectNameEn})` : ""}
-              </span>
+              <span className="truncate">{subjectNameKh}</span>
             </div>
             <h1 className="text-xs sm:text-lg font-bold text-[#160002] truncate khmer-prose">
               {lessonTitleKh || subjectNameKh || "សូមជ្រើសរើសមេរៀន"}

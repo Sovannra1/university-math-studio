@@ -281,7 +281,6 @@ export default function AboutPage() {
                 {[
                   "អ្នកផ្តួចផ្តើម KHMERTEX",
                   "រៀបចំកម្មវិធីសិក្សាគណិតវិទ្យា",
-                  "Full-Stack Web Developer",
                 ].map((tag) => (
                   <span
                     key={tag}

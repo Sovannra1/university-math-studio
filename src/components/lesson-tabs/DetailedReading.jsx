@@ -381,6 +381,16 @@ export default function DetailedReading({
   const sections = detailedReading?.sections || [];
   // Auto-open Full-Screen Book Reader Mode when entering Detailed Reading
   const [isBookMode, setIsBookMode] = useState(true);
+  const [isBookClosing, setIsBookClosing] = useState(false);
+
+  const handleCloseBookMode = () => {
+    if (isBookClosing) return;
+    setIsBookClosing(true);
+    setTimeout(() => {
+      setIsBookMode(false);
+      setIsBookClosing(false);
+    }, 175);
+  };
   const [paperThemeKey, setPaperThemeKey] = useState("sepia");
   const [fontIdx, setFontIdx] = useState(1);
   const [expandAllSolutions, setExpandAllSolutions] = useState(false);
@@ -421,7 +431,7 @@ export default function DetailedReading({
         if (isTocOpen) {
           setIsTocOpen(false);
         } else {
-          setIsBookMode(false);
+          handleCloseBookMode();
         }
       }
     };
@@ -476,28 +486,23 @@ export default function DetailedReading({
 
   return (
     <div className="space-y-5">
-      {/* Compact Banner to Re-open Full-Screen Textbook Read Mode */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#fdbcbc] bg-[#ffe9e8]/70 px-4 py-3.5 sm:px-5">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#db073d] text-white shadow-xs">
-            <BookOpen className="h-5 w-5" />
+      {/* Compact 1-Line Bar to Re-open Full-Screen Textbook Read Mode */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#fdbcbc]/80 bg-[#ffe9e8]/55 px-4 py-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#db073d] text-white shadow-2xs">
+            <BookOpen className="h-4 w-4" />
           </div>
-          <div className="min-w-0">
-            <div className="text-sm sm:text-base font-bold text-[#160002] truncate">
-              របៀបអានដូចសៀវភៅ Calculus (Textbook Read Mode)
-            </div>
-            <div className="text-xs text-[#7e021f]">
-              អានពេញអេក្រង់ Clean មានក្រដាសសៀវភៅ ពង្រីកអក្សរ និងរូបភាពតាមលំដាប់
-            </div>
+          <div className="text-xs sm:text-sm font-bold text-[#160002] truncate">
+            របៀបអានដូចសៀវភៅ (Textbook Mode)
           </div>
         </div>
         <button
           type="button"
           onClick={() => setIsBookMode(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#db073d] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#bb0533] hover:-translate-y-0.5 active:scale-95 transition-all"
+          className="md-state-layer inline-flex items-center gap-1.5 rounded-xl bg-[#db073d] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#bb0533] active:scale-95 transition-all cursor-pointer"
         >
-          <BookOpen className="h-4 w-4" />
-          បើករបៀបអានសៀវភៅ Full Screen
+          <BookOpen className="h-3.5 w-3.5" />
+          បើកពេញអេក្រង់
         </button>
       </div>
 
@@ -663,7 +668,9 @@ export default function DetailedReading({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className={`fixed inset-0 z-[9999] flex flex-col animate-exam-overlay ${theme.backdrop}`}
+            className={`fixed inset-0 z-[9999] flex flex-col ${
+              isBookClosing ? "animate-sheet-exit pointer-events-none" : "animate-panel-enter"
+            } ${theme.backdrop}`}
             role="dialog"
             aria-modal="true"
             aria-label="របៀបអានសៀវភៅពេញអេក្រង់"
@@ -819,7 +826,7 @@ export default function DetailedReading({
                   <Tooltip label="បិទរបៀបអានសៀវភៅ (Esc)" position="bottom">
                     <button
                       type="button"
-                      onClick={() => setIsBookMode(false)}
+                      onClick={handleCloseBookMode}
                       className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-current/20 bg-current/[0.04] hover:border-[#db073d] hover:bg-[#db073d] hover:text-white active:scale-95 transition cursor-pointer"
                       aria-label="បិទរបៀបអានសៀវភៅ"
                     >
@@ -1072,8 +1079,8 @@ export default function DetailedReading({
                   </span>
                   <button
                     type="button"
-                    onClick={() => setIsBookMode(false)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#db073d] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#bb0533] active:scale-95 transition"
+                    onClick={handleCloseBookMode}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#db073d] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#bb0533] active:scale-95 transition cursor-pointer"
                   >
                     <ArrowLeft className="h-4 w-4" />
                     ត្រឡប់ទៅផ្ទាំងមេរៀន

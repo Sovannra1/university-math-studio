@@ -77,6 +77,16 @@ export default function MathDictionaryModal({
   const [showAllEnDefs, setShowAllEnDefs] = useState(false);
   const inputRef = useRef(null);
   const scrollContainerRef = useRef(null);
+  const [isClosing, setIsClosing] = useState(false);
+
+  const handleClose = React.useCallback(() => {
+    if (isClosing) return;
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsClosing(false);
+      onClose();
+    }, 165);
+  }, [isClosing, onClose]);
 
   const { meta, categories, entries } = mathDictionaryData;
 
@@ -87,6 +97,7 @@ export default function MathDictionaryModal({
   // Sync initial query/category/selection whenever modal opens
   useEffect(() => {
     if (isOpen) {
+      setIsClosing(false);
       setQuery(initialQuery || "");
       setActiveCategory(initialCategory || "all");
       setActiveLetter("ALL");
@@ -107,14 +118,14 @@ export default function MathDictionaryModal({
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") handleClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, handleClose]);
 
   const categoryMap = useMemo(() => {
     const map = {};
@@ -201,14 +212,18 @@ export default function MathDictionaryModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#12080b]/75 p-2 sm:p-4 md:p-6 animate-fade-fast"
-      onClick={onClose}
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-[#12080b]/75 p-2 sm:p-4 md:p-6 ${
+        isClosing ? "animate-fade-out-fast pointer-events-none" : "animate-fade-fast"
+      }`}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label="បទានុក្រមគណិតវិទ្យាត្រីភាសា (ខ្មែរ អង់គ្លេស បារាំង)"
     >
       <div
-        className="surface-canvas relative flex h-[92vh] sm:h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-[var(--md-sys-color-outline-variant)] shadow-[0_32px_90px_-15px_rgba(22,0,2,0.55)] animate-panel-enter"
+        className={`surface-canvas relative flex h-[92vh] sm:h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-[var(--md-sys-color-outline-variant)] shadow-[0_32px_90px_-15px_rgba(22,0,2,0.55)] ${
+          isClosing ? "animate-modal-exit" : "animate-modal-pop"
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Floating Studio Top Bar */}
@@ -236,7 +251,7 @@ export default function MathDictionaryModal({
           <Tooltip label="បិទបទានុក្រម (Esc)" position="left">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               aria-label="បិទបទានុក្រម"
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#241319] text-[#47010d] dark:text-[#fbecee] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition cursor-pointer"
             >

@@ -119,57 +119,55 @@ export default function Sidebar({
     const subTopics = lesson.subTopics || [];
 
     return (
-      <div key={lesson.id} className="space-y-1">
+      <div
+        key={lesson.id}
+        className={`rounded-2xl transition-all duration-150 ${
+          isActive
+            ? "surface-card-elevated p-2 ring-1 ring-[#db073d]/25"
+            : lesson.isAvailable === false
+            ? "surface-card-muted p-1.5 opacity-80"
+            : "surface-card-interactive p-1.5 hover:-translate-y-0.5"
+        }`}
+      >
         <Link
           href={`/?lesson=${encodeURIComponent(lesson.id)}`}
           prefetch={true}
           onClick={onCloseMobile}
-          className={`md-state-layer block rounded-2xl px-3.5 py-2.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
+          className={`md-state-layer block rounded-xl px-3 py-2 text-[13px] transition-all duration-150 active:scale-[0.98] ${
             isActive
               ? "bg-[var(--md-sys-color-primary)] font-bold text-white shadow-xs"
               : lesson.isAvailable === false
-              ? "text-[#334155] font-medium opacity-85 hover:opacity-100 hover:bg-[#f8fafc]"
-              : "text-[#160002] font-semibold hover:bg-[var(--md-sys-color-primary-container)] hover:text-[var(--md-sys-color-on-primary-container)]"
+              ? "text-[#334155] font-medium"
+              : "text-[#160002] font-semibold hover:text-[#db073d]"
           }`}
         >
           <div className="leading-snug">{lesson.titleKh}</div>
-          {(lesson.titleEn || lesson.isAvailable === false) && (
-            <div
-              className={`mt-1 flex items-center justify-between gap-1.5 text-xs ${
-                isActive
-                  ? "text-white/95 font-medium"
-                  : lesson.isAvailable === false
-                  ? "text-[#475569] font-medium"
-                  : "text-[#47010d] font-medium"
-              }`}
-            >
-              <span className="truncate">{lesson.titleEn}</span>
-              {lesson.isAvailable === false && (
-                <span
-                  className={`shrink-0 rounded-md px-2 py-0.5 text-[10.5px] font-bold border ${
-                    isActive
-                      ? "border-white/30 bg-white/20 text-white"
-                      : "border-[#cbd5e1] bg-[#f1f5f9] text-[#334155]"
-                  }`}
-                >
-                  កំពុងរៀបចំ
-                </span>
-              )}
+          {lesson.isAvailable === false && (
+            <div className="mt-1">
+              <span
+                className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold border ${
+                  isActive
+                    ? "border-white/30 bg-white/20 text-white"
+                    : "border-[#cbd5e1] bg-[#f1f5f9] text-[#475569]"
+                }`}
+              >
+                កំពុងរៀបចំ
+              </span>
             </div>
           )}
         </Link>
 
-        {/* Nested Sub-topics with smooth accordion when this lesson is active */}
+        {/* Nested Sub-topics inside the active lesson's floating card */}
         <div
-          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] ${
             isActive && subTopics.length > 0
-              ? "grid-rows-[1fr] opacity-100"
+              ? "grid-rows-[1fr] opacity-100 mt-1.5"
               : "grid-rows-[0fr] opacity-0"
           }`}
         >
           <div className="overflow-hidden">
             {subTopics.length > 0 && (
-              <div className="ml-2.5 border-l-2 border-[#fdbcbc] pl-2.5 space-y-1 py-0.5">
+              <div className="space-y-1 px-0.5 pb-0.5">
                 {subTopics.map((sub) => {
                   const isSubActive = sub.id === activeSubTopicId;
                   if (isActive && onSelectSubTopic) {
@@ -181,13 +179,18 @@ export default function Sidebar({
                           onSelectSubTopic(sub.id);
                           onCloseMobile?.();
                         }}
-                        className={`md-state-layer block w-full text-left rounded-xl px-3 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
+                        className={`md-state-layer flex w-full items-start gap-2 text-left rounded-xl px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                           isSubActive
-                            ? "bg-[var(--md-sys-color-primary-container)] font-bold text-[var(--md-sys-color-on-primary-container)] border border-[#fdbcbc]/80"
-                            : "text-[#160002] font-medium hover:bg-[var(--md-sys-color-primary-container)]/70 hover:text-[var(--md-sys-color-on-primary-container)]"
+                            ? "bg-[var(--md-sys-color-primary-container)] font-bold text-[var(--md-sys-color-on-primary-container)]"
+                            : "text-[#47010d] font-medium hover:bg-[var(--md-sys-color-primary-container)]/55 hover:text-[#7e021f]"
                         }`}
                       >
-                        {sub.titleKh}
+                        <span
+                          className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                            isSubActive ? "bg-[#db073d]" : "bg-[#db073d]/35"
+                          }`}
+                        />
+                        <span className="flex-1 min-w-0">{sub.titleKh}</span>
                       </button>
                     );
                   }
@@ -199,13 +202,18 @@ export default function Sidebar({
                       )}&subtopic=${encodeURIComponent(sub.id)}`}
                       prefetch={true}
                       onClick={onCloseMobile}
-                      className={`block rounded-lg px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] ${
+                      className={`md-state-layer flex items-start gap-2 rounded-xl px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] ${
                         isSubActive
-                          ? "bg-[#ffe9e8] font-bold text-[#7e021f] border border-[#fdbcbc]"
-                          : "text-[#160002] font-medium hover:bg-[#ffe9e8]/70 hover:text-[#7e021f]"
+                          ? "bg-[var(--md-sys-color-primary-container)] font-bold text-[var(--md-sys-color-on-primary-container)]"
+                          : "text-[#47010d] font-medium hover:bg-[var(--md-sys-color-primary-container)]/55 hover:text-[#7e021f]"
                       }`}
                     >
-                      {sub.titleKh}
+                      <span
+                        className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isSubActive ? "bg-[#db073d]" : "bg-[#db073d]/35"
+                        }`}
+                      />
+                      <span className="flex-1 min-w-0">{sub.titleKh}</span>
                     </Link>
                   );
                 })}
@@ -224,14 +232,14 @@ export default function Sidebar({
                             onSelectSubTopic(challengeId);
                             onCloseMobile?.();
                           }}
-                          className={`mt-1 flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-left text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
+                          className={`md-state-layer mt-1 flex w-full items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-left text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                             isChallengeActive
                               ? "bg-[#db073d] font-bold text-white shadow-2xs"
                               : "border border-dashed border-[#fdbcbc] bg-[#fff5f5] font-bold text-[#7e021f] hover:bg-[#ffe9e8]"
                           }`}
                         >
                           <Trophy className="h-3.5 w-3.5 shrink-0" />
-                          <span>លំហាត់បញ្ចប់មេរៀន (ស៊ីជម្រៅ)</span>
+                          <span>លំហាត់បញ្ចប់មេរៀន</span>
                         </button>
                       );
                     }
@@ -243,14 +251,14 @@ export default function Sidebar({
                         )}&subtopic=${encodeURIComponent(challengeId)}`}
                         prefetch={true}
                         onClick={onCloseMobile}
-                        className={`mt-1 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] ${
+                        className={`md-state-layer mt-1 flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] ${
                           isChallengeActive
                             ? "bg-[#db073d] font-bold text-white shadow-2xs"
                             : "border border-dashed border-[#fdbcbc] bg-[#fff5f5] font-bold text-[#7e021f] hover:bg-[#ffe9e8]"
                         }`}
                       >
                         <Trophy className="h-3.5 w-3.5 shrink-0" />
-                        <span>លំហាត់បញ្ចប់មេរៀន (ស៊ីជម្រៅ)</span>
+                        <span>លំហាត់បញ្ចប់មេរៀន</span>
                       </Link>
                     );
                   })()
@@ -273,44 +281,30 @@ export default function Sidebar({
         />
       )}
 
-      {/* Right Sidebar Panel (Table of Contents) */}
+      {/* Right Sidebar Panel (Floating Cards Table of Contents) */}
       <aside
-        className={`ios-glass fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:sticky lg:top-[6.75rem] lg:z-20 lg:h-[calc(100vh-8rem)] lg:w-72 xl:w-80 lg:shrink-0 lg:translate-x-0 lg:rounded-2xl lg:overflow-hidden ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col bg-white/92 dark:bg-[#160c10]/95 backdrop-blur-xl border-l border-[var(--md-sys-color-outline-variant)] shadow-2xl transition-transform duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] will-change-transform lg:sticky lg:top-[6.75rem] lg:z-20 lg:h-[calc(100vh-8rem)] lg:w-72 xl:w-80 lg:shrink-0 lg:translate-x-0 lg:bg-transparent lg:dark:bg-transparent lg:border-0 lg:shadow-none lg:backdrop-blur-none ${
           isOpenMobile ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* TOC Header */}
-        <div className="flex items-center justify-between border-b border-[#160002]/[0.07] dark:border-white/10 px-4 py-3.5 bg-[#faf6f7]/80 dark:bg-white/[0.03]">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffe9e8] text-[#db073d] border border-[#fdbcbc]">
-              <BookOpen className="h-4 w-4" />
-            </div>
-            <div>
-              <div className="text-sm font-bold text-[#160002] leading-snug">
-                មាតិកាសៀវភៅ
-              </div>
-              <div className="text-[11px] font-semibold text-[#7e021f]">
-                Table of Contents
-              </div>
-            </div>
+        {/* Mobile Drawer Header (Hidden on Desktop where Floating Cards stand cleanly) */}
+        <div className="flex items-center justify-between border-b border-[var(--md-sys-color-outline-variant)] px-4 py-3 lg:hidden">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-[#db073d]" />
+            <span className="text-sm font-bold text-[#160002]">មាតិកាសៀវភៅ</span>
           </div>
-
           <button
             type="button"
             onClick={onCloseMobile}
-            className="rounded-lg p-1.5 text-[#47010d] hover:bg-[#ffe9e8] transition-colors lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-[#47010d] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
             aria-label="បិទមាតិកា"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Subjects & Lessons Navigation */}
-        <nav className="flex-1 overflow-y-auto p-3.5 space-y-2">
-          <div className="px-2.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#7e021f]">
-            {activeSubjectId ? "មាតិកាសៀវភៅបច្ចុប្បន្ន" : `សៀវភៅមុខវិជ្ជា (${subjects.length})`}
-          </div>
-
+        {/* Floating Cards Navigation Stack */}
+        <nav className="flex-1 overflow-y-auto p-3 lg:p-0.5 space-y-2.5 no-scrollbar">
           {(activeSubjectId
             ? subjects.filter((s) => s.id === activeSubjectId)
             : subjects
@@ -321,56 +315,120 @@ export default function Sidebar({
             const isCurrentSubject = subject.id === activeSubjectId;
             const partGroups = groupLessonsByPart(lessons);
 
+            // When inside an active subject, show a sleek Floating Subject Header Card + Floating Lesson Cards directly
+            if (isCurrentSubject) {
+              return (
+                <div key={subject.id} className="space-y-2.5">
+                  <div className="ios-glass rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--md-sys-color-primary-container)] text-[#db073d]">
+                      <Icon className="h-4 w-4" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-extrabold text-[#160002] truncate">
+                        {subject.nameKh}
+                      </div>
+                      <div className="text-[11px] font-semibold text-[#7e021f]">
+                        {lessons.length} មេរៀន
+                      </div>
+                    </div>
+                  </div>
+
+                  {lessons.length === 0 ? (
+                    <div className="surface-card rounded-2xl px-4 py-3 text-xs italic text-[#620116]">
+                      នឹងមកដល់ឆាប់ៗនេះ...
+                    </div>
+                  ) : (
+                    <div className="space-y-2.5">
+                      {partGroups.map((group) => {
+                        if (!group.partKh) {
+                          return group.lessons.map(renderLessonItem);
+                        }
+
+                        const partKey = `${subject.id}::${group.partKh}`;
+                        const hasActiveLesson = group.lessons.some(
+                          (l) => l.id === activeLessonId
+                        );
+                        const isPartExpanded =
+                          expandedParts[partKey] !== undefined
+                            ? !!expandedParts[partKey]
+                            : hasActiveLesson;
+
+                        return (
+                          <div key={partKey} className="space-y-2">
+                            <button
+                              type="button"
+                              onClick={() => togglePart(partKey)}
+                              aria-expanded={isPartExpanded}
+                              className={`md-state-layer flex w-full items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-left transition-all duration-150 active:scale-[0.98] cursor-pointer ${
+                                hasActiveLesson
+                                  ? "ios-glass text-[#9c0329]"
+                                  : "surface-card text-[#7e021f] hover:bg-[#ffe9e8]/60"
+                              }`}
+                            >
+                              <span className="text-[11px] font-extrabold leading-snug">
+                                {group.partKh}
+                              </span>
+                              <ChevronRight
+                                className={`h-3.5 w-3.5 shrink-0 text-[#9c0329] transition-transform duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] ${
+                                  isPartExpanded ? "rotate-90" : "rotate-0"
+                                }`}
+                              />
+                            </button>
+
+                            <div
+                              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] ${
+                                isPartExpanded
+                                  ? "grid-rows-[1fr] opacity-100"
+                                  : "grid-rows-[0fr] opacity-0"
+                              }`}
+                            >
+                              <div className="overflow-hidden">
+                                <div className="space-y-2 py-0.5">
+                                  {group.lessons.map(renderLessonItem)}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             return (
-              <div key={subject.id} className="space-y-1">
+              <div key={subject.id} className="surface-card rounded-2xl p-1.5 space-y-1">
                 <button
                   type="button"
                   onClick={() => toggleSubject(subject.id)}
                   aria-expanded={isExpanded}
-                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition-all duration-150 active:scale-[0.98] ${
-                    isCurrentSubject
-                      ? "bg-[#ffe9e8] text-[#7e021f] border border-[#fdbcbc]"
-                      : "text-[#160002] hover:bg-[#ffe9e8]/60"
-                  }`}
+                  className="md-state-layer flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-[#160002] hover:bg-[#ffe9e8]/60 transition-all duration-150 active:scale-[0.98] cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon
-                      className={`h-4 w-4 shrink-0 transition-colors duration-150 ${
-                        isCurrentSubject ? "text-[#db073d]" : "text-[#47010d]"
-                      }`}
-                    />
-                    <div className="min-w-0">
-                      <div className="text-sm font-bold truncate">
-                        {subject.nameKh}
-                      </div>
-                      <div
-                        className={`text-xs truncate font-semibold ${
-                          isCurrentSubject ? "text-[#7e021f]" : "text-[#47010d]"
-                        }`}
-                      >
-                        {subject.nameEn}
-                      </div>
+                    <Icon className="h-4 w-4 shrink-0 text-[#47010d]" />
+                    <div className="text-sm font-bold truncate">
+                      {subject.nameKh}
                     </div>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 shrink-0 text-[#7e021f] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    className={`h-4 w-4 shrink-0 text-[#7e021f] transition-transform duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] ${
                       isExpanded ? "rotate-90" : "rotate-0"
                     }`}
                   />
                 </button>
 
-                {/* Animated Subject Accordion */}
                 <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.2,0.9,0.25,1)] ${
                     isExpanded
                       ? "grid-rows-[1fr] opacity-100"
                       : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="ml-4 border-l-2 border-[#ffd3d2] pl-3 space-y-1.5 py-1">
+                    <div className="space-y-1.5 pt-1">
                       {lessons.length === 0 ? (
-                        <div className="px-2.5 py-2 text-xs italic text-[#620116]">
+                        <div className="px-3 py-2 text-xs italic text-[#620116]">
                           នឹងមកដល់ឆាប់ៗនេះ...
                         </div>
                       ) : (
@@ -378,49 +436,30 @@ export default function Sidebar({
                           if (!group.partKh) {
                             return group.lessons.map(renderLessonItem);
                           }
-
                           const partKey = `${subject.id}::${group.partKh}`;
                           const isPartExpanded = !!expandedParts[partKey];
-                          const hasActiveLesson = group.lessons.some(
-                            (l) => l.id === activeLessonId
-                          );
-
                           return (
-                            <div key={partKey} className="space-y-1">
+                            <div key={partKey} className="space-y-1.5">
                               <button
                                 type="button"
                                 onClick={() => togglePart(partKey)}
                                 aria-expanded={isPartExpanded}
-                                className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left transition-all duration-150 active:scale-[0.98] ${
-                                  hasActiveLesson
-                                    ? "bg-[#ffe9e8] text-[#9c0329]"
-                                    : "bg-[#fff5f5] text-[#7e021f] hover:bg-[#ffe9e8]/80"
-                                }`}
+                                className="flex w-full items-center justify-between gap-2 rounded-xl bg-[#fff5f5] px-3 py-1.5 text-left text-[#7e021f] hover:bg-[#ffe9e8]/80 transition-all duration-150"
                               >
                                 <span className="text-[11px] font-bold leading-snug">
                                   {group.partKh}
                                 </span>
                                 <ChevronRight
-                                  className={`h-3.5 w-3.5 shrink-0 text-[#9c0329] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                                  className={`h-3.5 w-3.5 shrink-0 text-[#9c0329] transition-transform duration-200 ${
                                     isPartExpanded ? "rotate-90" : "rotate-0"
                                   }`}
                                 />
                               </button>
-
-                              {/* Animated Part Accordion */}
-                              <div
-                                className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                                  isPartExpanded
-                                    ? "grid-rows-[1fr] opacity-100"
-                                    : "grid-rows-[0fr] opacity-0"
-                                }`}
-                              >
-                                <div className="overflow-hidden">
-                                  <div className="space-y-1 pl-1 pt-0.5">
-                                    {group.lessons.map(renderLessonItem)}
-                                  </div>
+                              {isPartExpanded && (
+                                <div className="space-y-1.5">
+                                  {group.lessons.map(renderLessonItem)}
                                 </div>
-                              </div>
+                              )}
                             </div>
                           );
                         })

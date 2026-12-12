@@ -14,6 +14,16 @@ export default function MathSymbolsModal({
 }) {
   const [query, setQuery] = useState("");
   const [activeGroupId, setActiveGroupId] = useState("all");
+  const [isClosing, setIsClosing] = useState(false);
+
+  const handleClose = React.useCallback(() => {
+    if (isClosing) return;
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsClosing(false);
+      onClose();
+    }, 165);
+  }, [isClosing, onClose]);
 
   const groups = useMemo(
     () => getSymbolGroupsForSubject(subjectId),
@@ -22,7 +32,9 @@ export default function MathSymbolsModal({
 
   // Reset active category when subject changes or modal closes
   useEffect(() => {
-    if (!isOpen) {
+    if (isOpen) {
+      setIsClosing(false);
+    } else {
       setQuery("");
       setActiveGroupId("all");
     }
@@ -32,11 +44,11 @@ export default function MathSymbolsModal({
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") handleClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, handleClose]);
 
   const filteredGroups = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -60,14 +72,18 @@ export default function MathSymbolsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-xs p-2.5 sm:p-5"
-      onClick={onClose}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-xs p-2.5 sm:p-5 ${
+        isClosing ? "animate-fade-out-fast pointer-events-none" : "animate-fade-fast"
+      }`}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label="និមិត្តសញ្ញាគណិតវិទ្យាប្រើប្រាស់ក្នុងមុខវិជ្ជានេះ"
     >
       <div
-        className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] shadow-2xl animate-panel-enter"
+        className={`relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] shadow-2xl ${
+          isClosing ? "animate-modal-exit" : "animate-modal-pop"
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -90,7 +106,7 @@ export default function MathSymbolsModal({
           <Tooltip label="បិទផ្ទាំងនិមិត្តសញ្ញា (Esc)" position="left">
             <button
               type="button"
-              onClick={onClose}
+              onClick={handleClose}
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#ffd3d2] bg-[#fffafa] text-[#47010d] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition cursor-pointer"
               aria-label="បិទផ្ទាំងនិមិត្តសញ្ញា"
             >
