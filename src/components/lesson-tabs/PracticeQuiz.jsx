@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import MathText from "@/components/common/MathText";
+import Tooltip from "@/components/common/Tooltip";
 import { useAuth } from "@/components/auth/AuthContext";
 import { loadUserProgress, saveUserProgress } from "@/lib/userProgress";
 import {
@@ -713,64 +714,119 @@ export default function PracticeQuiz({
   );
 
   const hasSavedExamSession = elapsedSeconds > 0 && !isRoundFinished;
+  const progressPct = Math.round((checkedCount / Math.max(1, totalCount)) * 100);
 
   return (
     <div className="space-y-5">
-      {/* Main Practice Scoreboard & Full-Screen Exam Launcher */}
-      <div className="surface-card-elevated rounded-2xl p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#db073d] text-white shadow-xs">
-              <Award className="h-6 w-6" />
+      {/* Bento Scoreboard Grid: M3 + Bento Grid + IxD */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Left Bento Tile (7 cols): Launcher & Mastery Rounds */}
+        <div className="surface-card-elevated lg:col-span-7 rounded-[24px] p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#db073d] to-[#9c0329] text-white shadow-sm shadow-[#db073d]/25">
+                <Award className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#160002] truncate">
+                    លំហាត់អនុវត្តន៍ និងតេស្តសាកល្បង
+                  </h3>
+                  {savedNotice && (
+                    <span className="inline-flex items-center rounded-full bg-[#009b5e]/12 px-2 py-0.5 text-[11px] font-bold text-[#009b5e]">
+                      បានរក្សាទុក ✓
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-[#7e021f] font-semibold">
+                  ធ្វើត្រូវ ១០០% ដើម្បីដោះសោជុំលំហាត់បំប្លែងថ្មី
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-[#160002]">
-                លំហាត់អនុវត្តន៍ និងតេស្តសាកល្បង
-              </h3>
-              <p className="text-xs sm:text-sm font-semibold text-[#7e021f]">
-                ជុំទី {round} • បានផ្ទៀងផ្ទាត់៖ {checkedCount} / {totalCount} • ពិន្ទុ៖{" "}
-                <span className="text-[#009b5e] font-bold">
-                  {correctCount} / {totalCount}
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={handleOpenExam}
+                className="md-state-layer inline-flex items-center gap-2 rounded-xl bg-[#db073d] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#bb0533] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              >
+                <Maximize2 className="h-4 w-4" />
+                <span>
+                  {hasSavedExamSession
+                    ? `បន្តប្រឡង (${formatTime(elapsedSeconds)})`
+                    : "ប្រឡង Full Screen"}
                 </span>
-                {savedNotice && (
-                  <span className="ml-2 inline-flex items-center rounded-full bg-[#009b5e]/12 px-2 py-0.5 text-[11px] font-bold text-[#009b5e]">
-                    បានរក្សាទុក ✓
-                  </span>
-                )}
-              </p>
+              </button>
+
+              <Tooltip label="ធ្វើជុំនេះឡើងវិញ" position="top">
+                <button
+                  type="button"
+                  onClick={handleResetRound}
+                  aria-label="ធ្វើជុំនេះឡើងវិញ"
+                  className="md-state-layer inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] text-[#160002] hover:bg-[var(--md-sys-color-primary-container)] hover:text-[#db073d] active:scale-95 transition-all cursor-pointer"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              </Tooltip>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Launch Full-Screen Glassmorphic Exam Layer */}
-            <button
-              type="button"
-              onClick={handleOpenExam}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#db073d] px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#bb0533] hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all"
-            >
-              <Maximize2 className="h-4 w-4" />
-              {hasSavedExamSession
-                ? `បន្តប្រឡង Full Screen (${formatTime(elapsedSeconds)})`
-                : "បើករបៀបប្រឡង Full Screen"}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleResetRound}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#fdbcbc] bg-white px-3.5 py-2 text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] active:scale-95 transition-all"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              ធ្វើជុំនេះឡើងវិញ
-            </button>
+          {/* Mastery Round Selector */}
+          <div className="border-t border-[var(--md-sys-color-outline-variant)] pt-3">
+            {renderRoundPills()}
           </div>
         </div>
 
-        {/* Mastery Round Selector */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#fdbcbc]/60 pt-3">
-          {renderRoundPills()}
-          <span className="text-[11px] font-semibold text-[#7e021f]/80">
-            ធ្វើត្រូវ ១០០% ដើម្បីដោះសោជុំលំហាត់បំប្លែងថ្មី
-          </span>
+        {/* Right Bento Stat Tiles (5 cols): Score, Progress, Round */}
+        <div className="lg:col-span-5 grid grid-cols-3 gap-3">
+          {/* Tile 1: Score */}
+          <div className="surface-card rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between bg-gradient-to-br from-white to-[#e7f7f0]/60 dark:from-[#1f1318] dark:to-[#009b5e]/12">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#009b5e]/15 text-[#009b5e]">
+              <CheckCircle2 className="h-4 w-4" />
+            </div>
+            <div className="mt-2">
+              <div className="text-lg sm:text-xl font-extrabold text-[#007a49] dark:text-[#6ee7b7] leading-tight">
+                {correctCount}/{totalCount}
+              </div>
+              <div className="text-[11px] font-bold text-[#47010d] dark:text-[#d8a7b1]">
+                ពិន្ទុត្រឹមត្រូវ
+              </div>
+            </div>
+          </div>
+
+          {/* Tile 2: Progress */}
+          <div className="surface-card rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold text-[#7e021f]">វឌ្ឍនភាព</span>
+              <span className="text-xs font-extrabold text-[#db073d]">{progressPct}%</span>
+            </div>
+            <div className="mt-2 space-y-1.5">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--md-sys-color-primary-container)]">
+                <div
+                  className="h-full rounded-full bg-[#db073d] transition-all duration-500 ease-out"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              <div className="text-[11px] font-bold text-[#620116]">
+                {checkedCount}/{totalCount} លំហាត់
+              </div>
+            </div>
+          </div>
+
+          {/* Tile 3: Active Round */}
+          <div className="surface-card rounded-[20px] p-3.5 sm:p-4 flex flex-col justify-between bg-[var(--md-sys-color-primary-container)]/45">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#db073d]/15 text-[#db073d]">
+              <Trophy className="h-4 w-4" />
+            </div>
+            <div className="mt-2">
+              <div className="text-lg sm:text-xl font-extrabold text-[#160002] leading-tight">
+                ជុំទី {round}
+              </div>
+              <div className="text-[11px] font-bold text-[#7e021f]">
+                {round === 1 ? "មូលដ្ឋាន" : round === 2 ? "បំប្លែង" : round === 3 ? "ជំនាញ" : "បន្ថែម"}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -857,25 +913,27 @@ export default function PracticeQuiz({
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  onClick={handleResetRound}
-                  className="inline-flex items-center justify-center rounded-xl border border-[#ffd3d2] bg-white/80 p-2 text-[#47010d] hover:bg-[#ffe9e8] active:scale-95 transition-all"
-                  title="ធ្វើជុំនេះឡើងវិញ"
-                  aria-label="ធ្វើជុំនេះឡើងវិញ"
-                >
-                  <RotateCcw className="h-4 w-4" />
-                </button>
+                <Tooltip label="ធ្វើជុំនេះឡើងវិញ" position="bottom">
+                  <button
+                    type="button"
+                    onClick={handleResetRound}
+                    className="md-state-layer inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#ffd3d2] bg-white/80 text-[#47010d] hover:bg-[#ffe9e8] active:scale-95 transition-all cursor-pointer"
+                    aria-label="ធ្វើជុំនេះឡើងវិញ"
+                  >
+                    <RotateCcw className="h-4 w-4" />
+                  </button>
+                </Tooltip>
 
-                <button
-                  type="button"
-                  onClick={handleCloseExam}
-                  className="inline-flex items-center gap-1 rounded-xl border border-[#fdbcbc] bg-white/90 px-3 py-1.5 text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition-all"
-                  aria-label="ចាកចេញពីរបៀបប្រឡង"
-                >
-                  <X className="h-4 w-4" />
-                  <span className="hidden sm:inline">ចាកចេញ</span>
-                </button>
+                <Tooltip label="ចាកចេញពីរបៀបប្រឡង" position="bottom">
+                  <button
+                    type="button"
+                    onClick={handleCloseExam}
+                    className="md-state-layer inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#fdbcbc] bg-white/90 text-[#160002] hover:bg-[#ffe9e8] hover:text-[#db073d] active:scale-95 transition-all cursor-pointer"
+                    aria-label="ចាកចេញពីរបៀបប្រឡង"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </Tooltip>
               </div>
             </div>
           </div>

@@ -155,7 +155,7 @@ export default function UpgradeModal() {
         onClick={closeUpgradeModal}
       />
 
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-[#ffd3d2] bg-white p-5 sm:p-6 shadow-2xl animate-modal-pop space-y-4 my-auto">
+      <div className="relative z-10 w-full max-w-lg rounded-[28px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-5 sm:p-6 shadow-2xl animate-modal-pop space-y-4 my-auto">
         <div className="absolute right-4 top-4">
           <Tooltip label="បិទផ្ទាំង" position="left">
             <button

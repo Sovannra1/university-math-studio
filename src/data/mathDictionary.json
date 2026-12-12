@@ -4,7 +4,7 @@
     "titleEn": "University Mathematics Dictionary",
     "titleFr": "Dictionnaire de Mathématiques Universitaires",
     "sourceNoteKh": "រៀបចំ និងសម្រួលពាក្យបច្ចេកទេសត្រីភាសា (ខ្មែរ • អង់គ្លេស • បារាំង) ផ្អែកតាម RUPP Mathematics Dictionary និងបទានុក្រមគណិតវិទ្យាឧត្តមសិក្សា",
-    "totalTerms": 949
+    "totalTerms": 951
   },
   "categories": [
     {
@@ -3792,10 +3792,11 @@
       "letter": "D",
       "en": "Directrix",
       "fr": "Directrice",
-      "kh": "បន្ទាត់ដឹកនាំ (ឌីរិចទ្រីស)",
+      "kh": "បន្ទាត់ប្រាប់ទិស (ឌីរិចទ្រីស)",
       "aliases": [
         "directrix of parabola",
-        "បន្ទាត់ឌីរិចទ្រីស"
+        "បន្ទាត់ឌីរិចទ្រីស",
+        "បន្ទាត់ដឹកនាំ"
       ],
       "category": "geometry",
       "formula": "$\\frac{d(P, F)}{d(P, D)} = e$",
@@ -7141,6 +7142,22 @@
       "defEn": "The fourth standardized moment measuring tail heaviness and peakedness relative to a normal distribution ($3$)."
     },
     {
+      "id": "kepler-s-first-law",
+      "letter": "K",
+      "en": "Kepler's first law",
+      "fr": "Première loi de Kepler (Loi des orbites)",
+      "kh": "ច្បាប់ទី ១ របស់ Kepler (ច្បាប់គន្លងអេលីប)",
+      "aliases": [
+        "law of orbits",
+        "elliptical orbit",
+        "ច្បាប់គន្លងភព"
+      ],
+      "category": "mechanics",
+      "formula": "$r = \\dfrac{a(1 - e^2)}{1 + e\\cos\\theta}$",
+      "defKh": "ភពនីមួយៗវិលជុំវិញព្រះអាទិត្យតាមគន្លងរាងអេលីប ដែលមានព្រះអាទិត្យស្ថិតត្រង់កំណុំមួយនៃអេលីប។",
+      "defEn": "Each planet moves around the Sun in an elliptical orbit with the Sun located at one of the foci."
+    },
+    {
       "id": "l-hopital-s-rule",
       "letter": "L",
       "en": "L'Hôpital's rule",
@@ -7314,7 +7331,7 @@
       ],
       "category": "geometry",
       "formula": "$L_{\\text{ប៉ារ៉ាបូល}} = 4p, \\quad L_{\\text{អេលីប/អ៊ីពែបូល}} = \\frac{2b^2}{a}$",
-      "defKh": "អង្កត់ធ្នូនៃកោនិចដែលកាត់តាមកំណុំ និងកែងនឹងអ័ក្សឆ្លុះចម្បង (ស្របនឹងបន្ទាត់ដឹកនាំ)។",
+      "defKh": "អង្កត់ធ្នូនៃកោនិចដែលកាត់តាមកំណុំ និងកែងនឹងអ័ក្សឆ្លុះចម្បង (ស្របនឹងបន្ទាត់ប្រាប់ទិស)។",
       "defEn": "The chord of a conic section passing through a focus perpendicular to the major axis."
     },
     {
@@ -10254,6 +10271,23 @@
       "formula": "$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad 1 + \\tan^2\\theta = \\sec^2\\theta$",
       "defKh": "សមភាពត្រីកោណមាត្រគ្រឹះទាំងបីដែលទាញចេញពីទ្រឹស្តីបទពីតាគ័រលើរង្វង់ត្រីកោណមាត្រ។",
       "defEn": "The core trigonometric identities derived from the Pythagorean theorem on the unit circle."
+    },
+    {
+      "id": "perihelion-and-aphelion",
+      "letter": "P",
+      "en": "Perihelion and Aphelion",
+      "fr": "Périhélie et Aphélie",
+      "kh": "ចំណុចជិតព្រះអាទិត្យបំផុត និងឆ្ងាយបំផុត (Perihelion & Aphelion)",
+      "aliases": [
+        "perihelion",
+        "aphelion",
+        "ចំណុចជិតព្រះអាទិត្យ",
+        "ចំណុចឆ្ងាយព្រះអាទិត្យ"
+      ],
+      "category": "mechanics",
+      "formula": "$r_{\\min} = a(1 - e), \\quad r_{\\max} = a(1 + e)$",
+      "defKh": "ចំណុចលើគន្លងអេលីបរបស់ភព ឬផ្កាយដុះកន្ទុយដែលនៅជិតព្រះអាទិត្យបំផុត ($r_{\\min}=a(1-e)$) និងឆ្ងាយពីព្រះអាទិត្យបំផុត ($r_{\\max}=a(1+e)$)។",
+      "defEn": "The points on an elliptical orbit closest to the Sun ($r_{\\min}=a(1-e)$) and farthest from the Sun ($r_{\\max}=a(1+e)$)."
     },
     {
       "id": "qr-algorithm-qr-decomposition",

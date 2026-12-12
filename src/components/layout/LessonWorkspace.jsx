@@ -29,24 +29,28 @@ const TABS = [
   {
     id: "slides",
     labelKh: "ស្លាយបង្រៀន",
+    shortKh: "ស្លាយ",
     labelEn: "Slides",
     icon: Presentation,
   },
   {
     id: "reading",
     labelKh: "ឯកសារអានលម្អិត",
+    shortKh: "សៀវភៅ",
     labelEn: "Reading",
     icon: BookOpen,
   },
   {
     id: "practice",
     labelKh: "លំហាត់អនុវត្តន៍",
+    shortKh: "លំហាត់",
     labelEn: "Practice",
     icon: ClipboardCheck,
   },
   {
     id: "video",
     labelKh: "វីដេអូបង្រៀន",
+    shortKh: "វីដេអូ",
     labelEn: "Video",
     icon: Video,
   },
@@ -177,9 +181,9 @@ export default function LessonWorkspace({
       <div className="flex flex-1 items-start gap-0 lg:gap-6 lg:px-6 pt-[5.5rem] sm:pt-[6.75rem]">
         {/* Main Content Area */}
         <div className="flex flex-1 flex-col min-w-0">
-          {/* Clean 4-Tab Navigation Bar with Frosted Glass & Sliding Active Pill (hidden in Chapter Challenge mode) */}
+          {/* Clean 4-Tab Navigation Bar with Frosted Glass & Sliding Active Pill (Desktop/Tablet) */}
           {!isChallengeMode && (
-            <div className="ios-glass mx-2.5 sm:mx-5 lg:mx-0 mt-1 rounded-2xl px-2.5 sm:px-4 transition-all">
+            <div className="hidden md:block ios-glass mx-2.5 sm:mx-5 lg:mx-0 mt-1 rounded-2xl px-2.5 sm:px-4 transition-all">
               <div className="relative flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-2 no-scrollbar snap-x">
             {pillStyle.ready && (
               <div
@@ -230,7 +234,7 @@ export default function LessonWorkspace({
           )}
 
         {/* Tab Content */}
-        <main className="flex-1 px-2.5 pt-4 pb-6 sm:px-5 sm:pt-5 sm:pb-8 lg:px-2 lg:pt-5 lg:pb-8 max-w-5xl w-full mx-auto overflow-x-hidden">
+        <main className="flex-1 px-2.5 pt-4 pb-24 sm:px-5 sm:pt-5 md:pb-8 lg:px-2 lg:pt-5 lg:pb-8 max-w-5xl w-full mx-auto overflow-x-hidden">
           {!lesson ? (
             <div className="surface-card rounded-2xl p-10 sm:p-12 text-center animate-panel-enter">
               <div className="mx-auto max-w-md space-y-3">
@@ -406,6 +410,38 @@ export default function LessonWorkspace({
           onCloseMobile={() => setIsMobileSidebarOpen(false)}
         />
       </div>
+
+      {/* Mobile Thumb-Friendly Bottom Navigation Bar (M3 + Frosted Glass) */}
+      {!isChallengeMode && (
+        <nav
+          aria-label="ម៉ឺនុយមេរៀនលើទូរសព្ទ"
+          className="fixed bottom-2.5 inset-x-2.5 z-40 rounded-2xl ios-glass px-1.5 py-1.5 md:hidden"
+        >
+          <div className="grid grid-cols-4 gap-1">
+            {TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => handleSelectTab(tab.id)}
+                  className={`md-state-layer flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-bold transition-all active:scale-95 cursor-pointer ${
+                    isActive
+                      ? "bg-[#db073d] text-white shadow-xs"
+                      : "text-[#47010d] dark:text-[#e6bfc5] hover:bg-[#ffe9e8]/70"
+                  }`}
+                >
+                  <Icon className="h-4.5 w-4.5 shrink-0" />
+                  <span className="truncate max-w-full leading-tight">
+                    {tab.shortKh}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
 
       {/* Quick-Access Mathematical Symbols Modal */}
       <MathSymbolsModal

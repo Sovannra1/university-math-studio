@@ -5,6 +5,7 @@ import "./globals.css";
 import ScrollToTopButton from "@/components/common/ScrollToTopButton";
 import { AuthProvider } from "@/components/auth/AuthContext";
 import { ThemeProvider } from "@/components/theme/ThemeContext";
+import { SnackbarProvider } from "@/components/common/SnackbarContext";
 import LoginModal from "@/components/auth/LoginModal";
 import UpgradeModal from "@/components/auth/UpgradeModal";
 
@@ -37,12 +38,14 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full bg-[#fffafa] text-[#160002] font-sans selection:bg-[#ffd3d2] selection:text-[#620116]">
         <ThemeProvider>
-          <AuthProvider>
-            {children}
-            <LoginModal />
-            <UpgradeModal />
-            <ScrollToTopButton />
-          </AuthProvider>
+          <SnackbarProvider>
+            <AuthProvider>
+              {children}
+              <LoginModal />
+              <UpgradeModal />
+              <ScrollToTopButton />
+            </AuthProvider>
+          </SnackbarProvider>
         </ThemeProvider>
       </body>
     </html>

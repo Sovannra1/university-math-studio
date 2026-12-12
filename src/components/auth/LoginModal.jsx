@@ -40,7 +40,7 @@ export default function LoginModal() {
         onClick={closeLoginModal}
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#ffd3d2] bg-white p-6 shadow-2xl animate-modal-pop">
+      <div className="relative z-10 w-full max-w-md rounded-[28px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] p-6 shadow-2xl animate-modal-pop">
         <div className="absolute right-4 top-4">
           <Tooltip label="បិទផ្ទាំង" position="left">
             <button

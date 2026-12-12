@@ -13,6 +13,53 @@
   --harmony-green: #009b5e;
   --harmony-blue: #0085dd;
   --harmony-amber: #b95a00;
+
+  /* Material Design 3 (M3) Tonal Color System — Light */
+  --md-sys-color-primary: #db073d;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffe9e8;
+  --md-sys-color-on-primary-container: #7e021f;
+  --md-sys-color-secondary: #0097a8;
+  --md-sys-color-secondary-container: #e6f7f9;
+  --md-sys-color-on-secondary-container: #005b66;
+  --md-sys-color-surface: #f7f3f4;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fffafa;
+  --md-sys-color-surface-container: #fdf4f5;
+  --md-sys-color-surface-container-high: #f8ebed;
+  --md-sys-color-surface-container-highest: #f2e1e4;
+  --md-sys-color-on-surface: #160002;
+  --md-sys-color-on-surface-variant: #620116;
+  --md-sys-color-outline: rgba(126, 2, 31, 0.32);
+  --md-sys-color-outline-variant: rgba(22, 0, 2, 0.09);
+
+  /* M3 Shape Tokens */
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+}
+
+html.dark {
+  /* Material Design 3 (M3) Tonal Color System — Dark */
+  --md-sys-color-primary: #ff5c80;
+  --md-sys-color-on-primary: #3f0011;
+  --md-sys-color-primary-container: rgba(219, 7, 61, 0.24);
+  --md-sys-color-on-primary-container: #ffd9e0;
+  --md-sys-color-secondary: #5eead4;
+  --md-sys-color-secondary-container: rgba(0, 151, 168, 0.22);
+  --md-sys-color-on-secondary-container: #9beeff;
+  --md-sys-color-surface: #12090c;
+  --md-sys-color-surface-container-lowest: #0e0609;
+  --md-sys-color-surface-container-low: #180d11;
+  --md-sys-color-surface-container: #1f1318;
+  --md-sys-color-surface-container-high: #26171d;
+  --md-sys-color-surface-container-highest: #2e1c23;
+  --md-sys-color-on-surface: #fbecee;
+  --md-sys-color-on-surface-variant: #d8a7b1;
+  --md-sys-color-outline: rgba(253, 188, 188, 0.28);
+  --md-sys-color-outline-variant: rgba(255, 220, 226, 0.11);
 }
 
 @theme inline {
@@ -70,9 +117,59 @@ body {
 
 .katex-display {
   margin: 1rem 0;
+  max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   padding: 0.5rem 0.25rem;
+}
+
+/* Mobile-friendly thick range slider (easy to drag with a finger) */
+input[type="range"].md-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].md-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-primary-container);
+}
+
+input[type="range"].md-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  margin-top: -8px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-primary);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(219, 7, 61, 0.35);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].md-slider:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+input[type="range"].md-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-primary-container);
+}
+
+input[type="range"].md-slider::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-primary);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(219, 7, 61, 0.35);
 }
 
 /* Mafs container styling: transparent background & crisp axes/grid */
@@ -879,4 +976,78 @@ html.dark .exam-glass-card {
     background-color: #ffffff !important;
     border: 1px solid #eadce0 !important;
   }
+}
+
+/* ==========================================================================
+   Material Design 3 (M3) State Layers, Typography Scale & Motion
+   ========================================================================== */
+
+.md-state-layer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.md-state-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.md-state-layer:hover::after {
+  opacity: 0.08;
+}
+
+.md-state-layer:focus-visible::after {
+  opacity: 0.12;
+}
+
+.md-state-layer:active::after {
+  opacity: 0.14;
+}
+
+.md-typescale-headline {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.md-typescale-title {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.md-typescale-body {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.md-typescale-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+@keyframes mdSnackbarIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-md-snackbar {
+  animation: mdSnackbarIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

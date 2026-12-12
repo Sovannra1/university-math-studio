@@ -26,6 +26,43 @@ import MathText from "@/components/common/MathText";
 import SlideGraph from "@/components/lesson-tabs/SlideGraph";
 import Tooltip from "@/components/common/Tooltip";
 
+function LazySlideGraph({ visualGraph, height }) {
+  const hostRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    if (isVisible) return;
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "250px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isVisible]);
+
+  return (
+    <div ref={hostRef} className="min-h-[220px]">
+      {isVisible ? (
+        <SlideGraph visualGraph={visualGraph} height={height} />
+      ) : (
+        <div className="flex h-[220px] items-center justify-center rounded-xl border border-dashed border-[#fdbcbc]/70 bg-[#fffafa]/60 text-xs font-bold text-[#7e021f]">
+          កំពុងត្រៀមផ្ទុកក្រាប...
+        </div>
+      )}
+    </div>
+  );
+}
+
 const DIFFICULTY_STYLES = {
   Easy: {
     label: "ងាយ (Easy)",
@@ -526,7 +563,7 @@ export default function DetailedReading({
                         key={gIdx}
                         className="rounded-xl border border-[#ffd3d2] bg-[#fffafa] p-3 md:p-4"
                       >
-                        <SlideGraph visualGraph={vg} />
+                        <LazySlideGraph visualGraph={vg} />
                       </div>
                     ))}
                   </div>
@@ -960,7 +997,7 @@ export default function DetailedReading({
                                     រូបភាពទី {figNum} (Figure {figNum})
                                   </div>
                                   <div className="text-[#160002]">
-                                    <SlideGraph visualGraph={vg} height={310} />
+                                    <LazySlideGraph visualGraph={vg} height={310} />
                                   </div>
                                 </figure>
                               );

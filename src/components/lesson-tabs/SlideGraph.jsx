@@ -314,6 +314,36 @@ const PRESET_LEGENDS = {
     { color: "#db073d", label: "ទីប្រជុំទម្ងន់ (x̄, ȳ) ឬ បន្ទះដេកសម្ពាធជលស្តាទិច" },
     { color: "#009b5e", label: "អ័ក្សឆ្លុះ ឬ ជម្រៅសន្ទនីយ៍ h(x)" },
   ],
+  "conic-sections-lab": [
+    { color: "#db073d", label: "ខ្សែកោងកោនិក (ប៉ារ៉ាបូល / អេលីប / អ៊ីពែបូល)" },
+    { color: "#0085dd", label: "កំណុំ F (Focus) និង កំពូល (Vertex)" },
+    { color: "#009b5e", label: "បន្ទាត់ប្រាប់ទិស (Directrix) ឬ អាស៊ីមតូត (Asymptotes)" },
+  ],
+  "polar-conics-eccentricity": [
+    { color: "#db073d", label: "កោនិកប៉ូលែ r = ed / (1 + e cos θ)" },
+    { color: "#0085dd", label: "កំណុំត្រង់ប៉ូល F(0, 0) និងចំណុច P លើកោនិក" },
+    { color: "#009b5e", label: "បន្ទាត់ប្រាប់ទិស x = d និងផលធៀប |PF| / |Pl| = e" },
+  ],
+  "power-series-convergence-lab": [
+    { color: "#0085dd", label: "អនុគមន៍ពិត f(x) (1/(1−x) ឬ arctan x)" },
+    { color: "#db073d", label: "ផលបូកដោយផ្នែក S_N(x) នៃស៊េរីស្វ័យគុណ" },
+    { color: "#009b5e", label: "ដែនកំណត់កាំរួម |x| < 1 (x = ±1)" },
+  ],
+  "power-series-interval-diagram": [
+    { color: "#009b5e", label: "ចន្លោះរួមដាច់ខាត (a − R, a + R)" },
+    { color: "#db073d", label: "ចុងចន្លោះរួម (●) ឬ រីក (○) — ត្រូវផ្ទៀងផ្ទាត់ដាច់ដោយឡែក!" },
+    { color: "#0085dd", label: "ផ្ចិត a និងកាំរួម R" },
+  ],
+  "taylor-poly-lab": [
+    { color: "#0085dd", label: "អនុគមន៍ពិត f(x) (sin x, cos x, ឬ eˣ)" },
+    { color: "#db073d", label: "ពហុធា Taylor T_n(x) ដឺក្រេ n ផ្ចិត a = 0" },
+    { color: "#009b5e", label: "ចំណុចផ្ចិត (0, f(0))" },
+  ],
+  "taylor-remainder-bound": [
+    { color: "#0085dd", label: "អនុគមន៍ពិត f(x) = sin(x)" },
+    { color: "#db073d", label: "ពហុធា Taylor T₃(x) = x − x³/6" },
+    { color: "#009b5e", label: "លម្អៀងពិត |R₃(x₀)| ≤ |x₀|⁴ / 24 (វិសមភាព Taylor)" },
+  ],
 };
 
 export default function SlideGraph({ visualGraph, height = 270, isInModal = false }) {
@@ -382,6 +412,15 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
   const [workParam, setWorkParam] = useState(visualGraph?.param ?? 1.2);
   const [physMode, setPhysMode] = useState(visualGraph?.mode ?? "centroid");
   const [physParam, setPhysParam] = useState(visualGraph?.param ?? 2.0);
+  const [conicMode, setConicMode] = useState(visualGraph?.mode ?? "parabola");
+  const [conicParam, setConicParam] = useState(visualGraph?.param ?? 1.5);
+  const [polarConicE, setPolarConicE] = useState(visualGraph?.e ?? 0.6);
+  const [psMode, setPsMode] = useState(visualGraph?.mode ?? "geom");
+  const [psDegree, setPsDegree] = useState(visualGraph?.n ?? 4);
+  const [psIntervalCase, setPsIntervalCase] = useState(visualGraph?.caseType ?? "left-closed");
+  const [taylorFn, setTaylorFn] = useState(visualGraph?.fn ?? "sin");
+  const [taylorDeg, setTaylorDeg] = useState(visualGraph?.n ?? 5);
+  const [taylorRemX, setTaylorRemX] = useState(visualGraph?.x0 ?? 1.0);
   const [showLegend, setShowLegend] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
@@ -5670,6 +5709,363 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             </div>
           );
         })()}
+
+        {preset === "conic-sections-lab" && (() => {
+          if (conicMode === "parabola") {
+            const p = Math.max(0.5, Math.min(2.0, conicParam));
+            return (
+              <Mafs height={height} viewBox={{ x: [-4.5, 4.5], y: [-2.8, 5.2] }} zoom={false} pan={false}>
+                <Coordinates.Cartesian subdivisions={1} />
+                <Plot.OfX y={(x) => (x * x) / (4 * p)} color="#db073d" weight={3} />
+                <Plot.OfX y={() => -p} color="#009b5e" weight={2} style="dashed" />
+                <Line.Segment point1={[-2 * p, p]} point2={[2 * p, p]} color="#b95a00" style="dashed" weight={1.8} />
+                <Point x={0} y={p} color="#0085dd" />
+                <Point x={0} y={0} color="#160002" />
+              </Mafs>
+            );
+          }
+          if (conicMode === "ellipse") {
+            const a = 3;
+            const b = Math.max(1.0, Math.min(2.8, conicParam));
+            const c = Math.sqrt(Math.max(0, a * a - b * b));
+            return (
+              <Mafs height={height} viewBox={{ x: [-4.2, 4.2], y: [-3.6, 3.6] }} zoom={false} pan={false}>
+                <Coordinates.Cartesian subdivisions={1} />
+                <Plot.Parametric
+                  t={[0, 2 * Math.PI]}
+                  xy={(t) => [a * Math.cos(t), b * Math.sin(t)]}
+                  color="#db073d"
+                  weight={3}
+                />
+                <Point x={-c} y={0} color="#0085dd" />
+                <Point x={c} y={0} color="#0085dd" />
+                <Point x={-a} y={0} color="#009b5e" />
+                <Point x={a} y={0} color="#009b5e" />
+                <Point x={0} y={b} color="#009b5e" />
+                <Point x={0} y={-b} color="#009b5e" />
+              </Mafs>
+            );
+          }
+          const a = 1.5;
+          const b = Math.max(0.8, Math.min(2.5, conicParam));
+          const c = Math.sqrt(a * a + b * b);
+          return (
+            <Mafs height={height} viewBox={{ x: [-5.2, 5.2], y: [-4.2, 4.2] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={(x) => (b / a) * x} color="#009b5e" weight={1.8} style="dashed" />
+              <Plot.OfX y={(x) => -(b / a) * x} color="#009b5e" weight={1.8} style="dashed" />
+              <Plot.Parametric
+                t={[-1.7, 1.7]}
+                xy={(t) => [a * Math.cosh(t), b * Math.sinh(t)]}
+                color="#db073d"
+                weight={3}
+              />
+              <Plot.Parametric
+                t={[-1.7, 1.7]}
+                xy={(t) => [-a * Math.cosh(t), b * Math.sinh(t)]}
+                color="#db073d"
+                weight={3}
+              />
+              <Point x={-c} y={0} color="#0085dd" />
+              <Point x={c} y={0} color="#0085dd" />
+              <Point x={-a} y={0} color="#160002" />
+              <Point x={a} y={0} color="#160002" />
+            </Mafs>
+          );
+        })()}
+
+        {preset === "polar-conics-eccentricity" && (() => {
+          const e = Math.max(0.2, Math.min(2.0, polarConicE));
+          const d = 2.0;
+          const isParabola = Math.abs(e - 1) <= 0.02;
+          const ee = isParabola ? 1.0 : e;
+          const thetaP = Math.PI / 3;
+          const rP = (ee * d) / (1 + ee * Math.cos(thetaP));
+          const px = rP * Math.cos(thetaP);
+          const py = rP * Math.sin(thetaP);
+
+          let th0 = 0;
+          const eps = 0.12;
+          if (ee > 1.02) {
+            th0 = Math.acos(-1 / ee);
+          }
+
+          return (
+            <Mafs height={height} viewBox={{ x: [-5.5, 4.5], y: [-4.2, 4.2] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Line.Segment point1={[d, -5]} point2={[d, 5]} color="#009b5e" style="dashed" weight={2} />
+              {ee < 0.98 && (
+                <Plot.Parametric
+                  t={[0, 2 * Math.PI]}
+                  xy={(t) => {
+                    const r = (ee * d) / (1 + ee * Math.cos(t));
+                    return [r * Math.cos(t), r * Math.sin(t)];
+                  }}
+                  color="#db073d"
+                  weight={3}
+                />
+              )}
+              {isParabola && (
+                <Plot.Parametric
+                  t={[-Math.PI + 0.35, Math.PI - 0.35]}
+                  xy={(t) => {
+                    const r = d / (1 + Math.cos(t));
+                    return [r * Math.cos(t), r * Math.sin(t)];
+                  }}
+                  color="#db073d"
+                  weight={3}
+                />
+              )}
+              {ee > 1.02 && (
+                <>
+                  <Plot.Parametric
+                    t={[-th0 + eps, th0 - eps]}
+                    xy={(t) => {
+                      const r = (ee * d) / (1 + ee * Math.cos(t));
+                      return [r * Math.cos(t), r * Math.sin(t)];
+                    }}
+                    color="#db073d"
+                    weight={3}
+                  />
+                  <Plot.Parametric
+                    t={[th0 + eps, 2 * Math.PI - th0 - eps]}
+                    xy={(t) => {
+                      const r = (ee * d) / (1 + ee * Math.cos(t));
+                      return [r * Math.cos(t), r * Math.sin(t)];
+                    }}
+                    color="#db073d"
+                    weight={3}
+                  />
+                </>
+              )}
+              <Line.Segment point1={[0, 0]} point2={[px, py]} color="#0085dd" style="dashed" weight={2} />
+              <Line.Segment point1={[px, py]} point2={[d, py]} color="#009b5e" style="dashed" weight={2} />
+              <Point x={0} y={0} color="#0085dd" />
+              <Point x={px} y={py} color="#db073d" />
+            </Mafs>
+          );
+        })()}
+
+        {preset === "power-series-convergence-lab" && (() => {
+          const N = Math.max(1, Math.min(12, psDegree));
+          const evalGeomSum = (x) => {
+            let s = 0;
+            let p = 1;
+            for (let k = 0; k <= N; k++) {
+              s += p;
+              p *= x;
+            }
+            return s;
+          };
+          const evalArctanSum = (x) => {
+            let s = 0;
+            for (let k = 0; k <= N; k++) {
+              const sign = k % 2 === 0 ? 1 : -1;
+              s += (sign * Math.pow(x, 2 * k + 1)) / (2 * k + 1);
+            }
+            return s;
+          };
+
+          return (
+            <Mafs height={height} viewBox={{ x: [-1.8, 1.8], y: [-3.2, 4.2] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Line.Segment point1={[-1, -4]} point2={[-1, 5]} color="#009b5e" style="dashed" weight={1.8} />
+              <Line.Segment point1={[1, -4]} point2={[1, 5]} color="#009b5e" style="dashed" weight={1.8} />
+              {psMode === "geom" ? (
+                <>
+                  <Plot.OfX y={(x) => (x < 0.96 ? 1 / (1 - x) : NaN)} color="#0085dd" weight={2.5} style="dashed" />
+                  <Plot.OfX y={(x) => (x > 1.04 ? 1 / (1 - x) : NaN)} color="#0085dd" weight={2.5} style="dashed" />
+                  <Plot.OfX y={evalGeomSum} color="#db073d" weight={3} />
+                </>
+              ) : (
+                <>
+                  <Plot.OfX y={(x) => Math.atan(x)} color="#0085dd" weight={2.5} style="dashed" />
+                  <Plot.OfX y={evalArctanSum} color="#db073d" weight={3} />
+                </>
+              )}
+            </Mafs>
+          );
+        })()}
+
+        {preset === "power-series-interval-diagram" && (() => {
+          const cases = {
+            open: {
+              formula: "∑ xⁿ  (n = 0..∞)",
+              interval: "(-1, 1)",
+              leftConv: false,
+              rightConv: false,
+              leftNote: "x = -1: ∑(-1)ⁿ រីក",
+              rightNote: "x = 1: ∑1 រីក",
+            },
+            "left-closed": {
+              formula: "∑ xⁿ / n  (n = 1..∞)",
+              interval: "[-1, 1)",
+              leftConv: true,
+              rightConv: false,
+              leftNote: "x = -1: ស៊េរីអាម៉ូនិកឆ្លាស់សញ្ញា (រួម)",
+              rightNote: "x = 1: ស៊េរីអាម៉ូនិក ∑1/n (រីក)",
+            },
+            "right-closed": {
+              formula: "∑ (-1)ⁿ xⁿ / n  (n = 1..∞)",
+              interval: "(-1, 1]",
+              leftConv: false,
+              rightConv: true,
+              leftNote: "x = -1: ស៊េរីអាម៉ូនិក ∑1/n (រីក)",
+              rightNote: "x = 1: ស៊េរីអាម៉ូនិកឆ្លាស់សញ្ញា (រួម)",
+            },
+            closed: {
+              formula: "∑ xⁿ / n²  (n = 1..∞)",
+              interval: "[-1, 1]",
+              leftConv: true,
+              rightConv: true,
+              leftNote: "x = -1: រួមដាច់ខាត (p = 2 > 1)",
+              rightNote: "x = 1: ស៊េរី p (p = 2 > 1 រួម)",
+            },
+          };
+          const info = cases[psIntervalCase] || cases["left-closed"];
+          const xLeft = 175;
+          const xCenter = 290;
+          const xRight = 405;
+          const yAxis = 88;
+          return (
+            <div className="w-full flex items-center justify-center py-1">
+              <svg viewBox="0 0 580 220" className="w-full h-auto max-h-[250px]" aria-label="Power Series Interval of Convergence">
+                <rect x="14" y="12" width="552" height="196" rx="12" fill="#fffafa" stroke="#ffd3d2" strokeWidth="1.4" />
+                <text x="290" y="38" textAnchor="middle" className="fill-[#7e021f] text-[13px] font-extrabold">
+                  {info.formula}  ⇒  កាំរួម R = 1, ផ្ចិត a = 0  |  ចន្លោះរួម៖ {info.interval}
+                </text>
+
+                {/* Divergent outer rays */}
+                <line x1="48" y1={yAxis} x2={xLeft} y2={yAxis} stroke="#db073d" strokeWidth="3" strokeDasharray="5 4" />
+                <line x1={xRight} y1={yAxis} x2="532" y2={yAxis} stroke="#db073d" strokeWidth="3" strokeDasharray="5 4" />
+                <text x="110" y={yAxis - 14} textAnchor="middle" className="fill-[#db073d] text-[11px] font-bold">រីក (|x| &gt; 1)</text>
+                <text x="470" y={yAxis - 14} textAnchor="middle" className="fill-[#db073d] text-[11px] font-bold">រីក (|x| &gt; 1)</text>
+
+                {/* Absolute convergence segment (-1, 1) */}
+                <rect x={xLeft} y={yAxis - 10} width={xRight - xLeft} height="20" rx="4" fill="#009b5e" fillOpacity="0.16" />
+                <line x1={xLeft} y1={yAxis} x2={xRight} y2={yAxis} stroke="#009b5e" strokeWidth="5" />
+                <text x={xCenter} y={yAxis - 18} textAnchor="middle" className="fill-[#006e42] text-[11.5px] font-extrabold">
+                  រួមដាច់ខាត (|x| &lt; 1)
+                </text>
+
+                {/* Center a = 0 */}
+                <line x1={xCenter} y1={yAxis - 8} x2={xCenter} y2={yAxis + 8} stroke="#0085dd" strokeWidth="2.5" />
+                <circle cx={xCenter} cy={yAxis} r="4.5" fill="#0085dd" />
+                <text x={xCenter} y={yAxis + 24} textAnchor="middle" className="fill-[#005c9e] text-[11.5px] font-extrabold">
+                  ផ្ចិត a = 0
+                </text>
+
+                {/* Radius brace labels */}
+                <text x={(xLeft + xCenter) / 2} y={yAxis + 22} textAnchor="middle" className="fill-[#005c9e] text-[10.5px] font-bold">R = 1</text>
+                <text x={(xCenter + xRight) / 2} y={yAxis + 22} textAnchor="middle" className="fill-[#005c9e] text-[10.5px] font-bold">R = 1</text>
+
+                {/* Left endpoint x = -1 */}
+                <circle
+                  cx={xLeft}
+                  cy={yAxis}
+                  r="6.5"
+                  fill={info.leftConv ? "#009b5e" : "#ffffff"}
+                  stroke={info.leftConv ? "#009b5e" : "#db073d"}
+                  strokeWidth="2.8"
+                />
+                <text x={xLeft} y={yAxis + 24} textAnchor="middle" className="fill-[#160002] text-[11.5px] font-bold">
+                  -1 ({info.leftConv ? "● រួម" : "○ រីក"})
+                </text>
+
+                {/* Right endpoint x = 1 */}
+                <circle
+                  cx={xRight}
+                  cy={yAxis}
+                  r="6.5"
+                  fill={info.rightConv ? "#009b5e" : "#ffffff"}
+                  stroke={info.rightConv ? "#009b5e" : "#db073d"}
+                  strokeWidth="2.8"
+                />
+                <text x={xRight} y={yAxis + 24} textAnchor="middle" className="fill-[#160002] text-[11.5px] font-bold">
+                  1 ({info.rightConv ? "● រួម" : "○ រីក"})
+                </text>
+
+                {/* Endpoint details cards */}
+                <rect x="30" y="136" width="250" height="54" rx="8" fill="#ffffff" stroke={info.leftConv ? "#86efac" : "#fca5a5"} strokeWidth="1.2" />
+                <text x="155" y="158" textAnchor="middle" className={info.leftConv ? "fill-[#006e42] text-[11px] font-bold" : "fill-[#db073d] text-[11px] font-bold"}>
+                  {info.leftNote}
+                </text>
+                <text x="155" y="177" textAnchor="middle" className="fill-[#475569] text-[10.5px] font-semibold">
+                  {info.leftConv ? "រាប់បញ្ចូលក្នុងចន្លោះរួម [" : "មិនរាប់បញ្ចូល ("}
+                </text>
+
+                <rect x="300" y="136" width="250" height="54" rx="8" fill="#ffffff" stroke={info.rightConv ? "#86efac" : "#fca5a5"} strokeWidth="1.2" />
+                <text x="425" y="158" textAnchor="middle" className={info.rightConv ? "fill-[#006e42] text-[11px] font-bold" : "fill-[#db073d] text-[11px] font-bold"}>
+                  {info.rightNote}
+                </text>
+                <text x="425" y="177" textAnchor="middle" className="fill-[#475569] text-[10.5px] font-semibold">
+                  {info.rightConv ? "រាប់បញ្ចូលក្នុងចន្លោះរួម ]" : "មិនរាប់បញ្ចូល )"}
+                </text>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "taylor-poly-lab" && (() => {
+          const fact = (k) => {
+            let r = 1;
+            for (let i = 2; i <= k; i++) r *= i;
+            return r;
+          };
+          const n = Math.max(1, Math.min(11, taylorDeg));
+          const evalTaylor = (x) => {
+            let sum = 0;
+            if (taylorFn === "sin") {
+              for (let k = 0; 2 * k + 1 <= n; k++) {
+                const p = 2 * k + 1;
+                sum += ((k % 2 === 0 ? 1 : -1) * Math.pow(x, p)) / fact(p);
+              }
+              return sum;
+            }
+            if (taylorFn === "cos") {
+              for (let k = 0; 2 * k <= n; k++) {
+                const p = 2 * k;
+                sum += ((k % 2 === 0 ? 1 : -1) * Math.pow(x, p)) / fact(p);
+              }
+              return sum;
+            }
+            for (let k = 0; k <= n; k++) {
+              sum += Math.pow(x, k) / fact(k);
+            }
+            return sum;
+          };
+          const trueFn =
+            taylorFn === "sin" ? Math.sin : taylorFn === "cos" ? Math.cos : Math.exp;
+          const vb =
+            taylorFn === "exp"
+              ? { x: [-3.5, 3.5], y: [-1.2, 7.5] }
+              : { x: [-6.5, 6.5], y: [-2.6, 2.6] };
+          const y0 = taylorFn === "sin" ? 0 : 1;
+          return (
+            <Mafs height={height} viewBox={vb} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={trueFn} color="#0085dd" weight={2.5} style="dashed" />
+              <Plot.OfX y={evalTaylor} color="#db073d" weight={3} />
+              <Point x={0} y={y0} color="#009b5e" />
+            </Mafs>
+          );
+        })()}
+
+        {preset === "taylor-remainder-bound" && (() => {
+          const x0 = Math.max(-1.8, Math.min(1.8, taylorRemX));
+          const fVal = Math.sin(x0);
+          const tVal = x0 - (x0 * x0 * x0) / 6;
+          return (
+            <Mafs height={height} viewBox={{ x: [-2.4, 2.4], y: [-1.6, 1.6] }} zoom={false} pan={false}>
+              <Coordinates.Cartesian subdivisions={1} />
+              <Plot.OfX y={(x) => Math.sin(x)} color="#0085dd" weight={2.5} style="dashed" />
+              <Plot.OfX y={(x) => x - (x * x * x) / 6} color="#db073d" weight={3} />
+              <Line.Segment point1={[x0, fVal]} point2={[x0, tVal]} color="#009b5e" weight={3} />
+              <Point x={x0} y={fVal} color="#0085dd" />
+              <Point x={x0} y={tVal} color="#db073d" />
+            </Mafs>
+          );
+        })()}
       </div>
 
       {/* Interactive controls for Antiderivative Family */}
@@ -6868,6 +7264,292 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         );
       })()}
 
+      {/* Interactive controls for Conic Sections Lab */}
+      {preset === "conic-sections-lab" && (() => {
+        const minP = conicMode === "parabola" ? 0.5 : conicMode === "ellipse" ? 1.0 : 0.8;
+        const maxP = conicMode === "parabola" ? 2.0 : conicMode === "ellipse" ? 2.8 : 2.5;
+        const val = Math.max(minP, Math.min(maxP, conicParam));
+        let readout = "";
+        if (conicMode === "parabola") {
+          readout = `p = ${val.toFixed(2)} | កំណុំ F(0, ${val.toFixed(2)}) | បន្ទាត់ប្រាប់ទិស y = -${val.toFixed(2)} | e = 1`;
+        } else if (conicMode === "ellipse") {
+          const a = 3;
+          const c = Math.sqrt(Math.max(0, a * a - val * val));
+          readout = `a = 3, b = ${val.toFixed(2)} | c = ${c.toFixed(2)} | អ៊ិចសង់ទ្រីស៊ីតេ e = ${(c / a).toFixed(2)} < 1`;
+        } else {
+          const a = 1.5;
+          const c = Math.sqrt(a * a + val * val);
+          readout = `a = 1.5, b = ${val.toFixed(2)} | c = ${c.toFixed(2)} | អ៊ិចសង់ទ្រីស៊ីតេ e = ${(c / a).toFixed(2)} > 1`;
+        }
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <div className="flex gap-1.5 text-[11px]">
+                {[
+                  { id: "parabola", label: "ប៉ារ៉ាបូល (x²=4py)", defVal: 1.2 },
+                  { id: "ellipse", label: "អេលីប (x²/a²+y²/b²=1)", defVal: 2.0 },
+                  { id: "hyperbola", label: "អ៊ីពែបូល (x²/a²−y²/b²=1)", defVal: 1.5 },
+                ].map((btn) => (
+                  <button
+                    key={btn.id}
+                    type="button"
+                    onClick={() => {
+                      setConicMode(btn.id);
+                      setConicParam(btn.defVal);
+                    }}
+                    className={`rounded-lg border px-2 py-1 font-bold cursor-pointer ${
+                      conicMode === btn.id
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono text-[#005c9e]">{readout}</span>
+            </div>
+            <input
+              type="range"
+              min={minP}
+              max={maxP}
+              step={0.05}
+              value={val}
+              onChange={(e) => setConicParam(parseFloat(e.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Polar Conics & Eccentricity */}
+      {preset === "polar-conics-eccentricity" && (() => {
+        const e = Math.max(0.2, Math.min(2.0, polarConicE));
+        const isPara = Math.abs(e - 1) <= 0.02;
+        const kindLabel = isPara
+          ? "ប៉ារ៉ាបូល (e = 1)"
+          : e < 1
+          ? "អេលីប (0 < e < 1)"
+          : "អ៊ីពែបូល (e > 1)";
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <div className="flex gap-1.5 text-[11px]">
+                {[
+                  { label: "e = 0.5 អេលីប", val: 0.5 },
+                  { label: "e = 1.0 ប៉ារ៉ាបូល", val: 1.0 },
+                  { label: "e = 1.5 អ៊ីពែបូល", val: 1.5 },
+                ].map((btn) => (
+                  <button
+                    key={btn.label}
+                    type="button"
+                    onClick={() => setPolarConicE(btn.val)}
+                    className={`rounded-lg border px-2 py-1 font-bold cursor-pointer ${
+                      Math.abs(e - btn.val) < 0.03
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono text-[#db073d]">
+                {kindLabel} | |PF| / |Pl| = e = {e.toFixed(2)} (d = 2)
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0.2}
+              max={2.0}
+              step={0.05}
+              value={e}
+              onChange={(eObj) => setPolarConicE(parseFloat(eObj.target.value))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Power Series Convergence Lab */}
+      {preset === "power-series-convergence-lab" && (() => {
+        const N = Math.max(1, Math.min(12, psDegree));
+        const xTest = 0.7;
+        let approx = 0;
+        if (psMode === "geom") {
+          for (let k = 0; k <= N; k++) approx += Math.pow(xTest, k);
+        } else {
+          for (let k = 0; k <= N; k++) {
+            approx += ((k % 2 === 0 ? 1 : -1) * Math.pow(xTest, 2 * k + 1)) / (2 * k + 1);
+          }
+        }
+        const exact = psMode === "geom" ? 1 / (1 - xTest) : Math.atan(xTest);
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <div className="flex gap-1.5 text-[11px]">
+                {[
+                  { id: "geom", label: "1/(1−x) = ∑ xⁿ" },
+                  { id: "arctan", label: "arctan(x) = ∑ (−1)ⁿ x²ⁿ⁺¹/(2n+1)" },
+                ].map((btn) => (
+                  <button
+                    key={btn.id}
+                    type="button"
+                    onClick={() => setPsMode(btn.id)}
+                    className={`rounded-lg border px-2 py-1 font-bold cursor-pointer ${
+                      psMode === btn.id
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono text-[#005c9e]">
+                N = {N} | ត្រង់ x = 0.7: S_N = {approx.toFixed(4)} vs ពិត = {exact.toFixed(4)}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={12}
+              step={1}
+              value={N}
+              onChange={(e) => setPsDegree(parseInt(e.target.value, 10))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Power Series Interval Diagram */}
+      {preset === "power-series-interval-diagram" && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 px-1 text-[11px]">
+          {[
+            { id: "open", label: "∑ xⁿ : (-1, 1)" },
+            { id: "left-closed", label: "∑ xⁿ/n : [-1, 1)" },
+            { id: "right-closed", label: "∑ (-1)ⁿxⁿ/n : (-1, 1]" },
+            { id: "closed", label: "∑ xⁿ/n² : [-1, 1]" },
+          ].map((btn) => (
+            <button
+              key={btn.id}
+              type="button"
+              onClick={() => setPsIntervalCase(btn.id)}
+              className={`rounded-lg border px-2 py-1.5 font-bold transition cursor-pointer ${
+                psIntervalCase === btn.id
+                  ? "border-[#db073d] bg-[#db073d] text-white"
+                  : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+              }`}
+            >
+              {btn.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Interactive controls for Taylor Polynomial Lab */}
+      {preset === "taylor-poly-lab" && (() => {
+        const fact = (k) => {
+          let r = 1;
+          for (let i = 2; i <= k; i++) r *= i;
+          return r;
+        };
+        const n = Math.max(1, Math.min(11, taylorDeg));
+        const xTest = 1.5;
+        let tApprox = 0;
+        if (taylorFn === "sin") {
+          for (let k = 0; 2 * k + 1 <= n; k++) {
+            const p = 2 * k + 1;
+            tApprox += ((k % 2 === 0 ? 1 : -1) * Math.pow(xTest, p)) / fact(p);
+          }
+        } else if (taylorFn === "cos") {
+          for (let k = 0; 2 * k <= n; k++) {
+            const p = 2 * k;
+            tApprox += ((k % 2 === 0 ? 1 : -1) * Math.pow(xTest, p)) / fact(p);
+          }
+        } else {
+          for (let k = 0; k <= n; k++) {
+            tApprox += Math.pow(xTest, k) / fact(k);
+          }
+        }
+        const fExact =
+          taylorFn === "sin"
+            ? Math.sin(xTest)
+            : taylorFn === "cos"
+            ? Math.cos(xTest)
+            : Math.exp(xTest);
+        const err = Math.abs(fExact - tApprox);
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <div className="flex gap-1.5 text-[11px]">
+                {[
+                  { id: "sin", label: "sin(x)" },
+                  { id: "cos", label: "cos(x)" },
+                  { id: "exp", label: "eˣ" },
+                ].map((btn) => (
+                  <button
+                    key={btn.id}
+                    type="button"
+                    onClick={() => setTaylorFn(btn.id)}
+                    className={`rounded-lg border px-2.5 py-1 font-bold cursor-pointer ${
+                      taylorFn === btn.id
+                        ? "border-[#db073d] bg-[#db073d] text-white"
+                        : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                    }`}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
+              </div>
+              <span className="font-mono text-[#005c9e]">
+                ដឺក្រេ n = {n} | ត្រង់ x = 1.5: |f − Tₙ| ≈ {err.toExponential(2)}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={11}
+              step={1}
+              value={n}
+              onChange={(e) => setTaylorDeg(parseInt(e.target.value, 10))}
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for Taylor Remainder Bound */}
+      {preset === "taylor-remainder-bound" && (() => {
+        const x0 = Math.max(-1.8, Math.min(1.8, taylorRemX));
+        const fVal = Math.sin(x0);
+        const tVal = x0 - (x0 * x0 * x0) / 6;
+        const actual = Math.abs(fVal - tVal);
+        const bound = Math.pow(Math.abs(x0), 4) / 24;
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <span className="text-[#006e42]">
+                រំកិល x₀៖ |R₃(x₀)| ពិត = {actual.toFixed(5)} ≤ គោលទាល់ Taylor |x₀|⁴/24 = {bound.toFixed(5)}
+              </span>
+              <span className="font-mono text-[#160002]">
+                x₀ = {x0.toFixed(1)}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={-1.8}
+              max={1.8}
+              step={0.1}
+              value={x0}
+              onChange={(e) => setTaylorRemX(parseFloat(e.target.value))}
+              className="w-full accent-[#009b5e] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
       {/* Interactive slider for L'Hôpital's Rule */}
       {preset === "lhopital-ratio" && (() => {
         const fx = Math.sin(2 * lhopX);
@@ -7004,6 +7686,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           ))}
         </div>
       )}
+
 
       {/* Interactive controls for Rolle's Theorem */}
       {preset === "rolle-theorem" && (() => {
@@ -7167,6 +7850,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         </div>
       )}
 
+
       {/* Interactive slider for Secant -> Tangent */}
       {preset === "secant-to-tangent" && (
         <div className="space-y-1.5 px-1 text-xs">
@@ -7240,6 +7924,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           ))}
         </div>
       )}
+
 
       {/* Toggle for Absolute Value Transformation */}
       {preset === "graph-abs-transform" && (

@@ -2,9 +2,18 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import { Mafs, Coordinates, Plot, Point, Polygon, Line } from "mafs";
-import { RotateCcw, Sliders, Info, AlertCircle } from "lucide-react";
+import { RotateCcw, Sliders, Info, AlertCircle, Sparkles, Maximize2, Minimize2 } from "lucide-react";
 import MathText from "@/components/common/MathText";
 import Tooltip from "@/components/common/Tooltip";
+import { useSnackbar } from "@/components/common/SnackbarContext";
+
+const EQUATION_PRESETS = [
+  { label: "ax² + b", expr: "a * x^2 + b" },
+  { label: "sin(ax) + b", expr: "sin(a * x) + b" },
+  { label: "eˣ + b", expr: "exp(x) + b" },
+  { label: "ax + b", expr: "a * x + b" },
+  { label: "1/(x-a)", expr: "1 / (x - a)" },
+];
 
 /**
  * Safely compiles a math expression string (e.g. "a * x^2 + b" or "sin(a * x) + b")
@@ -106,54 +115,114 @@ export default function GraphLab({ graphConfig }) {
     setParams((prev) => ({ ...prev, [variable]: parseFloat(value) }));
   };
 
+  const { showSnackbar } = useSnackbar();
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [graphHeight, setGraphHeight] = useState(430);
+
+  useEffect(() => {
+    const updateSize = () => {
+      if (isFullscreen) {
+        setGraphHeight(Math.max(320, window.innerHeight - 130));
+      } else {
+        setGraphHeight(window.innerWidth < 640 ? 280 : 430);
+      }
+    };
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, [isFullscreen]);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setIsFullscreen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isFullscreen]);
+
   const handleReset = () => {
     setParams(getInitialParams);
     setEquation(graphConfig?.defaultEquation || "x^2");
+    showSnackbar({
+      message: "បានកំណត់ក្រាប និងប៉ារ៉ាម៉ែត្រឡើងវិញ",
+      type: "info",
+    });
   };
 
   if (!graphConfig) {
     return (
-      <div className="rounded-2xl border border-[#ffd3d2] bg-white p-10 text-center text-[#47010d] font-medium">
+      <div className="surface-card rounded-[24px] p-10 text-center text-[#47010d] font-medium">
         មិនទាន់មានក្រាបអន្តរកម្មសម្រាប់មេរៀននេះទេ។
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      {/* Left/Top: Interactive Mafs Graph */}
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+      {/* Left/Top Bento Tile (8 cols): Interactive Mafs Graph */}
       <div className="lg:col-span-8 flex flex-col gap-4">
-        <div className="rounded-2xl border border-[#ffd3d2] bg-white p-3 sm:p-4 shadow-xs">
+        <div
+          className={`surface-card-elevated p-3.5 sm:p-5 transition-all ${
+            isFullscreen
+              ? "fixed inset-0 z-[9990] flex flex-col rounded-none bg-white dark:bg-[#12090c] p-3 sm:p-5"
+              : "rounded-[24px]"
+          }`}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#db073d]" />
+            <div className="flex items-center gap-2.5">
+              <span
+                className={`inline-flex h-2.5 w-2.5 rounded-full ${
+                  compiledFn ? "bg-[#009b5e]" : "bg-[#db073d]"
+                }`}
+              />
               <span className="text-sm font-bold text-[#160002]">
                 ក្រាបអនុគមន៍{" "}
-                <code className="font-mono text-[#0085dd]">
+                <code className="rounded-lg bg-[var(--md-sys-color-surface-container-low)] border border-[var(--md-sys-color-outline-variant)] px-2 py-0.5 font-mono text-xs sm:text-sm text-[#0085dd]">
                   f(x) = {equation}
                 </code>
               </span>
             </div>
 
-            {hasEpsilonDelta && Number.isFinite(limitL) && (
-              <div
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-                  epsilonDeltaValid
-                    ? "bg-[#009b5e] text-white"
-                    : "bg-[#db073d] text-white"
-                }`}
+            <div className="flex items-center gap-2">
+              {hasEpsilonDelta && Number.isFinite(limitL) && (
+                <div
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-2xs ${
+                    epsilonDeltaValid
+                      ? "bg-[#009b5e] text-white"
+                      : "bg-[#db073d] text-white"
+                  }`}
+                >
+                  <span className="h-2 w-2 rounded-full bg-white" />
+                  {epsilonDeltaValid
+                    ? "លក្ខខណ្ឌ |f(x) - L| < ε ត្រូវបានផ្ទៀងផ្ទាត់!"
+                    : "δ ធំពេក៖ ក្រាបចេញក្រៅដែន ε"}
+                </div>
+              )}
+
+              <Tooltip
+                label={isFullscreen ? "ចេញពីពេញអេក្រង់ (Esc)" : "ពង្រីកក្រាបពេញអេក្រង់"}
+                position="left"
               >
-                <span className="h-2 w-2 rounded-full bg-white" />
-                {epsilonDeltaValid
-                  ? "លក្ខខណ្ឌ |f(x) - L| < ε ត្រូវបានផ្ទៀងផ្ទាត់!"
-                  : "δ ធំពេក៖ ក្រាបចេញក្រៅដែន ε"}
-              </div>
-            )}
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen((v) => !v)}
+                  aria-label={isFullscreen ? "ចេញពីពេញអេក្រង់" : "ពង្រីកក្រាបពេញអេក្រង់"}
+                  className="md-state-layer inline-flex min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 sm:h-8 sm:w-8 items-center justify-center rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] text-[#160002] hover:bg-[var(--md-sys-color-primary-container)] hover:text-[#db073d] active:scale-95 transition cursor-pointer"
+                >
+                  {isFullscreen ? (
+                    <Minimize2 className="h-4 w-4" />
+                  ) : (
+                    <Maximize2 className="h-4 w-4" />
+                  )}
+                </button>
+              </Tooltip>
+            </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#ffd3d2] bg-white">
+          <div className="overflow-hidden rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-white flex-1">
             <Mafs
-              height={430}
+              height={graphHeight}
               viewBox={{ x: [-5, 5], y: [-4, 6] }}
               zoom={true}
               pan={true}
@@ -240,9 +309,9 @@ export default function GraphLab({ graphConfig }) {
           </p>
         </div>
 
-        {/* Instructions Banner */}
+        {/* Instructions Bento Banner (M3 Secondary Container) */}
         {graphConfig.instructionsKh && (
-          <div className="rounded-xl border border-[#0097a8]/35 bg-[#0097a8]/10 p-4 flex items-start gap-3 text-[#160002]">
+          <div className="rounded-2xl border border-[#0097a8]/30 bg-[var(--md-sys-color-secondary-container)] p-4 flex items-start gap-3 text-[var(--md-sys-color-on-secondary-container)]">
             <Info className="h-5 w-5 text-[#0097a8] shrink-0 mt-0.5" />
             <div className="text-sm md:text-base font-medium khmer-prose">
               <MathText text={graphConfig.instructionsKh} />
@@ -251,27 +320,28 @@ export default function GraphLab({ graphConfig }) {
         )}
       </div>
 
-      {/* Right/Bottom: Equation & Parameter Controls */}
+      {/* Right Bento Stack (4 cols): Modular Equation, Presets, Sliders & Readout */}
       <div className="lg:col-span-4 flex flex-col gap-4">
-        <div className="rounded-2xl border border-[#ffd3d2] bg-white p-5 shadow-xs space-y-5">
+        {/* Bento Tile 1: Equation & Quick Presets */}
+        <div className="surface-card rounded-[24px] p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="flex items-center gap-2 text-base font-bold text-[#160002]">
+            <h3 className="flex items-center gap-2 text-sm sm:text-base font-bold text-[#160002]">
               <Sliders className="h-4 w-4 text-[#db073d]" />
-              ការកំណត់ប៉ារ៉ាម៉ែត្រ
+              សមីការ និងគំរូរហ័ស
             </h3>
             <Tooltip label="កំណត់ប៉ារ៉ាម៉ែត្រឡើងវិញ" position="top">
               <button
                 type="button"
                 onClick={handleReset}
                 aria-label="កំណត់ប៉ារ៉ាម៉ែត្រឡើងវិញ"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#fdbcbc] bg-[#ffe9e8] text-[#7e021f] hover:bg-[#ffd3d2] active:scale-95 transition cursor-pointer"
+                className="md-state-layer inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] active:scale-95 transition cursor-pointer"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
             </Tooltip>
           </div>
 
-          {/* Equation Input */}
+          {/* Equation Input (M3 Outlined Field) */}
           <div>
             <label className="block text-xs font-bold text-[#47010d] mb-1.5">
               សមីការអនុគមន៍ f(x)
@@ -280,7 +350,7 @@ export default function GraphLab({ graphConfig }) {
               type="text"
               value={equation}
               onChange={(e) => setEquation(e.target.value)}
-              className="w-full rounded-xl border border-[#fdbcbc] bg-[#fffafa] px-3 py-2 font-mono text-sm font-semibold text-[#160002] focus:border-[#db073d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#db073d]/20"
+              className="w-full rounded-xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-3.5 py-2.5 font-mono text-sm font-semibold text-[#160002] focus:border-[#db073d] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#db073d]/20 transition"
               placeholder="ឧ. a * x^2 + b"
             />
             {!compiledFn && (
@@ -291,8 +361,40 @@ export default function GraphLab({ graphConfig }) {
             )}
           </div>
 
-          {/* Sliders */}
-          <div className="space-y-4 pt-2 border-t border-[#ffe9e8]">
+          {/* M3 Preset Chips for Instant IxD Exploration */}
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-1 text-[11px] font-bold text-[#7e021f]">
+              <Sparkles className="h-3 w-3 text-[#db073d]" />
+              <span>គំរូអនុគមន៍រហ័ស៖</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {EQUATION_PRESETS.map((preset) => {
+                const isCurrent = equation.trim() === preset.expr;
+                return (
+                  <button
+                    key={preset.expr}
+                    type="button"
+                    onClick={() => setEquation(preset.expr)}
+                    className={`md-state-layer inline-flex h-7 items-center rounded-lg px-2.5 font-mono text-[11px] font-bold transition cursor-pointer ${
+                      isCurrent
+                        ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border border-[#db073d]/30"
+                        : "border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] text-[#47010d] hover:border-[#db073d]/40"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Bento Tile 2: Interactive Parameter Sliders */}
+        {sliders.length > 0 && (
+          <div className="surface-card rounded-[24px] p-4 sm:p-5 space-y-4">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-[#7e021f]">
+              ប៉ារ៉ាម៉ែត្រ (Sliders)
+            </div>
             {sliders.map((slider) => {
               const currentVal = params[slider.variable] ?? slider.default ?? 0;
               return (
@@ -301,7 +403,7 @@ export default function GraphLab({ graphConfig }) {
                     <span className="font-bold text-[#160002]">
                       {slider.label || slider.variable}
                     </span>
-                    <span className="rounded-md bg-[#ffe9e8] border border-[#fdbcbc] px-2 py-0.5 font-mono text-xs font-bold text-[#7e021f]">
+                    <span className="rounded-lg bg-[var(--md-sys-color-primary-container)] border border-[#fdbcbc]/70 px-2 py-0.5 font-mono text-xs font-bold text-[var(--md-sys-color-on-primary-container)]">
                       {slider.variable} ={" "}
                       {Number(currentVal).toFixed(2).replace(/\.00$/, "")}
                     </span>
@@ -315,7 +417,7 @@ export default function GraphLab({ graphConfig }) {
                     onChange={(e) =>
                       handleSliderChange(slider.variable, e.target.value)
                     }
-                    className="w-full accent-[#db073d] cursor-pointer"
+                    className="md-slider"
                   />
                   <div className="flex justify-between text-[11px] font-mono font-semibold text-[#620116]">
                     <span>{slider.min}</span>
@@ -325,34 +427,34 @@ export default function GraphLab({ graphConfig }) {
               );
             })}
           </div>
+        )}
 
-          {/* Live Readout for Epsilon-Delta */}
-          {hasEpsilonDelta && Number.isFinite(limitL) && (
-            <div className="rounded-xl bg-[#ffe9e8]/70 border border-[#fdbcbc] p-3.5 text-xs space-y-1.5">
-              <div className="font-bold text-[#7e021f]">
-                តម្លៃគណនាបច្ចុប្បន្ន៖
-              </div>
-              <div className="flex justify-between font-mono font-semibold text-[#160002]">
-                <span>x₀ = {x0.toFixed(2)}</span>
-                <span>L = f(x₀) = {limitL.toFixed(2)}</span>
-              </div>
-              <div className="flex justify-between font-mono font-semibold text-[#009b5e]">
-                <span>(L - ε, L + ε)</span>
-                <span>
-                  ({(limitL - params.epsilon).toFixed(2)},{" "}
-                  {(limitL + params.epsilon).toFixed(2)})
-                </span>
-              </div>
-              <div className="flex justify-between font-mono font-semibold text-[#0097a8]">
-                <span>(x₀ - δ, x₀ + δ)</span>
-                <span>
-                  ({(x0 - params.delta).toFixed(2)},{" "}
-                  {(x0 + params.delta).toFixed(2)})
-                </span>
-              </div>
+        {/* Bento Tile 3: Live Readout for Epsilon-Delta */}
+        {hasEpsilonDelta && Number.isFinite(limitL) && (
+          <div className="rounded-[24px] bg-[var(--md-sys-color-primary-container)]/75 border border-[#fdbcbc] p-4 text-xs space-y-2">
+            <div className="font-bold text-[var(--md-sys-color-on-primary-container)]">
+              តម្លៃគណនាបច្ចុប្បន្ន (ε-δ Readout)៖
             </div>
-          )}
-        </div>
+            <div className="flex justify-between font-mono font-semibold text-[#160002]">
+              <span>x₀ = {x0.toFixed(2)}</span>
+              <span>L = f(x₀) = {limitL.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between font-mono font-semibold text-[#009b5e]">
+              <span>(L - ε, L + ε)</span>
+              <span>
+                ({(limitL - params.epsilon).toFixed(2)},{" "}
+                {(limitL + params.epsilon).toFixed(2)})
+              </span>
+            </div>
+            <div className="flex justify-between font-mono font-semibold text-[#0097a8]">
+              <span>(x₀ - δ, x₀ + δ)</span>
+              <span>
+                ({(x0 - params.delta).toFixed(2)},{" "}
+                {(x0 + params.delta).toFixed(2)})
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

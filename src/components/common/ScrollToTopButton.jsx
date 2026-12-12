@@ -22,7 +22,7 @@ export default function ScrollToTopButton() {
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-40 transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100 scale-100"
           : "pointer-events-none translate-y-4 opacity-0 scale-90"
@@ -33,7 +33,7 @@ export default function ScrollToTopButton() {
           type="button"
           onClick={scrollToTop}
           aria-label="ឡើងទៅខាងលើវិញ"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#fdbcbc] bg-[#db073d] text-white shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#bb0533] hover:shadow-xl active:scale-95 cursor-pointer"
+          className="md-state-layer inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border border-[#fdbcbc]/70 dark:border-[#ff8fa3]/25 shadow-[0_6px_20px_-4px_rgba(219,7,61,0.28)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-4px_rgba(219,7,61,0.36)] active:scale-95 cursor-pointer"
         >
           <ArrowUp className="h-5 w-5" />
         </button>

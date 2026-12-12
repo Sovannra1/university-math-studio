@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import MathText from "@/components/common/MathText";
 import Tooltip from "@/components/common/Tooltip";
+import { useSnackbar } from "@/components/common/SnackbarContext";
 import mathDictionaryData from "@/data/mathDictionary.json";
 import { searchDictionaryEntries } from "@/lib/mathDictionarySearch";
 
@@ -70,6 +71,7 @@ export default function MathDictionaryModal({
   const [activeLetter, setActiveLetter] = useState("ALL");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [copiedId, setCopiedId] = useState(null);
+  const { showSnackbar } = useSnackbar();
   const [highlightedId, setHighlightedId] = useState(initialSelectedId);
   const [expandedEnIds, setExpandedEnIds] = useState({});
   const [showAllEnDefs, setShowAllEnDefs] = useState(false);
@@ -172,11 +174,18 @@ export default function MathDictionaryModal({
     try {
       await navigator.clipboard.writeText(text);
       setCopiedId(entry.id);
+      showSnackbar({
+        message: `បានចម្លងពាក្យ «${entry.kh}»`,
+        type: "success",
+      });
       setTimeout(() => {
         setCopiedId((prev) => (prev === entry.id ? null : prev));
       }, 1600);
     } catch {
-      // Clipboard API unavailable
+      showSnackbar({
+        message: "មិនអាចចម្លងអត្ថបទបានទេ",
+        type: "error",
+      });
     }
   };
 
@@ -199,7 +208,7 @@ export default function MathDictionaryModal({
       aria-label="បទានុក្រមគណិតវិទ្យាត្រីភាសា (ខ្មែរ អង់គ្លេស បារាំង)"
     >
       <div
-        className="surface-canvas relative flex h-[92vh] sm:h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#160002]/[0.08] dark:border-white/12 shadow-[0_32px_90px_-15px_rgba(22,0,2,0.55)] animate-panel-enter"
+        className="surface-canvas relative flex h-[92vh] sm:h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-[var(--md-sys-color-outline-variant)] shadow-[0_32px_90px_-15px_rgba(22,0,2,0.55)] animate-panel-enter"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Floating Studio Top Bar */}
@@ -308,7 +317,7 @@ export default function MathDictionaryModal({
             </div>
           </div>
 
-          {/* Category Filter Chips */}
+          {/* Category Filter Chips (M3 Filter Chips) */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
@@ -321,17 +330,18 @@ export default function MathDictionaryModal({
                     setActiveLetter("ALL");
                     setHighlightedId(null);
                   }}
-                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-xl px-3 py-1 text-xs font-bold transition cursor-pointer ${
+                  className={`md-state-layer shrink-0 inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? "bg-[#db073d] text-white shadow-xs"
-                      : "border border-[#ffd3d2] dark:border-[#4b2731] bg-[#fffafa] dark:bg-[#221217] text-[#47010d] dark:text-[#e6bfc5] hover:bg-[#ffe9e8]"
+                      ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border border-[#db073d]/25 shadow-2xs"
+                      : "border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] text-[var(--md-sys-color-on-surface)] hover:bg-[var(--md-sys-color-surface-container-high)]"
                   }`}
                 >
+                  {isActive && <Check className="h-3.5 w-3.5 text-[#db073d]" />}
                   <span>{cat.labelKh}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.2 text-[10px] ${
                       isActive
-                        ? "bg-white/25 text-white"
+                        ? "bg-[#db073d] text-white"
                         : "bg-[#ffe9e8] dark:bg-white/10 text-[#9c0329] dark:text-[#ff9eb3]"
                     }`}
                   >

@@ -124,12 +124,12 @@ export default function Sidebar({
           href={`/?lesson=${encodeURIComponent(lesson.id)}`}
           prefetch={true}
           onClick={onCloseMobile}
-          className={`block rounded-xl px-3 py-2 text-[13px] transition-all duration-150 active:scale-[0.98] ${
+          className={`md-state-layer block rounded-2xl px-3.5 py-2.5 text-[13px] transition-all duration-150 active:scale-[0.98] ${
             isActive
-              ? "bg-[#db073d] font-bold text-white shadow-xs"
+              ? "bg-[var(--md-sys-color-primary)] font-bold text-white shadow-xs"
               : lesson.isAvailable === false
               ? "text-[#334155] font-medium opacity-85 hover:opacity-100 hover:bg-[#f8fafc]"
-              : "text-[#160002] font-semibold hover:bg-[#ffe9e8] hover:text-[#7e021f]"
+              : "text-[#160002] font-semibold hover:bg-[var(--md-sys-color-primary-container)] hover:text-[var(--md-sys-color-on-primary-container)]"
           }`}
         >
           <div className="leading-snug">{lesson.titleKh}</div>
@@ -181,10 +181,10 @@ export default function Sidebar({
                           onSelectSubTopic(sub.id);
                           onCloseMobile?.();
                         }}
-                        className={`block w-full text-left rounded-lg px-2.5 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
+                        className={`md-state-layer block w-full text-left rounded-xl px-3 py-1.5 text-xs leading-relaxed transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                           isSubActive
-                            ? "bg-[#ffe9e8] font-bold text-[#7e021f] border border-[#fdbcbc]"
-                            : "text-[#160002] font-medium hover:bg-[#ffe9e8]/70 hover:text-[#7e021f]"
+                            ? "bg-[var(--md-sys-color-primary-container)] font-bold text-[var(--md-sys-color-on-primary-container)] border border-[#fdbcbc]/80"
+                            : "text-[#160002] font-medium hover:bg-[var(--md-sys-color-primary-container)]/70 hover:text-[var(--md-sys-color-on-primary-container)]"
                         }`}
                       >
                         {sub.titleKh}

@@ -29,6 +29,7 @@ import {
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/components/auth/AuthContext";
 import Tooltip from "@/components/common/Tooltip";
+import { useSnackbar } from "@/components/common/SnackbarContext";
 import MathText from "@/components/common/MathText";
 
 const LATEX_SNIPPETS = [
@@ -59,6 +60,7 @@ function getSessionId() {
 
 export default function CommentSection({ contextId = "general", contextTitle = "" }) {
   const { user, isLoggedIn, isAdmin, openLoginModal } = useAuth();
+  const { showSnackbar } = useSnackbar();
   const [comments, setComments] = useState([]);
   const [typingUsers, setTypingUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -256,6 +258,10 @@ export default function CommentSection({ contextId = "general", contextTitle = "
         }),
       });
       setText("");
+      showSnackbar({
+        message: "បានផ្ញើមតិយោបល់ជោគជ័យ",
+        type: "success",
+      });
     } catch {
       setErrorMsg("មិនអាចផ្ញើមតិយោបល់បានទេ។ សូមពិនិត្យ Firestore Rules ឬអ៊ីនធឺណិត។");
     } finally {
@@ -326,6 +332,10 @@ export default function CommentSection({ contextId = "general", contextTitle = "
         setReplyingTo(null);
         setReplyText("");
       }
+      showSnackbar({
+        message: "បានលុបមតិយោបល់រួចរាល់",
+        type: "info",
+      });
     } catch {
       setErrorMsg("មិនអាចលុបមតិនេះបានទេ។");
     }

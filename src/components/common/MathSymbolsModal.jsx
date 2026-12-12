@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
-import { X, Search, Sigma, Info } from "lucide-react";
+import { X, Search, Sigma, Info, Check } from "lucide-react";
 import MathText from "@/components/common/MathText";
 import Tooltip from "@/components/common/Tooltip";
 import { getSymbolGroupsForSubject } from "@/data/mathSymbols";
@@ -67,7 +67,7 @@ export default function MathSymbolsModal({
       aria-label="និមិត្តសញ្ញាគណិតវិទ្យាប្រើប្រាស់ក្នុងមុខវិជ្ជានេះ"
     >
       <div
-        className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#fdbcbc] bg-[#fffafa] shadow-2xl animate-panel-enter"
+        className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-[28px] border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] shadow-2xl animate-panel-enter"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -116,28 +116,33 @@ export default function MathSymbolsModal({
             <button
               type="button"
               onClick={() => setActiveGroupId("all")}
-              className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
+              className={`md-state-layer shrink-0 inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition cursor-pointer ${
                 activeGroupId === "all"
-                  ? "bg-[#db073d] text-white shadow-2xs"
-                  : "border border-[#ffd3d2] bg-white text-[#47010d] hover:bg-[#ffe9e8]"
+                  ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border border-[#db073d]/25 shadow-2xs"
+                  : "border border-[var(--md-sys-color-outline-variant)] bg-white text-[#47010d] hover:bg-[#ffe9e8]"
               }`}
             >
+              {activeGroupId === "all" && <Check className="h-3.5 w-3.5 text-[#db073d]" />}
               ទាំងអស់
             </button>
-            {groups.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                onClick={() => setActiveGroupId(g.id)}
-                className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  activeGroupId === g.id
-                    ? "bg-[#db073d] text-white shadow-2xs"
-                    : "border border-[#ffd3d2] bg-white text-[#47010d] hover:bg-[#ffe9e8]"
-                }`}
-              >
-                {g.titleKh}
-              </button>
-            ))}
+            {groups.map((g) => {
+              const isSelected = activeGroupId === g.id;
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setActiveGroupId(g.id)}
+                  className={`md-state-layer shrink-0 inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-bold transition cursor-pointer ${
+                    isSelected
+                      ? "bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border border-[#db073d]/25 shadow-2xs"
+                      : "border border-[var(--md-sys-color-outline-variant)] bg-white text-[#47010d] hover:bg-[#ffe9e8]"
+                  }`}
+                >
+                  {isSelected && <Check className="h-3.5 w-3.5 text-[#db073d]" />}
+                  {g.titleKh}
+                </button>
+              );
+            })}
           </div>
         </div>
 

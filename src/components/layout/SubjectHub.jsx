@@ -229,6 +229,27 @@ export default function SubjectHub({ subjects = [] }) {
         (s) => (accessConfig?.subjectAccess?.[s.id] || "free") !== "hidden"
       );
   const levelGroups = groupSubjectsByLevel(visibleSubjects);
+
+  // Bento Hero stats & quick-launch data
+  const { readySubjects, totalAvailableLessons, primarySubject, quickLessons } = useMemo(() => {
+    const ready = visibleSubjects.filter((s) =>
+      (s.lessons || []).some((l) => l.isAvailable !== false)
+    );
+    const availCount = visibleSubjects.reduce(
+      (sum, s) => sum + (s.lessons || []).filter((l) => l.isAvailable !== false).length,
+      0
+    );
+    const primary = ready[0] || visibleSubjects[0] || null;
+    const lessons = (primary?.lessons || [])
+      .filter((l) => l.isAvailable !== false)
+      .slice(0, 3);
+    return {
+      readySubjects: ready,
+      totalAvailableLessons: availCount,
+      primarySubject: primary,
+      quickLessons: lessons,
+    };
+  }, [visibleSubjects]);
   const [upcomingSubject, setUpcomingSubject] = useState(null);
   const [isTearing, setIsTearing] = useState(false);
 
@@ -317,162 +338,254 @@ export default function SubjectHub({ subjects = [] }) {
       </header>
 
       {/* Main Bookshelf Hub */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-20 pb-8 sm:px-6 sm:pt-24 lg:px-8 lg:pb-10">
-        {/* Top Floating Trilingual Math Dictionary Quick-Search Card */}
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-24 pb-8 sm:px-6 sm:pt-28 lg:px-8 lg:pb-10">
+        {/* Bento Hero Grid: M3 + Bento Grid + Interaction Design */}
         <section
-          aria-label="បទានុក្រមគណិតវិទ្យាត្រីភាសា"
-          className="surface-card-elevated mb-8 rounded-3xl p-4 sm:p-5 lg:p-6 animate-obj-up"
+          aria-label="ផ្ទាំងបទានុក្រម និងការចូលសិក្សារហ័ស"
+          className="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 animate-obj-up"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
-            <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#db073d] to-[#9c0329] text-white shadow-md shadow-[#db073d]/25">
-                <BookA className="h-5 w-5 sm:h-6 sm:w-6" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-base sm:text-lg font-bold text-[#160002] dark:text-[#fbecee] leading-snug khmer-prose">
-                    បទានុក្រមគណិតវិទ្យា
-                  </h2>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#fdbcbc] dark:border-[#db073d]/40 bg-[#ffe9e8] dark:bg-[#db073d]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#9c0329] dark:text-[#ff9eb3]">
-                    <Languages className="h-3 w-3" />
-                    ខ្មែរ • English • Français
-                  </span>
-                  <span className="hidden sm:inline-flex items-center rounded-full border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#241319] px-2.5 py-0.5 text-[11px] font-bold text-[#7e021f] dark:text-[#e6bfc5]">
-                    {mathDictionaryData.entries.length} ពាក្យ (A–Z)
-                  </span>
+          {/* Left Bento Tile (8 cols): Trilingual Math Dictionary Quick-Search */}
+          <div className="surface-card-elevated lg:col-span-8 flex flex-col justify-between rounded-[24px] p-4 sm:p-6">
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
+                  <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#db073d] to-[#9c0329] text-white shadow-md shadow-[#db073d]/25">
+                    <BookA className="h-5 w-5 sm:h-6 sm:w-6" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-base sm:text-lg font-bold text-[#160002] dark:text-[#fbecee] leading-snug khmer-prose">
+                        បទានុក្រមគណិតវិទ្យា
+                      </h2>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#fdbcbc] dark:border-[#db073d]/40 bg-[#ffe9e8] dark:bg-[#db073d]/20 px-2.5 py-0.5 text-[11px] font-bold text-[#9c0329] dark:text-[#ff9eb3]">
+                        <Languages className="h-3 w-3" />
+                        ខ្មែរ • EN • FR
+                      </span>
+                      <span className="hidden sm:inline-flex items-center rounded-full border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-2.5 py-0.5 text-[11px] font-bold text-[#7e021f] dark:text-[#e6bfc5]">
+                        {mathDictionaryData.entries.length} ពាក្យ
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs sm:text-sm text-[#47010d] dark:text-[#d8a7b1] khmer-prose">
+                      ស្វែងរកពាក្យបច្ចេកទេសគណិតវិទ្យា និយមន័យ និងរូបមន្តជា ៣ ភាសាបានភ្លាមៗ។
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-0.5 text-xs sm:text-sm text-[#47010d] dark:text-[#d8a7b1] khmer-prose">
-                  ស្វែងរកពាក្យបច្ចេកទេសគណិតវិទ្យា និយមន័យ និងរូបមន្តជាភាសាខ្មែរ អង់គ្លេស ឬបារាំងបានភ្លាមៗ។
-                </p>
-              </div>
-            </div>
 
-            <button
-              type="button"
-              onClick={() => openDictionary(quickDictQuery, null)}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#db073d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm shadow-[#db073d]/25 hover:bg-[#bb0533] active:scale-[0.98] transition cursor-pointer"
-            >
-              <span>បើកបទានុក្រមពេញ</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-
-          {/* Instant Trilingual Search Bar */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              openDictionary(quickDictQuery, null);
-            }}
-            className="mt-4 relative"
-          >
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 sm:h-5 sm:w-5 -translate-y-1/2 text-[#db073d]" />
-            <input
-              type="text"
-              value={quickDictQuery}
-              onChange={(e) => setQuickDictQuery(e.target.value)}
-              placeholder="ស្វែងរកពាក្យគណិតវិទ្យា (ឧ. ដេរីវេ, integral, dérivée, ម៉ាទ្រីស, limite, eigenvalue)..."
-              className="w-full rounded-2xl border border-[#160002]/[0.1] dark:border-white/12 bg-[#f7f3f4]/70 focus:bg-white dark:bg-[#130a0d] py-3 pl-11 pr-24 sm:pr-28 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#7e021f]/55 dark:placeholder:text-[#d8a7b1]/55 focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
-            />
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-              {quickDictQuery && (
-                <Tooltip label="លុបពាក្យស្វែងរក" position="top">
-                  <button
-                    type="button"
-                    onClick={() => setQuickDictQuery("")}
-                    aria-label="លុបពាក្យស្វែងរក"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#7e021f] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </Tooltip>
-              )}
-              <Tooltip label="ស្វែងរកក្នុងបទានុក្រម" position="top">
                 <button
-                  type="submit"
-                  aria-label="ស្វែងរកក្នុងបទានុក្រម"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffe9e8] dark:bg-[#db073d]/25 text-[#9c0329] dark:text-[#ff9eb3] hover:bg-[#ffd3d2] active:scale-95 transition cursor-pointer"
+                  type="button"
+                  onClick={() => openDictionary(quickDictQuery, null)}
+                  className="md-state-layer inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#db073d] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-sm shadow-[#db073d]/25 hover:bg-[#bb0533] active:scale-[0.98] transition cursor-pointer"
                 >
+                  <span>បើកបទានុក្រមពេញ</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
-              </Tooltip>
-            </div>
-          </form>
+              </div>
 
-          {/* Instant Live Preview Dropdown Results OR Quick Suggestion Chips */}
-          {quickDictQuery.trim() ? (
-            <div className="mt-3 space-y-2">
-              {quickDictMatches.length === 0 ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-[#fdbcbc] dark:border-[#5b2c39] bg-white/80 dark:bg-[#1a0e13] px-4 py-3 text-xs sm:text-sm text-[#620116] dark:text-[#d8a7b1]">
-                  <span>
-                    រកមិនឃើញពាក្យ «{quickDictQuery}» ទេ — សាកល្បងពាក្យខ្លីជាងនេះជា ខ្មែរ / EN / FR។
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => openDictionary("", null)}
-                    className="font-bold text-[#db073d] hover:underline cursor-pointer"
-                  >
-                    មើលបញ្ជី A–Z ទាំងអស់
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                    {quickDictMatches.map((entry) => (
+              {/* Instant Trilingual Search Bar (M3 Outlined Field) */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  openDictionary(quickDictQuery, null);
+                }}
+                className="mt-4 relative"
+              >
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 sm:h-5 sm:w-5 -translate-y-1/2 text-[#db073d]" />
+                <input
+                  type="text"
+                  value={quickDictQuery}
+                  onChange={(e) => setQuickDictQuery(e.target.value)}
+                  placeholder="ស្វែងរកពាក្យគណិតវិទ្យា (ឧ. ដេរីវេ, integral, dérivée, ម៉ាទ្រីស, limite)..."
+                  className="w-full rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] focus:bg-white dark:focus:bg-[#130a0d] py-3 pl-11 pr-24 sm:pr-28 text-xs sm:text-sm text-[#160002] dark:text-[#fbecee] placeholder:text-[#7e021f]/55 dark:placeholder:text-[#d8a7b1]/55 focus:border-[#db073d] focus:ring-2 focus:ring-[#db073d]/20 focus:outline-hidden transition"
+                />
+                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                  {quickDictQuery && (
+                    <Tooltip label="លុបពាក្យស្វែងរក" position="top">
                       <button
-                        key={entry.id}
                         type="button"
-                        onClick={() => openDictionary(quickDictQuery, entry.id)}
-                        className="surface-card-interactive group flex flex-col justify-between rounded-2xl p-3 text-left cursor-pointer"
+                        onClick={() => setQuickDictQuery("")}
+                        aria-label="លុបពាក្យស្វែងរក"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#7e021f] hover:bg-[#ffe9e8] active:scale-95 transition cursor-pointer"
                       >
-                        <div>
-                          <div className="text-xs sm:text-sm font-bold text-[#160002] dark:text-[#fbecee] group-hover:text-[#db073d] transition khmer-prose leading-snug">
-                            <MathText text={entry.kh} />
-                          </div>
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-                            <span className="rounded-md bg-[#e8f4fd] dark:bg-[#0085dd]/20 px-1.5 py-0.5 text-[#005c9e] dark:text-[#9bd5ff]">
-                              EN: {entry.en}
-                            </span>
-                            <span className="rounded-md bg-[#e6f7f9] dark:bg-[#0097a8]/20 px-1.5 py-0.5 text-[#006b78] dark:text-[#8be8f2]">
-                              FR: {entry.fr}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 text-[11px] sm:text-xs text-[#47010d] dark:text-[#d8a7b1] line-clamp-2 khmer-prose">
-                            <MathText text={entry.defKh} />
-                          </p>
-                        </div>
+                        <X className="h-4 w-4" />
                       </button>
-                    ))}
-                  </div>
-                  <div className="flex justify-end">
+                    </Tooltip>
+                  )}
+                  <Tooltip label="ស្វែងរកក្នុងបទានុក្រម" position="top">
+                    <button
+                      type="submit"
+                      aria-label="ស្វែងរកក្នុងបទានុក្រម"
+                      className="md-state-layer inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#ffe9e8] dark:bg-[#db073d]/25 text-[#9c0329] dark:text-[#ff9eb3] hover:bg-[#ffd3d2] active:scale-95 transition cursor-pointer"
+                    >
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </Tooltip>
+                </div>
+              </form>
+            </div>
+
+            {/* Instant Live Preview Dropdown Results OR Quick Suggestion Chips */}
+            {quickDictQuery.trim() ? (
+              <div className="mt-3 space-y-2">
+                {quickDictMatches.length === 0 ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-[#fdbcbc] dark:border-[#5b2c39] bg-white/80 dark:bg-[#1a0e13] px-4 py-3 text-xs sm:text-sm text-[#620116] dark:text-[#d8a7b1]">
+                    <span>
+                      រកមិនឃើញពាក្យ «{quickDictQuery}» ទេ — សាកល្បងពាក្យខ្លីជាងនេះជា ខ្មែរ / EN / FR។
+                    </span>
                     <button
                       type="button"
-                      onClick={() => openDictionary(quickDictQuery, null)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#db073d] hover:underline cursor-pointer"
+                      onClick={() => openDictionary("", null)}
+                      className="font-bold text-[#db073d] hover:underline cursor-pointer"
                     >
-                      <span>មើលលទ្ធផលទាំងអស់ក្នុងផ្ទាំងបទានុក្រម</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      មើលបញ្ជី A–Z ទាំងអស់
                     </button>
                   </div>
-                </>
-              )}
+                ) : (
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {quickDictMatches.map((entry) => (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          onClick={() => openDictionary(quickDictQuery, entry.id)}
+                          className="md-state-layer surface-card-interactive group flex flex-col justify-between rounded-2xl p-3 text-left cursor-pointer"
+                        >
+                          <div>
+                            <div className="text-xs sm:text-sm font-bold text-[#160002] dark:text-[#fbecee] group-hover:text-[#db073d] transition khmer-prose leading-snug">
+                              <MathText text={entry.kh} />
+                            </div>
+                            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                              <span className="rounded-md bg-[#e8f4fd] dark:bg-[#0085dd]/20 px-1.5 py-0.5 text-[#005c9e] dark:text-[#9bd5ff]">
+                                EN: {entry.en}
+                              </span>
+                              <span className="rounded-md bg-[#e6f7f9] dark:bg-[#0097a8]/20 px-1.5 py-0.5 text-[#006b78] dark:text-[#8be8f2]">
+                                FR: {entry.fr}
+                              </span>
+                            </div>
+                            <p className="mt-1.5 text-[11px] sm:text-xs text-[#47010d] dark:text-[#d8a7b1] line-clamp-2 khmer-prose">
+                              <MathText text={entry.defKh} />
+                            </p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => openDictionary(quickDictQuery, null)}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#db073d] hover:underline cursor-pointer"
+                      >
+                        <span>មើលលទ្ធផលទាំងអស់ក្នុងផ្ទាំងបទានុក្រម</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-[#7e021f] dark:text-[#d8a7b1] mr-1">
+                  ពាក្យពេញនិយម៖
+                </span>
+                {QUICK_DICT_CHIPS.map((word) => (
+                  <button
+                    key={word}
+                    type="button"
+                    onClick={() => openDictionary(word, null)}
+                    className="md-state-layer inline-flex h-7 items-center rounded-lg border border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] px-2.5 text-[11px] font-bold text-[#620116] dark:text-[#e6bfc5] hover:border-[#db073d]/40 hover:bg-[var(--md-sys-color-primary-container)] hover:text-[#9c0329] transition cursor-pointer"
+                  >
+                    {word}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Right Bento Stack (4 cols): Quick-Launch Subject + Studio Stats */}
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            {/* Top-Right Bento Tile: Quick-Start Featured Subject */}
+            {primarySubject && (
+              <div className="surface-card-elevated flex-1 flex flex-col justify-between rounded-[24px] p-4 sm:p-5 bg-gradient-to-br from-white via-[#fffafa] to-[#ffe9e8]/55 dark:from-[#24161c] dark:via-[#1f1318] dark:to-[#2b151e]">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--md-sys-color-primary-container)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--md-sys-color-on-primary-container)]">
+                      <Sparkles className="h-3 w-3 text-[#db073d]" />
+                      ចូលសិក្សារហ័ស
+                    </span>
+                    <span className="text-[11px] font-bold text-[#7e021f] dark:text-[#d8a7b1]">
+                      {primarySubject.levelKh}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2.5 text-base sm:text-lg font-bold text-[#160002] dark:text-[#fbecee] leading-snug khmer-prose">
+                    {primarySubject.nameKh}
+                  </h3>
+                  <p className="text-xs font-semibold text-[#7e021f] dark:text-[#d8a7b1]">
+                    {primarySubject.nameEn}
+                  </p>
+
+                  {quickLessons.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {quickLessons.map((l) => (
+                        <Link
+                          key={l.id}
+                          href={`/?lesson=${encodeURIComponent(l.id)}`}
+                          prefetch={true}
+                          className="md-state-layer inline-flex items-center rounded-lg border border-[var(--md-sys-color-outline-variant)] bg-white/85 dark:bg-white/5 px-2.5 py-1 text-[11px] font-bold text-[#47010d] dark:text-[#e6bfc5] hover:border-[#db073d]/40 hover:text-[#db073d] transition truncate max-w-full"
+                        >
+                          <span className="truncate">{l.titleKh}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[var(--md-sys-color-outline-variant)] flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#620116] dark:text-[#d8a7b1]">
+                    {(primarySubject.lessons || []).filter((l) => l.isAvailable !== false).length} មេរៀនរួចរាល់
+                  </span>
+                  <Link
+                    href={`/?subject=${encodeURIComponent(primarySubject.id)}`}
+                    prefetch={true}
+                    className="md-state-layer inline-flex items-center gap-1.5 rounded-xl bg-[#db073d] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#bb0533] active:scale-95 transition"
+                  >
+                    <span>បើកសៀវភៅ</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {/* Bottom-Right Mini Bento Row: 2 Compact Stat Tiles */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="surface-card rounded-2xl p-3.5 flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
+                  <BookOpen className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-base sm:text-lg font-extrabold text-[#160002] dark:text-[#fbecee] leading-tight">
+                    {readySubjects.length}/{visibleSubjects.length}
+                  </div>
+                  <div className="text-[11px] font-bold text-[#620116] dark:text-[#d8a7b1] truncate">
+                    សៀវភៅរួចរាល់
+                  </div>
+                </div>
+              </div>
+
+              <div className="surface-card rounded-2xl p-3.5 flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)]">
+                  <TrendingUp className="h-5 w-5 text-[#db073d]" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-base sm:text-lg font-extrabold text-[#160002] dark:text-[#fbecee] leading-tight">
+                    {totalAvailableLessons}
+                  </div>
+                  <div className="text-[11px] font-bold text-[#620116] dark:text-[#d8a7b1] truncate">
+                    មេរៀនសកម្ម
+                  </div>
+                </div>
+              </div>
             </div>
-          ) : (
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold text-[#7e021f] dark:text-[#d8a7b1] mr-1">
-                ពាក្យពេញនិយម៖
-              </span>
-              {QUICK_DICT_CHIPS.map((word) => (
-                <button
-                  key={word}
-                  type="button"
-                  onClick={() => openDictionary(word, null)}
-                  className="rounded-full border border-[#ffd3d2] dark:border-[#4b2731] bg-white dark:bg-[#221217] px-2.5 py-0.5 text-[11px] font-bold text-[#620116] dark:text-[#e6bfc5] hover:border-[#db073d] hover:bg-[#ffe9e8] hover:text-[#9c0329] transition cursor-pointer"
-                >
-                  {word}
-                </button>
-              ))}
-            </div>
-          )}
+          </div>
         </section>
 
         <div className="mb-8 max-w-4xl animate-obj-up">
