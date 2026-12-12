@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   TrendingUp,
@@ -29,12 +29,18 @@ import {
   ShieldCheck,
   Search,
   Languages,
+  MoreVertical,
+  Sun,
+  Moon,
+  LogOut,
+  LogIn,
 } from "lucide-react";
 import { APP_VERSION } from "@/lib/appConfig";
 import AuthButton from "@/components/auth/AuthButton";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import Tooltip from "@/components/common/Tooltip";
 import { useAuth } from "@/components/auth/AuthContext";
+import { useTheme } from "@/components/theme/ThemeContext";
 import Footer from "@/components/layout/Footer";
 import MathText from "@/components/common/MathText";
 import MathDictionaryModal from "@/components/common/MathDictionaryModal";
@@ -222,7 +228,26 @@ const QUICK_DICT_CHIPS = [
 ];
 
 export default function SubjectHub({ subjects = [] }) {
-  const { isAdmin, accessConfig } = useAuth();
+  const { user, isLoggedIn, isAdmin, accessConfig, openLoginModal, signOut } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onOutsideClick = (e) => {
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutsideClick);
+    document.addEventListener("touchstart", onOutsideClick);
+    return () => {
+      document.removeEventListener("mousedown", onOutsideClick);
+      document.removeEventListener("touchstart", onOutsideClick);
+    };
+  }, [mobileMenuOpen]);
   const visibleSubjects = isAdmin
     ? subjects
     : subjects.filter(
@@ -302,7 +327,8 @@ export default function SubjectHub({ subjects = [] }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Desktop Action Buttons */}
+          <div className="hidden sm:flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Tooltip label="បើកបទានុក្រមគណិតវិទ្យា (ខ្មែរ • អង់គ្លេស • បារាំង)" position="bottom">
               <button
                 type="button"
@@ -326,6 +352,110 @@ export default function SubjectHub({ subjects = [] }) {
               </Tooltip>
             )}
             <AuthButton />
+          </div>
+
+          {/* Mobile Single Action Button (shows only Web App Name + 1 toggle button) */}
+          <div ref={mobileMenuRef} className="relative flex sm:hidden items-center shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition active:scale-95 cursor-pointer ${
+                mobileMenuOpen
+                  ? "border-[#db073d] bg-[#db073d] text-white"
+                  : "border-[#ffd3d2] bg-[#fffafa] text-[#7e021f]"
+              }`}
+              aria-label="បើកម៉ឺនុយមុខងារ"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <MoreVertical className="h-4 w-4" />
+              )}
+            </button>
+
+            {mobileMenuOpen && (
+              <div className="absolute right-0 top-11 w-60 rounded-2xl border border-[var(--md-sys-color-outline-variant)] bg-white/95 dark:bg-[#1a0e13]/95 backdrop-blur-xl p-2 shadow-2xl animate-modal-pop space-y-1">
+                {isLoggedIn && user && (
+                  <div className="flex items-center gap-2 rounded-xl bg-[#ffe9e8]/70 dark:bg-white/5 px-3 py-2 mb-1">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#db073d] text-xs font-bold text-white">
+                      {(user.name || "U").charAt(0).toUpperCase()}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold text-[#160002] truncate">{user.name}</div>
+                      <div className="text-[10px] font-bold uppercase text-[#009b5e]">{user.plan}</div>
+                    </div>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openDictionary("", null);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] transition cursor-pointer"
+                >
+                  <BookA className="h-4 w-4 text-[#db073d]" />
+                  <span>បទានុក្រមគណិតវិទ្យា</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    toggleTheme();
+                    setMobileMenuOpen(false);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] transition cursor-pointer"
+                >
+                  {isDark ? (
+                    <Sun className="h-4 w-4 text-[#f59e0b]" />
+                  ) : (
+                    <Moon className="h-4 w-4 text-[#db073d]" />
+                  )}
+                  <span>{isDark ? "ប្តូរទៅផ្ទៃភ្លឺ" : "ប្តូរទៅផ្ទៃងងឹត"}</span>
+                </button>
+
+                {isAdmin && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-bold text-[#9c0329] hover:bg-[#ffe9e8] transition"
+                  >
+                    <ShieldCheck className="h-4 w-4" />
+                    <span>ផ្ទាំងគ្រប់គ្រង Admin</span>
+                  </Link>
+                )}
+
+                <div className="border-t border-[var(--md-sys-color-outline-variant)] my-1" />
+
+                {isLoggedIn ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      signOut();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold text-[#db073d] hover:bg-[#ffe9e8] transition cursor-pointer"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>ចាកចេញពីគណនី</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openLoginModal();
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-bold text-[#160002] hover:bg-[#ffe9e8] transition cursor-pointer"
+                  >
+                    <LogIn className="h-4 w-4 text-[#db073d]" />
+                    <span>ចូលគណនី Google</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </header>
