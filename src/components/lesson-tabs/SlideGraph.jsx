@@ -438,10 +438,19 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
   const { preset, captionKh } = visualGraph;
   const legendItems = PRESET_LEGENDS[preset] || [];
   const showLegendItems = isInModal || showLegend;
+  const isCompact = !isInModal && height < 175;
 
   return (
     <>
-    <div className={`${isInModal ? "space-y-3" : "surface-card rounded-2xl p-3 sm:p-4 space-y-2.5"}`}>
+    <div
+      className={`${
+        isInModal
+          ? "space-y-3"
+          : isCompact
+          ? "surface-card rounded-xl p-2 space-y-1.5 text-[10px]"
+          : "surface-card rounded-2xl p-3 sm:p-4 space-y-2.5"
+      }`}
+    >
       {(legendItems.length > 0 || !isInModal) && (
         <div className="space-y-1.5 px-0.5">
           <div className="flex items-center justify-between gap-2">
@@ -523,7 +532,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
       )}
       <div className={`overflow-hidden rounded-xl border border-[#160002]/[0.06] dark:border-white/10 bg-[#faf6f7]/50 dark:bg-white/[0.02] ${isInModal ? "[&_svg]:max-h-[60vh]!" : ""}`}>
         {preset === "hole-limit" && (
-          <Mafs height={height} viewBox={{ x: [-2, 4], y: [-1, 5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-2, 4], y: [-1, 5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => (Math.abs(x - 1) < 0.06 ? NaN : x + 1)} color="#0085dd" weight={3} />
             <Line.Segment point1={[1, 0]} point2={[1, 2]} style="dashed" color="#db073d" opacity={0.6} />
@@ -536,7 +545,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "one-sided-jump" && (
-          <Mafs height={height} viewBox={{ x: [-4, 4], y: [-2.5, 2.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-4, 4], y: [-2.5, 2.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => (x < -0.05 ? -1 : NaN)} color="#db073d" weight={3} />
             <Plot.OfX y={(x) => (x > 0.05 ? 1 : NaN)} color="#0097a8" weight={3} />
@@ -546,7 +555,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "squeeze-theorem" && (
-          <Mafs height={height} viewBox={{ x: [-1.8, 1.8], y: [-1.5, 1.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-1.8, 1.8], y: [-1.5, 1.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x * x} color="#009b5e" weight={2} style="dashed" />
             <Plot.OfX y={(x) => -x * x} color="#0097a8" weight={2} style="dashed" />
@@ -560,7 +569,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "trig-limit" && (
-          <Mafs height={height} viewBox={{ x: [-6, 6], y: [-0.6, 1.6] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-6, 6], y: [-0.6, 1.6] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX
               y={(x) => (Math.abs(x) < 0.05 ? NaN : Math.sin(x) / x)}
@@ -572,7 +581,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "asymptotes" && (
-          <Mafs height={height} viewBox={{ x: [-5, 7], y: [-4, 8] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-5, 7], y: [-4, 8] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {/* Horizontal Asymptote y = 2 */}
             <Line.Segment point1={[-10, 2]} point2={[10, 2]} style="dashed" color="#0097a8" weight={2} />
@@ -598,7 +607,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const eps = Math.max(0.3, Math.min(1.2, epsilon));
           const N = 3 / eps;
           return (
-            <Mafs height={height} viewBox={{ x: [-0.5, 11.5], y: [-0.5, 5.5] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.5, 11.5], y: [-0.5, 5.5] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               {/* Green horizontal epsilon-band around L = 2 */}
               <Polygon
@@ -633,7 +642,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         })()}
 
         {preset === "discontinuity-types" && (
-          <Mafs height={height} viewBox={{ x: [-1.5, 4], y: [-0.5, 4.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-1.5, 4], y: [-0.5, 4.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => (Math.abs(x - 1) < 0.06 ? NaN : x + 1)} color="#0085dd" weight={3} />
             <Line.Segment point1={[1, 0]} point2={[1, 3.5]} style="dashed" color="#db073d" opacity={0.45} />
@@ -645,7 +654,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "ivt-theorem" && (
-          <Mafs height={height} viewBox={{ x: [-1, 2.2], y: [-2, 2.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-1, 2.2], y: [-2, 2.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x * x * x - 3 * x + 1} color="#0085dd" weight={3} />
             {/* f(0) = 1 > 0 */}
@@ -658,7 +667,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "epsilon-delta" && (
-          <Mafs height={height} viewBox={{ x: [-1, 4], y: [-0.5, 4] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-1, 4], y: [-0.5, 4] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {(() => {
               const x0 = 1.5;
@@ -870,7 +879,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "vertical-line-pass" && (
-          <Mafs height={height} viewBox={{ x: [-3.5, 3.5], y: [-2, 4.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3.5, 3.5], y: [-2, 4.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x * x - 1} color="#0085dd" weight={3} />
             <Line.Segment point1={[lineX, -3]} point2={[lineX, 5]} style="dashed" color="#009b5e" weight={2.5} />
@@ -879,7 +888,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "vertical-line-fail" && (
-          <Mafs height={height} viewBox={{ x: [-3.5, 3.5], y: [-3, 3] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3.5, 3.5], y: [-3, 3] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Circle center={[0, 0]} radius={2} color="#0085dd" fillOpacity={0} weight={3} />
             <Line.Segment point1={[1, -3]} point2={[1, 3]} style="dashed" color="#db073d" weight={2.5} />
@@ -889,7 +898,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "piecewise-function" && (
-          <Mafs height={height} viewBox={{ x: [-3.5, 4.5], y: [-1.5, 5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3.5, 4.5], y: [-1.5, 5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {/* f(x) = x^2 for x < 1 */}
             <Plot.OfX y={(x) => (x < 0.96 ? x * x : NaN)} color="#0085dd" weight={3} />
@@ -903,7 +912,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "linear-slope" && (
-          <Mafs height={height} viewBox={{ x: [-4, 4], y: [-3, 5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-4, 4], y: [-3, 5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => slope * x + 1} color="#0085dd" weight={3} />
             <Point x={0} y={1} color="#db073d" />
@@ -914,7 +923,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "trig-sine-cosine" && (
-          <Mafs height={height} viewBox={{ x: [-6.5, 6.5], y: [-1.8, 1.8] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-6.5, 6.5], y: [-1.8, 1.8] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => Math.sin(x)} color="#db073d" weight={3} />
             <Plot.OfX y={(x) => Math.cos(x)} color="#0085dd" weight={2.5} style="dashed" />
@@ -924,7 +933,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "exp-log-inverse" && (
-          <Mafs height={height} viewBox={{ x: [-3.5, 5.5], y: [-3, 5.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3.5, 5.5], y: [-3, 5.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x} color="#64748b" weight={1.5} style="dashed" />
             <Plot.OfX y={(x) => Math.exp(x)} color="#db073d" weight={3} />
@@ -935,7 +944,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "graph-shift-scale" && (
-          <Mafs height={height} viewBox={{ x: [-4.5, 4.5], y: [-3, 6] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-4.5, 4.5], y: [-3, 6] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x * x} color="#0085dd" weight={2} style="dashed" />
             <Plot.OfX y={(x) => (x - shiftH) * (x - shiftH) + shiftK} color="#db073d" weight={3} />
@@ -945,7 +954,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "inverse-reflection" && (
-          <Mafs height={height} viewBox={{ x: [-3.5, 5], y: [-3.5, 5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3.5, 5], y: [-3.5, 5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x} color="#64748b" weight={1.5} style="dashed" />
             <Plot.OfX y={(x) => (x >= 0 ? x * x : NaN)} color="#db073d" weight={3} />
@@ -957,7 +966,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "graph-scaling" && (
-          <Mafs height={height} viewBox={{ x: [-6.3, 6.3], y: [-3.2, 3.2] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-6.3, 6.3], y: [-3.2, 3.2] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => Math.sin(x)} color="#0085dd" weight={2} style="dashed" />
             <Plot.OfX y={(x) => scaleC * Math.sin(x)} color="#db073d" weight={3} />
@@ -966,7 +975,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "graph-reflection" && (
-          <Mafs height={height} viewBox={{ x: [-4.5, 4.5], y: [-3, 3] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-4.5, 4.5], y: [-3, 3] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => (x >= 0 ? Math.sqrt(x) : NaN)} color="#0085dd" weight={2.5} style="dashed" />
             <Plot.OfX y={(x) => (x >= 0 ? -Math.sqrt(x) : NaN)} color="#db073d" weight={3} />
@@ -978,7 +987,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "graph-abs-transform" && (
-          <Mafs height={height} viewBox={{ x: [-3.5, 3.5], y: [-2, 4] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3.5, 3.5], y: [-2, 4] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x * x - 2 * x} color="#0085dd" weight={2} style="dashed" />
             {absMode === "outer" ? (
@@ -990,7 +999,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "example-parabola-steps" && (
-          <Mafs height={height} viewBox={{ x: [-3.5, 4.5], y: [-5, 5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3.5, 4.5], y: [-5, 5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {parabolaStep === 1 && (
               <>
@@ -1031,7 +1040,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const y1 = x1 * x1;
           const secSlope = (y1 - y0) / secantH;
           return (
-            <Mafs height={height} viewBox={{ x: [-1.5, 4], y: [-1, 6.5] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-1.5, 4], y: [-1, 6.5] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => x * x} color="#0085dd" weight={3} />
               {/* True Tangent at x = 1: y = 2x - 1 */}
@@ -1045,7 +1054,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         })()}
 
         {preset === "non-diff-corner" && (
-          <Mafs height={height} viewBox={{ x: [-3, 3], y: [-2.2, 3] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-3, 3], y: [-2.2, 3] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {nonDiffMode === "corner" ? (
               <>
@@ -1063,7 +1072,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "secant-rate" && (
-          <Mafs height={height} viewBox={{ x: [-1, 3.5], y: [-0.8, 5.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-1, 3.5], y: [-0.8, 5.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x * x} color="#0085dd" weight={3} />
             {/* Secant line through P(1,1) and Q(2,4): y = 3x - 2 */}
@@ -1077,7 +1086,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "tangent-normal" && (
-          <Mafs height={height} viewBox={{ x: [-1.5, 5], y: [-3.5, 3.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-1.5, 5], y: [-3.5, 3.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => x * x - 3 * x + 1} color="#0085dd" weight={3} />
             <Plot.OfX y={(x) => x - 3} color="#db073d" weight={2.5} />
@@ -1149,7 +1158,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "circle-tangent" && (
-          <Mafs height={height} viewBox={{ x: [-7, 9], y: [-6.5, 7.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-7, 9], y: [-6.5, 7.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Circle center={[0, 0]} radius={5} color="#0085dd" fillOpacity={0.05} />
             {/* Radius OM from (0,0) to M(3,4) */}
@@ -1162,7 +1171,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "folium-descartes" && (
-          <Mafs height={height} viewBox={{ x: [-4.5, 6.5], y: [-4.5, 6.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-4.5, 6.5], y: [-4.5, 6.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {/* Asymptote x + y = -2 */}
             <Plot.OfX y={(x) => -x - 2} color="#64748b" weight={1.5} style="dashed" />
@@ -1241,7 +1250,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         )}
 
         {preset === "linear-approx" && (
-          <Mafs height={height} viewBox={{ x: [0, 8.5], y: [0, 3.6] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [0, 8.5], y: [0, 3.6] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             <Plot.OfX y={(x) => (x >= 0 ? Math.sqrt(x) : NaN)} color="#0085dd" weight={3} />
             <Plot.OfX y={(x) => 2 + 0.25 * (x - 4)} color="#db073d" weight={2.5} />
@@ -1359,7 +1368,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const m = df(extremaX);
           const isFlat = Math.abs(m) < 0.08;
           return (
-            <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-1.8, 4.2] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-1.8, 4.2] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => (x >= -2.1 && x <= 2.3 ? f(x) : NaN)} color="#0085dd" weight={3} />
               {/* Tangent line at extremaX */}
@@ -1379,7 +1388,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         })()}
 
         {preset === "fermat-counterexample" && (
-          <Mafs height={height} viewBox={{ x: [-2.5, 2.5], y: [-2.5, 2.5] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-2.5, 2.5], y: [-2.5, 2.5] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {fermatMode === "cubic" ? (
               <>
@@ -1406,7 +1415,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           ];
           const active = candidates[intervalIdx] || candidates[3];
           return (
-            <Mafs height={height} viewBox={{ x: [-0.7, 3.7], y: [-2.4, 9.4] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.7, 3.7], y: [-2.4, 9.4] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               {/* Interval boundaries x = 0 and x = 3 */}
               <Line.Segment point1={[0, -2.4]} point2={[0, 9.4]} color="#64748b" style="dashed" weight={1.5} />
@@ -1433,7 +1442,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const m = df(rolleX);
           const isFlat = Math.abs(m) < 0.08;
           return (
-            <Mafs height={height} viewBox={{ x: [0, 6], y: [-0.8, 3.2] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [0, 6], y: [-0.8, 3.2] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => (x >= 1 && x <= 5 ? f(x) : NaN)} color="#0085dd" weight={3} />
               {/* Horizontal chord f(1) = f(5) = 0 */}
@@ -1459,7 +1468,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const m = df(mvtX);
           const isParallel = Math.abs(m - 1) < 0.06;
           return (
-            <Mafs height={height} viewBox={{ x: [-0.5, 4.6], y: [-0.5, 4.8] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.5, 4.6], y: [-0.5, 4.8] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => (x >= 0 && x <= 4 ? f(x) : NaN)} color="#0085dd" weight={3} />
               {/* Secant line AB from (0, 0) to (4, 4): y = x */}
@@ -1484,7 +1493,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const y0 = f(curveX);
           const m = df(curveX);
           return (
-            <Mafs height={height} viewBox={{ x: [-1.4, 3.4], y: [-3.2, 3.6] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-1.4, 3.4], y: [-3.2, 3.6] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               {/* Concave down branch (x <= 1) */}
               <Plot.OfX y={(x) => (x <= 1 ? f(x) : NaN)} color="#0085dd" weight={3} />
@@ -1502,7 +1511,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         })()}
 
         {preset === "curve-sketch-rational" && (
-          <Mafs height={height} viewBox={{ x: [-4, 6], y: [-6, 6] }} zoom={false} pan={false}>
+          <Mafs height={height} viewBox={{ x: [-4, 6], y: [-6, 6] }} zoom={isInModal} pan={isInModal}>
             <Coordinates.Cartesian subdivisions={1} />
             {/* Step 1+: Vertical asymptote x = 1 and Oblique asymptote y = x - 1 */}
             <Line.Segment point1={[1, -7]} point2={[1, 7]} color="#64748b" style="dashed" weight={2} />
@@ -1531,7 +1540,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const fx = Math.sin(2 * lhopX);
           const gx = Math.log(1 + lhopX);
           return (
-            <Mafs height={height} viewBox={{ x: [-0.4, 1.3], y: [-0.3, 1.5] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.4, 1.3], y: [-0.3, 1.5] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               {/* f(x) = sin(2x) and its tangent y = 2x */}
               <Plot.OfX y={(x) => Math.sin(2 * x)} color="#db073d" weight={3} />
@@ -1613,7 +1622,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const slopeRef = xRef * xRef - 1; // 1.25
           const yRef = base(xRef) + antiC;
           return (
-            <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-3.2, 3.6] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-3.2, 3.6] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               {/* Faint reference family members C = -1.5, 0, 1.5 */}
               <Plot.OfX y={(x) => base(x) - 1.5} color="#94a3b8" weight={1.4} style="dashed" />
@@ -2025,7 +2034,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             rects.push({ xL, xR, h });
           }
           return (
-            <Mafs height={height} viewBox={{ x: [-0.3, 2.4], y: [-0.4, 4.5] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.3, 2.4], y: [-0.4, 4.5] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               {rects.map((r, i) => (
                 <Polygon
@@ -2068,7 +2077,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           }
 
           return (
-            <Mafs height={height} viewBox={{ x: [-0.4, 6.7], y: [-1.45, 1.45] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.4, 6.7], y: [-1.45, 1.45] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Polygon points={posPts} color="#009b5e" fillOpacity={0.26} strokeOpacity={0} />
               {negPts.length > 0 && (
@@ -2111,7 +2120,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           stripPts.push([xVal + h, 0]);
 
           return (
-            <Mafs height={height} viewBox={{ x: [-0.35, 4.35], y: [-0.3, 2.05] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.35, 4.35], y: [-0.3, 2.05] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Polygon points={accPts} color="#0085dd" fillOpacity={0.2} strokeOpacity={0} />
               <Polygon points={stripPts} color="#db073d" fillOpacity={0.34} weight={1.5} />
@@ -2332,7 +2341,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             regionPts.push([x, x]);
           }
           return (
-            <Mafs height={height} viewBox={{ x: [-2.8, 2.2], y: [-2.6, 2.8] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-2.8, 2.2], y: [-2.6, 2.8] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Polygon points={regionPts} color="#0085dd" fillOpacity={0.14} strokeOpacity={0} />
               <Polygon
@@ -2372,7 +2381,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             regionPts.push([y * y - 1, y]);
           }
           return (
-            <Mafs height={height} viewBox={{ x: [-1.8, 4.2], y: [-1.8, 2.7] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-1.8, 4.2], y: [-1.8, 2.7] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Polygon points={regionPts} color="#009b5e" fillOpacity={0.14} strokeOpacity={0} />
               <Polygon
@@ -2850,7 +2859,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const pA = pts[hiIdx];
           const pB = pts[hiIdx + 1];
           return (
-            <Mafs height={height} viewBox={{ x: [-0.35, 3.4], y: [-0.35, 3.95] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.35, 3.4], y: [-0.35, 3.95] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => (x >= 0 && x <= 3 ? fn(x) : NaN)} color="#0085dd" weight={3} />
               {/* Highlight right triangle (Δx, Δy) for one segment */}
@@ -5450,7 +5459,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const a = Math.max(0.25, Math.min(4.5, expBase));
           const m = Math.log(a);
           return (
-            <Mafs height={height} viewBox={{ x: [-3.2, 3.6], y: [-1.2, 6.2] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-3.2, 3.6], y: [-1.2, 6.2] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => Math.exp(x)} color="#0085dd" weight={2} style="dashed" />
               <Plot.OfX y={(x) => Math.pow(a, x)} color="#db073d" weight={3} />
@@ -5467,7 +5476,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const tHalf = k < -0.04 ? Math.log(2) / Math.abs(k) : null;
           const tDouble = k > 0.04 ? Math.log(2) / k : null;
           return (
-            <Mafs height={height} viewBox={{ x: [-0.6, 6.2], y: [-0.6, 6.5] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.6, 6.2], y: [-0.6, 6.5] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(t) => (t >= 0 ? y0 * Math.exp(k * t) : NaN)} color="#db073d" weight={3} />
               <Point x={0} y={y0} color="#0085dd" />
@@ -5495,7 +5504,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const s0 = Math.sinh(x0);
           const t0 = Math.tanh(x0);
           return (
-            <Mafs height={height} viewBox={{ x: [-3.2, 3.2], y: [-3.5, 4.5] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-3.2, 3.2], y: [-3.5, 4.5] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={() => 1} color="#009b5e" weight={1.3} style="dashed" />
               <Plot.OfX y={() => -1} color="#009b5e" weight={1.3} style="dashed" />
@@ -5519,7 +5528,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const y2 = f(x2);
           const x3 = x2 - y2 / df(x2);
           return (
-            <Mafs height={height} viewBox={{ x: [-0.2, 3.4], y: [-2.4, 6.2] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-0.2, 3.4], y: [-2.4, 6.2] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={f} color="#0085dd" weight={3} />
               {/* Step 1: vertical to (x1, y1) and tangent to (x2, 0) */}
@@ -5542,7 +5551,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           if (newtonFailMode === "horizontal") {
             const f = (x) => x * x * x - 3 * x + 1;
             return (
-              <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-2.8, 3.6] }} zoom={false} pan={false}>
+              <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-2.8, 3.6] }} zoom={isInModal} pan={isInModal}>
                 <Coordinates.Cartesian subdivisions={1} />
                 <Plot.OfX y={f} color="#0085dd" weight={3} />
                 <Plot.OfX y={() => -1} color="#db073d" weight={2.5} style="dashed" />
@@ -5555,7 +5564,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           if (newtonFailMode === "cycle") {
             const f = (x) => x * x * x - 2 * x + 2;
             return (
-              <Mafs height={height} viewBox={{ x: [-2.4, 2.4], y: [-1.8, 4.2] }} zoom={false} pan={false}>
+              <Mafs height={height} viewBox={{ x: [-2.4, 2.4], y: [-1.8, 4.2] }} zoom={isInModal} pan={isInModal}>
                 <Coordinates.Cartesian subdivisions={1} />
                 <Plot.OfX y={f} color="#0085dd" weight={3} />
                 {/* From x1=0 -> (0,2) tangent y=-2x+2 -> x2=1 */}
@@ -5573,7 +5582,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           // diverge: f(x) = cbrt(x), x1 = 0.5 -> x2 = -1 -> x3 = 2
           const f = (x) => Math.cbrt(x);
           return (
-            <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-1.8, 1.8] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-2.6, 2.8], y: [-1.8, 1.8] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={f} color="#0085dd" weight={3} />
               <Line.Segment point1={[0.5, 0]} point2={[0.5, f(0.5)]} color="#db073d" style="dashed" weight={1.5} />
@@ -5594,7 +5603,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             const k = 2; // scaled k = 2 (represents 20 N/m)
             const fb = k * b;
             return (
-              <Mafs height={height} viewBox={{ x: [-0.3, 3.0], y: [-0.5, 5.6] }} zoom={false} pan={false}>
+              <Mafs height={height} viewBox={{ x: [-0.3, 3.0], y: [-0.5, 5.6] }} zoom={isInModal} pan={isInModal}>
                 <Coordinates.Cartesian subdivisions={1} />
                 <Polygon
                   points={[[0, 0], [b, 0], [b, fb]]}
@@ -5661,7 +5670,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
               pts.push([R * Math.cos(th), R * Math.sin(th)]);
             }
             return (
-              <Mafs height={height} viewBox={{ x: [-3.4, 3.4], y: [-0.6, 3.6] }} zoom={false} pan={false}>
+              <Mafs height={height} viewBox={{ x: [-3.4, 3.4], y: [-0.6, 3.6] }} zoom={isInModal} pan={isInModal}>
                 <Coordinates.Cartesian subdivisions={1} />
                 <Polygon points={pts} color="#0085dd" fillOpacity={0.2} strokeOpacity={0.85} />
                 <Line.Segment point1={[0, 0]} point2={[0, R]} color="#009b5e" style="dashed" weight={2} />
@@ -5714,7 +5723,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           if (conicMode === "parabola") {
             const p = Math.max(0.5, Math.min(2.0, conicParam));
             return (
-              <Mafs height={height} viewBox={{ x: [-4.5, 4.5], y: [-2.8, 5.2] }} zoom={false} pan={false}>
+              <Mafs height={height} viewBox={{ x: [-4.5, 4.5], y: [-2.8, 5.2] }} zoom={isInModal} pan={isInModal}>
                 <Coordinates.Cartesian subdivisions={1} />
                 <Plot.OfX y={(x) => (x * x) / (4 * p)} color="#db073d" weight={3} />
                 <Plot.OfX y={() => -p} color="#009b5e" weight={2} style="dashed" />
@@ -5729,7 +5738,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             const b = Math.max(1.0, Math.min(2.8, conicParam));
             const c = Math.sqrt(Math.max(0, a * a - b * b));
             return (
-              <Mafs height={height} viewBox={{ x: [-4.2, 4.2], y: [-3.6, 3.6] }} zoom={false} pan={false}>
+              <Mafs height={height} viewBox={{ x: [-4.2, 4.2], y: [-3.6, 3.6] }} zoom={isInModal} pan={isInModal}>
                 <Coordinates.Cartesian subdivisions={1} />
                 <Plot.Parametric
                   t={[0, 2 * Math.PI]}
@@ -5750,7 +5759,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const b = Math.max(0.8, Math.min(2.5, conicParam));
           const c = Math.sqrt(a * a + b * b);
           return (
-            <Mafs height={height} viewBox={{ x: [-5.2, 5.2], y: [-4.2, 4.2] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-5.2, 5.2], y: [-4.2, 4.2] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => (b / a) * x} color="#009b5e" weight={1.8} style="dashed" />
               <Plot.OfX y={(x) => -(b / a) * x} color="#009b5e" weight={1.8} style="dashed" />
@@ -5791,7 +5800,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           }
 
           return (
-            <Mafs height={height} viewBox={{ x: [-5.5, 4.5], y: [-4.2, 4.2] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-5.5, 4.5], y: [-4.2, 4.2] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Line.Segment point1={[d, -5]} point2={[d, 5]} color="#009b5e" style="dashed" weight={2} />
               {ee < 0.98 && (
@@ -5867,7 +5876,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           };
 
           return (
-            <Mafs height={height} viewBox={{ x: [-1.8, 1.8], y: [-3.2, 4.2] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-1.8, 1.8], y: [-3.2, 4.2] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Line.Segment point1={[-1, -4]} point2={[-1, 5]} color="#009b5e" style="dashed" weight={1.8} />
               <Line.Segment point1={[1, -4]} point2={[1, 5]} color="#009b5e" style="dashed" weight={1.8} />
@@ -6042,7 +6051,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
               : { x: [-6.5, 6.5], y: [-2.6, 2.6] };
           const y0 = taylorFn === "sin" ? 0 : 1;
           return (
-            <Mafs height={height} viewBox={vb} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={vb} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={trueFn} color="#0085dd" weight={2.5} style="dashed" />
               <Plot.OfX y={evalTaylor} color="#db073d" weight={3} />
@@ -6056,7 +6065,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
           const fVal = Math.sin(x0);
           const tVal = x0 - (x0 * x0 * x0) / 6;
           return (
-            <Mafs height={height} viewBox={{ x: [-2.4, 2.4], y: [-1.6, 1.6] }} zoom={false} pan={false}>
+            <Mafs height={height} viewBox={{ x: [-2.4, 2.4], y: [-1.6, 1.6] }} zoom={isInModal} pan={isInModal}>
               <Coordinates.Cartesian subdivisions={1} />
               <Plot.OfX y={(x) => Math.sin(x)} color="#0085dd" weight={2.5} style="dashed" />
               <Plot.OfX y={(x) => x - (x * x * x) / 6} color="#db073d" weight={3} />
@@ -8160,7 +8169,15 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
                 <span>បិទ</span>
               </button>
             </div>
-            <SlideGraph visualGraph={visualGraph} height={460} isInModal={true} />
+            <SlideGraph
+              visualGraph={visualGraph}
+              height={
+                typeof window !== "undefined"
+                  ? Math.min(460, Math.max(200, window.innerHeight - 170))
+                  : 420
+              }
+              isInModal={true}
+            />
           </div>
         </div>,
         document.fullscreenElement || document.body

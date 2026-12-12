@@ -953,8 +953,8 @@ export default function SlideViewer({ slides = [], lessonTitle = "" }) {
   // Generous 19.5px reference so normal 3-bullet slides fill the 16:9 canvas comfortably while Auto-Fit shrinks dense slides cleanly
   const baseFontPx = Math.max(7.5, (stageBox.width / DESIGN_W) * 19.5 * contentScale);
   const dynamicGraphHeight = Math.max(
-    140,
-    Math.min(340, Math.round(stageBox.height * 0.42 * contentScale))
+    96,
+    Math.min(340, Math.round(stageBox.height * 0.34 * contentScale))
   );
 
   const tipBubbleClass =
