@@ -220,6 +220,16 @@
               "id": "7.5",
               "titleKh": "៧.៥ អាំងតេក្រាលមិនស្អាត",
               "descriptionKh": "Improper Integrals (ប្រភេទទី ១ ព្រំដែនអនន្ត ប្រភេទទី ២ អនុគមន៍មិនជាប់ និងតេស្តប្រៀបធៀប)។"
+            },
+            {
+              "id": "7.6",
+              "titleKh": "៧.៦ យុទ្ធសាស្ត្រជ្រើសរើសវិធីអាំងតេក្រាល",
+              "descriptionKh": "ការសម្គាល់ទម្រង់ និងជ្រើសវិធីសមស្រប៖ ប្តូរអថេរ អាំងតេក្រាលដោយផ្នែក ត្រីកោណមាត្រ ប្រភាគងាយ លំហាត់ចម្រុះ និងការប្រើតារាងអាំងតេក្រាល (Strategy for Integration)។"
+            },
+            {
+              "id": "7.7",
+              "titleKh": "៧.៧ អនុវត្តន៍ក្នុងប្រូបាប៊ីលីតេ សេដ្ឋកិច្ច និងជីវវិទ្យា",
+              "descriptionKh": "អនុគមន៍ដង់ស៊ីតេប្រូបាប (PDF) តម្លៃមធ្យម (Mean) មេដ្យាន (Median) អតិរេកអ្នកប្រើប្រាស់ (Consumer Surplus) និងលំហូរឈាម (Blood Flow)។"
             }
           ]
         },
@@ -287,122 +297,161 @@
           ]
         },
         {
-          "id": "calc3-10",
-          "partKh": "ផ្នែកទី ៣៖ Calculus III (អនុគមន៍ច្រើនអថេរ)",
-          "titleKh": "មេរៀនទី ១០៖ វ៉ិចទ័រ និងធរណីមាត្រក្នុងលំហ",
-          "titleEn": "Vectors and Geometry of Space",
-          "file": "calculus/calc3-10-vectors-space.json",
+          "id": "calc2-10",
+          "partKh": "ផ្នែកទី ២៖ Calculus II (បច្ចេកទេសអាំងតេក្រាល និងស៊េរី)",
+          "titleKh": "មេរៀនទី ១០៖ សមីការឌីផេរ៉ង់ស្យែល",
+          "titleEn": "Differential Equations",
+          "file": "calculus/calc2-10-differential-equations.json",
           "subTopics": [
             {
               "id": "10.1",
-              "titleKh": "១០.១ វ៉ិចទ័រក្នុងលំហ 3D",
-              "descriptionKh": "ផលគុណស្កាលែ (Dot Product) ផលគុណវ៉ិចទ័រ (Cross Product) និងចំណោលវ៉ិចទ័រ។"
+              "titleKh": "១០.១ គំរូសមីការឌីផេរ៉ង់ស្យែល ដែនជម្រាល និងវិធីសាស្ត្រ Euler",
+              "descriptionKh": "គំរូដោយសមីការឌីផេរ៉ង់ស្យែល ចម្លើយទូទៅ បញ្ហាតម្លៃដើម (Initial Value Problem) ដែនជម្រាល (Slope Field) និងវិធីសាស្ត្រ Euler។"
             },
             {
               "id": "10.2",
-              "titleKh": "១០.២ សមីការបន្ទាត់ និងប្លង់",
-              "descriptionKh": "ទម្រង់ប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ សមីការទូទៅនៃប្លង់ និងចម្ងាយពីចំណុចទៅប្លង់។"
+              "titleKh": "១០.២ សមីការឌីផេរ៉ង់ស្យែលបំបែកអថេរបាន",
+              "descriptionKh": "វិធីបំបែកអថេរ (Separable Equations) គន្លងអរតូកូណាល់ (Orthogonal Trajectories) និងចំណោទល្បាយ (Mixing Problems)។"
             },
             {
               "id": "10.3",
-              "titleKh": "១០.៣ ស៊ីឡាំង និងផ្ទៃក្វាទ្រិច",
-              "descriptionKh": "Ellipsoid, Paraboloid, Hyperboloid និងកូអរដោនេស៊ីឡាំង/ស្វ៊ែរ (Cylindrical & Spherical Coordinates)។"
+              "titleKh": "១០.៣ គំរូកំណើនប្រជាជន និងសមីការឡូជីស្ទិក",
+              "descriptionKh": "កំណើនអ៊ិចស្ប៉ូណង់ស្យែល សមីការឡូជីស្ទិក (Logistic Equation) សមត្ថភាពទ្រទ្រង់ (Carrying Capacity) និងប្រព័ន្ធ Predator-Prey។"
             },
             {
               "id": "10.4",
-              "titleKh": "១០.៤ អនុគមន៍វ៉ិចទ័រ ខ្សែកោងក្នុងលំហ និងភាពកោង",
-              "descriptionKh": "អនុគមន៍វ៉ិចទ័រ r(t) ដេរីវេ/អាំងតេក្រាលវ៉ិចទ័រ ល្បឿន និងសំទុះ 3D ប្រវែងធ្នូ 3D និងភាពកោង (Curvature)។"
+              "titleKh": "១០.៤ សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទីមួយ",
+              "descriptionKh": "ទម្រង់ស្តង់ដារ y′ + P(x)y = Q(x) កត្តាអាំងតេក្រាល (Integrating Factor) និងការអនុវត្តក្នុងសៀគ្វីអគ្គិសនី។"
             }
           ]
         },
         {
           "id": "calc3-11",
           "partKh": "ផ្នែកទី ៣៖ Calculus III (អនុគមន៍ច្រើនអថេរ)",
-          "titleKh": "មេរៀនទី ១១៖ ដេរីវេដោយផ្នែក",
-          "titleEn": "Partial Derivatives",
-          "file": "calculus/calc3-11-partial-derivatives.json",
+          "titleKh": "មេរៀនទី ១១៖ វ៉ិចទ័រ និងធរណីមាត្រក្នុងលំហ",
+          "titleEn": "Vectors and Geometry of Space",
+          "file": "calculus/calc3-11-vectors-space.json",
           "subTopics": [
             {
               "id": "11.1",
-              "titleKh": "១១.១ អនុគមន៍ច្រើនអថេរ និងខ្សែកម្រិត",
-              "descriptionKh": "ដែនកំណត់ Level Curves និងលីមីត/ភាពជាប់នៃអនុគមន៍ពីរអថេរ។"
+              "titleKh": "១១.១ វ៉ិចទ័រក្នុងលំហ 3D",
+              "descriptionKh": "ផលគុណស្កាលែរ (Dot Product) ផលគុណវ៉ិចទ័រ (Cross Product) និងចំណោលវ៉ិចទ័រ។"
             },
             {
               "id": "11.2",
-              "titleKh": "១១.២ ដេរីវេដោយផ្នែក ប្លង់ប៉ះ និងប៉ាន់ស្មានលីនេអ៊ែរ",
-              "descriptionKh": "Partial Derivatives លំដាប់ខ្ពស់ ទ្រឹស្តីបទ Clairaut សមីការប្លង់ប៉ះ (Tangent Planes) Linear Approximations និង Differentials។"
+              "titleKh": "១១.២ សមីការបន្ទាត់ និងប្លង់",
+              "descriptionKh": "ទម្រង់ប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ សមីការទូទៅនៃប្លង់ និងចម្ងាយពីចំណុចទៅប្លង់។"
             },
             {
               "id": "11.3",
-              "titleKh": "១១.៣ ច្បាប់បណ្តាក់ និងក្រាដ្យង់",
-              "descriptionKh": "Chain Rule សម្រាប់ច្រើនអថេរ ដេរីវេតាមទិស (Directional Derivatives) និងវ៉ិចទ័រក្រាដ្យង់ (∇f)។"
+              "titleKh": "១១.៣ ស៊ីឡាំង និងផ្ទៃក្វាទ្រិច",
+              "descriptionKh": "Ellipsoid, Paraboloid, Hyperboloid និងកូអរដោនេស៊ីឡាំង/ស្វ៊ែរ (Cylindrical & Spherical Coordinates)។"
             },
             {
               "id": "11.4",
-              "titleKh": "១១.៤ តម្លៃអតិបរមា និងអប្បបរមា",
-              "descriptionKh": "តេស្តដេរីវេទី ២ (D = f_xx·f_yy - [f_xy]²) និងវិធីមេគុណ Lagrange (Lagrange Multipliers)។"
+              "titleKh": "១១.៤ អនុគមន៍វ៉ិចទ័រ និងខ្សែកោងក្នុងលំហ",
+              "descriptionKh": "អនុគមន៍វ៉ិចទ័រ r(t) លីមីត ភាពជាប់ ខ្សែកោងក្នុងលំហ ដេរីវេ អាំងតេក្រាល និងវ៉ិចទ័រប៉ះ (Tangent Vector)។"
+            },
+            {
+              "id": "11.5",
+              "titleKh": "១១.៥ ប្រវែងធ្នូ ភាពកោង និងចលនាក្នុងលំហ",
+              "descriptionKh": "ប្រវែងធ្នូ 3D ភាពកោង (Curvature) វ៉ិចទ័រ T, N, B ល្បឿន និងសំទុះ សមាសភាគប៉ះ និងកែងនៃសំទុះ និងច្បាប់ Kepler។"
             }
           ]
         },
         {
           "id": "calc3-12",
           "partKh": "ផ្នែកទី ៣៖ Calculus III (អនុគមន៍ច្រើនអថេរ)",
-          "titleKh": "មេរៀនទី ១២៖ អាំងតេក្រាលឌុប និងអាំងតេក្រាលត្រីគុណ",
-          "titleEn": "Multiple Integrals",
-          "file": "calculus/calc3-12-multiple-integrals.json",
+          "titleKh": "មេរៀនទី ១២៖ ដេរីវេដោយផ្នែក",
+          "titleEn": "Partial Derivatives",
+          "file": "calculus/calc3-12-partial-derivatives.json",
           "subTopics": [
             {
               "id": "12.1",
-              "titleKh": "១២.១ អាំងតេក្រាលឌុប (Double Integrals)",
-              "descriptionKh": "ទ្រឹស្តីបទ Fubini ការគណនាលើតំបន់ចតុកោណ និងតំបន់ទូទៅ (Type I & Type II)។"
+              "titleKh": "១២.១ អនុគមន៍ច្រើនអថេរ និងខ្សែកម្រិត",
+              "descriptionKh": "ដែនកំណត់ Level Curves និងលីមីត/ភាពជាប់នៃអនុគមន៍ពីរអថេរ។"
             },
             {
               "id": "12.2",
-              "titleKh": "១២.២ អាំងតេក្រាលឌុបក្នុងកូអរដោនេប៉ូលែ",
-              "descriptionKh": "ការប្តូរអថេរទៅជា (r, θ) និងការគណនាមាឌ/ក្រឡាផ្ទៃ។"
+              "titleKh": "១២.២ ដេរីវេដោយផ្នែក ប្លង់ប៉ះ និងប៉ាន់ស្មានលីនេអ៊ែរ",
+              "descriptionKh": "Partial Derivatives លំដាប់ខ្ពស់ ទ្រឹស្តីបទ Clairaut សមីការប្លង់ប៉ះ (Tangent Planes) Linear Approximations និង Differentials។"
             },
             {
               "id": "12.3",
-              "titleKh": "១២.៣ អនុវត្តន៍អាំងតេក្រាលឌុប និងក្រឡាផ្ទៃផ្ទៃ",
-              "descriptionKh": "ការគណនាម៉ាស មជ្ឈមណ្ឌលម៉ាស ម៉ូម៉ង់និចលភាព (Moments of Inertia) និងក្រឡាផ្ទៃផ្ទៃ z = f(x, y) (Surface Area)។"
+              "titleKh": "១២.៣ ច្បាប់បណ្តាក់ និងក្រាដ្យង់",
+              "descriptionKh": "Chain Rule សម្រាប់ច្រើនអថេរ ដេរីវេអាំព្លីស៊ីត (Implicit Differentiation) ដេរីវេតាមទិស (Directional Derivatives) និងវ៉ិចទ័រក្រាដ្យង់ (∇f)។"
             },
             {
               "id": "12.4",
-              "titleKh": "១២.៤ អាំងតេក្រាលត្រីគុណ (ដេកាត ស៊ីឡាំង និងស្វ៊ែរ)",
-              "descriptionKh": "ការគណនា Triple Integrals ក្នុងប្រព័ន្ធកូអរដោនេដេកាត ស៊ីឡាំង និងស្វ៊ែរ។"
-            },
-            {
-              "id": "12.5",
-              "titleKh": "១២.៥ ការប្តូរអថេរក្នុងអាំងតេក្រាលច្រើនជាន់ និងហ្សាកូប៊ីយ៉ង់",
-              "descriptionKh": "ការបំប្លែងតំបន់អាំងតេក្រាល ដេទែមីណង់ហ្សាកូប៊ីយ៉ង់ (Jacobian) និងការអនុវត្ត។"
+              "titleKh": "១២.៤ តម្លៃអតិបរមា និងអប្បបរមា",
+              "descriptionKh": "តេស្តដេរីវេទី ២ (D = f_xx·f_yy - [f_xy]²) តម្លៃបរមាដាច់ខាតលើតំបន់បិទ និងទ័ល (Absolute Extrema) និងវិធីមេគុណ Lagrange (Lagrange Multipliers)។"
             }
           ]
         },
         {
           "id": "calc3-13",
           "partKh": "ផ្នែកទី ៣៖ Calculus III (អនុគមន៍ច្រើនអថេរ)",
-          "titleKh": "មេរៀនទី ១៣៖ វិភាគវ៉ិចទ័រ",
-          "titleEn": "Vector Calculus",
-          "file": "calculus/calc3-13-vector-calculus.json",
+          "titleKh": "មេរៀនទី ១៣៖ អាំងតេក្រាលឌុប និងអាំងតេក្រាលត្រីគុណ",
+          "titleEn": "Multiple Integrals",
+          "file": "calculus/calc3-13-multiple-integrals.json",
           "subTopics": [
             {
               "id": "13.1",
-              "titleKh": "១៣.១ ដែនវ៉ិចទ័រ និងអាំងតេក្រាលខ្សែ",
-              "descriptionKh": "Vector Fields ដែនអភិរក្ស (Conservative Vector Fields) និង Line Integrals។"
+              "titleKh": "១៣.១ អាំងតេក្រាលឌុប (Double Integrals)",
+              "descriptionKh": "ទ្រឹស្តីបទ Fubini ការគណនាលើតំបន់ចតុកោណ និងតំបន់ទូទៅ (Type I & Type II)។"
             },
             {
               "id": "13.2",
-              "titleKh": "១៣.២ ទ្រឹស្តីបទគ្រឹះនៃអាំងតេក្រាលខ្សែ និងទ្រឹស្តីបទ Green",
-              "descriptionKh": "ទំនាក់ទំនងរវាងអាំងតេក្រាលខ្សែបិទជិត និងអាំងតេក្រាលឌុប។"
+              "titleKh": "១៣.២ អាំងតេក្រាលឌុបក្នុងកូអរដោនេប៉ូលែ",
+              "descriptionKh": "ការប្តូរអថេរទៅជា (r, θ) និងការគណនាមាឌ/ក្រឡាផ្ទៃ។"
             },
             {
               "id": "13.3",
-              "titleKh": "១៣.៣ ឌីវែហ្សង់ កឺល និងអាំងតេក្រាលផ្ទៃ",
-              "descriptionKh": "Curl, Divergence ផ្ទៃប៉ារ៉ាម៉ែត្រ និងអាំងតេក្រាលផ្ទៃ (Surface Integrals & Flux)។"
+              "titleKh": "១៣.៣ អនុវត្តន៍អាំងតេក្រាលឌុប និងក្រឡាផ្ទៃផ្ទៃ",
+              "descriptionKh": "ការគណនាម៉ាស មជ្ឈមណ្ឌលម៉ាស ម៉ូម៉ង់និចលភាព (Moments of Inertia) និងក្រឡាផ្ទៃផ្ទៃ z = f(x, y) (Surface Area)។"
             },
             {
               "id": "13.4",
-              "titleKh": "១៣.៤ ទ្រឹស្តីបទ Stokes និងទ្រឹស្តីបទ Gauss's Divergence",
+              "titleKh": "១៣.៤ អាំងតេក្រាលត្រីគុណ (ដេកាត ស៊ីឡាំង និងស្វ៊ែរ)",
+              "descriptionKh": "ការគណនា Triple Integrals ក្នុងប្រព័ន្ធកូអរដោនេដេកាត ស៊ីឡាំង និងស្វ៊ែរ។"
+            },
+            {
+              "id": "13.5",
+              "titleKh": "១៣.៥ ការប្តូរអថេរក្នុងអាំងតេក្រាលច្រើនជាន់ និងហ្សាកូប៊ីយ៉ង់",
+              "descriptionKh": "ការបំប្លែងតំបន់អាំងតេក្រាល ដេទែមីណង់ហ្សាកូប៊ីយ៉ង់ (Jacobian) និងការអនុវត្ត។"
+            }
+          ]
+        },
+        {
+          "id": "calc3-14",
+          "partKh": "ផ្នែកទី ៣៖ Calculus III (អនុគមន៍ច្រើនអថេរ)",
+          "titleKh": "មេរៀនទី ១៤៖ វិភាគវ៉ិចទ័រ",
+          "titleEn": "Vector Calculus",
+          "file": "calculus/calc3-14-vector-calculus.json",
+          "subTopics": [
+            {
+              "id": "14.1",
+              "titleKh": "១៤.១ ដែនវ៉ិចទ័រ និងអាំងតេក្រាលខ្សែ",
+              "descriptionKh": "Vector Fields ដែនអភិរក្ស (Conservative Vector Fields) និង Line Integrals។"
+            },
+            {
+              "id": "14.2",
+              "titleKh": "១៤.២ ទ្រឹស្តីបទគ្រឹះនៃអាំងតេក្រាលខ្សែ និងទ្រឹស្តីបទ Green",
+              "descriptionKh": "ទំនាក់ទំនងរវាងអាំងតេក្រាលខ្សែបិទជិត និងអាំងតេក្រាលឌុប។"
+            },
+            {
+              "id": "14.3",
+              "titleKh": "១៤.៣ ឌីវែហ្សង់ និងរ៉ូតាស្យូណែល (ខឺល)",
+              "descriptionKh": "Curl និង Divergence នៃដែនវ៉ិចទ័រ លក្ខខណ្ឌដែនអភិរក្សក្នុងលំហ និងទម្រង់វ៉ិចទ័រនៃទ្រឹស្តីបទ Green។"
+            },
+            {
+              "id": "14.4",
+              "titleKh": "១៤.៤ ផ្ទៃប៉ារ៉ាម៉ែត្រ និងអាំងតេក្រាលផ្ទៃ",
+              "descriptionKh": "ផ្ទៃប៉ារ៉ាម៉ែត្រ (Parametric Surfaces) ប្លង់ប៉ះ ក្រឡាផ្ទៃ អាំងតេក្រាលផ្ទៃ (Surface Integrals) និង Flux។"
+            },
+            {
+              "id": "14.5",
+              "titleKh": "១៤.៥ ទ្រឹស្តីបទ Stokes និងទ្រឹស្តីបទ Gauss's Divergence",
               "descriptionKh": "ទំនាក់ទំនងរវាងអាំងតេក្រាលខ្សែ ផ្ទៃ និងមាឌតាមទ្រឹស្តីបទ Stokes និង Gauss's Divergence។"
             }
           ]

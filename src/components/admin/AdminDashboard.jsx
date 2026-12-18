@@ -21,6 +21,7 @@ import {
   collection,
   getDocs,
   updateDoc,
+  writeBatch,
   arrayUnion,
   orderBy,
   query,
@@ -32,6 +33,7 @@ import {
   ADMIN_EMAIL,
   DEFAULT_ACCESS_CONFIG,
   FEATURE_LABELS,
+  getSubjectPrice,
 } from "@/lib/accessControl";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import AuthButton from "@/components/auth/AuthButton";
@@ -133,25 +135,28 @@ export default function AdminDashboard({ subjects = [] }) {
     }
   };
 
+  // The requested amount is written by the buyer's browser, so compare it
+  const getExpectedPrice = (p) =>
+    p.purchaseType === "subject" && p.subjectId
+      ? getSubjectPrice(accessConfig, p.subjectId)
+      : Number(accessConfig?.proPriceUsd ?? 15);
+
   const handleApprovePayment = async (reqItem) => {
     try {
-      await updateDoc(doc(db, "paymentRequests", reqItem.id), {
+      // Atomic, so a payment is never marked approved without granting access
+      const batch = writeBatch(db);
+      batch.update(doc(db, "paymentRequests", reqItem.id), {
         status: "approved",
         approvedAt: serverTimestamp(),
       });
-      if (reqItem.purchaseType === "subject" && reqItem.subjectId) {
-        await setDoc(
-          doc(db, "users", reqItem.uid),
-          { purchasedSubjects: arrayUnion(reqItem.subjectId) },
-          { merge: true }
-        );
-      } else {
-        await setDoc(
-          doc(db, "users", reqItem.uid),
-          { plan: "pro" },
-          { merge: true }
-        );
-      }
+      batch.set(
+        doc(db, "users", reqItem.uid),
+        reqItem.purchaseType === "subject" && reqItem.subjectId
+          ? { purchasedSubjects: arrayUnion(reqItem.subjectId) }
+          : { plan: "pro" },
+        { merge: true }
+      );
+      await batch.commit();
       setPaymentsList((prev) =>
         prev.map((p) => (p.id === reqItem.id ? { ...p, status: "approved" } : p))
       );
@@ -646,6 +651,12 @@ export default function AdminDashboard({ subjects = [] }) {
                       <div className="text-xs text-[#620116]">
                         លេខយោង ABA: <strong className="font-mono">{p.abaReference}</strong> • ចំនួន:{" "}
                         <strong className="text-[#db073d]">${p.amountUsd}</strong>
+                        {p.status !== "approved" &&
+                          Number(p.amountUsd) !== getExpectedPrice(p) && (
+                            <strong className="ml-1.5 text-[#b95a00]">
+                              ⚠ ខុសពីតម្លៃបច្ចុប្បន្ន ${getExpectedPrice(p)}
+                            </strong>
+                          )}
                       </div>
                     </div>
                     {p.status === "approved" ? (

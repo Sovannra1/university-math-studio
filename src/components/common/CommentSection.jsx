@@ -24,6 +24,7 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  writeBatch,
   increment,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
@@ -245,7 +246,6 @@ export default function CommentSection({ contextId = "general", contextTitle = "
         contextId,
         parentId: null,
         author: isLoggedIn ? user.name : guestName.trim() || "អ្នកសិក្សា",
-        authorEmail: isLoggedIn ? user.email : "",
         authorPicture: isLoggedIn ? user.picture : "",
         authorId: isLoggedIn ? user.id : "guest",
         isAdminAuthor: Boolean(isAdmin),
@@ -300,7 +300,6 @@ export default function CommentSection({ contextId = "general", contextTitle = "
         parentId: replyingTo.parentId,
         replyToAuthor: replyingTo.author || "",
         author: isLoggedIn ? user.name : guestName.trim() || "អ្នកសិក្សា",
-        authorEmail: isLoggedIn ? user.email : "",
         authorPicture: isLoggedIn ? user.picture : "",
         authorId: isLoggedIn ? user.id : "guest",
         isAdminAuthor: Boolean(isAdmin),
@@ -324,10 +323,13 @@ export default function CommentSection({ contextId = "general", contextTitle = "
   const handleDelete = async (commentId) => {
     try {
       const childReplies = comments.filter((item) => item.parentId === commentId);
-      await Promise.all([
-        deleteDoc(doc(db, "comments", commentId)),
-        ...childReplies.map((r) => deleteDoc(doc(db, "comments", r.id))),
-      ]);
+      // One batch: the rules let a comment's author remove its replies only
+      // while the parent comment still exists
+      const batch = writeBatch(db);
+      [commentId, ...childReplies.map((r) => r.id)].forEach((id) =>
+        batch.delete(doc(db, "comments", id))
+      );
+      await batch.commit();
       if (replyingTo?.parentId === commentId) {
         setReplyingTo(null);
         setReplyText("");

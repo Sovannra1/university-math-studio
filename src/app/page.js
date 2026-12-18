@@ -3,6 +3,7 @@ import LessonWorkspace from "@/components/layout/LessonWorkspace";
 import SubjectHub from "@/components/layout/SubjectHub";
 import WelcomeAuthGate from "@/components/auth/WelcomeAuthGate";
 import { getLessonById, getSubjectsData } from "@/lib/lessons";
+import { toLessonOutline } from "@/lib/lessonAccess";
 
 async function LessonLoader({ searchParams }) {
   const resolvedParams = await searchParams;
@@ -25,10 +26,12 @@ async function LessonLoader({ searchParams }) {
     subjectId
   );
 
+  // This HTML reaches visitors who are not signed in, so it carries titles only.
+  // LessonWorkspace loads the content from /api/lesson, which checks access.
   return (
     <LessonWorkspace
       subjects={subjects}
-      lesson={lesson}
+      lesson={toLessonOutline(lesson)}
       activeSubjectId={activeSubjectId}
       initialSubTopicId={subTopicId}
     />

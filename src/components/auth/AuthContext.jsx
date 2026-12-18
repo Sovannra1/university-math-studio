@@ -106,7 +106,11 @@ export function AuthProvider({ children }) {
 
         unsubUserDoc = onSnapshot(
           userRef,
+          { includeMetadataChanges: true },
           (snap) => {
+            // Wait for the server to accept a change (e.g. a trial) before acting
+            // on it, otherwise /api/lesson would still see the old permissions
+            if (snap.metadata.hasPendingWrites) return;
             if (snap.exists()) {
               const d = snap.data();
               setUser((prev) =>

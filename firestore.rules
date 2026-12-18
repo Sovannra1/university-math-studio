@@ -1,0 +1,130 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Keep in step with ADMIN_EMAIL in src/lib/accessControl.js
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '').lower() == 'loeur.sovannra1@gmail.com';
+    }
+
+    // Prices, trial and feature settings, read before sign-in
+    match /appSettings/accessControl {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /users/{uid} {
+      function profileFields() {
+        return ['uid', 'name', 'email', 'picture', 'lastLoginAt'];
+      }
+
+      function ownIdentity() {
+        return request.resource.data.uid == uid
+          && request.resource.data.email == request.auth.token.get('email', '');
+      }
+
+      function changedFields() {
+        return request.resource.data.diff(resource.data).affectedKeys();
+      }
+
+      // One trial per user, no longer than the admin allows (5 min clock slack)
+      function startsTrial() {
+        let config = get(/databases/$(database)/documents/appSettings/accessControl).data;
+        return changedFields().hasOnly(['trialEndsAt', 'trialUsed'])
+          && resource.data.get('trialUsed', false) == false
+          && request.resource.data.trialUsed == true
+          && config.trialEnabled == true
+          && request.resource.data.trialEndsAt is number
+          && request.resource.data.trialEndsAt
+            <= request.time.toMillis() + config.trialDays * 86400000 + 300000;
+      }
+
+      // plan and purchasedSubjects are never writable by the user
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isAdmin()
+        || (isOwner(uid)
+          && request.resource.data.keys().hasOnly(profileFields())
+          && ownIdentity());
+      allow update: if isAdmin()
+        || (isOwner(uid) && changedFields().hasOnly(profileFields()) && ownIdentity())
+        || (isOwner(uid) && startsTrial());
+      allow delete: if isAdmin();
+
+      match /progress/{progressKey} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    match /paymentRequests/{requestId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'uid', 'name', 'email', 'purchaseType', 'subjectId', 'subjectNameKh',
+          'amountUsd', 'tranId', 'abaReference', 'status', 'createdAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && request.resource.data.status == 'pending'
+        && request.resource.data.purchaseType in ['subject', 'all-pro']
+        && request.resource.data.amountUsd is number
+        && request.resource.data.abaReference is string
+        && request.resource.data.abaReference.size() <= 200
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    match /comments/{commentId} {
+      function ownsParent() {
+        return resource.data.get('parentId', null) is string
+          && get(/databases/$(database)/documents/comments/$(resource.data.parentId))
+            .data.authorId == request.auth.uid;
+      }
+
+      allow read: if signedIn();
+      // No email field: every reader can see the whole document
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'contextId', 'parentId', 'replyToAuthor', 'author', 'authorPicture',
+          'authorId', 'isAdminAuthor', 'text', 'likes', 'createdAtMs', 'createdAtLabel'
+        ])
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.isAdminAuthor == isAdmin()
+        && request.resource.data.contextId is string
+        && request.resource.data.author is string
+        && request.resource.data.author.size() <= 200
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 5000
+        && request.resource.data.likes == 0;
+      // Anyone signed in may like or unlike, one step at a time
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes is int
+        && (request.resource.data.likes == resource.data.likes + 1
+          || request.resource.data.likes == resource.data.likes - 1);
+      allow delete: if isAdmin()
+        || (signedIn() && (resource.data.authorId == request.auth.uid || ownsParent()));
+    }
+
+    match /comment_typing/{typingId} {
+      allow read, delete: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'contextId', 'sessionId', 'authorName', 'updatedAtMs'
+        ])
+        && request.resource.data.authorName is string
+        && request.resource.data.authorName.size() <= 200;
+    }
+  }
+}

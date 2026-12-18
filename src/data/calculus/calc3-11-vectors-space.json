@@ -1,0 +1,1263 @@
+{
+  "id": "calc3-11",
+  "subjectId": "calculus",
+  "titleKh": "មេរៀនទី ១១៖ វ៉ិចទ័រ និងធរណីមាត្រក្នុងលំហ",
+  "titleEn": "Vectors and Geometry of Space",
+  "descriptionKh": "សិក្សាពីវ៉ិចទ័រក្នុងលំហ 3D ផលគុណស្កាលែរ ផលគុណវ៉ិចទ័រ ចំណោលកែង បន្ទាត់ ប្លង់ ផ្ទៃក្វាទ្រិច និងអនុគមន៍វ៉ិចទ័រ។",
+  "subTopics": [
+    {
+      "id": "11.1",
+      "titleKh": "១១.១ វ៉ិចទ័រក្នុងលំហ 3D",
+      "titleEn": "Vectors in 3D Space",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "slideType": "title",
+          "heading": "១១.១ វ៉ិចទ័រក្នុងលំហ 3D",
+          "subtitle": "Vectors in 3D Space: Dot Product, Cross Product & Projections",
+          "bullets": [
+            "**កូអរដោណេ និងវ៉ិចទ័រក្នុងលំហ** $\\mathbb{R}^3$៖ ចម្ងាយ ណម វ៉ិចទ័រឯកតា និងកូស៊ីនុសប្រាប់ទិស",
+            "**ផលគុណស្កាលែរ (Dot Product)** $\\vec{u}\\cdot\\vec{v}$៖ មុំ ភាពកែង និង **ចំណោលកែង (Orthogonal Projection)**",
+            "**ផលគុណវ៉ិចទ័រ (Cross Product)** $\\vec{u}\\times\\vec{v}$៖ ទិសកែង ក្រឡាផ្ទៃ និងមាឌ"
+          ],
+          "teacherNotes": "ចំណុច ១១.១ ជាមូលដ្ឋាននៃ Calculus III ទាំងមូល។ សមីការបន្ទាត់ និងប្លង់ទុកសម្រាប់ចំណុច ១១.២។"
+        },
+        {
+          "slideNumber": 2,
+          "slideType": "objective",
+          "heading": "សំណួរបើកមេរៀន និងគោលបំណងសិក្សា",
+          "bullets": [
+            "**សំណួរបើកមេរៀន**៖ គេទាញប្រអប់ដោយកម្លាំងទ្រេត តើកម្លាំងប៉ុន្មានភាគរយដែលធ្វើឱ្យប្រអប់រំកិលទៅមុខពិតប្រាកដ? គេបង្វិលខ្ចៅដោយសោ តើអ័ក្សរង្វិលមានទិសណា?",
+            "**គោលបំណងទី ១**៖ គណនាចម្ងាយ ណម និងវ៉ិចទ័រឯកតាក្នុង $\\mathbb{R}^3$",
+            "**គោលបំណងទី ២**៖ ប្រើ $\\vec{u}\\cdot\\vec{v}$ ដើម្បីរកមុំ ពិនិត្យភាពកែង និងគណនាចំណោលកែង",
+            "**គោលបំណងទី ៣**៖ ប្រើ $\\vec{u}\\times\\vec{v}$ និងផលគុណចម្រុះ ដើម្បីរកវ៉ិចទ័រកែង ក្រឡាផ្ទៃ និងមាឌ"
+          ],
+          "teacherNotes": "សំណួរទី ១ នាំទៅរកចំណោលកែង (ស្លាយ ១១) ហើយសំណួរទី ២ នាំទៅរកផលគុណវ៉ិចទ័រ (ស្លាយ ១៤)។ ឱ្យសិស្សទាយចម្លើយជាមុន។"
+        },
+        {
+          "slideNumber": 3,
+          "slideType": "intuition",
+          "heading": "ពីប្លង់ទៅលំហ៖ កូអរដោណេទីបី $z$",
+          "formulaBox": "$$\\overrightarrow{OP} = \\left\\langle u_1, u_2, u_3 \\right\\rangle = u_1\\vec{i} + u_2\\vec{j} + u_3\\vec{k}$$",
+          "bullets": [
+            "អ័ក្ស $Ox, Oy, Oz$ កែងគ្នាពីរៗត្រង់គល់ $O$ ហើយគោរព **ក្បួនដៃស្តាំ**៖ ម្រាមដៃមូលពី $Ox$ ទៅ $Oy$ នោះមេដៃចង្អុលតាម $Oz$",
+            "ចំណុច $P(u_1, u_2, u_3)$ ជាកំពូលទល់មុខ $O$ នៃប្រអប់ដែលមានទ្រនុងលើអ័ក្សទាំងបី",
+            "**កុំច្រឡំ**៖ $P(u_1, u_2, u_3)$ ជា **ទីតាំង** ចំណែក $\\left\\langle u_1, u_2, u_3 \\right\\rangle$ ជា **បម្លាស់ទី** ដែលអាចចាប់ផ្តើមពីចំណុចណាក៏បាន"
+          ],
+          "visualGraph": {
+            "preset": "vector-components-3d",
+            "u": [
+              2,
+              3,
+              2
+            ],
+            "captionKh": "រំកិល u₁, u₂, u₃ ដើម្បីមើលប្រអប់កូអរដោណេ និងណម ||u|| ប្រែប្រួល ហើយបង្វិលដើម្បីមើលពីមុំផ្សេង"
+          },
+          "teacherNotes": "ឱ្យសិស្សដាក់ u₃ = 0 ដើម្បីឃើញថាវ៉ិចទ័រ 2D ជាករណីពិសេស។ ប្រអប់នេះបញ្ជាក់ថាត្រូវប្រើទ្រឹស្តីបទ Pythagore ពីរដង។"
+        },
+        {
+          "slideNumber": 4,
+          "slideType": "definition",
+          "heading": "ចម្ងាយ ណម និងវ៉ិចទ័រឯកតា",
+          "formulaBox": "$$\\left\\|\\vec{u}\\right\\| = \\sqrt{u_1^2 + u_2^2 + u_3^2} \\qquad | \\qquad \\overrightarrow{AB} = \\left\\langle x_B - x_A,\\; y_B - y_A,\\; z_B - z_A \\right\\rangle$$",
+          "bullets": [
+            "**ចម្ងាយ (Distance)**៖ $AB = \\left\\|\\overrightarrow{AB}\\right\\| = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$",
+            "**ប្រមាណវិធី**៖ $\\vec{u} + \\vec{v}$ និង $\\lambda\\vec{u}$ គណនាតាមសមាសភាគ ហើយ $\\left\\|\\lambda\\vec{u}\\right\\| = |\\lambda|\\,\\left\\|\\vec{u}\\right\\|$",
+            "**វ៉ិចទ័រឯកតា (Unit Vector)** តាមទិស $\\vec{u} \\neq \\vec{0}$៖ $\\hat{u} = \\dfrac{\\vec{u}}{\\left\\|\\vec{u}\\right\\|}$",
+            "**កូលីនេអ៊ែរ (Collinear)**៖ $\\vec{u}$ និង $\\vec{v} \\neq \\vec{0}$ កូលីនេអ៊ែរ $\\iff$ មាន $\\lambda \\in \\mathbb{R}$ ដែល $\\vec{u} = \\lambda\\vec{v}$"
+          ],
+          "teacherNotes": "រំលឹក៖ កូអរដោណេនៃ AB គឺ «ចុង ដក ដើម»។ តម្លៃដាច់ខាត |λ| ចាំបាច់ព្រោះណមមិនអាចអវិជ្ជមាន។"
+        },
+        {
+          "slideNumber": 5,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ១៖ ចម្ងាយ និងវ៉ិចទ័រឯកតា (Easy)",
+          "bullets": [
+            "គេឱ្យ $A(1, -2, 3)$ និង $B(3, 1, 9)$។ ចូររក $\\overrightarrow{AB}$, ចម្ងាយ $AB$, វ៉ិចទ័រឯកតាតាមទិស $\\overrightarrow{AB}$ និងចំណុចកណ្តាល $M$ នៃ $[AB]$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១**៖ $\\overrightarrow{AB} = \\left\\langle 3 - 1,\\; 1 - (-2),\\; 9 - 3 \\right\\rangle = \\left\\langle 2, 3, 6 \\right\\rangle$",
+            "**ជំហាន ២**៖ $AB = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{49} = 7$",
+            "**ជំហាន ៣**៖ $\\hat{u} = \\frac{1}{7}\\left\\langle 2, 3, 6 \\right\\rangle = \\left\\langle \\frac{2}{7}, \\frac{3}{7}, \\frac{6}{7} \\right\\rangle$",
+            "**ជំហាន ៤**៖ $M\\left(\\frac{1 + 3}{2}, \\frac{-2 + 1}{2}, \\frac{3 + 9}{2}\\right) = M\\left(2, -\\frac{1}{2}, 6\\right)$"
+          ],
+          "teacherNotes": "សង្កត់លើ 1 − (−2) = 3 ព្រោះសិស្សច្រើនតែភ្លេចសញ្ញា។ ឱ្យសិស្សផ្ទៀងផ្ទាត់ថាណមនៃវ៉ិចទ័រឯកតាស្មើ 1។"
+        },
+        {
+          "slideNumber": 6,
+          "slideType": "intuition",
+          "heading": "គោលគំនិតផលគុណស្កាលែរ៖ តើវ៉ិចទ័រពីរ «ស្របទិស» គ្នាប៉ុណ្ណា?",
+          "formulaBox": "$$\\vec{u}\\cdot\\vec{v} = \\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|\\cos\\theta, \\qquad \\theta \\in [0, \\pi]$$",
+          "bullets": [
+            "$\\theta$ ស្រួច $\\iff \\vec{u}\\cdot\\vec{v} > 0$៖ ទិសទាំងពីរជួយគ្នា",
+            "$\\theta = \\frac{\\pi}{2} \\iff \\vec{u}\\cdot\\vec{v} = 0$៖ ទិសទាំងពីរកែងគ្នា",
+            "$\\theta$ ទាល $\\iff \\vec{u}\\cdot\\vec{v} < 0$៖ ទិសទាំងពីរទប់គ្នា",
+            "លទ្ធផលជា **ចំនួនស្កាលែរ** មិនមែនជាវ៉ិចទ័រទេ"
+          ],
+          "visualGraph": {
+            "preset": "vector-dot-projection",
+            "deg": 50,
+            "captionKh": "រំកិល θ ពី 0° ដល់ 180°៖ សញ្ញានៃ u · v ប្តូរត្រង់ 90°"
+          },
+          "teacherNotes": "ឱ្យសិស្សទាយសញ្ញានៃ u · v មុនរំកិល θ ឆ្លងកាត់ 90°។ ត្រង់នេះសន្មត u និង v មិនសូន្យ។"
+        },
+        {
+          "slideNumber": 7,
+          "slideType": "definition",
+          "heading": "និយមន័យ និងលក្ខណៈនៃផលគុណស្កាលែរ",
+          "formulaBox": "$$\\vec{u}\\cdot\\vec{v} = u_1v_1 + u_2v_2 + u_3v_3$$",
+          "bullets": [
+            "**ទំនាក់ទំនងជាមួយណម**៖ $\\vec{u}\\cdot\\vec{u} = \\left\\|\\vec{u}\\right\\|^2 \\ge 0$ ហើយស្មើ $0$ លុះត្រាតែ $\\vec{u} = \\vec{0}$",
+            "**លក្ខណៈត្រឡប់**៖ $\\vec{u}\\cdot\\vec{v} = \\vec{v}\\cdot\\vec{u}$",
+            "**លក្ខណៈបំបែក**៖ $\\vec{u}\\cdot(\\vec{v} + \\vec{w}) = \\vec{u}\\cdot\\vec{v} + \\vec{u}\\cdot\\vec{w}$",
+            "**គុណនឹងស្កាលែរ**៖ $(\\lambda\\vec{u})\\cdot\\vec{v} = \\lambda(\\vec{u}\\cdot\\vec{v})$",
+            "**ការពន្លាត**៖ $\\left\\|\\vec{u} + \\vec{v}\\right\\|^2 = \\left\\|\\vec{u}\\right\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\left\\|\\vec{v}\\right\\|^2$"
+          ],
+          "teacherNotes": "កន្សោម (u · v) · w គ្មានន័យ ព្រោះ u · v ជាចំនួន។ ការពន្លាតចុងក្រោយនឹងប្រើក្នុងសម្រាយបញ្ជាក់ស្លាយបន្ទាប់។"
+        },
+        {
+          "slideNumber": 8,
+          "slideType": "definition",
+          "heading": "ទ្រឹស្តីបទមុំ និងវិបាក",
+          "formulaBox": "$$\\cos\\theta = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|} \\qquad (\\vec{u}, \\vec{v} \\neq \\vec{0})$$",
+          "bullets": [
+            "**សម្រាយបញ្ជាក់**៖ ទ្រឹស្តីបទកូស៊ីនុសឱ្យ $\\left\\|\\vec{u} - \\vec{v}\\right\\|^2 = \\left\\|\\vec{u}\\right\\|^2 + \\left\\|\\vec{v}\\right\\|^2 - 2\\left\\|\\vec{u}\\right\\|\\left\\|\\vec{v}\\right\\|\\cos\\theta$",
+            "តែ $\\left\\|\\vec{u} - \\vec{v}\\right\\|^2 = \\left\\|\\vec{u}\\right\\|^2 - 2\\,\\vec{u}\\cdot\\vec{v} + \\left\\|\\vec{v}\\right\\|^2$ ដូច្នេះ $\\vec{u}\\cdot\\vec{v} = \\left\\|\\vec{u}\\right\\|\\left\\|\\vec{v}\\right\\|\\cos\\theta$",
+            "**វិបាក ១ (ភាពកែង)**៖ $\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$",
+            "**វិបាក ២ (វិសមភាព Cauchy–Schwarz)**៖ $|\\vec{u}\\cdot\\vec{v}| \\le \\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|$ ព្រោះ $|\\cos\\theta| \\le 1$"
+          ],
+          "teacherNotes": "យើងសន្មតថាវ៉ិចទ័រសូន្យកែងនឹងគ្រប់វ៉ិចទ័រ។ សមភាពក្នុង Cauchy–Schwarz កើតឡើងពេលវ៉ិចទ័រកូលីនេអ៊ែរ។"
+        },
+        {
+          "slideNumber": 9,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ២៖ រកមុំ និងលក្ខខណ្ឌកែង (Easy)",
+          "bullets": [
+            "**ក)** រកមុំ $\\theta$ រវាង $\\vec{u} = \\left\\langle 1, 1, 0 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 0, 1, 1 \\right\\rangle$។",
+            "**ខ)** រក $m \\in \\mathbb{R}$ ដើម្បីឱ្យ $\\vec{a} = \\left\\langle m, 2, -1 \\right\\rangle$ កែងនឹង $\\vec{b} = \\left\\langle 3, m, 10 \\right\\rangle$។"
+          ],
+          "exampleSteps": [
+            "**ក — ជំហាន ១**៖ $\\vec{u}\\cdot\\vec{v} = 0 + 1 + 0 = 1$ និង $\\left\\|\\vec{u}\\right\\| = \\left\\|\\vec{v}\\right\\| = \\sqrt{2}$",
+            "**ក — ជំហាន ២**៖ $\\cos\\theta = \\frac{1}{\\sqrt{2}\\cdot\\sqrt{2}} = \\frac{1}{2} \\implies \\theta = \\frac{\\pi}{3} = 60^\\circ$",
+            "**ខ — ជំហាន ១**៖ $\\vec{a}\\cdot\\vec{b} = 3m + 2m - 10 = 5m - 10$",
+            "**ខ — ជំហាន ២**៖ $\\vec{a} \\perp \\vec{b} \\iff 5m - 10 = 0 \\iff m = 2$"
+          ],
+          "teacherNotes": "ក) វ៉ិចទ័រទាំងពីរជាអង្កត់ទ្រូងនៃមុខគូបពីរជាប់គ្នា ហើយបង្កើតបានត្រីកោណសម័ង្ស ដូច្នេះមុំ 60° ត្រឹមត្រូវ។"
+        },
+        {
+          "slideNumber": 10,
+          "slideType": "definition",
+          "heading": "កូស៊ីនុសប្រាប់ទិស (Direction Cosines)",
+          "formulaBox": "$$\\hat{u} = \\left\\langle \\cos\\alpha, \\cos\\beta, \\cos\\gamma \\right\\rangle \\qquad | \\qquad \\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$$",
+          "bullets": [
+            "$\\alpha, \\beta, \\gamma \\in [0, \\pi]$ ជាមុំរវាង $\\vec{u} \\neq \\vec{0}$ និងទិសវិជ្ជមាននៃ $Ox, Oy, Oz$",
+            "អនុវត្តទ្រឹស្តីបទមុំជាមួយ $\\vec{i}, \\vec{j}, \\vec{k}$៖ $\\cos\\alpha = \\frac{u_1}{\\left\\|\\vec{u}\\right\\|}, \\;\\; \\cos\\beta = \\frac{u_2}{\\left\\|\\vec{u}\\right\\|}, \\;\\; \\cos\\gamma = \\frac{u_3}{\\left\\|\\vec{u}\\right\\|}$",
+            "**ឧទាហរណ៍**៖ $\\vec{u} = \\left\\langle 2, 3, 6 \\right\\rangle$ មានណម $7$ ដូច្នេះ $\\cos\\alpha = \\frac{2}{7}, \\;\\cos\\beta = \\frac{3}{7}, \\;\\cos\\gamma = \\frac{6}{7}$",
+            "**ផ្ទៀងផ្ទាត់**៖ $\\frac{4 + 9 + 36}{49} = 1$"
+          ],
+          "teacherNotes": "ទំនាក់ទំនងផលបូកការ៉េបង្ហាញថាគេមិនអាចជ្រើសមុំទាំងបីដោយសេរីទេ។ ឧទាហរណ៍ α = β = 30° មិនអាចកើតឡើង ព្រោះផលបូកលើស 1។"
+        },
+        {
+          "slideNumber": 11,
+          "slideType": "definition",
+          "heading": "ចំណោលកែងនៃ $\\vec{v}$ លើ $\\vec{u}$",
+          "formulaBox": "$$\\operatorname{comp}_{\\vec{u}}\\vec{v} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|} \\qquad | \\qquad \\operatorname{proj}_{\\vec{u}}\\vec{v} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|^2}\\,\\vec{u}$$",
+          "bullets": [
+            "**ចំណោលស្កាលែរ** $\\operatorname{comp}_{\\vec{u}}\\vec{v} = \\left\\|\\vec{v}\\right\\|\\cos\\theta$ ជាចំនួនមានសញ្ញា (អវិជ្ជមានពេល $\\theta$ ទាល)",
+            "**ចំណោលវ៉ិចទ័រ** $\\operatorname{proj}_{\\vec{u}}\\vec{v}$ ជាវ៉ិចទ័រកូលីនេអ៊ែរនឹង $\\vec{u}$",
+            "**ការបំបែកកែង**៖ $\\vec{v} = \\operatorname{proj}_{\\vec{u}}\\vec{v} + \\vec{w}$ ដែល $\\vec{w} \\perp \\vec{u}$",
+            "**អនុវត្តន៍**៖ កម្មន្តនៃកម្លាំងថេរ $W = \\vec{F}\\cdot\\vec{D}$"
+          ],
+          "visualGraph": {
+            "preset": "vector-dot-projection",
+            "deg": 130,
+            "captionKh": "ពេល θ ទាល ចំណោលមានទិសផ្ទុយពី u ហើយ comp អវិជ្ជមាន"
+          },
+          "teacherNotes": "ប្រយ័ត្នលំដាប់៖ សន្ទស្សន៍ u ជាទិសដែលគេចំណោលលើ ដូច្នេះភាគបែងជា ||u||² មិនមែន ||v||² ទេ។ ឆ្លើយសំណួរទី ១ នៃស្លាយ ២ ត្រង់នេះ៖ ចំណែករំកិលគឺ cos θ។"
+        },
+        {
+          "slideNumber": 12,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៣៖ បំបែកវ៉ិចទ័រជាសមាសភាគកែង (Medium)",
+          "bullets": [
+            "គេឱ្យ $\\vec{u} = \\left\\langle 1, 2, 2 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 4, 1, 6 \\right\\rangle$។ ចូរសរសេរ $\\vec{v} = \\vec{p} + \\vec{w}$ ដែល $\\vec{p}$ កូលីនេអ៊ែរនឹង $\\vec{u}$ និង $\\vec{w} \\perp \\vec{u}$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១**៖ $\\vec{u}\\cdot\\vec{v} = 4 + 2 + 12 = 18$ និង $\\left\\|\\vec{u}\\right\\|^2 = 1 + 4 + 4 = 9$",
+            "**ជំហាន ២**៖ $\\vec{p} = \\operatorname{proj}_{\\vec{u}}\\vec{v} = \\frac{18}{9}\\vec{u} = 2\\left\\langle 1, 2, 2 \\right\\rangle = \\left\\langle 2, 4, 4 \\right\\rangle$",
+            "**ជំហាន ៣**៖ $\\vec{w} = \\vec{v} - \\vec{p} = \\left\\langle 4 - 2,\\; 1 - 4,\\; 6 - 4 \\right\\rangle = \\left\\langle 2, -3, 2 \\right\\rangle$",
+            "**ផ្ទៀងផ្ទាត់**៖ $\\vec{w}\\cdot\\vec{u} = 2 - 6 + 4 = 0$ ដូច្នេះ $\\vec{w} \\perp \\vec{u}$"
+          ],
+          "teacherNotes": "ទម្លាប់ល្អ៖ ផ្ទៀងផ្ទាត់ w · u = 0 ជានិច្ច ព្រោះវារកឃើញកំហុសគណនាភ្លាមៗ។"
+        },
+        {
+          "slideNumber": 13,
+          "slideType": "practice",
+          "heading": "លំហាត់រហ័ស ១៖ ផលគុណស្កាលែរ និងចំណោល",
+          "bullets": [
+            "គេឱ្យ $\\vec{u} = \\left\\langle 2, -1, 2 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 3, 4, -1 \\right\\rangle$។",
+            "**១)** គណនា $\\vec{u}\\cdot\\vec{v}$ ហើយសន្និដ្ឋានអំពីមុំរវាង $\\vec{u}$ និង $\\vec{v}$",
+            "**២)** គណនា $\\operatorname{comp}_{\\vec{u}}\\vec{a}$ ដែល $\\vec{a} = \\left\\langle 1, 1, 4 \\right\\rangle$",
+            "**៣)** តើ $\\vec{b} = \\left\\langle -4, 2, -4 \\right\\rangle$ កូលីនេអ៊ែរនឹង $\\vec{u}$ ឬទេ?"
+          ],
+          "practiceAnswer": "**១)** $6 - 4 - 2 = 0$ ដូច្នេះ $\\vec{u} \\perp \\vec{v}$  |  **២)** $\\frac{2 - 1 + 8}{3} = 3$  |  **៣)** បាទ/ចាស ព្រោះ $\\vec{b} = -2\\vec{u}$ (ទិសផ្ទុយគ្នា)",
+          "teacherNotes": "ទុកពេល ៣ នាទី។ សំណួរ ៣ រំលឹកថាវ៉ិចទ័រកូលីនេអ៊ែរអាចមានទិសផ្ទុយគ្នា។"
+        },
+        {
+          "slideNumber": 14,
+          "slideType": "intuition",
+          "heading": "គោលគំនិតផលគុណវ៉ិចទ័រ៖ ទិសកែង និងក្រឡាផ្ទៃ",
+          "formulaBox": "$$\\left\\|\\vec{u}\\times\\vec{v}\\right\\| = \\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|\\sin\\theta = S \\qquad | \\qquad \\vec{u}\\times\\vec{v} \\perp \\vec{u}, \\;\\; \\vec{u}\\times\\vec{v} \\perp \\vec{v}$$",
+          "bullets": [
+            "**ទិស**៖ $\\vec{u}\\times\\vec{v}$ កែងនឹងប្លង់ដែលផ្ទុក $\\vec{u}$ និង $\\vec{v}$",
+            "**ក្បួនដៃស្តាំ**៖ ម្រាមដៃមូលពី $\\vec{u}$ ទៅ $\\vec{v}$ នោះមេដៃចង្អុលតាម $\\vec{u}\\times\\vec{v}$",
+            "**ប្រវែង**៖ ស្មើក្រឡាផ្ទៃ $S$ នៃប្រលេឡូក្រាមសង់លើ $\\vec{u}$ និង $\\vec{v}$",
+            "វ៉ិចទ័រទាំងពីរកូលីនេអ៊ែរ $\\implies$ ប្រលេឡូក្រាមរាបស្មើ $\\implies \\vec{u}\\times\\vec{v} = \\vec{0}$"
+          ],
+          "visualGraph": {
+            "preset": "vector-cross-product-3d",
+            "mode": "uv",
+            "deg": 70,
+            "captionKh": "បង្វិល v ឆ្លងកាត់ 180° ដើម្បីឃើញ u × v ត្រឡប់ទិស ហើយចុច v × u ដើម្បីប្រៀបធៀប"
+          },
+          "teacherNotes": "ឱ្យសិស្សប្រើដៃស្តាំផ្ទាល់។ ភ្ជាប់ទៅសំណួរទី ២ នៃស្លាយ ២៖ អ័ក្សរង្វិលនៃខ្ចៅមានទិស r × F។"
+        },
+        {
+          "slideNumber": 15,
+          "slideType": "definition",
+          "heading": "និយមន័យ និងលក្ខណៈនៃផលគុណវ៉ិចទ័រ",
+          "formulaBox": "$$\\vec{u}\\times\\vec{v} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ u_1 & u_2 & u_3 \\\\ v_1 & v_2 & v_3 \\end{vmatrix} = \\left\\langle u_2v_3 - u_3v_2,\\; u_3v_1 - u_1v_3,\\; u_1v_2 - u_2v_1 \\right\\rangle$$",
+          "bullets": [
+            "**ភាពកែង**៖ $(\\vec{u}\\times\\vec{v})\\cdot\\vec{u} = (\\vec{u}\\times\\vec{v})\\cdot\\vec{v} = 0$",
+            "**ឆ្លាស់សញ្ញា**៖ $\\vec{v}\\times\\vec{u} = -(\\vec{u}\\times\\vec{v})$ ដូច្នេះ **គ្មានលក្ខណៈត្រឡប់** ទេ",
+            "**កូលីនេអ៊ែរ**៖ $\\vec{u}\\times\\vec{v} = \\vec{0} \\iff \\vec{u}$ និង $\\vec{v}$ កូលីនេអ៊ែរ",
+            "**គោល**៖ $\\vec{i}\\times\\vec{j} = \\vec{k}, \\quad \\vec{j}\\times\\vec{k} = \\vec{i}, \\quad \\vec{k}\\times\\vec{i} = \\vec{j}$"
+          ],
+          "teacherNotes": "ពន្លាតដេទែមីណង់តាមជួរដេកទី ១។ សមាសភាគ j មានសញ្ញាដកនៅមុខ ជាកន្លែងដែលសិស្សច្រឡំច្រើនជាងគេ។"
+        },
+        {
+          "slideNumber": 16,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៤៖ ក្រឡាផ្ទៃត្រីកោណក្នុងលំហ (Medium)",
+          "formulaBox": "$$S_{ABC} = \\frac{1}{2}\\left\\|\\overrightarrow{AB}\\times\\overrightarrow{AC}\\right\\|$$",
+          "bullets": [
+            "រកវ៉ិចទ័រកែងនឹងប្លង់ $(ABC)$ និងក្រឡាផ្ទៃត្រីកោណ $ABC$ ដែល $A(1, 0, 0)$, $B(0, 2, 0)$, $C(0, 0, 3)$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១**៖ $\\overrightarrow{AB} = \\left\\langle -1, 2, 0 \\right\\rangle$ និង $\\overrightarrow{AC} = \\left\\langle -1, 0, 3 \\right\\rangle$",
+            "**ជំហាន ២**៖ $\\overrightarrow{AB}\\times\\overrightarrow{AC} = \\left\\langle 2\\cdot 3 - 0\\cdot 0,\\; 0\\cdot(-1) - (-1)\\cdot 3,\\; (-1)\\cdot 0 - 2\\cdot(-1) \\right\\rangle = \\left\\langle 6, 3, 2 \\right\\rangle$",
+            "**ជំហាន ៣**៖ $\\left\\|\\left\\langle 6, 3, 2 \\right\\rangle\\right\\| = \\sqrt{36 + 9 + 4} = 7 \\implies S_{ABC} = \\frac{7}{2}$ ឯកតាផ្ទៃ",
+            "**ផ្ទៀងផ្ទាត់**៖ $\\left\\langle 6, 3, 2 \\right\\rangle\\cdot\\overrightarrow{AB} = -6 + 6 = 0$ និង $\\left\\langle 6, 3, 2 \\right\\rangle\\cdot\\overrightarrow{AC} = -6 + 6 = 0$"
+          ],
+          "teacherNotes": "វ៉ិចទ័រ ⟨6, 3, 2⟩ នឹងក្លាយជាវ៉ិចទ័រណរម៉ាល់នៃប្លង់ (ABC) នៅចំណុច ១១.២។"
+        },
+        {
+          "slideNumber": 17,
+          "slideType": "definition",
+          "heading": "ផលគុណចម្រុះ និងមាឌ (Scalar Triple Product)",
+          "formulaBox": "$$\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = \\begin{vmatrix} u_1 & u_2 & u_3 \\\\ v_1 & v_2 & v_3 \\\\ w_1 & w_2 & w_3 \\end{vmatrix}$$",
+          "bullets": [
+            "**មាឌប្រលេពីប៉ែត (Parallelepiped)**៖ $V = |\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})|$ (ផ្ទៃបាត $\\times$ កម្ពស់)",
+            "**មាឌតេត្រាអែដ (Tetrahedron)**៖ $V = \\frac{1}{6}|\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})|$",
+            "**រួមប្លង់ (Coplanar)**៖ $\\vec{u}, \\vec{v}, \\vec{w}$ រួមប្លង់ $\\iff \\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 0$",
+            "**ប្តូរវិល**៖ $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = \\vec{v}\\cdot(\\vec{w}\\times\\vec{u}) = \\vec{w}\\cdot(\\vec{u}\\times\\vec{v})$"
+          ],
+          "visualGraph": {
+            "preset": "vector-cross-product-3d",
+            "mode": "box",
+            "deg": 70,
+            "w3": 1.6,
+            "captionKh": "បន្ថយ h ដល់ 0៖ វ៉ិចទ័រ u, v, w រួមប្លង់ ហើយមាឌស្មើ 0"
+          },
+          "teacherNotes": "កម្ពស់ h ជាប្រវែងចំណោលនៃវ៉ិចទ័រទីបីលើទិសកែងនឹងបាត។ តម្លៃដាច់ខាតចាំបាច់ព្រោះដេទែមីណង់អាចអវិជ្ជមាន។"
+        },
+        {
+          "slideNumber": 18,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៥៖ មាឌ និងលក្ខខណ្ឌរួមប្លង់ (Hard)",
+          "bullets": [
+            "គេឱ្យ $\\vec{u} = \\left\\langle 1, 0, 2 \\right\\rangle$, $\\vec{v} = \\left\\langle 3, 1, 0 \\right\\rangle$, $\\vec{w} = \\left\\langle 1, 1, m \\right\\rangle$ ដែល $m \\in \\mathbb{R}$។",
+            "**ក)** គណនាមាឌប្រលេពីប៉ែត និងតេត្រាអែដពេល $m = 4$។ **ខ)** រក $m$ ដើម្បីឱ្យវ៉ិចទ័រទាំងបីរួមប្លង់។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១**៖ $\\vec{v}\\times\\vec{w} = \\left\\langle 1\\cdot m - 0\\cdot 1,\\; 0\\cdot 1 - 3m,\\; 3\\cdot 1 - 1\\cdot 1 \\right\\rangle = \\left\\langle m, -3m, 2 \\right\\rangle$",
+            "**ជំហាន ២**៖ $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 1\\cdot m + 0\\cdot(-3m) + 2\\cdot 2 = m + 4$",
+            "**ក)** $m = 4$៖ មាឌប្រលេពីប៉ែត $= |8| = 8$ និងមាឌតេត្រាអែដ $= \\frac{8}{6} = \\frac{4}{3}$ ឯកតាមាឌ",
+            "**ខ)** រួមប្លង់ $\\iff m + 4 = 0 \\iff m = -4$"
+          ],
+          "teacherNotes": "រក្សាប៉ារ៉ាម៉ែត្រ m ដល់ចុងបញ្ចប់ ដើម្បីដោះស្រាយសំណួរទាំងពីរដោយគណនាតែម្តង។ ពេល m = −4៖ w = −2u + v។"
+        },
+        {
+          "slideNumber": 19,
+          "slideType": "practice",
+          "heading": "លំហាត់រហ័ស ២៖ ផលគុណវ៉ិចទ័រ និងមាឌ",
+          "bullets": [
+            "គេឱ្យ $\\vec{u} = \\left\\langle 1, 2, 0 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 0, 1, 3 \\right\\rangle$។",
+            "**១)** គណនា $\\vec{u}\\times\\vec{v}$ រួចទាញរក $\\vec{v}\\times\\vec{u}$",
+            "**២)** គណនាក្រឡាផ្ទៃប្រលេឡូក្រាមសង់លើ $\\vec{u}$ និង $\\vec{v}$",
+            "**៣)** តើ $\\vec{w} = \\left\\langle 1, 3, 3 \\right\\rangle$ រួមប្លង់ជាមួយ $\\vec{u}$ និង $\\vec{v}$ ឬទេ?"
+          ],
+          "practiceAnswer": "**១)** $\\vec{u}\\times\\vec{v} = \\left\\langle 6, -3, 1 \\right\\rangle$ និង $\\vec{v}\\times\\vec{u} = \\left\\langle -6, 3, -1 \\right\\rangle$  |  **២)** $\\sqrt{36 + 9 + 1} = \\sqrt{46}$  |  **៣)** បាទ/ចាស ព្រោះ $\\vec{w}\\cdot(\\vec{u}\\times\\vec{v}) = 6 - 9 + 3 = 0$",
+          "teacherNotes": "ទុកពេល ៣–៤ នាទី។ សំណួរ ៣ អាចមើលឃើញផ្ទាល់ថា w = u + v។"
+        },
+        {
+          "slideNumber": 20,
+          "slideType": "summary",
+          "heading": "សង្ខេប និងកំហុសដែលត្រូវប្រយ័ត្ន",
+          "formulaBox": "$$\\vec{u}\\cdot\\vec{v} = \\left\\|\\vec{u}\\right\\|\\left\\|\\vec{v}\\right\\|\\cos\\theta \\qquad | \\qquad \\left\\|\\vec{u}\\times\\vec{v}\\right\\| = \\left\\|\\vec{u}\\right\\|\\left\\|\\vec{v}\\right\\|\\sin\\theta$$",
+          "bullets": [
+            "**ជ្រើសឧបករណ៍**៖ មុំ ភាពកែង ចំណោល $\\to$ ផលគុណស្កាលែរ; ទិសកែង ក្រឡាផ្ទៃ $\\to$ ផលគុណវ៉ិចទ័រ; មាឌ រួមប្លង់ $\\to$ ផលគុណចម្រុះ",
+            "**កំហុស ១**៖ ភ្លេចសញ្ញានៃសមាសភាគទីពីរក្នុង $\\vec{u}\\times\\vec{v}$។ ផ្ទៀងផ្ទាត់ដោយ $(\\vec{u}\\times\\vec{v})\\cdot\\vec{u} = 0$",
+            "**កំហុស ២**៖ ចែកនឹង $\\left\\|\\vec{u}\\right\\|$ ជំនួស $\\left\\|\\vec{u}\\right\\|^2$ ក្នុង $\\operatorname{proj}_{\\vec{u}}\\vec{v}$",
+            "**កំហុស ៣**៖ គិតថា $\\vec{u}\\cdot\\vec{v} = \\vec{u}\\cdot\\vec{w} \\implies \\vec{v} = \\vec{w}$។ តាមពិតបានតែ $\\vec{u} \\perp (\\vec{v} - \\vec{w})$",
+            "**បន្ទាប់ (១១.២)**៖ ប្រើវ៉ិចទ័រប្រាប់ទិស និងវ៉ិចទ័រណរម៉ាល់ ដើម្បីសរសេរសមីការបន្ទាត់ និងប្លង់"
+          ],
+          "teacherNotes": "ឧទាហរណ៍ផ្ទុយសម្រាប់កំហុស ៣៖ u = i, v = j, w = k ឱ្យ u · v = u · w = 0 តែ v ≠ w។"
+        }
+      ],
+      "detailedReading": {
+        "introduction": "មេរៀនមុនៗសិក្សាខ្សែកោងក្នុងប្លង់ ប៉ុន្តែកម្លាំង ចលនា និងរូបធាតុពិតស្ថិតក្នុងលំហបីវិមាត្រ។ **វ៉ិចទ័រ** អនុញ្ញាតឱ្យយើងដោះស្រាយបញ្ហាធរណីមាត្រក្នុងលំហដោយគណនាលើសមាសភាគ ជំនួសការពឹងផ្អែកលើរូបគូរ។ ចំណុច ១១.១ ណែនាំឧបករណ៍បី៖ **ផលគុណស្កាលែរ** សម្រាប់មុំ និងចំណោលកែង **ផលគុណវ៉ិចទ័រ** សម្រាប់ទិសកែង និងក្រឡាផ្ទៃ ហើយ **ផលគុណចម្រុះ** សម្រាប់មាឌ។ ឧបករណ៍ទាំងនេះជាមូលដ្ឋានសម្រាប់សរសេរសមីការបន្ទាត់ និងប្លង់នៅចំណុច ១១.២។",
+        "sections": [
+          {
+            "subHeading": "១១.១.១ កូអរដោណេក្នុងលំហ វ៉ិចទ័រ និងណម",
+            "content": "**១. ប្រព័ន្ធកូអរដោណេ $Oxyz$**\n\nក្នុងប្លង់ យើងត្រូវការចំនួនពីរដើម្បីកំណត់ទីតាំងចំណុចមួយ។ ក្នុងលំហ យើងបន្ថែមអ័ក្សទីបី $Oz$ ដែលកែងនឹង $Ox$ និង $Oy$ ត្រង់គល់ $O$។ គ្រប់ចំណុច $P$ ត្រូវបានកំណត់ដោយត្រីធាតុ $(x, y, z) \\in \\mathbb{R}^3$ តែមួយគត់។ យើងប្រើ **ប្រព័ន្ធកូអរដោណេដៃស្តាំ (Right-handed System)**៖ ពេលម្រាមដៃស្តាំមូលពី $Ox$ ទៅ $Oy$ មេដៃចង្អុលតាមទិសវិជ្ជមាននៃ $Oz$។\n\n**២. វ៉ិចទ័រ និងប្រមាណវិធី**\n\n**វ៉ិចទ័រ (Vector)** ក្នុង $\\mathbb{R}^3$ គឺជាបរិមាណដែលមានទិស និងប្រវែង។ ជាមួយវ៉ិចទ័រឯកតានៃគោល $\\vec{i} = \\left\\langle 1, 0, 0 \\right\\rangle$, $\\vec{j} = \\left\\langle 0, 1, 0 \\right\\rangle$, $\\vec{k} = \\left\\langle 0, 0, 1 \\right\\rangle$ គេសរសេរ៖\n$$\\vec{u} = \\left\\langle u_1, u_2, u_3 \\right\\rangle = u_1\\vec{i} + u_2\\vec{j} + u_3\\vec{k}$$\nបើ $A(x_A, y_A, z_A)$ និង $B(x_B, y_B, z_B)$ នោះ $\\overrightarrow{AB} = \\left\\langle x_B - x_A,\\; y_B - y_A,\\; z_B - z_A \\right\\rangle$ (ចុងដកដើម)។ ចំពោះ $\\lambda \\in \\mathbb{R}$៖\n$$\\vec{u} + \\vec{v} = \\left\\langle u_1 + v_1,\\; u_2 + v_2,\\; u_3 + v_3 \\right\\rangle, \\qquad \\lambda\\vec{u} = \\left\\langle \\lambda u_1,\\; \\lambda u_2,\\; \\lambda u_3 \\right\\rangle$$\n\n**៣. ទ្រឹស្តីបទ (ណមនៃវ៉ិចទ័រ)**\n\nចំពោះគ្រប់ $\\vec{u} \\in \\mathbb{R}^3$ ប្រវែង ឬ **ណម (Norm)** របស់វាគឺ៖\n$$\\left\\|\\vec{u}\\right\\| = \\sqrt{u_1^2 + u_2^2 + u_3^2}$$\n\n**សម្រាយបញ្ជាក់**៖ យក $P(u_1, u_2, u_3)$ និងចំណោល $P'(u_1, u_2, 0)$ របស់វាលើប្លង់ $Oxy$។ ទ្រឹស្តីបទ Pythagore ក្នុងប្លង់ $Oxy$ ឱ្យ $OP'^2 = u_1^2 + u_2^2$។ ត្រីកោណ $OP'P$ កែងត្រង់ $P'$ ដូច្នេះ $OP^2 = OP'^2 + P'P^2 = u_1^2 + u_2^2 + u_3^2$។\n\n**វិបាក**៖ ចម្ងាយរវាង $A$ និង $B$ គឺ $AB = \\left\\|\\overrightarrow{AB}\\right\\|$ ហើយ $\\left\\|\\lambda\\vec{u}\\right\\| = |\\lambda|\\,\\left\\|\\vec{u}\\right\\|$។\n\n**៤. វិធី៖ វ៉ិចទ័រឯកតា និងកូលីនេអ៊ែរ**\n\n• បើ $\\vec{u} \\neq \\vec{0}$ នោះ $\\hat{u} = \\frac{\\vec{u}}{\\left\\|\\vec{u}\\right\\|}$ ជា **វ៉ិចទ័រឯកតា** ដែលមានទិសដូច $\\vec{u}$។\n• ដើម្បីបានវ៉ិចទ័រប្រវែង $L > 0$ តាមទិស $\\vec{u}$ គេយក $L\\hat{u}$ ហើយតាមទិសផ្ទុយគេយក $-L\\hat{u}$។\n• $\\vec{u}$ និង $\\vec{v} \\neq \\vec{0}$ **កូលីនេអ៊ែរ (Collinear)** លុះត្រាតែមាន $\\lambda \\in \\mathbb{R}$ ដែល $\\vec{u} = \\lambda\\vec{v}$ ពោលគឺសមាសភាគរបស់វាសមាមាត្រគ្នា។\n• ចំណុច $A, B, C$ ($A \\neq B$) រត់ត្រង់ជួរគ្នាលុះត្រាតែ $\\overrightarrow{AC} = \\lambda\\overrightarrow{AB}$។",
+            "visualGraph": {
+              "preset": "vector-components-3d",
+              "u": [
+                2,
+                3,
+                2
+              ],
+              "captionKh": "ប្រអប់កូអរដោណេនៃចំណុច P៖ អង្កត់ទ្រូង OP មានប្រវែងស្មើ ||u||"
+            },
+            "examples": [
+              {
+                "id": "ex-11-1-1-1",
+                "difficulty": "Easy",
+                "problem": "គេឱ្យ $A(2, 1, 0)$, $B(4, 2, 2)$ និង $C(1, 3, 0)$។ ចូរបង្ហាញថាត្រីកោណ $ABC$ កែង ហើយបញ្ជាក់កំពូលមុំកែង។",
+                "steps": [
+                  "**ជំហាន ១ (រកវ៉ិចទ័រជ្រុង)**៖\n• $\\overrightarrow{AB} = \\left\\langle 2, 1, 2 \\right\\rangle$\n• $\\overrightarrow{AC} = \\left\\langle -1, 2, 0 \\right\\rangle$\n• $\\overrightarrow{BC} = \\left\\langle -3, 1, -2 \\right\\rangle$",
+                  "**ជំហាន ២ (គណនាការ៉េនៃចម្ងាយ)**៖\n• $AB^2 = 4 + 1 + 4 = 9$\n• $AC^2 = 1 + 4 + 0 = 5$\n• $BC^2 = 9 + 1 + 4 = 14$",
+                  "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ $AB^2 + AC^2 = 9 + 5 = 14 = BC^2$។ តាមទ្រឹស្តីបទ Pythagore ច្រាស ត្រីកោណ $ABC$ កែងត្រង់ $A$។"
+                ],
+                "finalAnswer": "ត្រីកោណ $ABC$ កែងត្រង់ $A$"
+              },
+              {
+                "id": "ex-11-1-1-2",
+                "difficulty": "Medium",
+                "problem": "(ក) ចូរបង្ហាញថា $A(1, 2, 3)$, $B(3, 1, 5)$, $C(7, -1, 9)$ រត់ត្រង់ជួរគ្នា។ (ខ) រកវ៉ិចទ័រ $\\vec{w}$ ដែលមានណម $14$ និងមានទិសផ្ទុយពី $\\vec{u} = \\left\\langle 2, -3, 6 \\right\\rangle$។",
+                "steps": [
+                  "**ជំហាន ១ (ក)**៖ $\\overrightarrow{AB} = \\left\\langle 2, -1, 2 \\right\\rangle$ និង $\\overrightarrow{AC} = \\left\\langle 6, -3, 6 \\right\\rangle = 3\\overrightarrow{AB}$។ វ៉ិចទ័រទាំងពីរកូលីនេអ៊ែរ ហើយមានចំណុច $A$ រួម ដូច្នេះ $A, B, C$ រត់ត្រង់ជួរគ្នា។",
+                  "**ជំហាន ២ (ខ — វ៉ិចទ័រឯកតា)**៖ $\\left\\|\\vec{u}\\right\\| = \\sqrt{4 + 9 + 36} = 7 \\implies \\hat{u} = \\frac{1}{7}\\left\\langle 2, -3, 6 \\right\\rangle$",
+                  "**ជំហាន ៣ (ខ — ប្តូរទិស និងប្រវែង)**៖\n$$\\vec{w} = -14\\,\\hat{u} = -\\frac{14}{7}\\left\\langle 2, -3, 6 \\right\\rangle = \\left\\langle -4, 6, -12 \\right\\rangle$$"
+                ],
+                "finalAnswer": "(ក) $\\overrightarrow{AC} = 3\\overrightarrow{AB}$; (ខ) $\\vec{w} = \\left\\langle -4, 6, -12 \\right\\rangle$"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.១.២ ផលគុណស្កាលែរ មុំ និងភាពកែង",
+            "content": "**១. និយមន័យ**\n\n**ផលគុណស្កាលែរ (Dot Product)** នៃ $\\vec{u}, \\vec{v} \\in \\mathbb{R}^3$ គឺជាចំនួនពិត៖\n$$\\vec{u}\\cdot\\vec{v} = u_1v_1 + u_2v_2 + u_3v_3$$\nតាមនិយមន័យ គេទាញបាន $\\vec{u}\\cdot\\vec{v} = \\vec{v}\\cdot\\vec{u}$, $\\vec{u}\\cdot(\\vec{v} + \\vec{w}) = \\vec{u}\\cdot\\vec{v} + \\vec{u}\\cdot\\vec{w}$, $(\\lambda\\vec{u})\\cdot\\vec{v} = \\lambda(\\vec{u}\\cdot\\vec{v})$ និង $\\vec{u}\\cdot\\vec{u} = \\left\\|\\vec{u}\\right\\|^2$។\n\n**២. ទ្រឹស្តីបទ (ទម្រង់ធរណីមាត្រ)**\n\nបើ $\\vec{u}, \\vec{v} \\neq \\vec{0}$ និង $\\theta \\in [0, \\pi]$ ជាមុំរវាងវ៉ិចទ័រទាំងពីរ នោះ៖\n$$\\vec{u}\\cdot\\vec{v} = \\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|\\cos\\theta$$\n\n**សម្រាយបញ្ជាក់**៖ ក្នុងត្រីកោណដែលមានជ្រុង $\\vec{u}$, $\\vec{v}$ និង $\\vec{u} - \\vec{v}$ ទ្រឹស្តីបទកូស៊ីនុសឱ្យ៖\n$$\\left\\|\\vec{u} - \\vec{v}\\right\\|^2 = \\left\\|\\vec{u}\\right\\|^2 + \\left\\|\\vec{v}\\right\\|^2 - 2\\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|\\cos\\theta$$\nម្យ៉ាងទៀត តាមលក្ខណៈបំបែក៖\n$$\\left\\|\\vec{u} - \\vec{v}\\right\\|^2 = (\\vec{u} - \\vec{v})\\cdot(\\vec{u} - \\vec{v}) = \\left\\|\\vec{u}\\right\\|^2 - 2\\,\\vec{u}\\cdot\\vec{v} + \\left\\|\\vec{v}\\right\\|^2$$\nផ្ទឹមសមភាពទាំងពីរ គេបាន $\\vec{u}\\cdot\\vec{v} = \\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|\\cos\\theta$។ ករណីវ៉ិចទ័រកូលីនេអ៊ែរ ($\\theta = 0$ ឬ $\\theta = \\pi$) ផ្ទៀងផ្ទាត់ដោយផ្ទាល់។\n\n**៣. វិបាក**\n\n• **ភាពកែង**៖ $\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$ (សន្មតថា $\\vec{0}$ កែងនឹងគ្រប់វ៉ិចទ័រ)។\n• **សញ្ញា**៖ ចំពោះវ៉ិចទ័រមិនសូន្យ $\\vec{u}\\cdot\\vec{v} > 0$ ពេល $\\theta$ ស្រួច និង $\\vec{u}\\cdot\\vec{v} < 0$ ពេល $\\theta$ ទាល។\n• **វិសមភាព Cauchy–Schwarz**៖ $|\\vec{u}\\cdot\\vec{v}| \\le \\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|$ ហើយសមភាពកើតឡើងលុះត្រាតែ $\\vec{u}$ និង $\\vec{v}$ កូលីនេអ៊ែរ។\n• **វិសមភាពត្រីកោណ**៖ $\\left\\|\\vec{u} + \\vec{v}\\right\\| \\le \\left\\|\\vec{u}\\right\\| + \\left\\|\\vec{v}\\right\\|$ ព្រោះ៖\n$$\\left\\|\\vec{u} + \\vec{v}\\right\\|^2 = \\left\\|\\vec{u}\\right\\|^2 + 2\\,\\vec{u}\\cdot\\vec{v} + \\left\\|\\vec{v}\\right\\|^2 \\le \\left(\\left\\|\\vec{u}\\right\\| + \\left\\|\\vec{v}\\right\\|\\right)^2$$\n\n**៤. កូស៊ីនុសប្រាប់ទិស (Direction Cosines)**\n\nតាង $\\alpha, \\beta, \\gamma$ ជាមុំរវាង $\\vec{u} \\neq \\vec{0}$ និង $\\vec{i}, \\vec{j}, \\vec{k}$។ ដោយ $\\vec{u}\\cdot\\vec{i} = u_1$ ទ្រឹស្តីបទខាងលើឱ្យ $\\cos\\alpha = \\frac{u_1}{\\left\\|\\vec{u}\\right\\|}$ ហើយដូចគ្នាចំពោះ $\\beta$ និង $\\gamma$។ ដូច្នេះ៖\n$$\\hat{u} = \\left\\langle \\cos\\alpha, \\cos\\beta, \\cos\\gamma \\right\\rangle, \\qquad \\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$$\n\n**ឧទាហរណ៍ផ្ទុយ (គ្មានច្បាប់សម្រួល)**៖ $\\vec{u}\\cdot\\vec{v} = \\vec{u}\\cdot\\vec{w}$ មិននាំឱ្យ $\\vec{v} = \\vec{w}$ ទេ។ យក $\\vec{u} = \\vec{i}$, $\\vec{v} = \\vec{j}$, $\\vec{w} = \\vec{k}$៖ ផលគុណទាំងពីរស្មើ $0$ តែ $\\vec{j} \\neq \\vec{k}$។",
+            "examples": [
+              {
+                "id": "ex-11-1-2-1",
+                "difficulty": "Easy",
+                "problem": "គណនាមុំ $\\theta$ រវាង $\\vec{u} = \\left\\langle 2, 1, 1 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 1, 2, -1 \\right\\rangle$។",
+                "steps": [
+                  "**ជំហាន ១ (ផលគុណស្កាលែរ)**៖ $\\vec{u}\\cdot\\vec{v} = 2\\cdot 1 + 1\\cdot 2 + 1\\cdot(-1) = 3$",
+                  "**ជំហាន ២ (ណម)**៖ $\\left\\|\\vec{u}\\right\\| = \\sqrt{4 + 1 + 1} = \\sqrt{6}$ និង $\\left\\|\\vec{v}\\right\\| = \\sqrt{1 + 4 + 1} = \\sqrt{6}$",
+                  "**ជំហាន ៣ (មុំ)**៖\n$$\\cos\\theta = \\frac{3}{\\sqrt{6}\\cdot\\sqrt{6}} = \\frac{1}{2}$$\nដោយ $\\theta \\in [0, \\pi]$ គេបាន $\\theta = \\frac{\\pi}{3}$។"
+                ],
+                "finalAnswer": "$\\theta = \\frac{\\pi}{3} = 60^\\circ$"
+              },
+              {
+                "id": "ex-11-1-2-2",
+                "difficulty": "Medium",
+                "problem": "គូបមួយមានទ្រនុង $a > 0$។ ចូរគណនាមុំរវាងអង្កត់ទ្រូងធំនៃគូប និងទ្រនុងមួយដែលចេញពីកំពូលដូចគ្នា រួចបញ្ជាក់កូស៊ីនុសប្រាប់ទិសនៃអង្កត់ទ្រូង។",
+                "steps": [
+                  "**ជំហាន ១ (ជ្រើសប្រព័ន្ធកូអរដោណេ)**៖ ដាក់កំពូលត្រង់ $O$ និងទ្រនុងទាំងបីលើអ័ក្ស។ អង្កត់ទ្រូងធំគឺ $\\vec{d} = \\left\\langle a, a, a \\right\\rangle$ និងទ្រនុងលើ $Ox$ គឺ $\\vec{e} = \\left\\langle a, 0, 0 \\right\\rangle$។",
+                  "**ជំហាន ២ (គណនា)**៖ $\\vec{d}\\cdot\\vec{e} = a^2$, $\\left\\|\\vec{d}\\right\\| = a\\sqrt{3}$, $\\left\\|\\vec{e}\\right\\| = a$ ដូច្នេះ៖\n$$\\cos\\alpha = \\frac{a^2}{a\\sqrt{3}\\cdot a} = \\frac{1}{\\sqrt{3}}$$",
+                  "**ជំហាន ៣ (សន្និដ្ឋាន)**៖ $\\alpha = \\arccos\\frac{1}{\\sqrt{3}} \\approx 54.74^\\circ$ មិនអាស្រ័យនឹង $a$។ តាមភាពឆ្លុះ $\\cos\\alpha = \\cos\\beta = \\cos\\gamma = \\frac{1}{\\sqrt{3}}$ ហើយផលបូកការ៉េគឺ $3\\cdot\\frac{1}{3} = 1$។"
+                ],
+                "finalAnswer": "$\\alpha = \\arccos\\frac{1}{\\sqrt{3}} \\approx 54.74^\\circ$"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.១.៣ ចំណោលកែង ការបំបែកវ៉ិចទ័រ និងកម្មន្ត",
+            "content": "**១. គោលគំនិត**\n\nឧបមាថាពន្លឺចាំងកែងនឹងបន្ទាត់ដែលផ្ទុក $\\vec{u}$។ ស្រមោលនៃ $\\vec{v}$ លើបន្ទាត់នោះគឺជា **ចំណោលកែង (Orthogonal Projection)** នៃ $\\vec{v}$ លើ $\\vec{u}$។\n\n**២. ទ្រឹស្តីបទ (ការបំបែកកែង)**\n\nគេឱ្យ $\\vec{u} \\neq \\vec{0}$ និង $\\vec{v} \\in \\mathbb{R}^3$។ មានគូវ៉ិចទ័រ $(\\vec{p}, \\vec{w})$ តែមួយគត់ដែល $\\vec{v} = \\vec{p} + \\vec{w}$, $\\vec{p}$ កូលីនេអ៊ែរនឹង $\\vec{u}$ និង $\\vec{w} \\perp \\vec{u}$។ គេបាន៖\n$$\\vec{p} = \\operatorname{proj}_{\\vec{u}}\\vec{v} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|^2}\\,\\vec{u}, \\qquad \\vec{w} = \\vec{v} - \\operatorname{proj}_{\\vec{u}}\\vec{v}$$\n\n**សម្រាយបញ្ជាក់**៖ សរសេរ $\\vec{p} = \\lambda\\vec{u}$។ លក្ខខណ្ឌ $\\vec{w} \\perp \\vec{u}$ សមមូលនឹង៖\n$$(\\vec{v} - \\lambda\\vec{u})\\cdot\\vec{u} = 0 \\iff \\vec{u}\\cdot\\vec{v} = \\lambda\\left\\|\\vec{u}\\right\\|^2 \\iff \\lambda = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|^2}$$\nដោយ $\\left\\|\\vec{u}\\right\\|^2 \\neq 0$ ចំនួន $\\lambda$ មាន និងមានតែមួយគត់។\n\n**៣. ចំណោលស្កាលែរ និងចំណោលវ៉ិចទ័រ**\n\n• **ចំណោលស្កាលែរ** $\\operatorname{comp}_{\\vec{u}}\\vec{v} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|} = \\left\\|\\vec{v}\\right\\|\\cos\\theta$ ជា **ចំនួន** ដែលអាចអវិជ្ជមាន។\n• **ចំណោលវ៉ិចទ័រ** $\\operatorname{proj}_{\\vec{u}}\\vec{v} = \\left(\\operatorname{comp}_{\\vec{u}}\\vec{v}\\right)\\hat{u}$ ជា **វ៉ិចទ័រ** ហើយប្រវែងរបស់វាគឺ $\\left|\\operatorname{comp}_{\\vec{u}}\\vec{v}\\right|$។\n• ជាទូទៅ $\\operatorname{proj}_{\\vec{u}}\\vec{v} \\neq \\operatorname{proj}_{\\vec{v}}\\vec{u}$ ព្រោះវ៉ិចទ័រទីមួយស្ថិតតាម $\\vec{u}$ ចំណែកវ៉ិចទ័រទីពីរស្ថិតតាម $\\vec{v}$។\n\n**៤. អនុវត្តន៍៖ កម្មន្តនៃកម្លាំងថេរ**\n\nកម្លាំងថេរ $\\vec{F}$ ដែលធ្វើឱ្យវត្ថុមានបម្លាស់ទី $\\vec{D}$ តាមបន្ទាត់ត្រង់ បង្កើតកម្មន្តតែតាមសមាសភាគរបស់វាលើទិសបម្លាស់ទីប៉ុណ្ណោះ៖\n$$W = \\left(\\left\\|\\vec{F}\\right\\|\\cos\\theta\\right)\\left\\|\\vec{D}\\right\\| = \\vec{F}\\cdot\\vec{D}$$\nបើ $\\vec{F} \\perp \\vec{D}$ នោះ $W = 0$។",
+            "visualGraph": {
+              "preset": "vector-dot-projection",
+              "deg": 40,
+              "captionKh": "វ៉ិចទ័រ v បំបែកជាចំណោលតាម u និងសមាសភាគកែងនឹង u"
+            },
+            "examples": [
+              {
+                "id": "ex-11-1-3-1",
+                "difficulty": "Medium",
+                "problem": "គេឱ្យ $\\vec{u} = \\left\\langle 2, 1, -2 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 5, -2, -5 \\right\\rangle$។ គណនា $\\operatorname{comp}_{\\vec{u}}\\vec{v}$, $\\operatorname{proj}_{\\vec{u}}\\vec{v}$ និងសមាសភាគនៃ $\\vec{v}$ ដែលកែងនឹង $\\vec{u}$។",
+                "steps": [
+                  "**ជំហាន ១ (ទិន្នន័យចាំបាច់)**៖ $\\vec{u}\\cdot\\vec{v} = 10 - 2 + 10 = 18$ និង $\\left\\|\\vec{u}\\right\\| = \\sqrt{4 + 1 + 4} = 3$",
+                  "**ជំហាន ២ (ចំណោលស្កាលែរ)**៖ $\\operatorname{comp}_{\\vec{u}}\\vec{v} = \\frac{18}{3} = 6$",
+                  "**ជំហាន ៣ (ចំណោលវ៉ិចទ័រ)**៖\n$$\\operatorname{proj}_{\\vec{u}}\\vec{v} = \\frac{18}{9}\\left\\langle 2, 1, -2 \\right\\rangle = \\left\\langle 4, 2, -4 \\right\\rangle$$",
+                  "**ជំហាន ៤ (សមាសភាគកែង និងផ្ទៀងផ្ទាត់)**៖ $\\vec{w} = \\left\\langle 5 - 4,\\; -2 - 2,\\; -5 + 4 \\right\\rangle = \\left\\langle 1, -4, -1 \\right\\rangle$ ហើយ $\\vec{w}\\cdot\\vec{u} = 2 - 4 + 2 = 0$។"
+                ],
+                "finalAnswer": "$\\operatorname{comp}_{\\vec{u}}\\vec{v} = 6$, $\\operatorname{proj}_{\\vec{u}}\\vec{v} = \\left\\langle 4, 2, -4 \\right\\rangle$, $\\vec{w} = \\left\\langle 1, -4, -1 \\right\\rangle$"
+              },
+              {
+                "id": "ex-11-1-3-2",
+                "difficulty": "Medium",
+                "problem": "កម្លាំងថេរ $\\vec{F} = \\left\\langle 3, 4, -2 \\right\\rangle$ (គិតជាញូតុន) ធ្វើឱ្យភាគល្អិតផ្លាស់ទីតាមបន្ទាត់ត្រង់ពី $P(1, 0, 2)$ ទៅ $Q(4, 3, 1)$ (គិតជាម៉ែត្រ)។ គណនាកម្មន្តនៃ $\\vec{F}$។",
+                "steps": [
+                  "**ជំហាន ១ (បម្លាស់ទី)**៖ $\\vec{D} = \\overrightarrow{PQ} = \\left\\langle 4 - 1,\\; 3 - 0,\\; 1 - 2 \\right\\rangle = \\left\\langle 3, 3, -1 \\right\\rangle$",
+                  "**ជំហាន ២ (កម្មន្ត)**៖\n$$W = \\vec{F}\\cdot\\vec{D} = 3\\cdot 3 + 4\\cdot 3 + (-2)\\cdot(-1) = 9 + 12 + 2 = 23$$",
+                  "**ជំហាន ៣ (បកស្រាយ)**៖ $W > 0$ ដូច្នេះមុំរវាង $\\vec{F}$ និង $\\vec{D}$ ស្រួច ហើយកម្លាំងជួយចលនា។"
+                ],
+                "finalAnswer": "$W = 23 \\text{ J}$"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.១.៤ ផលគុណវ៉ិចទ័រ ក្រឡាផ្ទៃ និងម៉ូម៉ង់នៃកម្លាំង",
+            "content": "**១. និយមន័យ**\n\n**ផលគុណវ៉ិចទ័រ (Cross Product)** នៃ $\\vec{u}, \\vec{v} \\in \\mathbb{R}^3$ គឺជា **វ៉ិចទ័រ**៖\n$$\\vec{u}\\times\\vec{v} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ u_1 & u_2 & u_3 \\\\ v_1 & v_2 & v_3 \\end{vmatrix} = (u_2v_3 - u_3v_2)\\vec{i} - (u_1v_3 - u_3v_1)\\vec{j} + (u_1v_2 - u_2v_1)\\vec{k}$$\nដេទែមីណង់នេះជានិមិត្តសញ្ញាជំនួយការចងចាំ ព្រោះជួរដេកទី ១ ផ្ទុកវ៉ិចទ័រ។ គេពន្លាតវាតាមជួរដេកទី ១។\n\n**២. ទ្រឹស្តីបទ (លក្ខណៈធរណីមាត្រ)**\n\nបើ $\\theta \\in [0, \\pi]$ ជាមុំរវាង $\\vec{u}, \\vec{v} \\neq \\vec{0}$ នោះ៖\n• $\\vec{u}\\times\\vec{v}$ កែងនឹង $\\vec{u}$ និងកែងនឹង $\\vec{v}$។\n• $\\left\\|\\vec{u}\\times\\vec{v}\\right\\| = \\left\\|\\vec{u}\\right\\|\\,\\left\\|\\vec{v}\\right\\|\\sin\\theta$។\n• បើ $\\vec{u}\\times\\vec{v} \\neq \\vec{0}$ ទិសរបស់វាគោរពក្បួនដៃស្តាំ។\n\n**សម្រាយបញ្ជាក់ (ភាពកែង)**៖\n$$\\vec{u}\\cdot(\\vec{u}\\times\\vec{v}) = u_1(u_2v_3 - u_3v_2) - u_2(u_1v_3 - u_3v_1) + u_3(u_1v_2 - u_2v_1) = 0$$\nហើយដូចគ្នាចំពោះ $\\vec{v}$។\n\n**សម្រាយបញ្ជាក់ (ណម)**៖ ពន្លាតសមាសភាគ គេបាន **សមភាព Lagrange**៖\n$$\\left\\|\\vec{u}\\times\\vec{v}\\right\\|^2 = \\left\\|\\vec{u}\\right\\|^2\\left\\|\\vec{v}\\right\\|^2 - (\\vec{u}\\cdot\\vec{v})^2 = \\left\\|\\vec{u}\\right\\|^2\\left\\|\\vec{v}\\right\\|^2(1 - \\cos^2\\theta) = \\left\\|\\vec{u}\\right\\|^2\\left\\|\\vec{v}\\right\\|^2\\sin^2\\theta$$\nដោយ $\\sin\\theta \\ge 0$ លើ $[0, \\pi]$ គេទាញបានរូបមន្តណម។\n\n**៣. វិបាក**\n\n• **កូលីនេអ៊ែរ**៖ $\\vec{u}\\times\\vec{v} = \\vec{0} \\iff \\vec{u}$ និង $\\vec{v}$ កូលីនេអ៊ែរ។\n• **ក្រឡាផ្ទៃប្រលេឡូក្រាម** សង់លើ $\\vec{u}, \\vec{v}$ គឺ $\\left\\|\\vec{u}\\times\\vec{v}\\right\\|$ ព្រោះបាត $\\left\\|\\vec{u}\\right\\|$ និងកម្ពស់ $\\left\\|\\vec{v}\\right\\|\\sin\\theta$។\n• **ក្រឡាផ្ទៃត្រីកោណ**៖ $S_{ABC} = \\frac{1}{2}\\left\\|\\overrightarrow{AB}\\times\\overrightarrow{AC}\\right\\|$។\n\n**៤. ច្បាប់ពិជគណិត និងឧទាហរណ៍ផ្ទុយ**\n\n• **ឆ្លាស់សញ្ញា (Anticommutative)**៖ $\\vec{v}\\times\\vec{u} = -\\,\\vec{u}\\times\\vec{v}$។\n• **លក្ខណៈបំបែក**៖ $\\vec{u}\\times(\\vec{v} + \\vec{w}) = \\vec{u}\\times\\vec{v} + \\vec{u}\\times\\vec{w}$ និង $(\\lambda\\vec{u})\\times\\vec{v} = \\lambda(\\vec{u}\\times\\vec{v})$។\n• **គ្មានលក្ខណៈផ្តុំ**៖ $(\\vec{i}\\times\\vec{i})\\times\\vec{j} = \\vec{0}$ តែ $\\vec{i}\\times(\\vec{i}\\times\\vec{j}) = \\vec{i}\\times\\vec{k} = -\\vec{j}$។ ដូច្នេះត្រូវដាក់វង់ក្រចកជានិច្ច។\n\n**៥. អនុវត្តន៍៖ ម៉ូម៉ង់នៃកម្លាំង (Torque)**\n\nបើកម្លាំង $\\vec{F}$ មានចំណុចចាប់ $P$ នោះម៉ូម៉ង់របស់វាធៀបនឹង $O$ គឺ $\\vec{\\tau} = \\vec{r}\\times\\vec{F}$ ដែល $\\vec{r} = \\overrightarrow{OP}$ ហើយ $\\left\\|\\vec{\\tau}\\right\\| = \\left\\|\\vec{r}\\right\\|\\,\\left\\|\\vec{F}\\right\\|\\sin\\theta$។ ទិស $\\vec{\\tau}$ គឺជាទិសនៃអ័ក្សរង្វិល។",
+            "visualGraph": {
+              "preset": "vector-cross-product-3d",
+              "mode": "uv",
+              "deg": 60,
+              "captionKh": "ផលគុណវ៉ិចទ័រ u × v កែងនឹងប្រលេឡូក្រាម ហើយប្រវែងរបស់វាស្មើក្រឡាផ្ទៃប្រលេឡូក្រាម"
+            },
+            "examples": [
+              {
+                "id": "ex-11-1-4-1",
+                "difficulty": "Easy",
+                "problem": "គេឱ្យ $\\vec{u} = \\left\\langle 2, 1, -1 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 1, 3, 2 \\right\\rangle$។ គណនា $\\vec{u}\\times\\vec{v}$ រួចរកវ៉ិចទ័រឯកតាទាំងអស់ដែលកែងនឹង $\\vec{u}$ និង $\\vec{v}$ ព្រមគ្នា។",
+                "steps": [
+                  "**ជំហាន ១ (គណនាតាមសមាសភាគ)**៖\n$$\\vec{u}\\times\\vec{v} = \\left\\langle 1\\cdot 2 - (-1)\\cdot 3,\\; -\\left(2\\cdot 2 - (-1)\\cdot 1\\right),\\; 2\\cdot 3 - 1\\cdot 1 \\right\\rangle = \\left\\langle 5, -5, 5 \\right\\rangle$$",
+                  "**ជំហាន ២ (ផ្ទៀងផ្ទាត់ភាពកែង)**៖\n• $\\left\\langle 5, -5, 5 \\right\\rangle\\cdot\\vec{u} = 10 - 5 - 5 = 0$\n• $\\left\\langle 5, -5, 5 \\right\\rangle\\cdot\\vec{v} = 5 - 15 + 10 = 0$",
+                  "**ជំហាន ៣ (វ៉ិចទ័រឯកតា)**៖ $\\left\\|\\left\\langle 5, -5, 5 \\right\\rangle\\right\\| = 5\\sqrt{3}$ ដូច្នេះមានវ៉ិចទ័រឯកតាពីរទិសផ្ទុយគ្នា៖\n$$\\pm\\frac{1}{5\\sqrt{3}}\\left\\langle 5, -5, 5 \\right\\rangle = \\pm\\frac{1}{\\sqrt{3}}\\left\\langle 1, -1, 1 \\right\\rangle$$"
+                ],
+                "finalAnswer": "$\\vec{u}\\times\\vec{v} = \\left\\langle 5, -5, 5 \\right\\rangle$ និងវ៉ិចទ័រឯកតា $\\pm\\frac{1}{\\sqrt{3}}\\left\\langle 1, -1, 1 \\right\\rangle$"
+              },
+              {
+                "id": "ex-11-1-4-2",
+                "difficulty": "Medium",
+                "problem": "កម្លាំង $\\vec{F} = \\left\\langle 0, 30, 40 \\right\\rangle$ (N) មានចំណុចចាប់ត្រង់ចុងដងដែលមាន $\\vec{r} = \\left\\langle 0.2,\\; 0.1,\\; 0 \\right\\rangle$ (m) ធៀបនឹងគល់ $O$។ គណនាម៉ូម៉ង់ $\\vec{\\tau}$ និងទំហំរបស់វា។",
+                "steps": [
+                  "**ជំហាន ១ (ផលគុណវ៉ិចទ័រ)**៖\n$$\\vec{\\tau} = \\vec{r}\\times\\vec{F} = \\left\\langle 0.1\\cdot 40 - 0\\cdot 30,\\; -(0.2\\cdot 40 - 0\\cdot 0),\\; 0.2\\cdot 30 - 0.1\\cdot 0 \\right\\rangle = \\left\\langle 4, -8, 6 \\right\\rangle$$",
+                  "**ជំហាន ២ (ទំហំ)**៖ $\\left\\|\\vec{\\tau}\\right\\| = \\sqrt{16 + 64 + 36} = \\sqrt{116} = 2\\sqrt{29} \\approx 10.77$",
+                  "**ជំហាន ៣ (ផ្ទៀងផ្ទាត់)**៖ $\\vec{\\tau}\\cdot\\vec{r} = 0.8 - 0.8 + 0 = 0$ និង $\\vec{\\tau}\\cdot\\vec{F} = 0 - 240 + 240 = 0$។ អ័ក្សរង្វិលកែងនឹងដង និងកម្លាំង។"
+                ],
+                "finalAnswer": "$\\vec{\\tau} = \\left\\langle 4, -8, 6 \\right\\rangle$ និង $\\left\\|\\vec{\\tau}\\right\\| = 2\\sqrt{29} \\approx 10.77 \\text{ N·m}$"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.១.៥ ផលគុណចម្រុះ មាឌ និងភាពរួមប្លង់",
+            "content": "**១. និយមន័យ**\n\n**ផលគុណចម្រុះ (Scalar Triple Product)** នៃ $\\vec{u}, \\vec{v}, \\vec{w} \\in \\mathbb{R}^3$ គឺជាចំនួនពិត៖\n$$\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = \\begin{vmatrix} u_1 & u_2 & u_3 \\\\ v_1 & v_2 & v_3 \\\\ w_1 & w_2 & w_3 \\end{vmatrix}$$\nខុសពីដេទែមីណង់ក្នុងផ្នែកមុន ដេទែមីណង់នេះមានធាតុជាចំនួនទាំងអស់។ ប្តូរជួរដេកពីរនឹងគ្នា សញ្ញាប្តូរ តែប្តូរវិល (Cyclic Permutation) តម្លៃនៅដដែល។\n\n**២. ទ្រឹស្តីបទ (មាឌប្រលេពីប៉ែត)**\n\nមាឌនៃ **ប្រលេពីប៉ែត (Parallelepiped)** សង់លើ $\\vec{u}, \\vec{v}, \\vec{w}$ គឺ៖\n$$V = \\left|\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})\\right|$$\n\n**សម្រាយបញ្ជាក់**៖ យកប្រលេឡូក្រាមសង់លើ $\\vec{v}, \\vec{w}$ ជាបាត ដែលមានក្រឡាផ្ទៃ $\\left\\|\\vec{v}\\times\\vec{w}\\right\\|$ ហើយសន្មតថាវាមិនសូន្យ។ កម្ពស់ $h$ ជាប្រវែងចំណោលនៃ $\\vec{u}$ លើទិស $\\vec{n} = \\vec{v}\\times\\vec{w}$ ដែលកែងនឹងបាត៖\n$$h = \\left|\\operatorname{comp}_{\\vec{n}}\\vec{u}\\right| = \\frac{|\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})|}{\\left\\|\\vec{v}\\times\\vec{w}\\right\\|}$$\nដូច្នេះ $V = \\left\\|\\vec{v}\\times\\vec{w}\\right\\|\\cdot h = |\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})|$។ បើ $\\vec{v}\\times\\vec{w} = \\vec{0}$ ប្រលេពីប៉ែតរាបស្មើ ហើយភាគីទាំងពីរស្មើ $0$។\n\n**៣. វិបាក**\n\n• **មាឌតេត្រាអែដ** $ABCD$៖ $V = \\frac{1}{6}\\left|\\overrightarrow{AD}\\cdot\\left(\\overrightarrow{AB}\\times\\overrightarrow{AC}\\right)\\right|$ ព្រោះ $V = \\frac{1}{3}\\times$ ផ្ទៃបាត $\\times$ កម្ពស់ ហើយផ្ទៃបាតត្រីកោណស្មើពាក់កណ្តាលប្រលេឡូក្រាម។\n• **លក្ខខណ្ឌរួមប្លង់ (Coplanar)**៖ វ៉ិចទ័របីរួមប្លង់លុះត្រាតែផលគុណចម្រុះស្មើ $0$។\n\n**៤. វិធី៖ ពិនិត្យថាចំណុចបួន $A, B, C, D$ ស្ថិតក្នុងប្លង់តែមួយ**\n\n• ជំហាន ១៖ គណនា $\\overrightarrow{AB}, \\overrightarrow{AC}, \\overrightarrow{AD}$ (មានដើមរួម $A$)។\n• ជំហាន ២៖ គណនា $\\overrightarrow{AB}\\times\\overrightarrow{AC}$។\n• ជំហាន ៣៖ ចំណុចទាំងបួនរួមប្លង់លុះត្រាតែ $\\overrightarrow{AD}\\cdot\\left(\\overrightarrow{AB}\\times\\overrightarrow{AC}\\right) = 0$។",
+            "visualGraph": {
+              "preset": "vector-cross-product-3d",
+              "mode": "box",
+              "deg": 70,
+              "w3": 1.6,
+              "captionKh": "មាឌប្រលេពីប៉ែត = ផ្ទៃបាត × កម្ពស់ h។ ពេល h = 0 វ៉ិចទ័រទាំងបីរួមប្លង់"
+            },
+            "examples": [
+              {
+                "id": "ex-11-1-5-1",
+                "difficulty": "Easy",
+                "problem": "គណនាមាឌប្រលេពីប៉ែតសង់លើ $\\vec{u} = \\left\\langle 2, 1, 0 \\right\\rangle$, $\\vec{v} = \\left\\langle 0, 3, 1 \\right\\rangle$ និង $\\vec{w} = \\left\\langle 1, 0, 2 \\right\\rangle$។",
+                "steps": [
+                  "**ជំហាន ១ (ផលគុណវ៉ិចទ័រ)**៖\n$$\\vec{v}\\times\\vec{w} = \\left\\langle 3\\cdot 2 - 1\\cdot 0,\\; -(0\\cdot 2 - 1\\cdot 1),\\; 0\\cdot 0 - 3\\cdot 1 \\right\\rangle = \\left\\langle 6, 1, -3 \\right\\rangle$$",
+                  "**ជំហាន ២ (ផលគុណចម្រុះ)**៖ $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 2\\cdot 6 + 1\\cdot 1 + 0\\cdot(-3) = 13$",
+                  "**ជំហាន ៣ (មាឌ)**៖ $V = |13| = 13$ ឯកតាមាឌ។"
+                ],
+                "finalAnswer": "$V = 13$ ឯកតាមាឌ"
+              },
+              {
+                "id": "ex-11-1-5-2",
+                "difficulty": "Hard",
+                "problem": "គេឱ្យ $A(1, 0, 1)$, $B(2, 1, 3)$, $C(0, 2, 2)$ និង $D(4, 1, m)$ ដែល $m \\in \\mathbb{R}$។ រក $m$ ដើម្បីឱ្យចំណុចទាំងបួនស្ថិតក្នុងប្លង់តែមួយ រួចសរសេរ $\\overrightarrow{AD}$ ជាបន្សំលីនេអ៊ែរនៃ $\\overrightarrow{AB}$ និង $\\overrightarrow{AC}$។",
+                "steps": [
+                  "**ជំហាន ១ (វ៉ិចទ័រដើមរួម $A$)**៖ $\\overrightarrow{AB} = \\left\\langle 1, 1, 2 \\right\\rangle$, $\\overrightarrow{AC} = \\left\\langle -1, 2, 1 \\right\\rangle$, $\\overrightarrow{AD} = \\left\\langle 3, 1, m - 1 \\right\\rangle$",
+                  "**ជំហាន ២ (ផលគុណវ៉ិចទ័រ)**៖\n$$\\overrightarrow{AB}\\times\\overrightarrow{AC} = \\left\\langle 1\\cdot 1 - 2\\cdot 2,\\; -\\left(1\\cdot 1 - 2\\cdot(-1)\\right),\\; 1\\cdot 2 - 1\\cdot(-1) \\right\\rangle = \\left\\langle -3, -3, 3 \\right\\rangle$$",
+                  "**ជំហាន ៣ (លក្ខខណ្ឌរួមប្លង់)**៖\n$$-3\\cdot 3 - 3\\cdot 1 + 3(m - 1) = 0 \\iff 3m - 15 = 0 \\iff m = 5$$",
+                  "**ជំហាន ៤ (បន្សំលីនេអ៊ែរ)**៖ ដោះស្រាយ $\\left\\langle 3, 1, 4 \\right\\rangle = a\\left\\langle 1, 1, 2 \\right\\rangle + b\\left\\langle -1, 2, 1 \\right\\rangle$។ ពី $a - b = 3$ និង $a + 2b = 1$ គេបាន $b = -\\frac{2}{3}$, $a = \\frac{7}{3}$។ ផ្ទៀងផ្ទាត់សមាសភាគទីបី៖ $2a + b = \\frac{14}{3} - \\frac{2}{3} = 4$។"
+                ],
+                "finalAnswer": "$m = 5$ និង $\\overrightarrow{AD} = \\frac{7}{3}\\overrightarrow{AB} - \\frac{2}{3}\\overrightarrow{AC}$"
+              }
+            ]
+          }
+        ],
+        "summary": "**ចំណុចត្រូវចងចាំ**៖\n\n• **ណម**៖ $\\left\\|\\vec{u}\\right\\| = \\sqrt{u_1^2 + u_2^2 + u_3^2}$ និង $AB = \\left\\|\\overrightarrow{AB}\\right\\|$។\n• **ផលគុណស្កាលែរ (ចំនួន)**៖ $\\vec{u}\\cdot\\vec{v} = u_1v_1 + u_2v_2 + u_3v_3 = \\left\\|\\vec{u}\\right\\|\\left\\|\\vec{v}\\right\\|\\cos\\theta$ ហើយ $\\vec{u} \\perp \\vec{v} \\iff \\vec{u}\\cdot\\vec{v} = 0$។\n• **ចំណោលកែង**៖ $\\operatorname{proj}_{\\vec{u}}\\vec{v} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|^2}\\vec{u}$ ($\\vec{u} \\neq \\vec{0}$)។\n• **ផលគុណវ៉ិចទ័រ (វ៉ិចទ័រ)**៖ កែងនឹង $\\vec{u}$ និង $\\vec{v}$ ហើយណម $\\left\\|\\vec{u}\\right\\|\\left\\|\\vec{v}\\right\\|\\sin\\theta$ ស្មើក្រឡាផ្ទៃប្រលេឡូក្រាម។\n• **ផលគុណចម្រុះ (ចំនួន)**៖ $|\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})|$ ជាមាឌប្រលេពីប៉ែត ហើយស្មើ $0$ លុះត្រាតែវ៉ិចទ័រទាំងបីរួមប្លង់។"
+      },
+      "workedExamples": [
+        {
+          "id": "ex-11-1-1",
+          "difficulty": "Easy",
+          "problem": "គេឱ្យ $A(1, 0, 2)$, $B(3, -1, 4)$ និង $C(5, 1, 3)$។ គណនាមុំ $\\widehat{BAC}$ ដោយផលគុណស្កាលែរ និងក្រឡាផ្ទៃត្រីកោណ $ABC$ ដោយផលគុណវ៉ិចទ័រ រួចផ្ទៀងផ្ទាត់ថាលទ្ធផលទាំងពីរស៊ីគ្នា។",
+          "steps": [
+            "**ជំហាន ១ (វ៉ិចទ័រជ្រុង)**៖ $\\overrightarrow{AB} = \\left\\langle 2, -1, 2 \\right\\rangle$ និង $\\overrightarrow{AC} = \\left\\langle 4, 1, 1 \\right\\rangle$ ដូច្នេះ $AB = 3$ និង $AC = \\sqrt{18} = 3\\sqrt{2}$។",
+            "**ជំហាន ២ (មុំ)**៖ $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 8 - 1 + 2 = 9$ ដូច្នេះ៖\n$$\\cos\\widehat{BAC} = \\frac{9}{3\\cdot 3\\sqrt{2}} = \\frac{1}{\\sqrt{2}} \\implies \\widehat{BAC} = \\frac{\\pi}{4}$$",
+            "**ជំហាន ៣ (ក្រឡាផ្ទៃ)**៖\n$$\\overrightarrow{AB}\\times\\overrightarrow{AC} = \\left\\langle -1 - 2,\\; -(2 - 8),\\; 2 + 4 \\right\\rangle = \\left\\langle -3, 6, 6 \\right\\rangle, \\qquad \\left\\|\\left\\langle -3, 6, 6 \\right\\rangle\\right\\| = \\sqrt{81} = 9$$\nដូច្នេះ $S_{ABC} = \\frac{9}{2}$។",
+            "**ជំហាន ៤ (ផ្ទៀងផ្ទាត់)**៖ $\\frac{1}{2}AB\\cdot AC\\cdot\\sin\\frac{\\pi}{4} = \\frac{1}{2}\\cdot 3\\cdot 3\\sqrt{2}\\cdot\\frac{\\sqrt{2}}{2} = \\frac{9}{2}$ ដូចគ្នា។"
+          ],
+          "finalAnswer": "$\\widehat{BAC} = \\frac{\\pi}{4}$ និង $S_{ABC} = \\frac{9}{2}$ ឯកតាផ្ទៃ"
+        },
+        {
+          "id": "ex-11-1-2",
+          "difficulty": "Medium",
+          "problem": "គេឱ្យ $A(0, 1, 1)$, $B(2, 2, 3)$ និង $C(2, 4, -1)$។ តាង $H$ ជាជើងកម្ពស់គូសពី $C$ ទៅលើបន្ទាត់ $(AB)$។ (ក) រកកូអរដោណេនៃ $H$ ដោយប្រើចំណោលកែង។ (ខ) គណនា $CH$ តាមវិធីពីរយ៉ាង។",
+          "steps": [
+            "**ជំហាន ១ (ទិន្នន័យ)**៖ $\\overrightarrow{AB} = \\left\\langle 2, 1, 2 \\right\\rangle$, $\\overrightarrow{AC} = \\left\\langle 2, 3, -2 \\right\\rangle$, $\\left\\|\\overrightarrow{AB}\\right\\|^2 = 9$ និង $\\overrightarrow{AB}\\cdot\\overrightarrow{AC} = 4 + 3 - 4 = 3$។",
+            "**ជំហាន ២ (ក — ជើងកម្ពស់)**៖ ដោយ $\\overrightarrow{AH}$ កូលីនេអ៊ែរនឹង $\\overrightarrow{AB}$ និង $\\overrightarrow{HC} \\perp \\overrightarrow{AB}$ គេបាន៖\n$$\\overrightarrow{AH} = \\operatorname{proj}_{\\overrightarrow{AB}}\\overrightarrow{AC} = \\frac{3}{9}\\left\\langle 2, 1, 2 \\right\\rangle = \\left\\langle \\frac{2}{3}, \\frac{1}{3}, \\frac{2}{3} \\right\\rangle \\implies H\\left(\\frac{2}{3}, \\frac{4}{3}, \\frac{5}{3}\\right)$$",
+            "**ជំហាន ៣ (ខ — វិធីទី ១៖ Pythagore)**៖ $AC^2 = 4 + 9 + 4 = 17$ និង $AH^2 = \\frac{4 + 1 + 4}{9} = 1$ ដូច្នេះ $CH = \\sqrt{17 - 1} = 4$។",
+            "**ជំហាន ៤ (ខ — វិធីទី ២៖ ក្រឡាផ្ទៃ)**៖\n$$\\overrightarrow{AB}\\times\\overrightarrow{AC} = \\left\\langle -2 - 6,\\; -(-4 - 4),\\; 6 - 2 \\right\\rangle = \\left\\langle -8, 8, 4 \\right\\rangle, \\qquad \\left\\|\\left\\langle -8, 8, 4 \\right\\rangle\\right\\| = \\sqrt{144} = 12$$\nក្រឡាផ្ទៃប្រលេឡូក្រាមស្មើ $AB\\cdot CH$ ដូច្នេះ $CH = \\frac{12}{3} = 4$ ដូចគ្នា។"
+          ],
+          "finalAnswer": "$H\\left(\\frac{2}{3}, \\frac{4}{3}, \\frac{5}{3}\\right)$ និង $CH = 4$"
+        },
+        {
+          "id": "ex-11-1-3",
+          "difficulty": "Hard",
+          "problem": "គេឱ្យតេត្រាអែដ $ABCD$ ដែល $A(1, 0, 1)$, $B(2, 2, 1)$, $C(1, 2, 2)$ និង $D(4, -1, 5)$។ (ក) គណនាក្រឡាផ្ទៃមុខ $ABC$។ (ខ) គណនាមាឌតេត្រាអែដ។ (គ) ទាញរកកម្ពស់ $DH$ គូសពី $D$ ទៅលើមុខ $ABC$ និងកូអរដោណេនៃ $H$។",
+          "steps": [
+            "**ជំហាន ១ (វ៉ិចទ័រដើមរួម $A$)**៖ $\\overrightarrow{AB} = \\left\\langle 1, 2, 0 \\right\\rangle$, $\\overrightarrow{AC} = \\left\\langle 0, 2, 1 \\right\\rangle$, $\\overrightarrow{AD} = \\left\\langle 3, -1, 4 \\right\\rangle$។",
+            "**ជំហាន ២ (ក — ផ្ទៃបាត)**៖\n$$\\vec{n} = \\overrightarrow{AB}\\times\\overrightarrow{AC} = \\left\\langle 2 - 0,\\; -(1 - 0),\\; 2 - 0 \\right\\rangle = \\left\\langle 2, -1, 2 \\right\\rangle, \\qquad \\left\\|\\vec{n}\\right\\| = 3$$\nដូច្នេះ $S_{ABC} = \\frac{3}{2}$។",
+            "**ជំហាន ៣ (ខ — មាឌ)**៖ $\\overrightarrow{AD}\\cdot\\vec{n} = 6 + 1 + 8 = 15$ ដូច្នេះ $V = \\frac{15}{6} = \\frac{5}{2}$។",
+            "**ជំហាន ៤ (គ — កម្ពស់)**៖ ពី $V = \\frac{1}{3}S_{ABC}\\cdot DH$ គេបាន $DH = \\frac{3V}{S_{ABC}} = \\frac{15/2}{3/2} = 5$។ ម្យ៉ាងទៀត $DH = \\left|\\operatorname{comp}_{\\vec{n}}\\overrightarrow{AD}\\right| = \\frac{15}{3} = 5$។",
+            "**ជំហាន ៥ (គ — ជើងកម្ពស់)**៖ $\\overrightarrow{HD} = \\operatorname{proj}_{\\vec{n}}\\overrightarrow{AD} = \\frac{15}{9}\\vec{n} = \\left\\langle \\frac{10}{3}, -\\frac{5}{3}, \\frac{10}{3} \\right\\rangle$ ដូច្នេះ៖\n$$H\\left(4 - \\frac{10}{3},\\; -1 + \\frac{5}{3},\\; 5 - \\frac{10}{3}\\right) = H\\left(\\frac{2}{3}, \\frac{2}{3}, \\frac{5}{3}\\right)$$",
+            "**ជំហាន ៦ (ផ្ទៀងផ្ទាត់)**៖ $\\overrightarrow{AH} = \\left\\langle -\\frac{1}{3}, \\frac{2}{3}, \\frac{2}{3} \\right\\rangle$ ហើយ $\\overrightarrow{AH}\\cdot\\vec{n} = -\\frac{2}{3} - \\frac{2}{3} + \\frac{4}{3} = 0$ ដូច្នេះ $H$ ពិតជាស្ថិតក្នុងប្លង់ $(ABC)$។"
+          ],
+          "finalAnswer": "$S_{ABC} = \\frac{3}{2}$, $V = \\frac{5}{2}$, $DH = 5$ និង $H\\left(\\frac{2}{3}, \\frac{2}{3}, \\frac{5}{3}\\right)$"
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "ex-11-1-p1",
+          "difficulty": "Easy",
+          "type": "short-answer",
+          "question": "គណនាចម្ងាយរវាង $A(1, -1, 2)$ និង $B(3, 2, 8)$ (បំពេញជាលេខ)។",
+          "placeholder": "បញ្ចូលចម្ងាយ AB...",
+          "expectedAnswers": [
+            "7"
+          ],
+          "hint": "រក $\\overrightarrow{AB}$ ជាមុន ដោយប្រយ័ត្នសញ្ញា $2 - (-1)$ រួចគណនាណម។",
+          "explanation": "$\\overrightarrow{AB} = \\left\\langle 2, 3, 6 \\right\\rangle$ ដូច្នេះ $AB = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$។"
+        },
+        {
+          "id": "ex-11-1-p2",
+          "difficulty": "Easy",
+          "type": "mcq",
+          "question": "តើមុំរវាង $\\vec{u} = \\left\\langle 1, -2, 3 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 4, 1, -2 \\right\\rangle$ ជាមុំប្រភេទណា?",
+          "options": [
+            "មុំស្រួច",
+            "មុំកែង",
+            "មុំទាល",
+            "មុំ $180^\\circ$ (ទិសផ្ទុយគ្នា)"
+          ],
+          "correctIndex": 2,
+          "hint": "ពិនិត្យតែសញ្ញានៃ $\\vec{u}\\cdot\\vec{v}$ រួចពិនិត្យថាវ៉ិចទ័រទាំងពីរកូលីនេអ៊ែរឬអត់។",
+          "explanation": "$\\vec{u}\\cdot\\vec{v} = 4 - 2 - 6 = -4 < 0$ ហើយសមាសភាគមិនសមាមាត្រគ្នា ដូច្នេះ $\\frac{\\pi}{2} < \\theta < \\pi$ ជាមុំទាល។"
+        },
+        {
+          "id": "ex-11-1-p3",
+          "difficulty": "Medium",
+          "type": "mcq",
+          "question": "គេឱ្យ $\\vec{u} = \\left\\langle 1, -2, 2 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 1, 1, -4 \\right\\rangle$។ តើ $\\operatorname{proj}_{\\vec{u}}\\vec{v}$ (ចំណោលនៃ $\\vec{v}$ លើ $\\vec{u}$) ស្មើវ៉ិចទ័រណា?",
+          "options": [
+            "$\\left\\langle -1, 2, -2 \\right\\rangle$",
+            "$\\left\\langle 1, -2, 2 \\right\\rangle$",
+            "$\\left\\langle -3, 6, -6 \\right\\rangle$",
+            "$\\left\\langle -\\frac{1}{2}, -\\frac{1}{2}, 2 \\right\\rangle$"
+          ],
+          "correctIndex": 0,
+          "hint": "ប្រើ $\\operatorname{proj}_{\\vec{u}}\\vec{v} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\left\\|\\vec{u}\\right\\|^2}\\vec{u}$ ដោយភាគបែងជាការ៉េនៃណម $\\vec{u}$។",
+          "explanation": "$\\vec{u}\\cdot\\vec{v} = 1 - 2 - 8 = -9$ និង $\\left\\|\\vec{u}\\right\\|^2 = 9$ ដូច្នេះ $\\operatorname{proj}_{\\vec{u}}\\vec{v} = -\\vec{u} = \\left\\langle -1, 2, -2 \\right\\rangle$។ ចម្លើយ $\\left\\langle -3, 6, -6 \\right\\rangle$ កើតពីការចែកនឹង $\\left\\|\\vec{u}\\right\\|$ ជំនួស $\\left\\|\\vec{u}\\right\\|^2$ ហើយ $\\left\\langle -\\frac{1}{2}, -\\frac{1}{2}, 2 \\right\\rangle$ ជាចំណោលនៃ $\\vec{u}$ លើ $\\vec{v}$ វិញ។"
+        },
+        {
+          "id": "ex-11-1-p4",
+          "difficulty": "Medium",
+          "type": "mcq",
+          "question": "គណនា $\\vec{u}\\times\\vec{v}$ ដែល $\\vec{u} = \\left\\langle 1, 3, -2 \\right\\rangle$ និង $\\vec{v} = \\left\\langle 2, 0, 1 \\right\\rangle$។",
+          "options": [
+            "$\\left\\langle 3, 5, -6 \\right\\rangle$",
+            "$\\left\\langle -3, 5, 6 \\right\\rangle$",
+            "$\\left\\langle 2, 0, -2 \\right\\rangle$",
+            "$\\left\\langle 3, -5, -6 \\right\\rangle$"
+          ],
+          "correctIndex": 3,
+          "hint": "កុំភ្លេចសញ្ញាដកនៅមុខសមាសភាគ $\\vec{j}$ ហើយផ្ទៀងផ្ទាត់ដោយ $(\\vec{u}\\times\\vec{v})\\cdot\\vec{u} = 0$។",
+          "explanation": "$\\vec{u}\\times\\vec{v} = \\left\\langle 3\\cdot 1 - (-2)\\cdot 0,\\; -\\left(1\\cdot 1 - (-2)\\cdot 2\\right),\\; 1\\cdot 0 - 3\\cdot 2 \\right\\rangle = \\left\\langle 3, -5, -6 \\right\\rangle$។ ផ្ទៀងផ្ទាត់៖ $3 - 15 + 12 = 0$ និង $6 + 0 - 6 = 0$។"
+        },
+        {
+          "id": "ex-11-1-p5",
+          "difficulty": "Medium",
+          "type": "short-answer",
+          "question": "គណនាមាឌប្រលេពីប៉ែតសង់លើ $\\vec{u} = \\left\\langle 1, 2, 3 \\right\\rangle$, $\\vec{v} = \\left\\langle 0, 1, 4 \\right\\rangle$ និង $\\vec{w} = \\left\\langle 2, 0, 1 \\right\\rangle$ (បំពេញជាលេខ)។",
+          "placeholder": "បញ្ចូលតម្លៃមាឌ...",
+          "expectedAnswers": [
+            "11"
+          ],
+          "hint": "គណនា $\\vec{v}\\times\\vec{w}$ រួច $V = |\\vec{u}\\cdot(\\vec{v}\\times\\vec{w})|$។",
+          "explanation": "$\\vec{v}\\times\\vec{w} = \\left\\langle 1, 8, -2 \\right\\rangle$ ដូច្នេះ $\\vec{u}\\cdot(\\vec{v}\\times\\vec{w}) = 1 + 16 - 6 = 11$ ហើយ $V = 11$។"
+        },
+        {
+          "id": "ex-11-1-p6",
+          "difficulty": "Hard",
+          "type": "mcq",
+          "question": "គេដឹងថា $\\left\\|\\vec{u}\\right\\| = 2$, $\\left\\|\\vec{v}\\right\\| = 5$, $\\left\\|\\vec{u}\\times\\vec{v}\\right\\| = 6$ ហើយមុំរវាង $\\vec{u}$ និង $\\vec{v}$ ជាមុំទាល។ តើ $\\vec{u}\\cdot\\vec{v}$ ស្មើប៉ុន្មាន?",
+          "options": [
+            "$8$",
+            "$-8$",
+            "$4$",
+            "$-4$"
+          ],
+          "correctIndex": 1,
+          "hint": "ប្រើសមភាព Lagrange $\\left\\|\\vec{u}\\times\\vec{v}\\right\\|^2 + (\\vec{u}\\cdot\\vec{v})^2 = \\left\\|\\vec{u}\\right\\|^2\\left\\|\\vec{v}\\right\\|^2$ រួចជ្រើសសញ្ញាតាមប្រភេទមុំ។",
+          "explanation": "$(\\vec{u}\\cdot\\vec{v})^2 = 4\\cdot 25 - 36 = 64 \\implies \\vec{u}\\cdot\\vec{v} = \\pm 8$។ ដោយមុំទាល $\\cos\\theta < 0$ ដូច្នេះ $\\vec{u}\\cdot\\vec{v} = -8$។"
+        }
+      ],
+      "videos": [
+        {
+          "id": "vid-11-1-1",
+          "titleKh": "វ៉ិចទ័រក្នុងលំហ 3D៖ ផលគុណស្កាលែរ ផលគុណវ៉ិចទ័រ និងចំណោលកែង (Vectors in 3D Space)",
+          "youtubeId": "",
+          "duration": "26:00",
+          "descriptionKh": "ពន្យល់ពីកូអរដោណេក្នុងលំហ ណម ផលគុណស្កាលែរ និងមុំ ចំណោលកែង ផលគុណវ៉ិចទ័រ និងក្រឡាផ្ទៃ រួចផលគុណចម្រុះ និងមាឌ",
+          "outline": [
+            "00:00 - កូអរដោណេ Oxyz ចម្ងាយ ណម និងវ៉ិចទ័រឯកតា",
+            "05:00 - ផលគុណស្កាលែរ មុំ ភាពកែង និងកូស៊ីនុសប្រាប់ទិស",
+            "11:00 - ចំណោលកែង ការបំបែកវ៉ិចទ័រ និងកម្មន្ត",
+            "16:00 - ផលគុណវ៉ិចទ័រ ក្បួនដៃស្តាំ និងក្រឡាផ្ទៃត្រីកោណ",
+            "21:30 - ផលគុណចម្រុះ មាឌ និងលក្ខខណ្ឌរួមប្លង់"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11.2",
+      "titleKh": "១១.២ សមីការបន្ទាត់ និងប្លង់",
+      "titleEn": "Equations of Lines and Planes",
+      "slides": [
+        {
+          "slideNumber": 1,
+          "slideType": "title",
+          "heading": "១១.២ សមីការបន្ទាត់ និងប្លង់",
+          "subtitle": "Equations of Lines and Planes: Intersections, Angles & Distances",
+          "bullets": [
+            "**បន្ទាត់** = ចំណុចមួយ + **វ៉ិចទ័រប្រាប់ទិស (Direction Vector)** $\\vec{v}$៖ សមីការវ៉ិចទ័រ ប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះ",
+            "**ប្លង់** = ចំណុចមួយ + **វ៉ិចទ័រណរម៉ាល់ (Normal Vector)** $\\vec{n}$៖ សមីការ $ax + by + cz + d = 0$",
+            "**ទីតាំងធៀប មុំ និងចម្ងាយ**៖ បន្ទាត់–បន្ទាត់ បន្ទាត់–ប្លង់ និងប្លង់–ប្លង់"
+          ],
+          "teacherNotes": "ត្រូវការពី ១១.១៖ ផលគុណស្កាលែរ (ភាពកែង ចំណោល) និងផលគុណវ៉ិចទ័រ (រកវ៉ិចទ័រណរម៉ាល់)។"
+        },
+        {
+          "slideNumber": 2,
+          "slideType": "objective",
+          "heading": "សំណួរបើកមេរៀន និងគោលបំណងសិក្សា",
+          "bullets": [
+            "**សំណួរបើកមេរៀន**៖ យន្តហោះពីរហោះតាមគន្លងត្រង់ ដែលមិនស្របគ្នា។ តើគន្លងទាំងពីរត្រូវតែកាត់គ្នាឬទេ? បើមិនកាត់ តើចម្ងាយខ្លីបំផុតរវាងគន្លងគឺប៉ុន្មាន?",
+            "**គោលបំណងទី ១**៖ សរសេរសមីការបន្ទាត់ក្នុងលំហ ហើយកំណត់ទីតាំងធៀបនៃបន្ទាត់ពីរ",
+            "**គោលបំណងទី ២**៖ សរសេរសមីការប្លង់ពីចំណុចមួយ និងវ៉ិចទ័រណរម៉ាល់ ឬពីចំណុចបី",
+            "**គោលបំណងទី ៣**៖ រកចំណុចប្រសព្វ មុំ និងចម្ងាយដែលទាក់ទងនឹងបន្ទាត់ និងប្លង់"
+          ],
+          "teacherNotes": "ក្នុងប្លង់ បន្ទាត់ពីរមិនស្របត្រូវតែកាត់គ្នា តែក្នុងលំហមិនដូច្នេះទេ។ ចម្លើយពេញលេញនៅស្លាយ ៦ និង ១៨។"
+        },
+        {
+          "slideNumber": 3,
+          "slideType": "intuition",
+          "heading": "គោលគំនិត៖ ចំណុចមួយ និងទិសមួយ កំណត់បន្ទាត់មួយ",
+          "formulaBox": "$$\\vec{r}(t) = \\vec{r}_0 + t\\,\\vec{v}, \\qquad t \\in \\mathbb{R}$$",
+          "bullets": [
+            "ចាប់ផ្តើមពីគល់ $O$៖ ទៅដល់ $P_0$ តាម $\\vec{r}_0 = \\overrightarrow{OP_0}$ រួចដើរតាមទិស $\\vec{v}$ ចំនួន $t$ ដង",
+            "$t = 0$ ឱ្យ $P_0$; $t > 0$ ទៅតាមទិស $\\vec{v}$; $t < 0$ ទៅទិសផ្ទុយ",
+            "គិតថា $t$ ជា **ពេលវេលា** និង $\\vec{v}$ ជា **ល្បឿន** នៃចំណុចដែលផ្លាស់ទីលើបន្ទាត់"
+          ],
+          "visualGraph": {
+            "preset": "line-direction-3d",
+            "t": 1,
+            "captionKh": "រំកិល t ដើម្បីឃើញ P ផ្លាស់ទីលើបន្ទាត់៖ r = r₀ + t v ដែល P₀(2, 0, 1) និង v = ⟨−1, 2, 1⟩"
+          },
+          "teacherNotes": "ឱ្យសិស្សទាយទីតាំង P ពេល t = −1 មុនរំកិល។ ក្នុងលំហ មេគុណប្រាប់ទិសមួយមិនគ្រប់គ្រាន់ទេ ទើបប្រើវ៉ិចទ័រជំនួស។"
+        },
+        {
+          "slideNumber": 4,
+          "slideType": "definition",
+          "heading": "សមីការបីទម្រង់នៃបន្ទាត់",
+          "formulaBox": "$$\\begin{cases} x = x_0 + at \\\\ y = y_0 + bt \\\\ z = z_0 + ct \\end{cases} \\qquad | \\qquad \\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$$",
+          "bullets": [
+            "បន្ទាត់កាត់ $P_0(x_0, y_0, z_0)$ មានវ៉ិចទ័រប្រាប់ទិស $\\vec{v} = \\left\\langle a, b, c \\right\\rangle \\neq \\vec{0}$",
+            "**សមីការប៉ារ៉ាម៉ែត្រ (Parametric Equations)**៖ ប្រើបានជានិច្ច",
+            "**សមីការឆ្លុះ (Symmetric Equations)**៖ លុប $t$ ចេញ ពេល $a, b, c$ ខុសពី $0$ ទាំងអស់",
+            "**បើ $a = 0$**៖ សរសេរ $x = x_0, \\;\\; \\dfrac{y - y_0}{b} = \\dfrac{z - z_0}{c}$ (កុំចែកនឹង $0$)",
+            "**អង្កត់ $[AB]$**៖ $\\vec{r}(t) = (1 - t)\\,\\overrightarrow{OA} + t\\,\\overrightarrow{OB}$ ដែល $0 \\le t \\le 1$"
+          ],
+          "teacherNotes": "សមីការបន្ទាត់មិនមានតែមួយទេ៖ ប្តូរចំណុច P₀ ឬគុណ v នឹងចំនួនមិនសូន្យ នៅតែបានបន្ទាត់ដដែល។"
+        },
+        {
+          "slideNumber": 5,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ១៖ បន្ទាត់កាត់ចំណុចពីរ (Easy)",
+          "bullets": [
+            "គេឱ្យ $A(1, 2, -1)$ និង $B(3, -1, 3)$។ សរសេរសមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះនៃ $(AB)$ រួចរកចំណុច $I$ ដែល $(AB)$ កាត់ប្លង់ $Oxy$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១ (ទិស)**៖ $\\vec{v} = \\overrightarrow{AB} = \\left\\langle 2, -3, 4 \\right\\rangle$",
+            "**ជំហាន ២ (ប៉ារ៉ាម៉ែត្រ)**៖ $x = 1 + 2t, \\;\\; y = 2 - 3t, \\;\\; z = -1 + 4t$",
+            "**ជំហាន ៣ (សមីការឆ្លុះ)**៖ $\\frac{x - 1}{2} = \\frac{y - 2}{-3} = \\frac{z + 1}{4}$",
+            "**ជំហាន ៤ (ប្លង់ $Oxy$៖ $z = 0$)**៖ $-1 + 4t = 0 \\implies t = \\frac{1}{4} \\implies I\\left(\\frac{3}{2}, \\frac{5}{4}, 0\\right)$"
+          ],
+          "teacherNotes": "ដោយ t = 1/4 ស្ថិតក្នុង [0, 1] ចំណុច I ស្ថិតលើអង្កត់ [AB]។ ផ្ទៀងផ្ទាត់៖ z នៃ A និង B មានសញ្ញាផ្ទុយគ្នា។"
+        },
+        {
+          "slideNumber": 6,
+          "slideType": "intuition",
+          "heading": "ទីតាំងធៀបនៃបន្ទាត់ពីរ៖ ករណីថ្មីក្នុងលំហ",
+          "bullets": [
+            "**ប្រសព្វ**៖ មានចំណុចរួមតែមួយ ហើយស្ថិតក្នុងប្លង់តែមួយ",
+            "**ស្រប** ឬ **ត្រួតស៊ីគ្នា**៖ វ៉ិចទ័រប្រាប់ទិសកូលីនេអ៊ែរ",
+            "**ឆ្លាសក្នុងលំហ (Skew Lines)**៖ មិនស្រប ហើយក៏មិនប្រសព្វ។ គ្មានប្លង់ណាផ្ទុកបន្ទាត់ទាំងពីរទេ",
+            "ឧទាហរណ៍ក្នុងបន្ទប់៖ គែមពិដានមួយ និងគែមឈរនៃជញ្ជាំងទល់មុខ"
+          ],
+          "visualGraph": {
+            "preset": "line-pair-3d",
+            "deg": 60,
+            "h": 1.4,
+            "captionKh": "កែ φ (មុំរវាងទិស) និង h (គម្លាត)៖ ពេល φ ≠ 0° និង h ≠ 0 បន្ទាត់ទាំងពីរឆ្លាស"
+          },
+          "teacherNotes": "ឱ្យសិស្សបង្កើតករណីទាំងបួនដោយខ្លួនឯង៖ (φ ≠ 0, h = 0) ប្រសព្វ; (φ = 0, h ≠ 0) ស្រប; (0, 0) ត្រួតស៊ីគ្នា; នៅសល់ឆ្លាស។"
+        },
+        {
+          "slideNumber": 7,
+          "slideType": "definition",
+          "heading": "វិធីកំណត់ទីតាំងធៀបនៃបន្ទាត់ពីរ",
+          "formulaBox": "$$L_1:\\; \\vec{r} = \\vec{r}_1 + t\\,\\vec{v}_1 \\qquad | \\qquad L_2:\\; \\vec{r} = \\vec{r}_2 + s\\,\\vec{v}_2$$",
+          "bullets": [
+            "**ជំហាន ១**៖ ពិនិត្យ $\\vec{v}_1 = \\lambda\\vec{v}_2$។ បើបាន $\\implies$ ស្រប ឬត្រួតស៊ីគ្នា (សាកចំណុចមួយនៃ $L_1$ ក្នុង $L_2$)",
+            "**ជំហាន ២**៖ បើមិនកូលីនេអ៊ែរ ដោះស្រាយសមីការ **ពីរ** ដើម្បីរក $t$ និង $s$",
+            "**ជំហាន ៣**៖ ជំនួសក្នុងសមីការទី **បី**។ ផ្ទៀងផ្ទាត់ $\\implies$ ប្រសព្វ; មិនផ្ទៀងផ្ទាត់ $\\implies$ ឆ្លាស",
+            "**កុំប្រើអក្សរដូចគ្នា**៖ បន្ទាត់ទាំងពីរត្រូវមានប៉ារ៉ាម៉ែត្រខុសគ្នា $t$ និង $s$"
+          ],
+          "teacherNotes": "បើប្រើ t ដូចគ្នា យើងកំពុងសួរថា «វត្ថុពីរជួបគ្នានៅពេលតែមួយឬទេ» មិនមែន «គន្លងកាត់គ្នាឬទេ»។"
+        },
+        {
+          "slideNumber": 8,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ២៖ ប្រសព្វ ឬឆ្លាស? (Medium)",
+          "bullets": [
+            "កំណត់ទីតាំងធៀបនៃ $L_1: \\; x = 1 + 2t, \\; y = 3 - t, \\; z = t$ និង $L_2: \\; x = s, \\; y = 1 + 2s, \\; z = 3 - s$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១ (ទិស)**៖ $\\vec{v}_1 = \\left\\langle 2, -1, 1 \\right\\rangle$ និង $\\vec{v}_2 = \\left\\langle 1, 2, -1 \\right\\rangle$ មិនសមាមាត្រគ្នា $\\implies$ មិនស្រប",
+            "**ជំហាន ២ ($x$ និង $y$)**៖ $s = 1 + 2t$ និង $3 - t = 1 + 2s = 3 + 4t \\implies t = 0, \\; s = 1$",
+            "**ជំហាន ៣ (ពិនិត្យ $z$)**៖ $L_1$ ឱ្យ $z = 0$ តែ $L_2$ ឱ្យ $z = 3 - 1 = 2$ ដូច្នេះមិនស៊ីគ្នា",
+            "**សន្និដ្ឋាន**៖ $L_1$ និង $L_2$ **ឆ្លាសក្នុងលំហ**"
+          ],
+          "teacherNotes": "រក្សាបន្ទាត់ទាំងពីរនេះលើក្តារខៀន ព្រោះស្លាយ ១៨ នឹងគណនាចម្ងាយរវាងវា។"
+        },
+        {
+          "slideNumber": 9,
+          "slideType": "practice",
+          "heading": "លំហាត់រហ័ស ១៖ បន្ទាត់ក្នុងលំហ",
+          "bullets": [
+            "គេឱ្យ $L$ កាត់ $A(2, -1, 3)$ ហើយមាន $\\vec{v} = \\left\\langle 1, 2, -2 \\right\\rangle$។",
+            "**១)** សរសេរសមីការប៉ារ៉ាម៉ែត្រនៃ $L$",
+            "**២)** តើ $B(4, 3, -1)$ ស្ថិតលើ $L$ ឬទេ?",
+            "**៣)** កំណត់ទីតាំងធៀបនៃ $L$ និង $L': \\; x = 1 - 2s, \\; y = 1 - 4s, \\; z = 2 + 4s$"
+          ],
+          "practiceAnswer": "**១)** $x = 2 + t, \\; y = -1 + 2t, \\; z = 3 - 2t$  |  **២)** បាទ/ចាស ព្រោះ $t = 2$ ផ្ទៀងផ្ទាត់សមីការទាំងបី  |  **៣)** ស្របដាច់គ្នា៖ $\\left\\langle -2, -4, 4 \\right\\rangle = -2\\vec{v}$ ហើយ $A \\notin L'$ ($x = 2$ ឱ្យ $s = -\\frac{1}{2}$ តែ $y = 3 \\neq -1$)",
+          "teacherNotes": "ទុកពេល ៣–៤ នាទី។ សំណួរ ៣៖ ទិសកូលីនេអ៊ែរមិនទាន់គ្រប់គ្រាន់ ត្រូវសាកចំណុចមួយដើម្បីបែងចែក «ស្រប» ពី «ត្រួតស៊ីគ្នា»។"
+        },
+        {
+          "slideNumber": 10,
+          "slideType": "intuition",
+          "heading": "គោលគំនិត៖ ចំណុចមួយ និងទិសកែងមួយ កំណត់ប្លង់មួយ",
+          "formulaBox": "$$\\vec{n}\\cdot\\overrightarrow{P_0M} = 0$$",
+          "bullets": [
+            "វ៉ិចទ័រក្នុងប្លង់មានទិសច្រើនរាប់មិនអស់ តែទិស **កែង** នឹងប្លង់មានតែមួយ",
+            "$M$ ស្ថិតក្នុងប្លង់ $\\iff \\overrightarrow{P_0M} \\perp \\vec{n}$ ទោះ $M$ នៅទីណាក៏ដោយ",
+            "**បន្ទាត់** ប្រើវ៉ិចទ័រ **ស្រប** នឹងវា; **ប្លង់** ប្រើវ៉ិចទ័រ **កែង** នឹងវា"
+          ],
+          "visualGraph": {
+            "preset": "plane-normal-3d",
+            "mode": "plane",
+            "deg": 85,
+            "captionKh": "បង្វិល M ជុំវិញ P₀៖ វ៉ិចទ័រ P₀M នៅកែងនឹង n ជានិច្ច"
+          },
+          "teacherNotes": "ប្រើសៀវភៅ និងប៊ិចឈរលើសៀវភៅ៖ ប៊ិចជា n ហើយបន្ទាត់ណាក៏ដោយលើសៀវភៅដែលកាត់ជើងប៊ិច កែងនឹងប៊ិច។"
+        },
+        {
+          "slideNumber": 11,
+          "slideType": "definition",
+          "heading": "សមីការប្លង់",
+          "formulaBox": "$$a(x - x_0) + b(y - y_0) + c(z - z_0) = 0 \\qquad | \\qquad ax + by + cz + d = 0$$",
+          "bullets": [
+            "ប្លង់កាត់ $P_0(x_0, y_0, z_0)$ ដែលមាន $\\vec{n} = \\left\\langle a, b, c \\right\\rangle \\neq \\vec{0}$ ហើយ $d = -(ax_0 + by_0 + cz_0)$",
+            "**អាន $\\vec{n}$ ផ្ទាល់ពីមេគុណ**៖ $2x - 3z + 5 = 0$ មាន $\\vec{n} = \\left\\langle 2, 0, -3 \\right\\rangle$",
+            "**ប្លង់កាត់ចំណុចបី** $A, B, C$ មិនរត់ត្រង់ជួរ៖ $\\vec{n} = \\overrightarrow{AB}\\times\\overrightarrow{AC}$",
+            "**ទម្រង់ចំណុចប្រសព្វជាមួយអ័ក្ស**៖ $\\dfrac{x}{p} + \\dfrac{y}{q} + \\dfrac{z}{r} = 1$ កាត់អ័ក្សត្រង់ $(p, 0, 0), (0, q, 0), (0, 0, r)$ ដែល $pqr \\neq 0$",
+            "**ករណីពិសេស**៖ ប្លង់ $Oxy$ គឺ $z = 0$; បើខ្វះអថេរណា ប្លង់ស្របនឹងអ័ក្សនោះ ឬផ្ទុកអ័ក្សនោះ"
+          ],
+          "teacherNotes": "ក្នុងលំហ 3D សមីការ x + y = 1 ជាប្លង់ឈរ មិនមែនបន្ទាត់ទេ ព្រោះ z សេរី។ នេះជាកំហុសញឹកញាប់។"
+        },
+        {
+          "slideNumber": 12,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៣៖ ប្លង់កាត់ចំណុចបី (Easy)",
+          "bullets": [
+            "រកសមីការប្លង់ $(ABC)$ ដែល $A(1, 2, 1)$, $B(3, 1, 2)$, $C(2, 4, 0)$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១ (វ៉ិចទ័រក្នុងប្លង់)**៖ $\\overrightarrow{AB} = \\left\\langle 2, -1, 1 \\right\\rangle$ និង $\\overrightarrow{AC} = \\left\\langle 1, 2, -1 \\right\\rangle$",
+            "**ជំហាន ២ (វ៉ិចទ័រណរម៉ាល់)**៖ $\\vec{n} = \\overrightarrow{AB}\\times\\overrightarrow{AC} = \\left\\langle 1 - 2,\\; 1 + 2,\\; 4 + 1 \\right\\rangle = \\left\\langle -1, 3, 5 \\right\\rangle$",
+            "**ជំហាន ៣ (ចំណុច $A$)**៖ $-(x - 1) + 3(y - 2) + 5(z - 1) = 0 \\iff -x + 3y + 5z - 10 = 0$",
+            "**ផ្ទៀងផ្ទាត់**៖ $B$ ឱ្យ $-3 + 3 + 10 - 10 = 0$ និង $C$ ឱ្យ $-2 + 12 + 0 - 10 = 0$"
+          ],
+          "teacherNotes": "ផ្ទៀងផ្ទាត់ដោយជំនួស B និង C ជានិច្ច។ វាចំណាយពេល ១០ វិនាទី ហើយចាប់កំហុសសញ្ញាភ្លាមៗ។"
+        },
+        {
+          "slideNumber": 13,
+          "slideType": "definition",
+          "heading": "ទីតាំងធៀបនៃបន្ទាត់ និងប្លង់",
+          "formulaBox": "$$\\sin\\varphi = \\frac{|\\vec{v}\\cdot\\vec{n}|}{\\left\\|\\vec{v}\\right\\|\\,\\left\\|\\vec{n}\\right\\|}, \\qquad \\varphi \\in \\left[0, \\frac{\\pi}{2}\\right]$$",
+          "bullets": [
+            "$\\vec{v}\\cdot\\vec{n} \\neq 0$៖ **ប្រសព្វ** ត្រង់ចំណុចតែមួយ។ បើ $\\vec{v}$ កូលីនេអ៊ែរនឹង $\\vec{n}$ បន្ទាត់ **កែង** នឹងប្លង់",
+            "$\\vec{v}\\cdot\\vec{n} = 0$ និង $P_0 \\notin (\\mathcal{P})$៖ **ស្រប**",
+            "$\\vec{v}\\cdot\\vec{n} = 0$ និង $P_0 \\in (\\mathcal{P})$៖ បន្ទាត់ **ស្ថិតក្នុង** ប្លង់",
+            "**ហេតុអ្វី $\\sin$?** មុំ $\\varphi$ រវាងបន្ទាត់ និងប្លង់ បូកនឹងមុំស្រួចរវាងបន្ទាត់ និង $\\vec{n}$ ស្មើ $90^\\circ$"
+          ],
+          "teacherNotes": "ចំណុចសំខាន់៖ v · n = 0 មានន័យថាបន្ទាត់ «ស្រប» នឹងប្លង់ មិនមែន «កែង» ទេ។ សិស្សច្រើនតែបកស្រាយបញ្ច្រាស។"
+        },
+        {
+          "slideNumber": 14,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៤៖ ចំណុចប្រសព្វ និងមុំ (Medium)",
+          "bullets": [
+            "រកចំណុចប្រសព្វ $I$ និងមុំ $\\varphi$ រវាង $L: \\; x = 1 + t, \\; y = t, \\; z = -1 + 2t$ និងប្លង់ $(\\mathcal{P}): \\; 2x - y + z - 7 = 0$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១ (ពិនិត្យ)**៖ $\\vec{v}\\cdot\\vec{n} = \\left\\langle 1, 1, 2 \\right\\rangle\\cdot\\left\\langle 2, -1, 1 \\right\\rangle = 2 - 1 + 2 = 3 \\neq 0$ ដូច្នេះមានចំណុចប្រសព្វមួយ",
+            "**ជំហាន ២ (ជំនួសក្នុងប្លង់)**៖ $2(1 + t) - t + (-1 + 2t) - 7 = 0 \\iff 3t - 6 = 0 \\iff t = 2$",
+            "**ជំហាន ៣ (ចំណុច)**៖ $I(3, 2, 3)$។ ផ្ទៀងផ្ទាត់៖ $6 - 2 + 3 - 7 = 0$",
+            "**ជំហាន ៤ (មុំ)**៖ $\\sin\\varphi = \\frac{3}{\\sqrt{6}\\cdot\\sqrt{6}} = \\frac{1}{2} \\implies \\varphi = 30^\\circ$"
+          ],
+          "teacherNotes": "ជំនួសសមីការប៉ារ៉ាម៉ែត្រក្នុងសមីការប្លង់ ជានិច្ចបានសមីការមួយអញ្ញាតមួយ។ មេគុណនៃ t គឺ v · n ពិតប្រាកដ។"
+        },
+        {
+          "slideNumber": 15,
+          "slideType": "definition",
+          "heading": "មុំ និងបន្ទាត់ប្រសព្វនៃប្លង់ពីរ",
+          "formulaBox": "$$\\cos\\theta = \\frac{|\\vec{n}_1\\cdot\\vec{n}_2|}{\\left\\|\\vec{n}_1\\right\\|\\,\\left\\|\\vec{n}_2\\right\\|}, \\qquad \\theta \\in \\left[0, \\frac{\\pi}{2}\\right]$$",
+          "bullets": [
+            "**មុំរវាងប្លង់ពីរ** = មុំស្រួច (ឬកែង) រវាងវ៉ិចទ័រណរម៉ាល់",
+            "**ស្រប ឬត្រួតស៊ីគ្នា** $\\iff \\vec{n}_1 = \\lambda\\vec{n}_2$; **កែង** $\\iff \\vec{n}_1\\cdot\\vec{n}_2 = 0$",
+            "**បន្ទាត់ប្រសព្វ**៖ ទិស $\\vec{v} = \\vec{n}_1\\times\\vec{n}_2$ ព្រោះបន្ទាត់ស្ថិតក្នុងប្លង់ទាំងពីរ ដូច្នេះកែងនឹង $\\vec{n}_1$ និង $\\vec{n}_2$",
+            "**ចំណុចលើបន្ទាត់ប្រសព្វ**៖ សាក $z = 0$ (ឬ $x = 0$, $y = 0$) រួចដោះស្រាយប្រព័ន្ធពីរសមីការ"
+          ],
+          "visualGraph": {
+            "preset": "plane-normal-3d",
+            "mode": "angle",
+            "deg": 50,
+            "captionKh": "បង្វិលប្លង់ទី ២ ជុំវិញបន្ទាត់ប្រសព្វ៖ មុំរវាង n₁ និង n₂ ប្រែប្រួលដូចមុំរវាងប្លង់"
+          },
+          "teacherNotes": "តម្លៃដាច់ខាតធានាមុំស្រួច។ រំកិល θ លើស 90° ដើម្បីបង្ហាញថាមុំរវាងប្លង់គឺ 180° − θ។"
+        },
+        {
+          "slideNumber": 16,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៥៖ ប្លង់ពីរប្រសព្វគ្នា (Medium)",
+          "bullets": [
+            "គេឱ្យ $(\\mathcal{P}_1): \\; 2x - y + z - 1 = 0$ និង $(\\mathcal{P}_2): \\; x + y + 2z - 5 = 0$។ រកមុំរវាងប្លង់ទាំងពីរ និងសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ប្រសព្វ។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១ (មុំ)**៖ $\\cos\\theta = \\frac{|2 - 1 + 2|}{\\sqrt{6}\\cdot\\sqrt{6}} = \\frac{1}{2} \\implies \\theta = 60^\\circ$",
+            "**ជំហាន ២ (ទិស)**៖ $\\vec{n}_1\\times\\vec{n}_2 = \\left\\langle -2 - 1,\\; 1 - 4,\\; 2 + 1 \\right\\rangle = \\left\\langle -3, -3, 3 \\right\\rangle$ ដូច្នេះយក $\\vec{v} = \\left\\langle 1, 1, -1 \\right\\rangle$",
+            "**ជំហាន ៣ (ចំណុច៖ $z = 0$)**៖ $2x - y = 1$ និង $x + y = 5 \\implies x = 2, \\; y = 3$",
+            "**ជំហាន ៤ (បន្ទាត់)**៖ $x = 2 + t, \\;\\; y = 3 + t, \\;\\; z = -t$"
+          ],
+          "teacherNotes": "ផ្ទៀងផ្ទាត់៖ 2(2+t) − (3+t) − t − 1 = 0 និង (2+t) + (3+t) − 2t − 5 = 0 ចំពោះគ្រប់ t។"
+        },
+        {
+          "slideNumber": 17,
+          "slideType": "definition",
+          "heading": "ចម្ងាយពីចំណុចទៅប្លង់ និងទៅបន្ទាត់",
+          "formulaBox": "$$D(P_1, \\mathcal{P}) = \\frac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2 + b^2 + c^2}} \\qquad | \\qquad D(P_1, L) = \\frac{\\left\\|\\overrightarrow{AP_1}\\times\\vec{v}\\right\\|}{\\left\\|\\vec{v}\\right\\|}$$",
+          "bullets": [
+            "**គំនិត**៖ យក $P_0$ ណាមួយក្នុងប្លង់ នោះ $D = \\left|\\operatorname{comp}_{\\vec{n}}\\overrightarrow{P_0P_1}\\right| = \\frac{|\\vec{n}\\cdot\\overrightarrow{P_0P_1}|}{\\left\\|\\vec{n}\\right\\|}$",
+            "**បន្ទាត់ $L$ កាត់ $A$**៖ ចម្ងាយ = កម្ពស់ប្រលេឡូក្រាមសង់លើ $\\overrightarrow{AP_1}$ និង $\\vec{v}$",
+            "**ប្លង់ស្របពីរ**៖ យកចំណុចមួយលើប្លង់ទី ១ រួចគណនាចម្ងាយទៅប្លង់ទី ២"
+          ],
+          "visualGraph": {
+            "preset": "plane-normal-3d",
+            "mode": "distance",
+            "d": 1.6,
+            "captionKh": "D ជាប្រវែងចំណោលនៃ P₀P₁ លើ n ហើយ H ជាជើងកែងនៃ P₁ លើប្លង់"
+          },
+          "teacherNotes": "មុនប្រើរូបមន្ត ត្រូវនាំគ្រប់តួទៅម្ខាងជាទម្រង់ ax + by + cz + d = 0។ ភ្លេចជំហាននេះ សញ្ញា d ខុស។ ភាគយកមិនអាស្រ័យនឹងការជ្រើស P₀ ទេ។"
+        },
+        {
+          "slideNumber": 18,
+          "slideType": "example",
+          "heading": "ឧទាហរណ៍ ៦៖ ចម្ងាយរវាងបន្ទាត់ឆ្លាស (Hard)",
+          "formulaBox": "$$D(L_1, L_2) = \\frac{\\left|\\overrightarrow{P_1P_2}\\cdot(\\vec{v}_1\\times\\vec{v}_2)\\right|}{\\left\\|\\vec{v}_1\\times\\vec{v}_2\\right\\|}$$",
+          "bullets": [
+            "គណនាចម្ងាយរវាងបន្ទាត់ឆ្លាសនៃឧទាហរណ៍ ២៖ $L_1$ កាត់ $P_1(1, 3, 0)$, $\\vec{v}_1 = \\left\\langle 2, -1, 1 \\right\\rangle$ និង $L_2$ កាត់ $P_2(0, 1, 3)$, $\\vec{v}_2 = \\left\\langle 1, 2, -1 \\right\\rangle$។"
+          ],
+          "exampleSteps": [
+            "**ជំហាន ១ (ទិសកែងរួម)**៖ $\\vec{n} = \\vec{v}_1\\times\\vec{v}_2 = \\left\\langle -1, 3, 5 \\right\\rangle$ និង $\\left\\|\\vec{n}\\right\\| = \\sqrt{1 + 9 + 25} = \\sqrt{35}$",
+            "**ជំហាន ២ (ប្លង់ស្របពីរ)**៖ $L_1$ និង $L_2$ ស្ថិតក្នុងប្លង់ស្របគ្នាពីរដែលមានវ៉ិចទ័រណរម៉ាល់ $\\vec{n}$",
+            "**ជំហាន ៣ (ចំណោល)**៖ $\\overrightarrow{P_1P_2} = \\left\\langle -1, -2, 3 \\right\\rangle$ ហើយ $\\overrightarrow{P_1P_2}\\cdot\\vec{n} = 1 - 6 + 15 = 10$",
+            "**ជំហាន ៤ (ចម្ងាយ)**៖ $D = \\frac{10}{\\sqrt{35}} = \\frac{2\\sqrt{35}}{7} \\approx 1.69$"
+          ],
+          "teacherNotes": "នេះជាចម្លើយនៃសំណួរបើកមេរៀន (ស្លាយ ២)។ បើភាគយកស្មើ 0 បន្ទាត់មិនស្របទាំងពីររួមប្លង់ ដូច្នេះវាប្រសព្វ។"
+        },
+        {
+          "slideNumber": 19,
+          "slideType": "practice",
+          "heading": "លំហាត់រហ័ស ២៖ ប្លង់ និងចម្ងាយ",
+          "bullets": [
+            "គេឱ្យ $(\\mathcal{P}): \\; 2x - 2y + z - 5 = 0$។",
+            "**១)** គណនាចម្ងាយពី $M(1, -2, 8)$ ទៅ $(\\mathcal{P})$",
+            "**២)** សរសេរសមីការប្លង់ $(\\mathcal{Q})$ កាត់ $A(1, 0, 2)$ ហើយស្របនឹង $(\\mathcal{P})$",
+            "**៣)** គណនាចម្ងាយរវាង $(\\mathcal{P})$ និង $(\\mathcal{Q})$"
+          ],
+          "practiceAnswer": "**១)** $\\frac{|2 + 4 + 8 - 5|}{3} = 3$  |  **២)** $2x - 2y + z - 4 = 0$  |  **៣)** ចម្ងាយពី $A$ ទៅ $(\\mathcal{P})$៖ $\\frac{|2 - 0 + 2 - 5|}{3} = \\frac{1}{3}$",
+          "teacherNotes": "ទុកពេល ៤ នាទី។ ប្លង់ស្របគ្នាអាចប្រើវ៉ិចទ័រណរម៉ាល់តែមួយ ដូច្នេះសំណួរ ២ ត្រូវរកតែ d។"
+        },
+        {
+          "slideNumber": 20,
+          "slideType": "summary",
+          "heading": "សង្ខេប និងកំហុសដែលត្រូវប្រយ័ត្ន",
+          "formulaBox": "$$L:\\; \\vec{r} = \\vec{r}_0 + t\\,\\vec{v} \\qquad | \\qquad (\\mathcal{P}):\\; \\vec{n}\\cdot(\\vec{r} - \\vec{r}_0) = 0$$",
+          "bullets": [
+            "**ត្រូវការតែពីរ**៖ ចំណុចមួយ និងវ៉ិចទ័រមួយ ($\\vec{v}$ ស្របសម្រាប់បន្ទាត់, $\\vec{n}$ កែងសម្រាប់ប្លង់)",
+            "**កំហុស ១**៖ ប្រើប៉ារ៉ាម៉ែត្រ $t$ ដូចគ្នាសម្រាប់បន្ទាត់ពីរ",
+            "**កំហុស ២**៖ សន្និដ្ឋានថាបន្ទាត់ប្រសព្វ ដោយមិនបានពិនិត្យសមីការទីបី",
+            "**កំហុស ៣**៖ បកស្រាយ $\\vec{v}\\cdot\\vec{n} = 0$ ថាបន្ទាត់កែងនឹងប្លង់។ តាមពិតវាស្រប ឬស្ថិតក្នុងប្លង់",
+            "**បន្ទាប់ (១១.៣)**៖ ពីប្លង់ទៅផ្ទៃកោង៖ ស៊ីឡាំង និងផ្ទៃក្វាទ្រិច"
+          ],
+          "teacherNotes": "ឱ្យសិស្សទាញរូបមន្តចម្ងាយទាំងបី (ទៅប្លង់ ទៅបន្ទាត់ រវាងបន្ទាត់ឆ្លាស) ពីចំណោល ឬក្រឡាផ្ទៃ ជាជាងទន្ទេញ។"
+        }
+      ],
+      "detailedReading": {
+        "introduction": "ចំណុច ១១.១ ឱ្យយើងនូវឧបករណ៍ពីរ៖ ផលគុណស្កាលែរសម្រាប់ពិនិត្យភាពកែង និងផលគុណវ៉ិចទ័រសម្រាប់រកទិសកែង។ ចំណុច ១១.២ ប្រើឧបករណ៍ទាំងនេះដើម្បីសរសេរសមីការនៃ **បន្ទាត់** និង **ប្លង់** ក្នុងលំហ។ គោលការណ៍មានតែមួយ៖ វត្ថុនីមួយៗកំណត់ដោយ **ចំណុចមួយ និងវ៉ិចទ័រមួយ** ដែលជាវ៉ិចទ័រប្រាប់ទិសសម្រាប់បន្ទាត់ និងវ៉ិចទ័រណរម៉ាល់សម្រាប់ប្លង់។ បន្ទាប់មក យើងសិក្សាទីតាំងធៀប មុំ និងចម្ងាយ។ ប្លង់នឹងប្រើម្តងទៀតជាប្លង់ប៉ះនៃផ្ទៃ នៅមេរៀនទី ១២។",
+        "sections": [
+          {
+            "subHeading": "១១.២.១ សមីការបន្ទាត់ក្នុងលំហ",
+            "content": "**១. គោលគំនិត**\n\nក្នុងប្លង់ បន្ទាត់មួយកំណត់ដោយចំណុចមួយ និងមេគុណប្រាប់ទិស។ ក្នុងលំហ ចំនួនតែមួយមិនអាចពណ៌នាទិសបានទេ ដូច្នេះយើងជំនួសវាដោយ **វ៉ិចទ័រប្រាប់ទិស (Direction Vector)** $\\vec{v} \\neq \\vec{0}$ ដែលស្របនឹងបន្ទាត់។\n\n**២. ទ្រឹស្តីបទ (សមីការវ៉ិចទ័រ)**\n\nគេឱ្យ $L$ ជាបន្ទាត់កាត់ $P_0(x_0, y_0, z_0)$ ហើយស្របនឹង $\\vec{v} = \\left\\langle a, b, c \\right\\rangle$។ តាង $\\vec{r}_0 = \\overrightarrow{OP_0}$ និង $\\vec{r} = \\overrightarrow{OP}$។ ចំណុច $P$ ស្ថិតលើ $L$ លុះត្រាតែមាន $t \\in \\mathbb{R}$ ដែល៖\n$$\\vec{r} = \\vec{r}_0 + t\\,\\vec{v}$$\n\n**សម្រាយបញ្ជាក់**៖ $P \\in L$ លុះត្រាតែ $\\overrightarrow{P_0P}$ កូលីនេអ៊ែរនឹង $\\vec{v}$ ពោលគឺមាន $t \\in \\mathbb{R}$ ដែល $\\overrightarrow{P_0P} = t\\,\\vec{v}$។ តាមទំនាក់ទំនង Chasles $\\vec{r} = \\vec{r}_0 + \\overrightarrow{P_0P} = \\vec{r}_0 + t\\,\\vec{v}$។\n\n**៣. សមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះ**\n\nផ្ទឹមសមាសភាគ គេបាន **សមីការប៉ារ៉ាម៉ែត្រ (Parametric Equations)**៖\n$$x = x_0 + at, \\qquad y = y_0 + bt, \\qquad z = z_0 + ct \\qquad (t \\in \\mathbb{R})$$\nបើ $a, b, c$ ខុសពី $0$ ទាំងអស់ លុប $t$ ចេញ គេបាន **សមីការឆ្លុះ (Symmetric Equations)**៖\n$$\\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$$\nបើមេគុណមួយស្មើ $0$ ឧទាហរណ៍ $a = 0$ នោះ $x = x_0$ ជានិច្ច ហើយគេសរសេរ $x = x_0, \\; \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$។ បន្ទាត់នេះស្ថិតក្នុងប្លង់ $x = x_0$។\n\n**៤. ចំណាំ**\n\n• **មិនមានសមីការតែមួយទេ**៖ ប្តូរ $P_0$ ទៅចំណុចផ្សេងលើបន្ទាត់ ឬប្តូរ $\\vec{v}$ ទៅ $\\lambda\\vec{v}$ ($\\lambda \\neq 0$) នៅតែបានបន្ទាត់ដដែល។\n• **បន្ទាត់កាត់ $A$ និង $B$**៖ យក $\\vec{v} = \\overrightarrow{AB}$។\n• **អង្កត់ $[AB]$**៖ $\\vec{r}(t) = (1 - t)\\,\\overrightarrow{OA} + t\\,\\overrightarrow{OB}$ ដែល $0 \\le t \\le 1$។ $t = 0$ ឱ្យ $A$, $t = 1$ ឱ្យ $B$ និង $t = \\frac{1}{2}$ ឱ្យចំណុចកណ្តាល។",
+            "visualGraph": {
+              "preset": "line-direction-3d",
+              "t": 1,
+              "captionKh": "ចំណុច P លើបន្ទាត់៖ r = r₀ + t v ដែល P₀(2, 0, 1) និង v = ⟨−1, 2, 1⟩"
+            },
+            "examples": [
+              {
+                "id": "ex-11-2-1-1",
+                "difficulty": "Easy",
+                "problem": "បន្ទាត់ $L$ កាត់ $A(2, -1, 4)$ ហើយស្របនឹងបន្ទាត់ $\\frac{x + 1}{3} = \\frac{y}{-2} = \\frac{z - 5}{1}$។ សរសេរសមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះនៃ $L$ រួចរកចំណុចដែល $L$ កាត់ប្លង់ $Oyz$។",
+                "steps": [
+                  "**ជំហាន ១ (ទិស)**៖ អានភាគបែងនៃសមីការឆ្លុះ៖ $\\vec{v} = \\left\\langle 3, -2, 1 \\right\\rangle$។ បន្ទាត់ស្របគ្នាអាចប្រើវ៉ិចទ័រប្រាប់ទិសដូចគ្នា។",
+                  "**ជំហាន ២ (សមីការ)**៖\n$$x = 2 + 3t, \\quad y = -1 - 2t, \\quad z = 4 + t$$\n$$\\frac{x - 2}{3} = \\frac{y + 1}{-2} = \\frac{z - 4}{1}$$",
+                  "**ជំហាន ៣ (ប្លង់ $Oyz$៖ $x = 0$)**៖ $2 + 3t = 0 \\implies t = -\\frac{2}{3}$ ដូច្នេះ $y = -1 + \\frac{4}{3} = \\frac{1}{3}$ និង $z = 4 - \\frac{2}{3} = \\frac{10}{3}$។"
+                ],
+                "finalAnswer": "$x = 2 + 3t, \\; y = -1 - 2t, \\; z = 4 + t$ ហើយកាត់ $Oyz$ ត្រង់ $\\left(0, \\frac{1}{3}, \\frac{10}{3}\\right)$"
+              },
+              {
+                "id": "ex-11-2-1-2",
+                "difficulty": "Medium",
+                "problem": "គេឱ្យ $A(1, 2, 3)$ និង $B(1, 5, -1)$។ (ក) សរសេរសមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះនៃ $(AB)$។ (ខ) រកចំណុចទាំងអស់លើ $(AB)$ ដែលមានចម្ងាយ $10$ ពី $A$។",
+                "steps": [
+                  "**ជំហាន ១ (ទិស)**៖ $\\vec{v} = \\overrightarrow{AB} = \\left\\langle 0, 3, -4 \\right\\rangle$ និង $\\left\\|\\vec{v}\\right\\| = \\sqrt{0 + 9 + 16} = 5$",
+                  "**ជំហាន ២ (ក)**៖ $x = 1, \\; y = 2 + 3t, \\; z = 3 - 4t$។ ដោយសមាសភាគទី ១ ស្មើ $0$ សមីការឆ្លុះគឺ $x = 1, \\; \\frac{y - 2}{3} = \\frac{z - 3}{-4}$។",
+                  "**ជំហាន ៣ (ខ)**៖ $AP = |t|\\,\\left\\|\\vec{v}\\right\\| = 5|t| = 10 \\implies t = \\pm 2$\n• $t = 2$៖ $(1, 8, -5)$\n• $t = -2$៖ $(1, -4, 11)$"
+                ],
+                "finalAnswer": "(ក) $x = 1, \\; y = 2 + 3t, \\; z = 3 - 4t$; (ខ) $(1, 8, -5)$ និង $(1, -4, 11)$"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.២.២ ទីតាំងធៀប និងមុំរវាងបន្ទាត់ពីរ",
+            "content": "**១. ករណីទាំងបួន**\n\nគេឱ្យ $L_1: \\vec{r} = \\vec{r}_1 + t\\,\\vec{v}_1$ កាត់ $P_1$ និង $L_2: \\vec{r} = \\vec{r}_2 + s\\,\\vec{v}_2$ កាត់ $P_2$។ មានករណីតែបួនប៉ុណ្ណោះ៖\n• **ត្រួតស៊ីគ្នា (Coincident)**៖ $\\vec{v}_1, \\vec{v}_2$ កូលីនេអ៊ែរ ហើយមានចំណុចរួម។\n• **ស្រប (Parallel)**៖ $\\vec{v}_1, \\vec{v}_2$ កូលីនេអ៊ែរ ហើយគ្មានចំណុចរួម។\n• **ប្រសព្វ (Intersecting)**៖ $\\vec{v}_1, \\vec{v}_2$ មិនកូលីនេអ៊ែរ ហើយមានចំណុចរួមតែមួយ។\n• **ឆ្លាសក្នុងលំហ (Skew)**៖ $\\vec{v}_1, \\vec{v}_2$ មិនកូលីនេអ៊ែរ ហើយគ្មានចំណុចរួម។\n\nករណីទីបួនមិនអាចកើតមានក្នុងប្លង់ទេ។ ក្នុងលំហ «មិនប្រសព្វ» មិនមានន័យថា «ស្រប» ឡើយ។\n\n**២. វិធីអនុវត្ត**\n\n• ជំហាន ១៖ ប្រៀបធៀប $\\vec{v}_1$ និង $\\vec{v}_2$។ បើកូលីនេអ៊ែរ សាកថា $P_1 \\in L_2$ ឬទេ។\n• ជំហាន ២៖ បើមិនកូលីនេអ៊ែរ ផ្ទឹមកូអរដោណេ គេបានសមីការបីដែលមានអញ្ញាតពីរ $t$ និង $s$។ ដោះស្រាយសមីការពីរ។\n• ជំហាន ៣៖ ពិនិត្យសមីការទីបី។ បើផ្ទៀងផ្ទាត់ បន្ទាត់ប្រសព្វ ហើយ $t$ ឱ្យចំណុចប្រសព្វ។ បើមិនផ្ទៀងផ្ទាត់ បន្ទាត់ឆ្លាស។\n\n**៣. លក្ខខណ្ឌរួមប្លង់**\n\nពីចំណុច ១១.១ វ៉ិចទ័របីរួមប្លង់លុះត្រាតែផលគុណចម្រុះស្មើ $0$។ ដូច្នេះបន្ទាត់ពីរ **ដែលមិនស្រប** ប្រសព្វគ្នាលុះត្រាតែ៖\n$$\\overrightarrow{P_1P_2}\\cdot(\\vec{v}_1\\times\\vec{v}_2) = 0$$\nនេះជាវិធីរហ័សសម្រាប់ពិនិត្យថាប្រសព្វ ឬឆ្លាស ដោយមិនចាំបាច់រក $t$ និង $s$។\n\n**៤. មុំរវាងបន្ទាត់ពីរ**\n\n**មុំរវាងបន្ទាត់ពីរ** (ទោះឆ្លាសក៏ដោយ) គឺជាមុំ $\\theta \\in \\left[0, \\frac{\\pi}{2}\\right]$ កំណត់ដោយ៖\n$$\\cos\\theta = \\frac{|\\vec{v}_1\\cdot\\vec{v}_2|}{\\left\\|\\vec{v}_1\\right\\|\\,\\left\\|\\vec{v}_2\\right\\|}$$\nតម្លៃដាច់ខាតចាំបាច់ ព្រោះ $\\vec{v}_2$ និង $-\\vec{v}_2$ ប្រាប់ទិសបន្ទាត់តែមួយ។",
+            "visualGraph": {
+              "preset": "line-pair-3d",
+              "deg": 60,
+              "h": 1.4,
+              "captionKh": "បន្ទាត់ឆ្លាស៖ L₁ និង L₂ ស្ថិតក្នុងប្លង់ស្របគ្នាពីរ ដែលមានគម្លាត h"
+            },
+            "examples": [
+              {
+                "id": "ex-11-2-2-1",
+                "difficulty": "Medium",
+                "problem": "បង្ហាញថា $L_1: \\; x = 1 + t, \\; y = 2 - t, \\; z = 3 + 2t$ និង $L_2: \\; x = 1 + s, \\; y = -1 + 2s, \\; z = 6 - s$ ប្រសព្វគ្នា។ រកចំណុចប្រសព្វ និងមុំរវាងបន្ទាត់ទាំងពីរ។",
+                "steps": [
+                  "**ជំហាន ១ (ប្រព័ន្ធសមីការ)**៖ ពី $x$៖ $t = s$។ ពី $y$៖ $2 - t = -1 + 2t \\implies t = 1$ ដូច្នេះ $s = 1$។",
+                  "**ជំហាន ២ (ពិនិត្យ $z$)**៖ $L_1$ ឱ្យ $3 + 2 = 5$ និង $L_2$ ឱ្យ $6 - 1 = 5$ ស៊ីគ្នា។ ចំណុចប្រសព្វគឺ $I(2, 1, 5)$។",
+                  "**ជំហាន ៣ (មុំ)**៖ $\\vec{v}_1 = \\left\\langle 1, -1, 2 \\right\\rangle$ និង $\\vec{v}_2 = \\left\\langle 1, 2, -1 \\right\\rangle$៖\n$$\\cos\\theta = \\frac{|1 - 2 - 2|}{\\sqrt{6}\\cdot\\sqrt{6}} = \\frac{1}{2} \\implies \\theta = \\frac{\\pi}{3}$$"
+                ],
+                "finalAnswer": "$I(2, 1, 5)$ និង $\\theta = \\frac{\\pi}{3} = 60^\\circ$"
+              },
+              {
+                "id": "ex-11-2-2-2",
+                "difficulty": "Hard",
+                "problem": "រក $m \\in \\mathbb{R}$ ដើម្បីឱ្យ $L_1: \\; x = t, \\; y = 1 + 2t, \\; z = 2 - t$ និង $L_2: \\; x = 4 - s, \\; y = 3 + s, \\; z = m + 2s$ ប្រសព្វគ្នា។ តើបន្ទាត់ទាំងពីរមានទីតាំងធៀបដូចម្តេច ពេល $m$ ខុសពីតម្លៃនោះ?",
+                "steps": [
+                  "**ជំហាន ១ (ទិស)**៖ $\\vec{v}_1 = \\left\\langle 1, 2, -1 \\right\\rangle$ និង $\\vec{v}_2 = \\left\\langle -1, 1, 2 \\right\\rangle$ មិនកូលីនេអ៊ែរ ដូច្នេះបន្ទាត់មិនអាចស្របទេ ទោះ $m$ ស្មើប៉ុន្មានក៏ដោយ។",
+                  "**ជំហាន ២ ($x$ និង $y$)**៖ $t = 4 - s$ និង $1 + 2t = 3 + s$ ដូច្នេះ $9 - 2s = 3 + s \\implies s = 2, \\; t = 2$។",
+                  "**ជំហាន ៣ ($z$)**៖ $2 - 2 = m + 4 \\iff m = -4$។ ចំណុចប្រសព្វគឺ $(2, 5, 0)$។",
+                  "**ជំហាន ៤ (សន្និដ្ឋាន)**៖ បើ $m \\neq -4$ សមីការទីបីមិនផ្ទៀងផ្ទាត់ ហើយទិសមិនកូលីនេអ៊ែរ ដូច្នេះបន្ទាត់ទាំងពីរឆ្លាសក្នុងលំហ។"
+                ],
+                "finalAnswer": "$m = -4$ (ប្រសព្វត្រង់ $(2, 5, 0)$); បើ $m \\neq -4$ បន្ទាត់ទាំងពីរឆ្លាស"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.២.៣ សមីការប្លង់",
+            "content": "**១. គោលគំនិត**\n\nប្លង់មួយមានទិសស្របច្រើនរាប់មិនអស់ តែមានទិសកែងតែមួយ។ វ៉ិចទ័រ $\\vec{n} \\neq \\vec{0}$ ដែលកែងនឹងប្លង់ ហៅថា **វ៉ិចទ័រណរម៉ាល់ (Normal Vector)**។\n\n**២. ទ្រឹស្តីបទ (សមីការប្លង់)**\n\nប្លង់ $(\\mathcal{P})$ កាត់ $P_0(x_0, y_0, z_0)$ ដែលមានវ៉ិចទ័រណរម៉ាល់ $\\vec{n} = \\left\\langle a, b, c \\right\\rangle$ មានសមីការ៖\n$$a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$$\n\n**សម្រាយបញ្ជាក់**៖ $M(x, y, z) \\in (\\mathcal{P})$ លុះត្រាតែ $\\overrightarrow{P_0M} \\perp \\vec{n}$ ពោលគឺ $\\vec{n}\\cdot\\overrightarrow{P_0M} = 0$។ ជំនួស $\\overrightarrow{P_0M} = \\left\\langle x - x_0,\\; y - y_0,\\; z - z_0 \\right\\rangle$ គេបានសមីការខាងលើ។\n\nពន្លាត គេបាន **សមីការទូទៅ (Linear Equation)**៖\n$$ax + by + cz + d = 0, \\qquad d = -(ax_0 + by_0 + cz_0)$$\n\n**ច្រាសមកវិញ**៖ បើយ៉ាងហោចណាស់មេគុណមួយក្នុងចំណោម $a, b, c$ ខុសពី $0$ នោះសមីការ $ax + by + cz + d = 0$ ជាប្លង់ដែលមានវ៉ិចទ័រណរម៉ាល់ $\\left\\langle a, b, c \\right\\rangle$។ ហេតុនេះ គេអាចអាន $\\vec{n}$ ផ្ទាល់ពីមេគុណ។\n\n**៣. វិធីរកវ៉ិចទ័រណរម៉ាល់**\n\n• **ស្គាល់ចំណុចបី** $A, B, C$ មិនរត់ត្រង់ជួរ៖ $\\vec{n} = \\overrightarrow{AB}\\times\\overrightarrow{AC}$។\n• **ផ្ទុកបន្ទាត់ $L$ និងចំណុច $A \\notin L$**៖ យក $B \\in L$ រួច $\\vec{n} = \\overrightarrow{AB}\\times\\vec{v}$។\n• **ស្របនឹងប្លង់មួយទៀត**៖ ប្រើវ៉ិចទ័រណរម៉ាល់ដដែល។\n• **កែងនឹងបន្ទាត់**៖ យក $\\vec{n} = \\vec{v}$ នៃបន្ទាត់នោះ។\n\n**៤. ចំណុចប្រសព្វជាមួយអ័ក្ស និងករណីពិសេស**\n\n• បើប្លង់កាត់អ័ក្សត្រង់ $(p, 0, 0), (0, q, 0), (0, 0, r)$ ដែល $pqr \\neq 0$ នោះសមីការគឺ $\\frac{x}{p} + \\frac{y}{q} + \\frac{z}{r} = 1$។ ចំណុចទាំងបីនេះជួយឱ្យគូសប្លង់បានងាយ។\n• $c = 0$៖ ប្លង់ $ax + by + d = 0$ ស្របនឹង $Oz$ ឬផ្ទុក $Oz$។ **កុំច្រឡំ**៖ ក្នុង $\\mathbb{R}^3$ សមីការ $x + y = 1$ ជាប្លង់ មិនមែនបន្ទាត់ទេ។\n• ប្លង់កូអរដោណេ៖ $Oxy$ គឺ $z = 0$, $Oyz$ គឺ $x = 0$, $Oxz$ គឺ $y = 0$។",
+            "visualGraph": {
+              "preset": "plane-normal-3d",
+              "mode": "plane",
+              "deg": 85,
+              "captionKh": "M ស្ថិតក្នុងប្លង់ លុះត្រាតែ P₀M កែងនឹង n"
+            },
+            "examples": [
+              {
+                "id": "ex-11-2-3-1",
+                "difficulty": "Easy",
+                "problem": "រកសមីការប្លង់កាត់ $A(2, -1, 3)$ ហើយកែងនឹងបន្ទាត់ $x = 1 + 3t, \\; y = 4 + t, \\; z = -2t$។",
+                "steps": [
+                  "**ជំហាន ១ (វ៉ិចទ័រណរម៉ាល់)**៖ ប្លង់កែងនឹងបន្ទាត់ ដូច្នេះ $\\vec{n} = \\vec{v} = \\left\\langle 3, 1, -2 \\right\\rangle$។",
+                  "**ជំហាន ២ (សមីការ)**៖\n$$3(x - 2) + (y + 1) - 2(z - 3) = 0 \\iff 3x + y - 2z + 1 = 0$$",
+                  "**ជំហាន ៣ (ផ្ទៀងផ្ទាត់ $A$)**៖ $6 - 1 - 6 + 1 = 0$។"
+                ],
+                "finalAnswer": "$3x + y - 2z + 1 = 0$"
+              },
+              {
+                "id": "ex-11-2-3-2",
+                "difficulty": "Medium",
+                "problem": "រកសមីការប្លង់ដែលផ្ទុក $A(1, 2, 3)$ និងបន្ទាត់ $L: \\; x = 2 + t, \\; y = -t, \\; z = 1 + 2t$។",
+                "steps": [
+                  "**ជំហាន ១ (ចំណុច និងទិសនៃ $L$)**៖ $B(2, 0, 1) \\in L$ និង $\\vec{v} = \\left\\langle 1, -1, 2 \\right\\rangle$។ $A \\notin L$ ព្រោះ $x = 1$ ឱ្យ $t = -1$ តែ $y = 1 \\neq 2$។",
+                  "**ជំហាន ២ (វ៉ិចទ័រណរម៉ាល់)**៖ $\\overrightarrow{AB} = \\left\\langle 1, -2, -2 \\right\\rangle$ ដូច្នេះ៖\n$$\\vec{n} = \\overrightarrow{AB}\\times\\vec{v} = \\left\\langle -4 - 2,\\; -2 - 2,\\; -1 + 2 \\right\\rangle = \\left\\langle -6, -4, 1 \\right\\rangle$$",
+                  "**ជំហាន ៣ (សមីការ)**៖ $-6(x - 1) - 4(y - 2) + (z - 3) = 0 \\iff 6x + 4y - z - 11 = 0$",
+                  "**ជំហាន ៤ (ផ្ទៀងផ្ទាត់ $L$)**៖ $6(2 + t) - 4t - (1 + 2t) - 11 = 0$ ចំពោះគ្រប់ $t$។"
+                ],
+                "finalAnswer": "$6x + 4y - z - 11 = 0$"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.២.៤ បន្ទាត់ និងប្លង់ ប្លង់ និងប្លង់៖ ប្រសព្វ និងមុំ",
+            "content": "**១. បន្ទាត់ និងប្លង់**\n\nគេឱ្យ $L: \\vec{r} = \\vec{r}_0 + t\\,\\vec{v}$ និង $(\\mathcal{P})$: $ax + by + cz + d = 0$ ដែល $\\vec{n} = \\left\\langle a, b, c \\right\\rangle$។ ជំនួសសមីការប៉ារ៉ាម៉ែត្រក្នុងសមីការប្លង់ គេបាន៖\n$$(\\vec{v}\\cdot\\vec{n})\\,t + (ax_0 + by_0 + cz_0 + d) = 0$$\nដូច្នេះមានបីករណី៖\n• $\\vec{v}\\cdot\\vec{n} \\neq 0$៖ ចម្លើយ $t$ តែមួយ ដូច្នេះ **ប្រសព្វ** ត្រង់ចំណុចតែមួយ។\n• $\\vec{v}\\cdot\\vec{n} = 0$ និង $P_0 \\notin (\\mathcal{P})$៖ គ្មានចម្លើយ ដូច្នេះ **ស្រប**។\n• $\\vec{v}\\cdot\\vec{n} = 0$ និង $P_0 \\in (\\mathcal{P})$៖ ពិតចំពោះគ្រប់ $t$ ដូច្នេះ $L$ **ស្ថិតក្នុង** ប្លង់។\n\n**មុំរវាងបន្ទាត់ និងប្លង់** គឺ $\\varphi \\in \\left[0, \\frac{\\pi}{2}\\right]$ ដែល៖\n$$\\sin\\varphi = \\frac{|\\vec{v}\\cdot\\vec{n}|}{\\left\\|\\vec{v}\\right\\|\\,\\left\\|\\vec{n}\\right\\|}$$\nគេប្រើស៊ីនុស ព្រោះ $\\varphi$ និងមុំស្រួចរវាង $L$ និងទិសនៃ $\\vec{n}$ មានផលបូក $\\frac{\\pi}{2}$។\n\n**២. ប្លង់ និងប្លង់**\n\nមុំរវាងប្លង់ពីរ គឺជាមុំស្រួច (ឬកែង) រវាងវ៉ិចទ័រណរម៉ាល់៖\n$$\\cos\\theta = \\frac{|\\vec{n}_1\\cdot\\vec{n}_2|}{\\left\\|\\vec{n}_1\\right\\|\\,\\left\\|\\vec{n}_2\\right\\|}$$\n• **ស្រប ឬត្រួតស៊ីគ្នា** លុះត្រាតែ $\\vec{n}_1$ និង $\\vec{n}_2$ កូលីនេអ៊ែរ។\n• **កែង** លុះត្រាតែ $\\vec{n}_1\\cdot\\vec{n}_2 = 0$។\n• បើមិនស្រប និងមិនត្រួតស៊ីគ្នា ប្លង់ពីរប្រសព្វតាម **បន្ទាត់** មួយ។\n\n**៣. វិធីរកបន្ទាត់ប្រសព្វ**\n\n• ជំហាន ១៖ ទិស $\\vec{v} = \\vec{n}_1\\times\\vec{n}_2$ (អាចសម្រួលដោយចែកនឹងកត្តារួម)។\n• ជំហាន ២៖ រកចំណុចមួយ ដោយដាក់ $z = 0$ រួចដោះស្រាយប្រព័ន្ធពីរសមីការ។ បើសមាសភាគទីបីនៃ $\\vec{v}$ ស្មើ $0$ ដាក់ $x = 0$ ឬ $y = 0$ ជំនួស។\n• ជំហាន ៣៖ សរសេរសមីការប៉ារ៉ាម៉ែត្រ រួចផ្ទៀងផ្ទាត់ក្នុងប្លង់ទាំងពីរ។",
+            "visualGraph": {
+              "preset": "plane-normal-3d",
+              "mode": "angle",
+              "deg": 50,
+              "captionKh": "មុំរវាងប្លង់ស្មើមុំស្រួចរវាងវ៉ិចទ័រណរម៉ាល់ n₁ និង n₂"
+            },
+            "examples": [
+              {
+                "id": "ex-11-2-4-1",
+                "difficulty": "Medium",
+                "problem": "គេឱ្យប្លង់ $(\\mathcal{P})$: $x + 2y - 2z - 3 = 0$។ កំណត់ទីតាំងធៀបនៃ $(\\mathcal{P})$ ជាមួយបន្ទាត់នីមួយៗ៖ (ក) $L_1: x = 3 + 2t, \\; y = t, \\; z = 2t$; (ខ) $L_2: x = 1 + 2t, \\; y = t, \\; z = 2t$; (គ) $L_3: x = -2 + t, \\; y = t, \\; z = -t$។",
+                "steps": [
+                  "**ជំហាន ១ (ក)**៖ $\\left\\langle 2, 1, 2 \\right\\rangle\\cdot\\left\\langle 1, 2, -2 \\right\\rangle = 2 + 2 - 4 = 0$ ហើយចំណុច $(3, 0, 0)$ ផ្ទៀងផ្ទាត់ $3 - 3 = 0$។ ដូច្នេះ $L_1$ ស្ថិតក្នុង $(\\mathcal{P})$។",
+                  "**ជំហាន ២ (ខ)**៖ ទិសដូច $L_1$ ដូច្នេះ $\\vec{v}\\cdot\\vec{n} = 0$ តែចំណុច $(1, 0, 0)$ ឱ្យ $1 - 3 = -2 \\neq 0$។ ដូច្នេះ $L_2$ ស្របនឹង $(\\mathcal{P})$។",
+                  "**ជំហាន ៣ (គ)**៖ $\\left\\langle 1, 1, -1 \\right\\rangle\\cdot\\left\\langle 1, 2, -2 \\right\\rangle = 5 \\neq 0$។ ជំនួស៖ $(-2 + t) + 2t + 2t - 3 = 0 \\iff 5t = 5 \\iff t = 1$ ដូច្នេះប្រសព្វត្រង់ $(-1, 1, -1)$។"
+                ],
+                "finalAnswer": "(ក) ស្ថិតក្នុងប្លង់; (ខ) ស្រប; (គ) ប្រសព្វត្រង់ $(-1, 1, -1)$"
+              },
+              {
+                "id": "ex-11-2-4-2",
+                "difficulty": "Hard",
+                "problem": "រកសមីការប្លង់ $(\\mathcal{Q})$ កាត់ $A(1, 2, 0)$ ហើយកែងនឹងប្លង់ទាំងពីរ $x - y + 2z - 1 = 0$ និង $2x + y - 3 = 0$។",
+                "steps": [
+                  "**ជំហាន ១ (បកស្រាយលក្ខខណ្ឌ)**៖ $(\\mathcal{Q})$ កែងនឹងប្លង់ទាំងពីរ ដូច្នេះវ៉ិចទ័រណរម៉ាល់ $\\vec{n}$ របស់វាកែងនឹង $\\vec{n}_1 = \\left\\langle 1, -1, 2 \\right\\rangle$ និង $\\vec{n}_2 = \\left\\langle 2, 1, 0 \\right\\rangle$។",
+                  "**ជំហាន ២ (ផលគុណវ៉ិចទ័រ)**៖\n$$\\vec{n} = \\vec{n}_1\\times\\vec{n}_2 = \\left\\langle 0 - 2,\\; 4 - 0,\\; 1 + 2 \\right\\rangle = \\left\\langle -2, 4, 3 \\right\\rangle$$",
+                  "**ជំហាន ៣ (សមីការ)**៖ $-2(x - 1) + 4(y - 2) + 3z = 0 \\iff 2x - 4y - 3z + 6 = 0$",
+                  "**ជំហាន ៤ (ផ្ទៀងផ្ទាត់)**៖ $A$ ឱ្យ $2 - 8 + 6 = 0$ ហើយ $\\vec{n}\\cdot\\vec{n}_1 = -2 - 4 + 6 = 0$, $\\vec{n}\\cdot\\vec{n}_2 = -4 + 4 + 0 = 0$។"
+                ],
+                "finalAnswer": "$(\\mathcal{Q}): \\; 2x - 4y - 3z + 6 = 0$"
+              }
+            ]
+          },
+          {
+            "subHeading": "១១.២.៥ ចម្ងាយក្នុងលំហ",
+            "content": "**១. ទ្រឹស្តីបទ (ចម្ងាយពីចំណុចទៅប្លង់)**\n\nចម្ងាយពី $P_1(x_1, y_1, z_1)$ ទៅប្លង់ $ax + by + cz + d = 0$ គឺ៖\n$$D = \\frac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2 + b^2 + c^2}}$$\n\n**សម្រាយបញ្ជាក់**៖ យក $P_0(x_0, y_0, z_0)$ ណាមួយក្នុងប្លង់។ ចម្ងាយខ្លីបំផុតវាស់តាមទិសកែង ដូច្នេះវាស្មើប្រវែងចំណោលនៃ $\\overrightarrow{P_0P_1}$ លើ $\\vec{n}$៖\n$$D = \\left|\\operatorname{comp}_{\\vec{n}}\\overrightarrow{P_0P_1}\\right| = \\frac{|a(x_1 - x_0) + b(y_1 - y_0) + c(z_1 - z_0)|}{\\sqrt{a^2 + b^2 + c^2}}$$\nដោយ $P_0$ ស្ថិតក្នុងប្លង់ $-(ax_0 + by_0 + cz_0) = d$ ដូច្នេះភាគយកស្មើ $|ax_1 + by_1 + cz_1 + d|$។\n\n**២. ចម្ងាយរវាងប្លង់ស្របពីរ**\n\nសរសេរប្លង់ទាំងពីរដោយវ៉ិចទ័រណរម៉ាល់ដូចគ្នា៖ $ax + by + cz + d_1 = 0$ និង $ax + by + cz + d_2 = 0$។ យកចំណុចមួយលើប្លង់ទី ១ រួចប្រើទ្រឹស្តីបទ គេបាន៖\n$$D = \\frac{|d_2 - d_1|}{\\sqrt{a^2 + b^2 + c^2}}$$\n\n**៣. ចម្ងាយពីចំណុចទៅបន្ទាត់**\n\nគេឱ្យ $L$ កាត់ $A$ ហើយមានទិស $\\vec{v}$។ ប្រលេឡូក្រាមសង់លើ $\\overrightarrow{AP_1}$ និង $\\vec{v}$ មានបាត $\\left\\|\\vec{v}\\right\\|$ និងកម្ពស់ $D$ ដូច្នេះ៖\n$$D = \\frac{\\left\\|\\overrightarrow{AP_1}\\times\\vec{v}\\right\\|}{\\left\\|\\vec{v}\\right\\|}$$\n\n**៤. ចម្ងាយរវាងបន្ទាត់ឆ្លាស**\n\nតាង $\\vec{n} = \\vec{v}_1\\times\\vec{v}_2 \\neq \\vec{0}$។ បន្ទាត់ទាំងពីរស្ថិតក្នុងប្លង់ស្របគ្នាពីរដែលមានវ៉ិចទ័រណរម៉ាល់ $\\vec{n}$។ ចម្ងាយរវាងប្លង់នោះគឺ៖\n$$D = \\frac{\\left|\\overrightarrow{P_1P_2}\\cdot(\\vec{v}_1\\times\\vec{v}_2)\\right|}{\\left\\|\\vec{v}_1\\times\\vec{v}_2\\right\\|}$$\nរូបមន្តនេះមិនអាចប្រើសម្រាប់បន្ទាត់ **ស្រប** ទេ ព្រោះភាគបែងស្មើ $0$។ ចំពោះបន្ទាត់ស្រប យកចំណុចមួយលើ $L_1$ រួចប្រើចម្ងាយពីចំណុចទៅបន្ទាត់ $L_2$។\n\n**៥. ចំណោលកែងនៃចំណុចលើប្លង់**\n\nជើងកែង $H$ នៃ $P_1$ លើប្លង់ គឺជាចំណុចប្រសព្វនៃប្លង់ជាមួយបន្ទាត់កាត់ $P_1$ ដែលមានទិស $\\vec{n}$។ ចំណុចឆ្លុះ $P_1'$ ធៀបនឹងប្លង់ ផ្ទៀងផ្ទាត់ $\\overrightarrow{P_1P_1'} = 2\\,\\overrightarrow{P_1H}$។",
+            "visualGraph": {
+              "preset": "plane-normal-3d",
+              "mode": "distance",
+              "d": 1.6,
+              "captionKh": "ចម្ងាយ D = P₁H ស្មើប្រវែងចំណោលនៃ P₀P₁ លើ n"
+            },
+            "examples": [
+              {
+                "id": "ex-11-2-5-1",
+                "difficulty": "Easy",
+                "problem": "គណនាចម្ងាយរវាងប្លង់ស្របពីរ $2x + y - 2z - 4 = 0$ និង $4x + 2y - 4z + 10 = 0$។",
+                "steps": [
+                  "**ជំហាន ១ (វ៉ិចទ័រណរម៉ាល់ដូចគ្នា)**៖ ចែកសមីការទី ២ នឹង $2$៖ $2x + y - 2z + 5 = 0$។ ប្លង់ទាំងពីរមាន $\\vec{n} = \\left\\langle 2, 1, -2 \\right\\rangle$ និង $\\left\\|\\vec{n}\\right\\| = 3$។",
+                  "**ជំហាន ២ (ចម្ងាយ)**៖\n$$D = \\frac{|5 - (-4)|}{3} = \\frac{9}{3} = 3$$",
+                  "**ជំហាន ៣ (ផ្ទៀងផ្ទាត់ដោយចំណុច)**៖ $(2, 0, 0)$ ស្ថិតលើប្លង់ទី ១ ហើយចម្ងាយទៅប្លង់ទី ២ គឺ $\\frac{|8 + 10|}{\\sqrt{16 + 4 + 16}} = \\frac{18}{6} = 3$។"
+                ],
+                "finalAnswer": "$D = 3$"
+              },
+              {
+                "id": "ex-11-2-5-2",
+                "difficulty": "Medium",
+                "problem": "គណនាចម្ងាយពី $P(4, 3, 1)$ ទៅបន្ទាត់ $L: \\; x = 1 + t, \\; y = 2t, \\; z = 1 + 2t$ រួចរកជើងកែង $H$ នៃ $P$ លើ $L$។",
+                "steps": [
+                  "**ជំហាន ១ (ទិន្នន័យ)**៖ $A(1, 0, 1) \\in L$, $\\vec{v} = \\left\\langle 1, 2, 2 \\right\\rangle$, $\\left\\|\\vec{v}\\right\\| = 3$ និង $\\overrightarrow{AP} = \\left\\langle 3, 3, 0 \\right\\rangle$។",
+                  "**ជំហាន ២ (ចម្ងាយ)**៖\n$$\\overrightarrow{AP}\\times\\vec{v} = \\left\\langle 6 - 0,\\; 0 - 6,\\; 6 - 3 \\right\\rangle = \\left\\langle 6, -6, 3 \\right\\rangle, \\qquad D = \\frac{\\sqrt{36 + 36 + 9}}{3} = \\frac{9}{3} = 3$$",
+                  "**ជំហាន ៣ (ជើងកែង)**៖ $t = \\frac{\\overrightarrow{AP}\\cdot\\vec{v}}{\\left\\|\\vec{v}\\right\\|^2} = \\frac{3 + 6 + 0}{9} = 1 \\implies H(2, 2, 3)$",
+                  "**ជំហាន ៤ (ផ្ទៀងផ្ទាត់)**៖ $\\overrightarrow{HP} = \\left\\langle 2, 1, -2 \\right\\rangle$ មានណម $3$ ហើយ $\\overrightarrow{HP}\\cdot\\vec{v} = 2 + 2 - 4 = 0$។"
+                ],
+                "finalAnswer": "$D = 3$ និង $H(2, 2, 3)$"
+              }
+            ]
+          }
+        ],
+        "summary": "**ចំណុចត្រូវចងចាំ**៖\n\n• **បន្ទាត់**៖ $\\vec{r} = \\vec{r}_0 + t\\,\\vec{v}$ ដែល $\\vec{v}$ ស្របនឹងបន្ទាត់។\n• **ប្លង់**៖ $\\vec{n}\\cdot(\\vec{r} - \\vec{r}_0) = 0$ ឬ $ax + by + cz + d = 0$ ដែល $\\vec{n} = \\left\\langle a, b, c \\right\\rangle$ កែងនឹងប្លង់។\n• **បន្ទាត់ពីរ**៖ ស្រប ត្រួតស៊ីគ្នា ប្រសព្វ ឬឆ្លាស។ ប្រើប៉ារ៉ាម៉ែត្រខុសគ្នា ហើយពិនិត្យសមីការទាំងបី។\n• **បន្ទាត់ និងប្លង់**៖ $\\vec{v}\\cdot\\vec{n} = 0$ មានន័យថាស្រប ឬស្ថិតក្នុងប្លង់។\n• **ប្លង់ពីរ**៖ មុំរវាងប្លង់ស្មើមុំស្រួចរវាង $\\vec{n}_1$ និង $\\vec{n}_2$ ហើយបន្ទាត់ប្រសព្វមានទិស $\\vec{n}_1\\times\\vec{n}_2$។\n• **ចម្ងាយពីចំណុចទៅប្លង់**៖ $D = \\frac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2 + b^2 + c^2}}$។"
+      },
+      "workedExamples": [
+        {
+          "id": "ex-11-2-1",
+          "difficulty": "Easy",
+          "problem": "គេឱ្យ $A(1, -1, 2)$ និង $B(3, 0, 1)$។ (ក) សរសេរសមីការប៉ារ៉ាម៉ែត្រនៃ $(AB)$។ (ខ) សរសេរសមីការប្លង់ $(\\mathcal{P})$ កាត់ $A$ ហើយកែងនឹង $(AB)$។ (គ) តើ $C(2, -2, 3)$ ស្ថិតក្នុង $(\\mathcal{P})$ ឬទេ? ទាញថា $(AC) \\perp (AB)$។",
+          "steps": [
+            "**ជំហាន ១ (ក)**៖ $\\overrightarrow{AB} = \\left\\langle 2, 1, -1 \\right\\rangle$ ដូច្នេះ $x = 1 + 2t, \\; y = -1 + t, \\; z = 2 - t$។",
+            "**ជំហាន ២ (ខ)**៖ យក $\\vec{n} = \\overrightarrow{AB}$៖\n$$2(x - 1) + (y + 1) - (z - 2) = 0 \\iff 2x + y - z + 1 = 0$$",
+            "**ជំហាន ៣ (គ)**៖ $2\\cdot 2 + (-2) - 3 + 1 = 0$ ដូច្នេះ $C \\in (\\mathcal{P})$។ ដោយ $A, C$ ស្ថិតក្នុងប្លង់ដែលកែងនឹង $(AB)$ គេបាន $(AC) \\perp (AB)$។ ពិតមែន $\\overrightarrow{AC}\\cdot\\overrightarrow{AB} = \\left\\langle 1, -1, 1 \\right\\rangle\\cdot\\left\\langle 2, 1, -1 \\right\\rangle = 0$។"
+          ],
+          "finalAnswer": "(ក) $x = 1 + 2t, \\; y = -1 + t, \\; z = 2 - t$; (ខ) $2x + y - z + 1 = 0$; (គ) $C \\in (\\mathcal{P})$"
+        },
+        {
+          "id": "ex-11-2-2",
+          "difficulty": "Medium",
+          "problem": "គេឱ្យ $A(2, 0, 0)$, $B(0, 4, 0)$, $C(0, 0, 2)$ និង $E(5, 4, 4)$។ (ក) រកសមីការប្លង់ $(ABC)$។ (ខ) គណនាចម្ងាយពី $E$ ទៅ $(ABC)$។ (គ) រកជើងកែង $H$ នៃ $E$ លើ $(ABC)$ និងចំណុចឆ្លុះ $E'$ នៃ $E$ ធៀបនឹងប្លង់នេះ។",
+          "steps": [
+            "**ជំហាន ១ (ក)**៖ ប្លង់កាត់អ័ក្ស $Ox, Oy, Oz$ ត្រង់ $2, 4, 2$ ដូច្នេះ $\\frac{x}{2} + \\frac{y}{4} + \\frac{z}{2} = 1 \\iff 2x + y + 2z - 4 = 0$។",
+            "**ជំហាន ២ (ខ)**៖\n$$D = \\frac{|10 + 4 + 8 - 4|}{\\sqrt{4 + 1 + 4}} = \\frac{18}{3} = 6$$",
+            "**ជំហាន ៣ (គ — ជើងកែង)**៖ បន្ទាត់កាត់ $E$ តាមទិស $\\vec{n} = \\left\\langle 2, 1, 2 \\right\\rangle$៖ $x = 5 + 2t, \\; y = 4 + t, \\; z = 4 + 2t$។ ជំនួសក្នុងប្លង់៖ $22 + 9t - 4 = 0 \\implies t = -2$ ដូច្នេះ $H(1, 2, 0)$។",
+            "**ជំហាន ៤ (គ — ចំណុចឆ្លុះ)**៖ $H$ ជាចំណុចកណ្តាលនៃ $[EE']$ ដូច្នេះ $E'(2\\cdot 1 - 5,\\; 2\\cdot 2 - 4,\\; 2\\cdot 0 - 4) = E'(-3, 0, -4)$។",
+            "**ជំហាន ៥ (ផ្ទៀងផ្ទាត់)**៖ $EH = \\left\\|\\left\\langle -4, -2, -4 \\right\\rangle\\right\\| = \\sqrt{36} = 6$ ដូចលទ្ធផល (ខ)។"
+          ],
+          "finalAnswer": "(ក) $2x + y + 2z - 4 = 0$; (ខ) $6$; (គ) $H(1, 2, 0)$ និង $E'(-3, 0, -4)$"
+        },
+        {
+          "id": "ex-11-2-3",
+          "difficulty": "Hard",
+          "problem": "គេឱ្យ $L_1: \\; x = 1 + t, \\; y = t, \\; z = 0$ និង $L_2: \\; x = 4, \\; y = s, \\; z = 3 + s$។ (ក) បង្ហាញថា $L_1$ និង $L_2$ ឆ្លាស។ (ខ) រក $M \\in L_1$ និង $N \\in L_2$ ដែល $(MN)$ កែងនឹងបន្ទាត់ទាំងពីរ។ (គ) ទាញរកចម្ងាយរវាង $L_1$ និង $L_2$ រួចផ្ទៀងផ្ទាត់ដោយរូបមន្ត។",
+          "steps": [
+            "**ជំហាន ១ (ក)**៖ $\\vec{v}_1 = \\left\\langle 1, 1, 0 \\right\\rangle$ និង $\\vec{v}_2 = \\left\\langle 0, 1, 1 \\right\\rangle$ មិនកូលីនេអ៊ែរ។ ផ្ទឹម $z$៖ $s = -3$; ផ្ទឹម $y$៖ $t = -3$; តែ $x$៖ $1 + t = -2 \\neq 4$។ ដូច្នេះបន្ទាត់ទាំងពីរឆ្លាស។",
+            "**ជំហាន ២ (ខ — លក្ខខណ្ឌកែង)**៖ $M(1 + t, t, 0)$ និង $N(4, s, 3 + s)$ ឱ្យ $\\overrightarrow{MN} = \\left\\langle 3 - t,\\; s - t,\\; 3 + s \\right\\rangle$៖\n• $\\overrightarrow{MN}\\cdot\\vec{v}_1 = 0 \\iff 3 - 2t + s = 0$\n• $\\overrightarrow{MN}\\cdot\\vec{v}_2 = 0 \\iff 2s - t + 3 = 0$",
+            "**ជំហាន ៣ (ខ — ដោះស្រាយ)**៖ $s = 2t - 3$ ដូច្នេះ $4t - 6 - t + 3 = 0 \\implies t = 1, \\; s = -1$។ គេបាន $M(2, 1, 0)$ និង $N(4, -1, 2)$។",
+            "**ជំហាន ៤ (គ — ចម្ងាយ)**៖ $\\overrightarrow{MN} = \\left\\langle 2, -2, 2 \\right\\rangle$ ដូច្នេះ $MN = \\sqrt{12} = 2\\sqrt{3}$។",
+            "**ជំហាន ៥ (គ — រូបមន្ត)**៖ $\\vec{v}_1\\times\\vec{v}_2 = \\left\\langle 1, -1, 1 \\right\\rangle$។ ជាមួយ $P_1(1, 0, 0)$ និង $P_2(4, 0, 3)$៖\n$$D = \\frac{\\left|\\left\\langle 3, 0, 3 \\right\\rangle\\cdot\\left\\langle 1, -1, 1 \\right\\rangle\\right|}{\\sqrt{3}} = \\frac{6}{\\sqrt{3}} = 2\\sqrt{3}$$\nដូចគ្នា។"
+          ],
+          "finalAnswer": "$M(2, 1, 0)$, $N(4, -1, 2)$ និង $D = 2\\sqrt{3}$"
+        }
+      ],
+      "practiceExercises": [
+        {
+          "id": "ex-11-2-p1",
+          "difficulty": "Easy",
+          "type": "mcq",
+          "question": "បន្ទាត់ $\\frac{x - 2}{3} = \\frac{y + 1}{-2} = \\frac{z}{4}$ កាត់ចំណុចណា និងមានវ៉ិចទ័រប្រាប់ទិសណា?",
+          "options": [
+            "$(-2, 1, 0)$ និង $\\left\\langle 3, -2, 4 \\right\\rangle$",
+            "$(2, -1, 0)$ និង $\\left\\langle 3, -2, 4 \\right\\rangle$",
+            "$(3, -2, 4)$ និង $\\left\\langle 2, -1, 0 \\right\\rangle$",
+            "$(2, -1, 0)$ និង $\\left\\langle 3, 2, 4 \\right\\rangle$"
+          ],
+          "correctIndex": 1,
+          "hint": "ប្រៀបធៀបជាមួយ $\\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$ ដោយសរសេរ $y + 1 = y - (-1)$។",
+          "explanation": "ភាគយកឱ្យចំណុច $(2, -1, 0)$ ហើយភាគបែងឱ្យទិស $\\left\\langle 3, -2, 4 \\right\\rangle$។ ចម្លើយ $(-2, 1, 0)$ កើតពីការអានសញ្ញាខុស។"
+        },
+        {
+          "id": "ex-11-2-p2",
+          "difficulty": "Easy",
+          "type": "short-answer",
+          "question": "គណនាចម្ងាយពី $P(3, -1, 4)$ ទៅប្លង់ $x - 2y + 2z - 1 = 0$ (បំពេញជាលេខ)។",
+          "placeholder": "បញ្ចូលចម្ងាយ...",
+          "expectedAnswers": [
+            "4"
+          ],
+          "hint": "ប្រើ $D = \\frac{|ax_1 + by_1 + cz_1 + d|}{\\sqrt{a^2 + b^2 + c^2}}$ ហើយប្រយ័ត្នសញ្ញា $-2\\cdot(-1)$។",
+          "explanation": "$D = \\frac{|3 + 2 + 8 - 1|}{\\sqrt{1 + 4 + 4}} = \\frac{12}{3} = 4$។"
+        },
+        {
+          "id": "ex-11-2-p3",
+          "difficulty": "Medium",
+          "type": "mcq",
+          "question": "រកសមីការប្លង់កាត់ $A(1, 0, 1)$, $B(2, 1, 1)$ និង $C(1, 2, 3)$។",
+          "options": [
+            "$x + y + z - 2 = 0$",
+            "$x - y + z = 0$",
+            "$2x - 2y + z - 3 = 0$",
+            "$x - y + z - 2 = 0$"
+          ],
+          "correctIndex": 3,
+          "hint": "គណនា $\\vec{n} = \\overrightarrow{AB}\\times\\overrightarrow{AC}$ រួចផ្ទៀងផ្ទាត់ចំណុចទាំងបី។",
+          "explanation": "$\\overrightarrow{AB} = \\left\\langle 1, 1, 0 \\right\\rangle$, $\\overrightarrow{AC} = \\left\\langle 0, 2, 2 \\right\\rangle$ ដូច្នេះ $\\overrightarrow{AB}\\times\\overrightarrow{AC} = \\left\\langle 2, -2, 2 \\right\\rangle$ ហើយអាចយក $\\vec{n} = \\left\\langle 1, -1, 1 \\right\\rangle$។ ចំណុច $A$ ឱ្យ $d = -2$។ ផ្ទៀងផ្ទាត់៖ $B$៖ $2 - 1 + 1 - 2 = 0$ និង $C$៖ $1 - 2 + 3 - 2 = 0$។ ប្លង់ $2x - 2y + z - 3 = 0$ កាត់ $A$ និង $B$ តែមិនកាត់ $C$។"
+        },
+        {
+          "id": "ex-11-2-p4",
+          "difficulty": "Medium",
+          "type": "mcq",
+          "question": "កំណត់ទីតាំងធៀបនៃ $L_1: \\; x = t, \\; y = 1 + t, \\; z = 2t$ និង $L_2: \\; x = 1 + s, \\; y = 4 - s, \\; z = 1 + s$។",
+          "options": [
+            "ស្របគ្នា",
+            "ត្រួតស៊ីគ្នា",
+            "ឆ្លាសក្នុងលំហ",
+            "ប្រសព្វត្រង់ចំណុចមួយ"
+          ],
+          "correctIndex": 2,
+          "hint": "រក $t$ និង $s$ ពីសមីការ $x$ និង $y$ រួចកុំភ្លេចពិនិត្យ $z$។",
+          "explanation": "ទិស $\\left\\langle 1, 1, 2 \\right\\rangle$ និង $\\left\\langle 1, -1, 1 \\right\\rangle$ មិនកូលីនេអ៊ែរ។ ពី $t = 1 + s$ និង $1 + t = 4 - s$ គេបាន $s = 1, \\; t = 2$។ តែ $z$ ឱ្យ $4$ លើ $L_1$ និង $2$ លើ $L_2$ ដូច្នេះគ្មានចំណុចរួម ហើយបន្ទាត់ទាំងពីរឆ្លាស។"
+        },
+        {
+          "id": "ex-11-2-p5",
+          "difficulty": "Medium",
+          "type": "short-answer",
+          "question": "រក $m$ ដើម្បីឱ្យបន្ទាត់ $x = 1 + 2t, \\; y = 3 + mt, \\; z = -t$ ស្របនឹងប្លង់ $x + 3y + 5z - 4 = 0$ (បំពេញជាលេខ)។",
+          "placeholder": "បញ្ចូលតម្លៃ m...",
+          "expectedAnswers": [
+            "1"
+          ],
+          "hint": "បន្ទាត់ស្របនឹងប្លង់ ពេល $\\vec{v}\\cdot\\vec{n} = 0$ ហើយចំណុចមួយលើបន្ទាត់មិនស្ថិតក្នុងប្លង់។",
+          "explanation": "$\\left\\langle 2, m, -1 \\right\\rangle\\cdot\\left\\langle 1, 3, 5 \\right\\rangle = 2 + 3m - 5 = 0 \\iff m = 1$។ ចំណុច $(1, 3, 0)$ ឱ្យ $1 + 9 - 4 = 6 \\neq 0$ ដូច្នេះបន្ទាត់ពិតជាស្រប មិនស្ថិតក្នុងប្លង់ទេ។"
+        },
+        {
+          "id": "ex-11-2-p6",
+          "difficulty": "Hard",
+          "type": "mcq",
+          "question": "គណនាមុំរវាងប្លង់ $x + y - 1 = 0$ និង $-y + z - 3 = 0$។",
+          "options": [
+            "$60^\\circ$",
+            "$120^\\circ$",
+            "$30^\\circ$",
+            "$45^\\circ$"
+          ],
+          "correctIndex": 0,
+          "hint": "មុំរវាងប្លង់ស្ថិតក្នុង $\\left[0, 90^\\circ\\right]$ ដូច្នេះកុំភ្លេចតម្លៃដាច់ខាត។",
+          "explanation": "$\\vec{n}_1 = \\left\\langle 1, 1, 0 \\right\\rangle$ និង $\\vec{n}_2 = \\left\\langle 0, -1, 1 \\right\\rangle$ ដូច្នេះ $\\cos\\theta = \\frac{|-1|}{\\sqrt{2}\\cdot\\sqrt{2}} = \\frac{1}{2} \\implies \\theta = 60^\\circ$។ ចម្លើយ $120^\\circ$ ជាមុំរវាង $\\vec{n}_1$ និង $\\vec{n}_2$ មិនមែនមុំរវាងប្លង់ទេ។"
+        }
+      ],
+      "videos": [
+        {
+          "id": "vid-11-2-1",
+          "titleKh": "សមីការបន្ទាត់ និងប្លង់ក្នុងលំហ (Equations of Lines and Planes)",
+          "youtubeId": "",
+          "duration": "27:00",
+          "descriptionKh": "ពន្យល់ពីសមីការបន្ទាត់ ទីតាំងធៀបនៃបន្ទាត់ពីរ សមីការប្លង់ ប្រសព្វ មុំ និងចម្ងាយក្នុងលំហ",
+          "outline": [
+            "00:00 - វ៉ិចទ័រប្រាប់ទិស និងសមីការបន្ទាត់",
+            "05:30 - ប្រសព្វ ស្រប ឬឆ្លាសក្នុងលំហ",
+            "11:00 - វ៉ិចទ័រណរម៉ាល់ និងសមីការប្លង់",
+            "16:30 - បន្ទាត់ និងប្លង់ មុំ និងបន្ទាត់ប្រសព្វ",
+            "22:00 - ចម្ងាយពីចំណុចទៅប្លង់ និងរវាងបន្ទាត់ឆ្លាស"
+          ]
+        }
+      ]
+    }
+  ]
+}

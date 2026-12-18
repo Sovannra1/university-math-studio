@@ -12,6 +12,8 @@ import {
   CreditCard,
   Clock,
   Send,
+  Loader2,
+  RefreshCw,
 } from "lucide-react";
 import Sidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
@@ -24,6 +26,8 @@ import CommentSection from "@/components/common/CommentSection";
 import MathSymbolsModal from "@/components/common/MathSymbolsModal";
 import Footer from "@/components/layout/Footer";
 import { useAuth } from "@/components/auth/AuthContext";
+import { LESSON_FEATURES } from "@/lib/lessonAccess";
+import { useLessonContent } from "@/lib/useLessonContent";
 
 const TABS = [
   {
@@ -153,19 +157,32 @@ export default function LessonWorkspace({
       ? subTopics[activeSubTopicIndex + 1]
       : null;
 
-  // Use sub-topic content when available, otherwise fall back to top-level lesson content
-  const contentSource = activeSubTopic || lesson || {};
-
   const resolvedSubjectId = activeSubjectId || lesson?.subject;
   const activeSubject =
     subjects.find((s) => s.id === resolvedSubjectId) || subjects[0] || {};
 
-  const { checkAccess, openUpgradeModal, pendingPayments } = useAuth();
+  const { user, checkAccess, openUpgradeModal, pendingPayments } = useAuth();
   const activeFeatureKey = isChallengeMode ? "challenge" : activeTab;
   const accessResult = checkAccess({
     subjectId: resolvedSubjectId,
     featureKey: activeFeatureKey,
   });
+
+  // `lesson` holds titles only; the content comes from the access-checked API
+  const accessKey = [
+    user?.id || "",
+    ...LESSON_FEATURES.map((featureKey) =>
+      checkAccess({ subjectId: resolvedSubjectId, featureKey }).allowed ? 1 : 0
+    ),
+  ].join(":");
+  const { content, features, failed, retry } = useLessonContent(lesson?.id, accessKey);
+  const contentFailed = failed || (!!content && !features[activeFeatureKey]);
+  // Use sub-topic content when available, otherwise fall back to top-level lesson content
+  const contentSource =
+    (activeSubTopic
+      ? content?.subTopics.find((s) => s.id === activeSubTopic.id)
+      : content) || {};
+
   const matchingPending = (pendingPayments || []).find(
     (p) =>
       p.purchaseType === "all-pro" ||
@@ -322,10 +339,35 @@ export default function LessonWorkspace({
                 </div>
               </div>
             )
+          ) : contentFailed ? (
+            <div
+              role="alert"
+              className="surface-card rounded-2xl p-8 sm:p-12 text-center space-y-4"
+            >
+              <p className="text-sm font-bold text-[#160002]">
+                មិនអាចផ្ទុកខ្លឹមសារមេរៀនបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត។
+              </p>
+              <button
+                type="button"
+                onClick={retry}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#db073d] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:bg-[#bb0533] transition"
+              >
+                <RefreshCw className="h-4 w-4" />
+                <span>ព្យាយាមម្តងទៀត</span>
+              </button>
+            </div>
+          ) : !content ? (
+            <div
+              role="status"
+              className="surface-card flex items-center justify-center gap-2 rounded-2xl p-12 text-sm font-bold text-[#7e021f]"
+            >
+              <Loader2 className="h-5 w-5 animate-spin text-[#db073d]" />
+              <span>កំពុងផ្ទុកមេរៀន...</span>
+            </div>
           ) : isChallengeMode ? (
             <div key={`${lesson.id}-challenge`} className="animate-panel-enter">
               <ChapterChallengeView
-                challenge={lesson.chapterChallenge}
+                challenge={content.chapterChallenge}
                 progressKey={`${lesson.id}-challenge`}
               />
             </div>

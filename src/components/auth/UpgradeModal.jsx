@@ -15,7 +15,7 @@ import {
   Download,
 } from "lucide-react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { auth, db } from "@/lib/firebase";
 import { useAuth } from "@/components/auth/AuthContext";
 import { getSubjectPrice } from "@/lib/accessControl";
 import Tooltip from "@/components/common/Tooltip";
@@ -80,14 +80,15 @@ export default function UpgradeModal() {
     setErrorMsg("");
     setLoading(true);
     try {
+      const token = await auth.currentUser?.getIdToken();
       const res = await fetch("/api/payway/create", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        // The server identifies the buyer and sets the price itself
         body: JSON.stringify({
-          uid: user.id,
-          email: user.email,
-          name: user.name,
-          amount: activeAmount,
           purchaseType,
           subjectId:
             purchaseType === "subject" ? upgradeTarget?.subjectId || null : null,
@@ -112,8 +113,8 @@ export default function UpgradeModal() {
       } else {
         setManualModeData(data);
       }
-    } catch (err) {
-      setErrorMsg(err?.message || "មិនអាចភ្ជាប់ទៅ ABA PayWay បានទេ។");
+    } catch {
+      setErrorMsg("មិនអាចភ្ជាប់ទៅ ABA PayWay បានទេ។ សូមព្យាយាមម្តងទៀត។");
     } finally {
       setLoading(false);
     }
@@ -134,7 +135,7 @@ export default function UpgradeModal() {
           purchaseType === "subject" ? upgradeTarget?.subjectId || null : null,
         subjectNameKh:
           purchaseType === "subject" ? upgradeTarget?.subjectNameKh || "" : "Pro ទាំងអស់",
-        amountUsd: activeAmount,
+        amountUsd: manualModeData?.amount ?? activeAmount,
         tranId: manualModeData?.tranId || `MAN-${Date.now()}`,
         abaReference: abaRef.trim(),
         status: "pending",
@@ -312,7 +313,7 @@ export default function UpgradeModal() {
               <form onSubmit={handleSubmitManualRef} className="space-y-3">
                 <div className="rounded-xl border border-[#0085dd]/30 bg-[#e8f4fd]/70 p-4 text-center space-y-3">
                   <div className="text-xs sm:text-sm font-bold text-[#005c9e]">
-                    ស្កេន ABA QR ខាងក្រោមដើម្បីបង់ប្រាក់ (${activeAmount} USD)
+                    ស្កេន ABA QR ខាងក្រោមដើម្បីបង់ប្រាក់ (${manualModeData.amount} USD)
                   </div>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img

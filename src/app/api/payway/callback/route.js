@@ -2,39 +2,13 @@ import { NextResponse } from "next/server";
 
 /**
  * ABA PayWay Server-to-Server Callback (Webhook)
- * Configure this URL in your ABA PayWay Merchant Portal:
- *   https://your-domain.com/api/payway/callback
  *
- * When ABA PayWay sends { tran_id, apv, status, return_params },
- * status === "0" (or 0) means the payment succeeded.
- * To automatically upgrade users/{uid}.plan = "pro" server-side,
- * add Firebase Admin credentials (FIREBASE_SERVICE_ACCOUNT_JSON) and update Firestore here.
+ * Anyone can POST here, so the body alone never proves a payment and this route
+ * never reports or grants one. Before enabling ABA_PAYWAY_AUTO_ENABLED, finish it:
+ *   1. Look up tran_id in an order record saved by /api/payway/create.
+ *   2. Confirm status and amount with PayWay's own check-transaction API.
+ *   3. Grant access in Firestore with Firebase Admin credentials, once per order.
  */
-export async function POST(request) {
-  try {
-    const contentType = request.headers.get("content-type") || "";
-    let data = {};
-
-    if (contentType.includes("application/json")) {
-      data = await request.json();
-    } else {
-      const formData = await request.formData();
-      data = Object.fromEntries(formData.entries());
-    }
-
-    const { tran_id: tranId, status, apv } = data;
-    const isSuccess = String(status) === "0";
-
-    return NextResponse.json({
-      received: true,
-      tranId: tranId || null,
-      apv: apv || null,
-      approved: isSuccess,
-    });
-  } catch (err) {
-    return NextResponse.json(
-      { error: err?.message || "Invalid callback payload." },
-      { status: 400 }
-    );
-  }
+export async function POST() {
+  return NextResponse.json({ error: "not-implemented" }, { status: 501 });
 }

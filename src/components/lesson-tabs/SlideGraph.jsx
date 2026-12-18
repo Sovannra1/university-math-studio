@@ -344,7 +344,105 @@ const PRESET_LEGENDS = {
     { color: "#db073d", label: "ពហុធា Taylor T₃(x) = x − x³/6" },
     { color: "#009b5e", label: "លម្អៀងពិត |R₃(x₀)| ≤ |x₀|⁴ / 24 (វិសមភាព Taylor)" },
   ],
+  "vector-components-3d": [
+    { color: "#db073d", label: "វ៉ិចទ័រទីតាំង u = OP" },
+    { color: "#0085dd", label: "សមាសភាគ u₁, u₂, u₃ តាមអ័ក្ស Ox, Oy, Oz" },
+    { color: "#009b5e", label: "ចំណោល P′(u₁, u₂, 0) លើប្លង់ Oxy" },
+  ],
+  "vector-dot-projection": [
+    { color: "#0085dd", label: "វ៉ិចទ័រ u (||u|| = 4)" },
+    { color: "#db073d", label: "វ៉ិចទ័រ v (||v|| = 3)" },
+    { color: "#009b5e", label: "ចំណោលកែង proj_u v" },
+    { color: "#7950ee", label: "សមាសភាគកែង v − proj_u v" },
+  ],
+  "vector-cross-product-3d": [
+    { color: "#0085dd", label: "វ៉ិចទ័រ u (||u|| = 2)" },
+    { color: "#db073d", label: "វ៉ិចទ័រ v (||v|| = 1.5)" },
+    { color: "#009b5e", label: "ផលគុណវ៉ិចទ័រ u × v" },
+    { color: "#7950ee", label: "វ៉ិចទ័រ w (របៀបមាឌ)" },
+  ],
+  "line-direction-3d": [
+    { color: "#7950ee", label: "បន្ទាត់ L: r = r₀ + t v" },
+    { color: "#0085dd", label: "វ៉ិចទ័រទីតាំង r₀ = OP₀" },
+    { color: "#009b5e", label: "t v ពី P₀ ទៅ P" },
+    { color: "#db073d", label: "វ៉ិចទ័រទីតាំង r = OP" },
+  ],
+  "line-pair-3d": [
+    { color: "#0085dd", label: "បន្ទាត់ L₁ ក្នុងប្លង់ក្រោម" },
+    { color: "#db073d", label: "បន្ទាត់ L₂ ក្នុងប្លង់លើ" },
+    { color: "#009b5e", label: "ចម្ងាយកែង h រវាងប្លង់ទាំងពីរ" },
+  ],
+  "plane-normal-3d": [
+    { color: "#009b5e", label: "វ៉ិចទ័រណរម៉ាល់ n (ឬ n₁)" },
+    { color: "#db073d", label: "វ៉ិចទ័រ P₀M, P₀P₁ ឬ n₂" },
+    { color: "#b95a00", label: "មុំ ឬចម្ងាយ" },
+  ],
 };
+
+const VECTOR_PRESETS = new Set([
+  "vector-components-3d",
+  "vector-dot-projection",
+  "vector-cross-product-3d",
+  "line-direction-3d",
+  "line-pair-3d",
+  "plane-normal-3d",
+]);
+
+/** Orthographic projection of (x, y, z) to SVG coordinates (Oz up, right-handed axes). */
+function makeProjector3D({ cx, cy, scale, yawDeg, pitchDeg = 22 }) {
+  const yaw = (yawDeg * Math.PI) / 180;
+  const pitch = (pitchDeg * Math.PI) / 180;
+  return ([x, y, z]) => [
+    cx + scale * (-x * Math.sin(yaw) + y * Math.cos(yaw)),
+    cy -
+      scale *
+        (-(x * Math.cos(yaw) + y * Math.sin(yaw)) * Math.sin(pitch) +
+          z * Math.cos(pitch)),
+  ];
+}
+
+/** SVG arrow between two screen points; the head shrinks with short arrows. */
+function SvgArrow({ from, to, color, width = 3 }) {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const len = Math.hypot(dx, dy);
+  if (len < 1.5) return null;
+  const head = Math.min(6 + width * 1.8, len * 0.6);
+  const half = head * 0.42;
+  const ux = dx / len;
+  const uy = dy / len;
+  const bx = to[0] - ux * head;
+  const by = to[1] - uy * head;
+  return (
+    <g>
+      <line x1={from[0]} y1={from[1]} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="round" />
+      <path
+        d={`M ${to[0]} ${to[1]} L ${bx - uy * half} ${by + ux * half} L ${bx + uy * half} ${by - ux * half} Z`}
+        fill={color}
+      />
+    </g>
+  );
+}
+
+/** SVG label with a white halo so it stays readable over lines. */
+function SvgLabel({ at, dx = 0, dy = 0, color, size = 14, children }) {
+  return (
+    <text
+      x={at[0] + dx}
+      y={at[1] + dy}
+      textAnchor="middle"
+      dominantBaseline="middle"
+      fill={color}
+      stroke="#ffffff"
+      strokeWidth="3.5"
+      paintOrder="stroke"
+      fontSize={size}
+      fontWeight="800"
+    >
+      {children}
+    </text>
+  );
+}
 
 export default function SlideGraph({ visualGraph, height = 270, isInModal = false }) {
   const [epsilon, setEpsilon] = useState(visualGraph?.epsilon ?? 0.6);
@@ -421,6 +519,18 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
   const [taylorFn, setTaylorFn] = useState(visualGraph?.fn ?? "sin");
   const [taylorDeg, setTaylorDeg] = useState(visualGraph?.n ?? 5);
   const [taylorRemX, setTaylorRemX] = useState(visualGraph?.x0 ?? 1.0);
+  const [vecU, setVecU] = useState(visualGraph?.u ?? [2, 3, 2]);
+  const [vecYaw, setVecYaw] = useState(visualGraph?.yaw ?? 35);
+  const [dotDeg, setDotDeg] = useState(visualGraph?.deg ?? 50);
+  const [crossMode, setCrossMode] = useState(visualGraph?.mode ?? "uv");
+  const [crossDeg, setCrossDeg] = useState(visualGraph?.deg ?? 70);
+  const [crossW3, setCrossW3] = useState(visualGraph?.w3 ?? 1.6);
+  const [lineT, setLineT] = useState(visualGraph?.t ?? 1);
+  const [pairDeg, setPairDeg] = useState(visualGraph?.deg ?? 60);
+  const [pairH, setPairH] = useState(visualGraph?.h ?? 1.4);
+  const [planeMode, setPlaneMode] = useState(visualGraph?.mode ?? "plane");
+  const [planeDeg, setPlaneDeg] = useState(visualGraph?.deg ?? 40);
+  const [planeD, setPlaneD] = useState(visualGraph?.d ?? 1.6);
   const [showLegend, setShowLegend] = useState(false);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
@@ -439,6 +549,13 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
   const legendItems = PRESET_LEGENDS[preset] || [];
   const showLegendItems = isInModal || showLegend;
   const isCompact = !isInModal && height < 175;
+  // The 3D vector figures need more room than a slide leaves once their sliders
+  // and caption are stacked below. Small slides drop the caption, and the smallest
+  // (height at SlideViewer's 96px floor) show the figure only: tap to enlarge it.
+  const isVector = VECTOR_PRESETS.has(preset);
+  const isVectorTiny = isVector && isCompact && height <= 100;
+  const vectorHeight = !isCompact ? height : isVectorTiny ? height : height + 46;
+  const vectorPad = isCompact ? "p-0" : "p-2 sm:p-3";
 
   return (
     <>
@@ -6089,7 +6206,906 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
             </Mafs>
           );
         })()}
+
+        {preset === "vector-components-3d" && (() => {
+          const [a, b, c] = vecU;
+          const proj = makeProjector3D({ cx: 220, cy: 165, scale: 35, yawDeg: vecYaw });
+          const O = proj([0, 0, 0]);
+          const P = proj([a, b, c]);
+          const seg = (p, q, color, dash, w = 1.4) => {
+            const [x1, y1] = proj(p);
+            const [x2, y2] = proj(q);
+            return (
+              <line
+                key={`${p}-${q}`}
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                stroke={color}
+                strokeWidth={w}
+                strokeDasharray={dash}
+              />
+            );
+          };
+          const axes = [
+            { dir: [1, 0, 0], name: "x", val: a },
+            { dir: [0, 1, 0], name: "y", val: b },
+            { dir: [0, 0, 1], name: "z", val: c },
+          ];
+          const at = (dir, t) => dir.map((d) => d * t);
+          return (
+            <div
+              className={`flex items-center justify-center bg-white ${vectorPad} ${isVectorTiny ? "cursor-zoom-in" : ""}`}
+              onClick={isVectorTiny ? () => setIsPopupOpen(true) : undefined}
+            >
+              <svg
+                viewBox="0 0 440 345"
+                className="w-full max-w-[520px] h-auto"
+                style={{ maxHeight: vectorHeight }}
+                role="img"
+                aria-label="វ៉ិចទ័រ u = OP និងសមាសភាគទាំងបីក្នុងប្រព័ន្ធកូអរដោណេ Oxyz"
+              >
+                {axes.map(({ dir, name }) => (
+                  <g key={name}>
+                    {seg(at(dir, -3.4), [0, 0, 0], "#94a3b8", "3 4", 1.2)}
+                    <SvgArrow from={O} to={proj(at(dir, 4))} color="#334155" width={1.6} />
+                    <SvgLabel at={proj(at(dir, 4.35))} color="#334155" size={18}>
+                      {name}
+                    </SvgLabel>
+                  </g>
+                ))}
+
+                {/* Coordinate box */}
+                <polygon
+                  points={[[0, 0, 0], [a, 0, 0], [a, b, 0], [0, b, 0]].map((p) => proj(p).join(",")).join(" ")}
+                  fill="#009b5e"
+                  fillOpacity="0.1"
+                />
+                {seg([a, 0, 0], [a, b, 0], "#009b5e", "5 4")}
+                {seg([0, b, 0], [a, b, 0], "#009b5e", "5 4")}
+                {seg([0, 0, 0], [a, b, 0], "#009b5e", undefined, 2)}
+                {seg([a, b, 0], [a, b, c], "#009b5e", "5 4", 2)}
+                {seg([0, 0, c], [a, b, c], "#94a3b8", "4 4", 1.2)}
+
+                {/* Components on the axes */}
+                {axes.map(({ dir, name, val }) => (
+                  <SvgArrow key={name} from={O} to={proj(at(dir, val))} color="#0085dd" width={3.2} />
+                ))}
+                {axes.map(
+                  ({ dir, name, val }, i) =>
+                    val !== 0 && (
+                      <SvgLabel
+                        key={name}
+                        at={proj(at(dir, val))}
+                        dx={name === "z" ? -30 : 0}
+                        dy={name === "z" ? 0 : 17}
+                        color="#005c9e"
+                        size={16}
+                      >
+                        {["u₁", "u₂", "u₃"][i]} = {val}
+                      </SvgLabel>
+                    )
+                )}
+
+                <SvgArrow from={O} to={P} color="#db073d" width={4} />
+                <circle cx={P[0]} cy={P[1]} r="3.5" fill="#db073d" />
+                <SvgLabel at={P} dx={P[0] > 310 ? -38 : 42} dy={c < 0 ? 14 : -14} color="#9c0329" size={17}>
+                  P({a}, {b}, {c})
+                </SvgLabel>
+                <SvgLabel at={O} dx={-13} dy={-12} color="#334155" size={16}>
+                  O
+                </SvgLabel>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "vector-dot-projection" && (() => {
+          const th = (dotDeg * Math.PI) / 180;
+          const S = 46;
+          const O = [205, 205];
+          const U = [O[0] + 4 * S, O[1]];
+          const V = [O[0] + 3 * S * Math.cos(th), O[1] - 3 * S * Math.sin(th)];
+          const H = [V[0], O[1]];
+          const isRight = dotDeg === 90;
+          const arcR = 34;
+          const mark = dotDeg < 90 ? -9 : 9;
+          const footVisible = Math.abs(V[1] - O[1]) > 14;
+          return (
+            <div
+              className={`flex items-center justify-center bg-white ${vectorPad} ${isVectorTiny ? "cursor-zoom-in" : ""}`}
+              onClick={isVectorTiny ? () => setIsPopupOpen(true) : undefined}
+            >
+              <svg
+                viewBox={isCompact ? "0 44 440 212" : "0 0 440 270"}
+                className="w-full max-w-[520px] h-auto"
+                style={{ maxHeight: vectorHeight }}
+                role="img"
+                aria-label="ចំណោលកែងនៃវ៉ិចទ័រ v លើវ៉ិចទ័រ u ក្នុងប្លង់ដែលផ្ទុកវ៉ិចទ័រទាំងពីរ"
+              >
+                <text x="220" y="20" textAnchor="middle" className="fill-[#160002] text-[15px] font-extrabold">
+                  ប្លង់ដែលផ្ទុក u និង v
+                </text>
+                {/* Line carrying u */}
+                <line x1="30" y1={O[1]} x2="418" y2={O[1]} stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 4" />
+
+                {/* Angle theta */}
+                {!isRight && dotDeg > 0 && dotDeg < 180 && (
+                  <path
+                    d={`M ${O[0] + arcR} ${O[1]} A ${arcR} ${arcR} 0 0 0 ${O[0] + arcR * Math.cos(th)} ${O[1] - arcR * Math.sin(th)}`}
+                    fill="none"
+                    stroke="#b95a00"
+                    strokeWidth="2"
+                  />
+                )}
+                {isRight && (
+                  <path
+                    d={`M ${O[0] + 14} ${O[1]} V ${O[1] - 14} H ${O[0]}`}
+                    fill="none"
+                    stroke="#b95a00"
+                    strokeWidth="2"
+                  />
+                )}
+
+                {/* Orthogonal component */}
+                {!isRight && footVisible && (
+                  <>
+                    <SvgArrow from={H} to={V} color="#7950ee" width={2.2} />
+                    <path
+                      d={`M ${H[0] + mark} ${H[1]} V ${H[1] - 9} H ${H[0]}`}
+                      fill="none"
+                      stroke="#7950ee"
+                      strokeWidth="1.4"
+                    />
+                  </>
+                )}
+
+                <SvgArrow from={O} to={U} color="#0085dd" width={3.2} />
+                <SvgArrow from={O} to={V} color="#db073d" width={3.6} />
+                {!isRight && (
+                  <>
+                    <SvgArrow from={[O[0], O[1] + 13]} to={[H[0], O[1] + 13]} color="#009b5e" width={4} />
+                    <SvgLabel at={[(O[0] + H[0]) / 2, O[1] + 34]} color="#006e42" size={17}>
+                      proj_u v
+                    </SvgLabel>
+                  </>
+                )}
+                <circle cx={O[0]} cy={O[1]} r="3.5" fill="#334155" />
+                <SvgLabel at={U} dx={10} dy={-14} color="#005c9e" size={21}>
+                  u
+                </SvgLabel>
+                <SvgLabel at={V} dx={14 * Math.cos(th)} dy={-14 * Math.sin(th) - 4} color="#9c0329" size={21}>
+                  v
+                </SvgLabel>
+                {dotDeg > 0 && dotDeg < 180 && (
+                  <SvgLabel
+                    at={[O[0] + 52 * Math.cos(th / 2), O[1] - 52 * Math.sin(th / 2)]}
+                    color="#9a4b00"
+                    size={18}
+                  >
+                    θ
+                  </SvgLabel>
+                )}
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "vector-cross-product-3d" && (() => {
+          const t = (crossDeg * Math.PI) / 180;
+          const isBox = crossMode === "box";
+          const u = [2, 0, 0];
+          const v = [1.5 * Math.cos(t), 1.5 * Math.sin(t), 0];
+          const w = [0.5, 0.6, crossW3];
+          const add = (p, q) => p.map((e, i) => e + q[i]);
+          const uv = add(u, v);
+          const cz = 3 * Math.sin(t) * (crossMode === "vu" ? -1 : 1);
+          const proj = makeProjector3D({ cx: 215, cy: 172, scale: 55, yawDeg: vecYaw });
+          const O = proj([0, 0, 0]);
+          const zero = [0, 0, 0];
+          const poly = (pts) => pts.map((p) => proj(p).join(",")).join(" ");
+          const line = (p, q, color, dash, width = 1.5) => {
+            const [x1, y1] = proj(p);
+            const [x2, y2] = proj(q);
+            return (
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeDasharray={dash} />
+            );
+          };
+          const uTip = proj(u);
+          const vTip = proj(v);
+          const cTip = proj([0, 0, cz]);
+          const wTip = proj(w);
+          return (
+            <div
+              className={`flex items-center justify-center bg-white ${vectorPad} ${isVectorTiny ? "cursor-zoom-in" : ""}`}
+              onClick={isVectorTiny ? () => setIsPopupOpen(true) : undefined}
+            >
+              <svg
+                viewBox={isCompact && isBox ? "20 22 400 226" : "0 0 440 340"}
+                className="w-full max-w-[520px] h-auto"
+                style={{ maxHeight: vectorHeight }}
+                role="img"
+                aria-label={
+                  isBox
+                    ? "ប្រលេពីប៉ែតសង់លើវ៉ិចទ័រ u, v, w"
+                    : "ផលគុណវ៉ិចទ័រកែងនឹងប្រលេឡូក្រាមសង់លើ u និង v"
+                }
+              >
+                {/* Plane containing u and v */}
+                <polygon
+                  points={poly([[-2.3, -2.3, 0], [2.6, -2.3, 0], [2.6, 2.3, 0], [-2.3, 2.3, 0]])}
+                  fill="#f1f5f9"
+                  stroke="#cbd5e1"
+                  strokeWidth="1"
+                />
+                {line([0, 0, -3.2], [0, 0, 3.2], "#94a3b8", "4 4", 1.2)}
+                <polygon
+                  points={poly([zero, u, uv, v])}
+                  fill="#f5a300"
+                  fillOpacity="0.28"
+                  stroke="#b95a00"
+                  strokeWidth="1.4"
+                />
+
+                {isBox ? (
+                  <>
+                    <polygon
+                      points={poly([w, add(u, w), add(uv, w), add(v, w)])}
+                      fill="#7950ee"
+                      fillOpacity="0.16"
+                      stroke="#7950ee"
+                      strokeWidth="1.5"
+                    />
+                    {line(u, add(u, w), "#7950ee", "5 4")}
+                    {line(uv, add(uv, w), "#7950ee", "5 4")}
+                    {line(v, add(v, w), "#7950ee", "5 4")}
+                    {/* Height h: projection of w on the normal direction */}
+                    {line([w[0], w[1], 0], w, "#009b5e", "5 4", 2)}
+                    {crossW3 >= 0.6 && (
+                      <SvgLabel at={proj([w[0], w[1], crossW3 / 2])} dx={11} color="#006e42" size={18}>
+                        h
+                      </SvgLabel>
+                    )}
+                    <SvgArrow from={O} to={wTip} color="#7950ee" width={3.6} />
+                    <SvgLabel at={wTip} dx={-6} dy={-14} color="#5b34c9" size={21}>
+                      w
+                    </SvgLabel>
+                  </>
+                ) : (
+                  <>
+                    <SvgArrow from={O} to={cTip} color="#009b5e" width={4} />
+                    {Math.abs(cz) > 0.35 && (
+                      <SvgLabel at={cTip} dx={40} dy={cz > 0 ? 4 : -2} color="#006e42" size={19}>
+                        {crossMode === "vu" ? "v × u" : "u × v"}
+                      </SvgLabel>
+                    )}
+                  </>
+                )}
+
+                <SvgArrow from={O} to={uTip} color="#0085dd" width={3.6} />
+                <SvgArrow from={O} to={vTip} color="#db073d" width={3.6} />
+                <circle cx={O[0]} cy={O[1]} r="3.5" fill="#334155" />
+                <SvgLabel at={uTip} dx={-8} dy={14} color="#005c9e" size={21}>
+                  u
+                </SvgLabel>
+                <SvgLabel
+                  at={vTip}
+                  dx={vTip[0] >= O[0] ? 13 : -13}
+                  dy={vTip[1] >= O[1] ? 11 : -9}
+                  color="#9c0329"
+                  size={21}
+                >
+                  v
+                </SvgLabel>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "line-direction-3d" && (() => {
+          const proj = makeProjector3D({ cx: 222, cy: 168, scale: 48, yawDeg: vecYaw });
+          const pointAt = (t) => [2 - t, 2 * t, 1 + t];
+          const line = (p, q, color, dash, width = 1.5) => {
+            const [x1, y1] = proj(p);
+            const [x2, y2] = proj(q);
+            return (
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeDasharray={dash} />
+            );
+          };
+          const O = proj([0, 0, 0]);
+          const P0 = proj(pointAt(0));
+          const P = proj(pointAt(lineT));
+          const axes = [
+            { tip: [3.6, 0, 0], at: [3.9, 0, 0], name: "x" },
+            { tip: [0, 3.2, 0], at: [0, 3.5, 0], name: "y" },
+            { tip: [0, 0, 2.7], at: [0, 0, 2.95], name: "z" },
+          ];
+          return (
+            <div
+              className={`flex items-center justify-center bg-white ${vectorPad} ${isVectorTiny ? "cursor-zoom-in" : ""}`}
+              onClick={isVectorTiny ? () => setIsPopupOpen(true) : undefined}
+            >
+              <svg
+                viewBox={isCompact ? "20 22 400 222" : "0 0 440 290"}
+                className="w-full max-w-[520px] h-auto"
+                style={{ maxHeight: vectorHeight }}
+                role="img"
+                aria-label="បន្ទាត់កាត់ P₀ តាមទិស v និងចំណុច P = P₀ + t v"
+              >
+                {axes.map(({ tip, at, name }) => (
+                  <g key={name}>
+                    <SvgArrow from={O} to={proj(tip)} color="#94a3b8" width={1.5} />
+                    <SvgLabel at={proj(at)} color="#334155" size={17}>
+                      {name}
+                    </SvgLabel>
+                  </g>
+                ))}
+                {line(pointAt(-1.3), pointAt(1.8), "#7950ee", undefined, 2.6)}
+                <SvgLabel at={proj(pointAt(1.8))} dx={14} dy={-6} color="#5b34c9" size={19}>
+                  L
+                </SvgLabel>
+                <SvgArrow from={O} to={P0} color="#0085dd" width={3} />
+                <SvgArrow from={O} to={P} color="#db073d" width={3} />
+                <SvgArrow from={P0} to={P} color="#009b5e" width={4.4} />
+                {[O, P0, P].map((c, i) => (
+                  <circle key={i} cx={c[0]} cy={c[1]} r={i ? 4.5 : 3.5} fill={["#334155", "#0085dd", "#db073d"][i]} />
+                ))}
+                <SvgLabel at={O} dx={4} dy={16} color="#334155" size={16}>
+                  O
+                </SvgLabel>
+                <SvgLabel at={P0} dx={-6} dy={-17} color="#005c9e" size={18}>
+                  P₀
+                </SvgLabel>
+                {Math.abs(lineT) >= 0.25 && (
+                  <SvgLabel at={P} dx={lineT > 0 ? 4 : -8} dy={-18} color="#9c0329" size={18}>
+                    P
+                  </SvgLabel>
+                )}
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "line-pair-3d" && (() => {
+          const t = (pairDeg * Math.PI) / 180;
+          const proj = makeProjector3D({ cx: 220, cy: 182, scale: 50, yawDeg: vecYaw });
+          const poly = (z) =>
+            [[-2.2, -2.2, z], [2.2, -2.2, z], [2.2, 2.2, z], [-2.2, 2.2, z]]
+              .map((p) => proj(p).join(","))
+              .join(" ");
+          const line = (p, q, color, dash, width = 1.5) => {
+            const [x1, y1] = proj(p);
+            const [x2, y2] = proj(q);
+            return (
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeDasharray={dash} />
+            );
+          };
+          const d2 = [-Math.sin(t) * 2.1, Math.cos(t) * 2.1];
+          const O = proj([0, 0, 0]);
+          const Q = proj([0, 0, pairH]);
+          const tip1 = proj([0, 2.1, 0]);
+          const tip2 = proj([d2[0], d2[1], pairH]);
+          const same = pairDeg === 0 && pairH === 0;
+          return (
+            <div
+              className={`flex items-center justify-center bg-white ${vectorPad} ${isVectorTiny ? "cursor-zoom-in" : ""}`}
+              onClick={isVectorTiny ? () => setIsPopupOpen(true) : undefined}
+            >
+              <svg
+                viewBox={isCompact ? "45 26 350 222" : "0 14 440 250"}
+                className="w-full max-w-[520px] h-auto"
+                style={{ maxHeight: vectorHeight }}
+                role="img"
+                aria-label="បន្ទាត់ពីរក្នុងប្លង់ស្របគ្នាពីរ ដែលមានមុំ φ និងគម្លាត h"
+              >
+                <polygon points={poly(0)} fill="#0085dd" fillOpacity="0.08" stroke="#9cc9ea" strokeWidth="1" />
+                {line([0, -2.1, 0], [0, 2.1, 0], "#0085dd", undefined, 3.6)}
+                {pairH > 0 && (
+                  <>
+                    {line([0, 0, 0], [0, 0, pairH], "#009b5e", "5 4", 2.4)}
+                    {pairDeg !== 0 && line([-d2[0], -d2[1], 0], [d2[0], d2[1], 0], "#e58a9f", "4 4", 1.4)}
+                    <polygon points={poly(pairH)} fill="#db073d" fillOpacity="0.07" stroke="#f0a9b8" strokeWidth="1" />
+                  </>
+                )}
+                {line(
+                  [-d2[0], -d2[1], pairH],
+                  [d2[0], d2[1], pairH],
+                  "#db073d",
+                  same ? "9 8" : undefined,
+                  3.6
+                )}
+                <circle cx={O[0]} cy={O[1]} r="3.8" fill={pairH === 0 && !same ? "#b95a00" : "#009b5e"} />
+                {pairH > 0 && <circle cx={Q[0]} cy={Q[1]} r="3.8" fill="#009b5e" />}
+                {pairH >= 0.6 && (
+                  <SvgLabel at={[O[0], (O[1] + Q[1]) / 2]} dx={-13} color="#006e42" size={19}>
+                    h
+                  </SvgLabel>
+                )}
+                {pairH === 0 && !same && (
+                  <SvgLabel at={O} dx={-2} dy={18} color="#9a4b00" size={18}>
+                    I
+                  </SvgLabel>
+                )}
+                <SvgLabel at={tip1} dx={10} dy={14} color="#005c9e" size={19}>
+                  L₁
+                </SvgLabel>
+                <SvgLabel at={tip2} dx={10} dy={-13} color="#9c0329" size={19}>
+                  L₂
+                </SvgLabel>
+              </svg>
+            </div>
+          );
+        })()}
+
+        {preset === "plane-normal-3d" && (() => {
+          const t = (planeDeg * Math.PI) / 180;
+          const cy = planeMode === "distance" ? 152 : planeMode === "angle" ? 158 : 168;
+          // Seen from this side, neither plane is edge-on until the angle passes 140°
+          const yawDeg = planeMode === "angle" ? -35 : vecYaw;
+          const proj = makeProjector3D({ cx: 220, cy, scale: 50, yawDeg });
+          const poly = (pts) => pts.map((p) => proj(p).join(",")).join(" ");
+          const line = (p, q, color, dash, width = 1.5) => {
+            const [x1, y1] = proj(p);
+            const [x2, y2] = proj(q);
+            return (
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeDasharray={dash} />
+            );
+          };
+          const along = (p, q, k) => p.map((e, i) => e + (q[i] - e) * k);
+          /** Right-angle mark at corner c between the directions a and b (unit vectors). */
+          const rightMark = (c, a, b, color, k = 0.22) => (
+            <polyline
+              points={poly([
+                c.map((e, i) => e + a[i] * k),
+                c.map((e, i) => e + (a[i] + b[i]) * k),
+                c.map((e, i) => e + b[i] * k),
+              ])}
+              fill="none"
+              stroke={color}
+              strokeWidth="1.6"
+            />
+          );
+          const base = [[-2.3, -2.3, 0], [2.3, -2.3, 0], [2.3, 2.3, 0], [-2.3, 2.3, 0]];
+          const zero = [0, 0, 0];
+          const up = [0, 0, 1];
+          const O = proj(zero);
+
+          let body;
+          if (planeMode === "plane") {
+            const dir = [Math.cos(t), Math.sin(t), 0];
+            const M = proj(dir.map((e) => e * 1.75));
+            const nTip = proj([0, 0, 2]);
+            const ring = Array.from({ length: 49 }, (_, i) => {
+              const a = (i * Math.PI) / 24;
+              return [1.75 * Math.cos(a), 1.75 * Math.sin(a), 0];
+            });
+            body = (
+              <>
+                <polyline points={poly(ring)} fill="none" stroke="#e58a9f" strokeWidth="1.2" strokeDasharray="4 4" />
+                {rightMark(zero, dir, up, "#b95a00")}
+                <SvgArrow from={O} to={nTip} color="#009b5e" width={4} />
+                <SvgArrow from={O} to={M} color="#db073d" width={3.6} />
+                <circle cx={O[0]} cy={O[1]} r="4" fill="#334155" />
+                <circle cx={M[0]} cy={M[1]} r="4" fill="#db073d" />
+                <SvgLabel at={nTip} dx={15} dy={4} color="#006e42" size={21}>
+                  n
+                </SvgLabel>
+                <SvgLabel at={O} dx={M[0] >= O[0] ? -15 : 17} dy={M[1] >= O[1] ? -6 : 13} color="#334155" size={18}>
+                  P₀
+                </SvgLabel>
+                <SvgLabel
+                  at={M}
+                  dx={M[0] >= O[0] ? 15 : -15}
+                  dy={M[1] >= O[1] ? 9 : -9}
+                  color="#9c0329"
+                  size={20}
+                >
+                  M
+                </SvgLabel>
+              </>
+            );
+          } else if (planeMode === "distance") {
+            const p0 = [1.3, -1.5, 0];
+            const foot = [-0.2, 0.9, 0];
+            const p1 = [foot[0], foot[1], planeD];
+            const back = [p0[0] - foot[0], p0[1] - foot[1], 0];
+            const len = Math.hypot(...back);
+            const side = planeD >= 0 ? 1 : -1;
+            const P0 = proj(p0);
+            const H = proj(foot);
+            const P1 = proj(p1);
+            const nTip = proj([p0[0], p0[1], 1.3]);
+            const isOn = Math.abs(planeD) < 0.05;
+            body = (
+              <>
+                {line(p0, foot, "#94a3b8", "5 4", 1.6)}
+                {!isOn && line(foot, p1, "#b95a00", "6 4", 3)}
+                {Math.abs(planeD) >= 0.4 &&
+                  rightMark(foot, back.map((e) => e / len), [0, 0, side], "#b95a00", 0.2)}
+                <SvgArrow from={P0} to={nTip} color="#009b5e" width={3.6} />
+                <SvgArrow from={P0} to={P1} color="#db073d" width={3.2} />
+                <circle cx={P0[0]} cy={P0[1]} r="4" fill="#334155" />
+                <circle cx={H[0]} cy={H[1]} r="4" fill="#b95a00" />
+                <circle cx={P1[0]} cy={P1[1]} r="4.5" fill="#db073d" />
+                <SvgLabel at={nTip} dx={-14} dy={4} color="#006e42" size={20}>
+                  n
+                </SvgLabel>
+                <SvgLabel at={P0} dx={-14} dy={10} color="#334155" size={18}>
+                  P₀
+                </SvgLabel>
+                <SvgLabel at={P1} dx={17} dy={planeD >= 0 ? -6 : 8} color="#9c0329" size={19}>
+                  P₁
+                </SvgLabel>
+                {Math.abs(planeD) >= 0.4 && (
+                  <>
+                    <SvgLabel at={H} dx={15} dy={planeD >= 0 ? 10 : -8} color="#9a4b00" size={18}>
+                      H
+                    </SvgLabel>
+                    <SvgLabel at={proj(along(foot, p1, 0.55))} dx={14} color="#9a4b00" size={19}>
+                      D
+                    </SvgLabel>
+                  </>
+                )}
+              </>
+            );
+          } else {
+            const dir = [0, Math.cos(t), Math.sin(t)];
+            const nrm = [0, -Math.sin(t), Math.cos(t)];
+            const R = 1.75;
+            const half = (k) => [
+              [R, 0, 0],
+              [-R, 0, 0],
+              [-R, dir[1] * R * k, dir[2] * R * k],
+              [R, dir[1] * R * k, dir[2] * R * k],
+            ];
+            const n1 = proj([0, 0, 1.8]);
+            const n2 = proj(nrm.map((e) => e * 1.8));
+            const arc = (r, at) =>
+              poly(Array.from({ length: 25 }, (_, i) => at((i / 24) * t).map((e) => e * r)));
+            const mid = proj([0, -Math.sin(t / 2) * 0.98, Math.cos(t / 2) * 0.98]);
+            body = (
+              <>
+                {[1, -1].map((k) => (
+                  <polygon
+                    key={k}
+                    points={poly(half(k))}
+                    fill="#db073d"
+                    fillOpacity="0.13"
+                    stroke="#e58a9f"
+                    strokeWidth="1.2"
+                  />
+                ))}
+                {line([R + 0.35, 0, 0], [-R - 0.35, 0, 0], "#7950ee", undefined, 3)}
+                {planeDeg > 0 && (
+                  <>
+                    <polyline
+                      points={arc(0.7, (a) => [0, -Math.sin(a), Math.cos(a)])}
+                      fill="none"
+                      stroke="#b95a00"
+                      strokeWidth="2.2"
+                    />
+                    <polyline
+                      points={arc(0.7, (a) => [0, Math.cos(a), Math.sin(a)])}
+                      fill="none"
+                      stroke="#b95a00"
+                      strokeWidth="2.2"
+                    />
+                  </>
+                )}
+                <SvgArrow from={O} to={n1} color="#009b5e" width={3.8} />
+                <SvgArrow from={O} to={n2} color="#db073d" width={3.8} />
+                <circle cx={O[0]} cy={O[1]} r="3.5" fill="#334155" />
+                {planeDeg >= 20 && (
+                  <SvgLabel at={mid} color="#9a4b00" size={18}>
+                    θ
+                  </SvgLabel>
+                )}
+                <SvgLabel at={n1} dx={17} dy={2} color="#006e42" size={19}>
+                  n₁
+                </SvgLabel>
+                {planeDeg >= 10 && (
+                  <SvgLabel at={n2} dx={-13} dy={n2[1] > O[1] ? 12 : -10} color="#9c0329" size={19}>
+                    n₂
+                  </SvgLabel>
+                )}
+                <SvgLabel at={proj([R + 0.35, 0, 0])} dx={12} dy={6} color="#5b34c9" size={18}>
+                  L
+                </SvgLabel>
+              </>
+            );
+          }
+          return (
+            <div
+              className={`flex items-center justify-center bg-white ${vectorPad} ${isVectorTiny ? "cursor-zoom-in" : ""}`}
+              onClick={isVectorTiny ? () => setIsPopupOpen(true) : undefined}
+            >
+              <svg
+                viewBox={!isCompact ? "0 10 440 270" : planeMode === "angle" ? "30 40 380 234" : "40 30 360 222"}
+                className="w-full max-w-[520px] h-auto"
+                style={{ maxHeight: vectorHeight }}
+                role="img"
+                aria-label="ប្លង់ និងវ៉ិចទ័រណរម៉ាល់"
+              >
+                <polygon points={poly(base)} fill="#0085dd" fillOpacity="0.1" stroke="#9cc9ea" strokeWidth="1.2" />
+                {body}
+              </svg>
+            </div>
+          );
+        })()}
       </div>
+
+      {/* Interactive controls for 3D vector components */}
+      {preset === "vector-components-3d" && !isVectorTiny && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="font-mono font-bold text-[#9c0329] text-center">
+            ||u|| = √({vecU.map((n) => (n < 0 ? `(${n})²` : `${n}²`)).join(" + ")}) ={" "}
+            {Math.hypot(...vecU).toFixed(2)}
+          </div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+            {["u₁", "u₂", "u₃"].map((name, i) => (
+              <label key={name} className="flex items-center gap-2 font-bold text-[#005c9e]">
+                <span className="shrink-0 whitespace-nowrap w-14">
+                  {name} = {vecU[i]}
+                </span>
+                <input
+                  type="range"
+                  min={-3}
+                  max={3}
+                  step={1}
+                  value={vecU[i]}
+                  onChange={(e) => {
+                    const next = parseInt(e.target.value, 10);
+                    setVecU((prev) => prev.map((n, j) => (j === i ? next : n)));
+                  }}
+                  className="w-full min-w-0 accent-[#0085dd] cursor-pointer"
+                />
+              </label>
+            ))}
+            <label className="flex items-center gap-2 font-bold text-[#47010d]">
+              <span className="shrink-0 w-14">បង្វិល</span>
+              <input
+                type="range"
+                min={10}
+                max={80}
+                step={1}
+                value={vecYaw}
+                onChange={(e) => setVecYaw(parseInt(e.target.value, 10))}
+                className="w-full min-w-0 accent-[#db073d] cursor-pointer"
+              />
+            </label>
+          </div>
+        </div>
+      )}
+
+      {/* Interactive controls for dot product & projection */}
+      {preset === "vector-dot-projection" && !isVectorTiny && (() => {
+        const cos = dotDeg === 90 ? 0 : Math.cos((dotDeg * Math.PI) / 180);
+        return (
+          <div className="space-y-1.5 px-1 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+              <span className="text-[#9a4b00]">
+                θ = {dotDeg}° ({dotDeg === 90 ? "មុំកែង៖ u · v = 0" : dotDeg < 90 ? "u · v > 0" : "u · v < 0"})
+              </span>
+              <span className="font-mono text-[#160002]">
+                u · v = 4·3·cos θ = {(12 * cos).toFixed(2)} | comp_u v = {(3 * cos).toFixed(2)}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={180}
+              step={5}
+              value={dotDeg}
+              onChange={(e) => setDotDeg(parseInt(e.target.value, 10))}
+              aria-label="មុំ θ រវាង u និង v"
+              className="w-full accent-[#db073d] cursor-pointer"
+            />
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for cross product & parallelepiped */}
+      {preset === "vector-cross-product-3d" && !isVectorTiny && (() => {
+        const area = Math.abs(3 * Math.sin((crossDeg * Math.PI) / 180));
+        const isBox = crossMode === "box";
+        return (
+          <div className="space-y-2 px-1 text-xs">
+            <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+              {[
+                { id: "uv", label: "u × v" },
+                { id: "vu", label: "v × u" },
+                { id: "box", label: "មាឌ |w · (u × v)|" },
+              ].map((btn) => (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => setCrossMode(btn.id)}
+                  className={`rounded-lg border px-2 py-1.5 font-bold transition ${
+                    crossMode === btn.id
+                      ? "border-[#db073d] bg-[#db073d] text-white"
+                      : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                  }`}
+                >
+                  {btn.label}
+                </button>
+              ))}
+            </div>
+            <div className="font-bold text-center text-[#006e42]">
+              {isBox
+                ? `V = ផ្ទៃបាត × h = ${area.toFixed(2)} × ${crossW3.toFixed(1)} = ${(area * crossW3).toFixed(2)}`
+                : `ផ្ទៃប្រលេឡូក្រាម = ||u × v|| = ${area.toFixed(2)}`}
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+              <label className={`flex items-center gap-2 font-bold text-[#9c0329] ${isBox ? "" : "col-span-2"}`}>
+                <span className="shrink-0">បង្វិល v: {crossDeg}°</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={360}
+                  step={5}
+                  value={crossDeg}
+                  onChange={(e) => setCrossDeg(parseInt(e.target.value, 10))}
+                  className="w-full min-w-0 accent-[#db073d] cursor-pointer"
+                />
+              </label>
+              {isBox && (
+                <label className="flex items-center gap-2 font-bold text-[#5b34c9]">
+                  <span className="shrink-0">h = {crossW3.toFixed(1)}</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={2}
+                    step={0.1}
+                    value={crossW3}
+                    onChange={(e) => setCrossW3(parseFloat(e.target.value))}
+                    className="w-full min-w-0 accent-[#7950ee] cursor-pointer"
+                  />
+                </label>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* Interactive controls for lines and planes in space */}
+      {preset === "line-direction-3d" && !isVectorTiny && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="font-mono font-bold text-[#9c0329] text-center">
+            P = (2, 0, 1) + {lineT < 0 ? `(${lineT})` : lineT}·⟨−1, 2, 1⟩ = ({2 - lineT}, {2 * lineT}, {1 + lineT})
+          </div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+            <label className="flex items-center gap-2 font-bold text-[#006e42]">
+              <span className="shrink-0 whitespace-nowrap w-16">t = {lineT}</span>
+              <input
+                type="range"
+                min={-1}
+                max={1.5}
+                step={0.25}
+                value={lineT}
+                onChange={(e) => setLineT(parseFloat(e.target.value))}
+                className="w-full min-w-0 accent-[#009b5e] cursor-pointer"
+              />
+            </label>
+            <label className="flex items-center gap-2 font-bold text-[#47010d]">
+              <span className="shrink-0 whitespace-nowrap w-16">បង្វិល</span>
+              <input
+                type="range"
+                min={10}
+                max={80}
+                step={1}
+                value={vecYaw}
+                onChange={(e) => setVecYaw(parseFloat(e.target.value))}
+                className="w-full min-w-0 accent-[#db073d] cursor-pointer"
+              />
+            </label>
+          </div>
+        </div>
+      )}
+
+      {preset === "line-pair-3d" && !isVectorTiny && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="font-bold text-center text-[#160002]">
+            {pairDeg === 0
+              ? pairH === 0
+                ? "ត្រួតស៊ីគ្នា"
+                : `ស្របគ្នា៖ ចម្ងាយ = h = ${pairH.toFixed(1)}`
+              : pairH === 0
+                ? `ប្រសព្វត្រង់ I ដោយមុំ ${pairDeg}°`
+                : `ឆ្លាសក្នុងលំហ៖ មុំ ${pairDeg}°, ចម្ងាយ = h = ${pairH.toFixed(1)}`}
+          </div>
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+            <label className="flex items-center gap-2 font-bold text-[#9c0329]">
+              <span className="shrink-0 whitespace-nowrap w-16">φ = {pairDeg}°</span>
+              <input
+                type="range"
+                min={0}
+                max={90}
+                step={10}
+                value={pairDeg}
+                onChange={(e) => setPairDeg(parseFloat(e.target.value))}
+                className="w-full min-w-0 accent-[#db073d] cursor-pointer"
+              />
+            </label>
+            <label className="flex items-center gap-2 font-bold text-[#006e42]">
+              <span className="shrink-0 whitespace-nowrap w-16">h = {pairH.toFixed(1)}</span>
+              <input
+                type="range"
+                min={0}
+                max={2}
+                step={0.2}
+                value={pairH}
+                onChange={(e) => setPairH(parseFloat(e.target.value))}
+                className="w-full min-w-0 accent-[#009b5e] cursor-pointer"
+              />
+            </label>
+          </div>
+        </div>
+      )}
+
+      {preset === "plane-normal-3d" && !isVectorTiny && (
+        <div className="space-y-2 px-1 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+            {[
+              { id: "plane", label: "P₀M ⟂ n" },
+              { id: "angle", label: "មុំប្លង់ពីរ" },
+              { id: "distance", label: "ចម្ងាយ D" },
+            ].map((btn) => (
+              <button
+                key={btn.id}
+                type="button"
+                onClick={() => {
+                  setPlaneMode(btn.id);
+                  setPlaneDeg((prev) => Math.min(prev, 180));
+                }}
+                className={`rounded-lg border px-2 py-1.5 font-bold transition ${
+                  planeMode === btn.id
+                    ? "border-[#db073d] bg-[#db073d] text-white"
+                    : "border-[#ffd3d2] bg-white text-[#160002] hover:bg-[#ffe9e8]"
+                }`}
+              >
+                {btn.label}
+              </button>
+            ))}
+          </div>
+          <div className="font-bold text-center text-[#9a4b00]">
+            {planeMode === "plane"
+              ? "n · P₀M = 0 ចំពោះគ្រប់ M ក្នុងប្លង់"
+              : planeMode === "distance"
+                ? `D = P₁H = ${Math.abs(planeD).toFixed(1)}${Math.abs(planeD) < 0.05 ? " (P₁ ស្ថិតក្នុងប្លង់)" : ""}`
+                : `មុំ (n₁, n₂) = ${planeDeg}° → មុំរវាងប្លង់ = ${planeDeg <= 90 ? planeDeg : 180 - planeDeg}°`}
+          </div>
+          {planeMode === "distance" ? (
+            <label className="flex items-center gap-2 font-bold text-[#9c0329]">
+              <span className="shrink-0 whitespace-nowrap w-20">P₁៖ {planeD.toFixed(1)}</span>
+              <input
+                type="range"
+                min={-1.8}
+                max={2}
+                step={0.2}
+                value={planeD}
+                onChange={(e) => setPlaneD(parseFloat(e.target.value))}
+                className="w-full min-w-0 accent-[#db073d] cursor-pointer"
+              />
+            </label>
+          ) : (
+            <label className="flex items-center gap-2 font-bold text-[#9c0329]">
+              <span className="shrink-0 whitespace-nowrap w-20">
+                {planeMode === "plane" ? "បង្វិល M" : `θ = ${planeDeg}°`}
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={planeMode === "plane" ? 360 : 180}
+                step={5}
+                value={planeDeg}
+                onChange={(e) => setPlaneDeg(parseInt(e.target.value, 10))}
+                className="w-full min-w-0 accent-[#db073d] cursor-pointer"
+              />
+            </label>
+          )}
+        </div>
+      )}
 
       {/* Interactive controls for Antiderivative Family */}
       {preset === "antiderivative-family" && (
@@ -8149,7 +9165,7 @@ export default function SlideGraph({ visualGraph, height = 270, isInModal = fals
         );
       })()}
 
-      {captionKh && (
+      {captionKh && !(isVector && isCompact) && (
         <p className="text-[11px] sm:text-xs font-medium text-[#620116] dark:text-[#d8a7b1] text-center leading-relaxed px-1">
           {captionKh}
         </p>

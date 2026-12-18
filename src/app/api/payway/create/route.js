@@ -1,49 +1,70 @@
 import { NextResponse } from "next/server";
 import crypto from "node:crypto";
+import { getSubjectPrice } from "@/lib/accessControl";
+import { getSubjectsData } from "@/lib/lessons";
+import { accessErrorResponse, getRequestAccess } from "@/lib/server/requestAccess";
 
 /**
  * ABA PayWay Purchase API Route
- * To enable automatic ABA PayWay checkout, set in .env.local / Vercel:
+ * The buyer comes from the verified ID token and the price from Firestore
+ * settings; neither is ever taken from the request body.
+ *
+ * Automatic checkout stays off until /api/payway/callback can verify a payment
+ * and grant access, otherwise buyers would be charged without being upgraded.
+ * Once that exists, set in .env.local / Vercel:
+ *   ABA_PAYWAY_AUTO_ENABLED=true
  *   ABA_PAYWAY_MERCHANT_ID=your_merchant_id
  *   ABA_PAYWAY_API_KEY=your_api_key
  *   ABA_PAYWAY_API_URL=https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/purchase
+ *   SITE_URL=https://your-domain.com
  */
 export async function POST(request) {
   try {
-    const body = await request.json();
-    const {
-      uid,
-      email,
-      name,
-      amount = 5,
-      purchaseType = "all-pro",
-      subjectId = null,
-    } = body || {};
+    const { user, accessConfig } = await getRequestAccess(request);
+    const body = await request.json().catch(() => null);
+    const { purchaseType, subjectId = null } = body || {};
 
-    if (!uid || !email) {
-      return NextResponse.json(
-        { error: "Missing user identity (uid/email)." },
-        { status: 400 }
-      );
+    if (purchaseType !== "subject" && purchaseType !== "all-pro") {
+      return NextResponse.json({ error: "Invalid purchase type." }, { status: 400 });
+    }
+    const isSubject = purchaseType === "subject";
+    if (isSubject) {
+      const subjects = await getSubjectsData();
+      if (!subjects.some((s) => s.id === subjectId)) {
+        return NextResponse.json({ error: "Unknown subject." }, { status: 400 });
+      }
     }
 
-    const tranId = `UMS-${Date.now()}-${String(uid).slice(0, 6)}`;
+    const amount = isSubject
+      ? getSubjectPrice(accessConfig, subjectId)
+      : Number(accessConfig.proPriceUsd);
+    if (!(amount > 0)) {
+      return NextResponse.json({ error: "Price is not configured." }, { status: 503 });
+    }
+
+    // Kept within 20 characters
+    const tranId = `UMS${Date.now().toString(36)}${crypto.randomBytes(4).toString("hex")}`.toUpperCase();
+    const purchasedSubjectId = isSubject ? subjectId : null;
     const merchantId = process.env.ABA_PAYWAY_MERCHANT_ID;
     const apiKey = process.env.ABA_PAYWAY_API_KEY;
+    const siteUrl = process.env.SITE_URL?.replace(/\/+$/, "");
     const checkoutUrl =
       process.env.ABA_PAYWAY_API_URL ||
       "https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/purchase";
 
-    if (!merchantId || !apiKey) {
+    if (
+      process.env.ABA_PAYWAY_AUTO_ENABLED !== "true" ||
+      !merchantId ||
+      !apiKey ||
+      !siteUrl
+    ) {
       return NextResponse.json({
         configured: false,
         mode: "manual-aba-qr",
         tranId,
-        amount: Number(amount),
+        amount,
         purchaseType,
-        subjectId,
-        message:
-          "ABA PayWay Merchant API keys are not configured yet; using ABA QR / transaction reference mode.",
+        subjectId: purchasedSubjectId,
       });
     }
 
@@ -51,15 +72,22 @@ export async function POST(request) {
       .toISOString()
       .replace(/[-:TZ.]/g, "")
       .slice(0, 14);
-    const amountStr = Number(amount).toFixed(2);
-    const firstname = (name || "Student").split(" ")[0];
-    const lastname = (name || "User").split(" ").slice(1).join(" ") || "UMS";
+    const amountStr = amount.toFixed(2);
+    const email = user.email;
+    const nameParts = (user.name || "Student").split(" ");
+    const firstname = nameParts[0];
+    const lastname = nameParts.slice(1).join(" ") || "UMS";
     const paymentOption = "abapay_khqr";
-    const origin = request.headers.get("origin") || "";
-    const returnUrl = Buffer.from(`${origin}/?payment=success&tran=${tranId}`).toString("base64");
-    const continueSuccessUrl = `${origin}/?payment=success&tran=${tranId}`;
+    // return_url receives PayWay's server-to-server notification
+    const returnUrl = Buffer.from(`${siteUrl}/api/payway/callback`).toString("base64");
+    const continueSuccessUrl = `${siteUrl}/?payment=success&tran=${tranId}`;
     const customFields = Buffer.from(
-      JSON.stringify({ uid, email, purchaseType, subjectId })
+      JSON.stringify({
+        uid: user.id,
+        email,
+        purchaseType,
+        subjectId: purchasedSubjectId,
+      })
     ).toString("base64");
 
     // Standard ABA PayWay HMAC-SHA512 hash concatenation order
@@ -110,9 +138,6 @@ export async function POST(request) {
       },
     });
   } catch (err) {
-    return NextResponse.json(
-      { error: err?.message || "Failed to initialize ABA payment." },
-      { status: 500 }
-    );
+    return accessErrorResponse(err);
   }
 }
